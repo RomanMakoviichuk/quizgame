@@ -135,6 +135,7 @@ export function installMediaGuard() {
   );
   reportMedia("tv-start", null, {
     canH264: document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"'),
+    canVP8: document.createElement("video").canPlayType('video/webm; codecs="vp8, opus"'),
     sw: !!navigator.serviceWorker?.controller,
     lite: isLiteVideo(),
   });

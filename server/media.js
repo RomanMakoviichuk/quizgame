@@ -212,8 +212,8 @@ const ASSETS_DIR = path.join(__dirname, "..", "client", "public", "assets");
 const PRELOAD_EXT = /\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a|png|jpe?g|webp|gif|svg)$/i;
 const PRELOAD_SKIP = /^minigames\/name-that-tune\/songs(\/|$)/i;
 
-// light 720p copies of the videos for weak TVs (server/tools/make-lite-videos.py),
-// served at /lite/assets/<same path>
+// light copies of the videos for weak TVs (server/tools/make-lite-videos.py): VP8/Opus
+// WebM files media-lite/assets/<path>.mp4.webm, served at /lite/assets/<path>.mp4
 const LITE_DIR = path.join(__dirname, "..", "media-lite", "assets");
 const LITE_URL = "/lite/assets";
 
@@ -237,7 +237,7 @@ function preloadManifest(dir = ASSETS_DIR, { lite = false, liteDir = LITE_DIR } 
         const file = { path: `/assets/${url}`, size: st.size, ver: `${st.size}-${Math.floor(st.mtimeMs)}` };
         if (lite && /\.mp4$/i.test(r)) {
           try {
-            const ls = fs.statSync(path.join(liteDir, r));
+            const ls = fs.statSync(path.join(liteDir, `${r}.webm`));
             if (ls.mtimeMs >= st.mtimeMs) {
               file.size = ls.size;
               file.ver = `lite-${ls.size}-${Math.floor(ls.mtimeMs)}`;

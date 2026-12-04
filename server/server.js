@@ -70,7 +70,7 @@ const CLIENT_LOG = path.join(__dirname, "logs", "client-media.log");
 app.post("/api/client-log", (req, res) => {
   const b = req.body && typeof req.body === "object" ? req.body : {};
   const clip = (v) => String(v ?? "").slice(0, 300);
-  const line = `${new Date().toISOString()} ${req.headers["cf-connecting-ip"] || req.ip} ${clip(b.event)} src=${clip(b.src)} code=${clip(b.code)} msg=${clip(b.message || b.error)} rs=${clip(b.readyState)} ns=${clip(b.networkState)} muted=${clip(b.muted)} h264=${clip(b.canH264)} sw=${clip(b.sw)} screen=${clip(b.screen)} ua=${clip(b.ua)}`;
+  const line = `${new Date().toISOString()} ${req.headers["cf-connecting-ip"] || req.ip} ${clip(b.event)} src=${clip(b.src)} code=${clip(b.code)} msg=${clip(b.message || b.error)} rs=${clip(b.readyState)} ns=${clip(b.networkState)} muted=${clip(b.muted)} h264=${clip(b.canH264)} vp8=${clip(b.canVP8)} lite=${clip(b.lite)} sw=${clip(b.sw)} screen=${clip(b.screen)} ua=${clip(b.ua)}`;
   console.log(`[tv-media] ${line}`);
   try {
     fs.mkdirSync(path.dirname(CLIENT_LOG), { recursive: true });
@@ -112,8 +112,19 @@ app.use(shellShock.ITEMS_URL, express.static(shellShock.ITEMS_DIR));
 app.get("/api/media/manifest", (req, res) =>
   res.set("Cache-Control", "no-store").json(media.preloadManifest(undefined, { lite: req.query.lite === "1" }))
 );
-// weak TVs: the light 720p copy of a video, or the full one while it has none
-app.use(media.LITE_URL, express.static(media.LITE_DIR), express.static(media.ASSETS_DIR));
+// weak TVs: the light WebM copy of a video, or the full one while it has none
+app.get(`${media.LITE_URL}/*`, (req, res, next) => {
+  let rel;
+  try {
+    rel = decodeURIComponent(req.path.slice(media.LITE_URL.length + 1));
+  } catch {
+    return res.status(400).end();
+  }
+  const file = path.resolve(media.LITE_DIR, `${rel}.webm`);
+  if (!file.startsWith(path.resolve(media.LITE_DIR) + path.sep) || !fs.existsSync(file)) return next();
+  res.sendFile(file, { headers: { "Content-Type": "video/webm" } });
+});
+app.use(media.LITE_URL, express.static(media.ASSETS_DIR));
 
 // «Вгадай мелодію»: clips are played from opaque per-round URLs, so the file
 // name (= the answer) never reaches a phone; the song folder itself is closed.
