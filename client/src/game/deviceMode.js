@@ -22,7 +22,7 @@ function readChoice() {
     if (pick) {
       window.localStorage.setItem(KEY, pick);
       // a clean address afterwards (the game lives on "/")
-      window.history.replaceState(null, "", "/");
+      window.history.replaceState(null, "", "/" + window.location.search.replace(/([?&])screen=(tv|phone)&?/, "$1").replace(/[?&]$/, ""));
       return pick;
     }
     const saved = window.localStorage.getItem(KEY);
@@ -51,4 +51,37 @@ export function setDeviceMode(mode) {
     window.localStorage.setItem(KEY, mode);
   } catch {}
   window.location.replace("/");
+}
+
+/**
+ * Video quality on the main screen. "lite" = 720p copies (media-lite/, made by
+ * server/tools/make-lite-videos.py) that cheap TV decoders can play; "full" = 1080p.
+ * Chosen by ?video=lite|full (remembered), else automatically: lite on Android /
+ * Smart TV browsers, full on computers. A TV whose decoder still fails on a full
+ * video switches itself to lite (game/mediaGuard.js).
+ */
+const VIDEO_KEY = "quizgame_video"; // "lite" | "full"
+function detectVideo() {
+  if (typeof window === "undefined") return "full";
+  try {
+    const q = new URLSearchParams(window.location.search).get("video");
+    if (q === "lite" || q === "full") {
+      window.localStorage.setItem(VIDEO_KEY, q);
+      return q;
+    }
+    const saved = window.localStorage.getItem(VIDEO_KEY);
+    if (saved === "lite" || saved === "full") return saved;
+  } catch {}
+  const ua = navigator.userAgent || "";
+  return TV_UA.test(ua) || /Android|Linux arm|aarch64/i.test(ua) ? "lite" : "full";
+}
+export const VIDEO_MODE = detectVideo();
+export const isLiteVideo = () => VIDEO_MODE === "lite";
+
+/** Switch the video quality on this device and reload. */
+export function setVideoMode(mode) {
+  try {
+    window.localStorage.setItem(VIDEO_KEY, mode);
+  } catch {}
+  window.location.reload();
 }

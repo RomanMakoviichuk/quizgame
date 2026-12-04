@@ -11,6 +11,8 @@
  * 3. Media errors and refusals are reported to the server (POST /api/client-log),
  *    so a TV nobody can debug in person still tells us what went wrong.
  */
+import { isLiteVideo, setVideoMode } from "./deviceMode";
+
 const EMPTY_POSTER = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 const blocked = new Set(); // refused, still want to play
@@ -105,12 +107,24 @@ export function installMediaGuard() {
     "error",
     (e) => {
       const t = e.target;
-      if (t instanceof HTMLMediaElement) reportMedia("media-error", t);
+      if (!(t instanceof HTMLMediaElement)) return;
+      reportMedia("media-error", t, { lite: isLiteVideo() });
+      // the decoder can't take the 1080p clips: switch this TV to the light videos, once
+      const src = String(t.currentSrc || t.src || "");
+      if (!isLiteVideo() && /\.mp4(\?|$)/i.test(src) && (t.error?.code === 3 || t.error?.code === 4)) {
+        try {
+          if (sessionStorage.getItem("quizgame_lite_auto")) return;
+          sessionStorage.setItem("quizgame_lite_auto", "1");
+        } catch {}
+        reportMedia("switch-to-lite", t);
+        setTimeout(() => setVideoMode("lite"), 300);
+      }
     },
     true
   );
   reportMedia("tv-start", null, {
     canH264: document.createElement("video").canPlayType('video/mp4; codecs="avc1.640032"'),
     sw: !!navigator.serviceWorker?.controller,
+    lite: isLiteVideo(),
   });
 }

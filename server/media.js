@@ -212,7 +212,13 @@ const ASSETS_DIR = path.join(__dirname, "..", "client", "public", "assets");
 const PRELOAD_EXT = /\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a|png|jpe?g|webp|gif|svg)$/i;
 const PRELOAD_SKIP = /^minigames\/name-that-tune\/songs(\/|$)/i;
 
-function preloadManifest(dir = ASSETS_DIR) {
+// light 720p copies of the videos for weak TVs (server/tools/make-lite-videos.py),
+// served at /lite/assets/<same path>
+const LITE_DIR = path.join(__dirname, "..", "media-lite", "assets");
+const LITE_URL = "/lite/assets";
+
+/** `lite`: videos that have a light copy are listed with its size/version and `url`. */
+function preloadManifest(dir = ASSETS_DIR, { lite = false, liteDir = LITE_DIR } = {}) {
   const files = [];
   const walk = (rel) => {
     let entries;
@@ -227,11 +233,21 @@ function preloadManifest(dir = ASSETS_DIR) {
       if (e.isDirectory()) walk(r);
       else if (e.isFile() && PRELOAD_EXT.test(e.name)) {
         const st = fs.statSync(path.join(dir, r));
-        files.push({
-          path: `/assets/${r.split("/").map(encodeURIComponent).join("/")}`,
-          size: st.size,
-          ver: `${st.size}-${Math.floor(st.mtimeMs)}`,
-        });
+        const url = r.split("/").map(encodeURIComponent).join("/");
+        const file = { path: `/assets/${url}`, size: st.size, ver: `${st.size}-${Math.floor(st.mtimeMs)}` };
+        if (lite && /\.mp4$/i.test(r)) {
+          try {
+            const ls = fs.statSync(path.join(liteDir, r));
+            if (ls.mtimeMs >= st.mtimeMs) {
+              file.size = ls.size;
+              file.ver = `lite-${ls.size}-${Math.floor(ls.mtimeMs)}`;
+              file.url = `${LITE_URL}/${url}`;
+            }
+          } catch {
+            /* no light copy yet: the TV gets the full one */
+          }
+        }
+        files.push(file);
       }
     }
   };
@@ -241,6 +257,9 @@ function preloadManifest(dir = ASSETS_DIR) {
 
 module.exports = {
   preloadManifest,
+  ASSETS_DIR,
+  LITE_DIR,
+  LITE_URL,
   ROUNDS_DIR,
   ROUNDS_URL,
   ANNOUNCE_DIR,

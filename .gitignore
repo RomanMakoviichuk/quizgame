@@ -40,3 +40,4 @@ yarn-error.log*
 /media-originals/
 /server/content/*.backup-*.json
 /server/logs/
+/media-lite/

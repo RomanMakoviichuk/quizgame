@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./MediaPreloader.css";
+import { isLiteVideo } from "../game/deviceMode";
 
 /**
  * «Завантаження» — the TV downloads the whole game up front.
@@ -27,7 +28,8 @@ function eta(sec) {
 }
 
 async function ensureWorker() {
-  await navigator.serviceWorker.register("/media-sw.js");
+  // the worker knows the video mode: a video not in the cache is then fetched light too
+  await navigator.serviceWorker.register(isLiteVideo() ? "/media-sw.js?lite=1" : "/media-sw.js");
   await navigator.serviceWorker.ready;
   if (navigator.serviceWorker.controller) return;
   // first visit: wait until the worker takes this page over (clients.claim)
@@ -53,7 +55,8 @@ async function plan(cache, files) {
 }
 
 async function download(cache, f, signal, onBytes) {
-  const res = await fetch(`${f.path}?mv=${encodeURIComponent(f.ver)}`, { cache: "no-store", signal });
+  // f.url: the light copy of a video (lite mode), cached under the normal /assets/ path
+  const res = await fetch(`${f.url || f.path}?mv=${encodeURIComponent(f.ver)}`, { cache: "no-store", signal });
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
   const reader = res.body.getReader();
   const chunks = [];
@@ -88,7 +91,7 @@ export default function MediaPreloader({ children }) {
     (async () => {
       try {
         await ensureWorker();
-        const manifest = await fetch("/api/media/manifest", { cache: "no-store", signal: ac.signal }).then((r) => r.json());
+        const manifest = await fetch(`/api/media/manifest${isLiteVideo() ? "?lite=1" : ""}`, { cache: "no-store", signal: ac.signal }).then((r) => r.json());
         const cache = await caches.open(CACHE);
         const missing = await plan(cache, manifest.files || []);
         if (ac.signal.aborted) return;

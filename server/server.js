@@ -109,7 +109,11 @@ app.get("/api/media/round-videos", (_req, res) =>
 // «Не кліпай!»: the things under the cups are a drop-in folder too (see minigames/shellShock.js)
 app.use(shellShock.ITEMS_URL, express.static(shellShock.ITEMS_DIR));
 // what the TV downloads up front (see client/src/components/MediaPreloader.jsx)
-app.get("/api/media/manifest", (_req, res) => res.set("Cache-Control", "no-store").json(media.preloadManifest()));
+app.get("/api/media/manifest", (req, res) =>
+  res.set("Cache-Control", "no-store").json(media.preloadManifest(undefined, { lite: req.query.lite === "1" }))
+);
+// weak TVs: the light 720p copy of a video, or the full one while it has none
+app.use(media.LITE_URL, express.static(media.LITE_DIR), express.static(media.ASSETS_DIR));
 
 // «Вгадай мелодію»: clips are played from opaque per-round URLs, so the file
 // name (= the answer) never reaches a phone; the song folder itself is closed.

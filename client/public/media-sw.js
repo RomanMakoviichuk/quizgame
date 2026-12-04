@@ -8,6 +8,9 @@
  * are the preloader's own downloads and always go to the network.
  */
 const CACHE = "media";
+// registered as /media-sw.js?lite=1 on weak TVs: a video missing from the cache is
+// fetched as its light 720p copy (/lite/assets/..., server/server.js)
+const LITE = new URL(self.location.href).searchParams.get("lite") === "1";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
@@ -27,7 +30,10 @@ async function fromCache(req, key) {
   } catch {
     hit = null;
   }
-  if (!hit) return fetch(req);
+  if (!hit) {
+    if (LITE && /\.mp4$/i.test(key)) return fetch(`/lite${key}`, { headers: req.headers });
+    return fetch(req);
+  }
   const range = req.headers.get("range");
   if (!range) return hit;
 
