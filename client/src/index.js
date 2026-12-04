@@ -9,9 +9,10 @@ import MediaPreloader from './components/MediaPreloader';
 import SoundUnlock from './components/SoundUnlock';
 import ExamStudent from './exam/ExamStudent';
 import ExamTeacher from './exam/ExamTeacher';
+import { isPhoneDevice } from './game/deviceMode';
 
 // sounds and videos play at their own recorded volume (the leveler is off)
-const isPhone = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent);
+const isPhone = isPhoneDevice(); // TV or gamepad: game/deviceMode.js
 // if (!isPhone) installAudioLeveler();
 // weak TV computers drop the heaviest effects (blur over videos and the like)
 if (!isPhone) installLiteMode();

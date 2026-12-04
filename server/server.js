@@ -120,8 +120,8 @@ app.get("/media-sw.js", (_req, res) =>
 // Serve the production client build when it exists. In development the CRA dev
 // server on :3000 serves the app and its assets instead — this is a no-op then.
 app.use(express.static(path.join(__dirname, "..", "client", "build")));
-// the test pages are routes of the same client app
-app.get(["/test", "/teacher"], (_req, res, next) => {
+// the test pages and the device switches (/tv, /phone) are routes of the same client app
+app.get(["/test", "/teacher", "/tv", "/phone"], (_req, res, next) => {
   const index = path.join(__dirname, "..", "client", "build", "index.html");
   if (!fs.existsSync(index)) return next();
   res.set("Cache-Control", "no-store").sendFile(index);

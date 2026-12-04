@@ -1,3 +1,4 @@
+import { isPhoneDevice, setDeviceMode } from "./game/deviceMode";
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { io } from "socket.io-client";
 import HorrorTimer from "./components/HorrorTimer";
@@ -51,9 +52,8 @@ const SOCKET_URL =
 // the game's public address: shown on the main menu and in the lobby (players open it on their phones)
 const PUBLIC_SITE = process.env.REACT_APP_PUBLIC_HOST || "whoiswho.top";
 
-const isMobile = () =>
-  typeof window !== "undefined" &&
-  (window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent));
+// main screen (TV) or a player's gamepad — see game/deviceMode.js (/tv and /phone force it)
+const isMobile = isPhoneDevice;
 
 // The phone remembers its seat (room, player, token) to come back after a reload
 // or a dropped connection (server: "resumeSession").
@@ -1822,6 +1822,9 @@ function App() {
             <a className="join-exam-link" href="/test">
               Тест від учителя? Введіть його код вище →
             </a>
+            <button type="button" className="join-device-switch" onClick={() => setDeviceMode("tv")}>
+              📺 Це телевізор? Відкрити як головний екран
+            </button>
           </form>
         </div>
       </div>

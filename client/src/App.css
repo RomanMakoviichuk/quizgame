@@ -3186,6 +3186,28 @@ body {
   text-underline-offset: 3px;
 }
 
+/* phone join screen: an Android TV taken for a phone switches itself to the main screen
+   (beats the big orange ".fun-screen .join-form-simple button" style) */
+.fun-screen .join-form-simple .join-device-switch {
+  display: block;
+  width: auto;
+  margin: 18px auto 0;
+  padding: 8px 14px;
+  background: transparent !important;
+  border: 2px dashed #c9b8a4 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  text-shadow: none;
+  color: #6d5a47 !important;
+  font-size: 0.9rem !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fun-screen .join-form-simple .join-device-switch:focus-visible {
+  outline: 3px solid #ab47bc; /* TV remote focus */
+  outline-offset: 2px;
+}
+
 @keyframes faulty-flicker {
   0% { opacity: 0.1; }
   2% { opacity: 0.1; }
