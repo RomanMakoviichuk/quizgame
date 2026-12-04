@@ -82,6 +82,7 @@ export function installMediaGuard() {
     p?.catch?.((err) => {
       if (err?.name === "AbortError") return; // paused / src changed meanwhile — normal
       if (err?.name !== "NotAllowedError") {
+        if (this.error?.code === 4 && !(this instanceof HTMLVideoElement)) return; // optional sound files (README in their folder)
         reportMedia("play-failed", this, { error: `${err?.name}: ${err?.message}` });
         return;
       }
@@ -109,8 +110,18 @@ export function installMediaGuard() {
       const t = e.target;
       if (!(t instanceof HTMLMediaElement)) return;
       reportMedia("media-error", t, { lite: isLiteVideo() });
-      // the decoder can't take the 1080p clips: switch this TV to the light videos, once
       const src = String(t.currentSrc || t.src || "");
+      // light videos: the decoder may still be held by the clip before — try once more
+      if (isLiteVideo() && t.error?.code === 3 && t.__retried !== src) {
+        t.__retried = src;
+        setTimeout(() => {
+          if (!t.isConnected) return;
+          t.load();
+          if (t.__wantsPlay || t.autoplay) t.play().catch(() => {});
+        }, 600);
+        return;
+      }
+      // the decoder can't take the 1080p clips: switch this TV to the light videos, once
       if (!isLiteVideo() && /\.mp4(\?|$)/i.test(src) && (t.error?.code === 3 || t.error?.code === 4)) {
         try {
           if (sessionStorage.getItem("quizgame_lite_auto")) return;

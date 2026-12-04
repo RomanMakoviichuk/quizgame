@@ -1,5 +1,12 @@
 import { forwardRef, useState } from "react";
 import "./FadeVideo.css";
+import { isLiteVideo } from "../game/deviceMode";
+
+// Weak TVs (lite video mode) decode one video at a time: the endless decorative
+// loops become still pictures there, so the clip on top of them always gets the decoder.
+const LITE_STILLS = {
+  "/assets/game/background.mp4": "/assets/game/background-still.jpg",
+};
 
 /**
  * A <video> that never shows a stale picture: every new `src` gets a fresh
@@ -10,6 +17,10 @@ import "./FadeVideo.css";
  */
 const FadeVideo = forwardRef(function FadeVideo({ src, className = "", onPlaying, ...rest }, ref) {
   const [readySrc, setReadySrc] = useState(null);
+  const still = isLiteVideo() && LITE_STILLS[src];
+  if (still) {
+    return <img src={still} alt="" className={`${className} fade-video fade-video-on`} aria-hidden draggable={false} />;
+  }
   const ready = !!src && readySrc === src;
   return (
     <video

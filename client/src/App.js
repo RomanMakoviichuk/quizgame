@@ -1,4 +1,4 @@
-import { isPhoneDevice, setDeviceMode } from "./game/deviceMode";
+import { isPhoneDevice, setDeviceMode, isLiteVideo } from "./game/deviceMode";
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { io } from "socket.io-client";
 import HorrorTimer from "./components/HorrorTimer";
@@ -2339,7 +2339,7 @@ function App() {
         <>
           <CinemaClip key={roundIntroVideo} src={roundIntroVideo} fit="cover" volume={ROUND_INTRO_VOLUME} onDone={finishAnnounce} />
           {/* warm up the question video so the question scene starts without a stutter */}
-          {questionVideo && <video className="video-preload-only" src={questionVideo} preload="auto" muted aria-hidden />}
+          {questionVideo && !isLiteVideo() && <video className="video-preload-only" src={questionVideo} preload="auto" muted aria-hidden />}
         </>
       )}
       {!isMobile() &&

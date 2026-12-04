@@ -6,9 +6,9 @@ Light copies of every video for weak TVs (Android TV boxes, old Smart TVs).
 
 The game's clips are 1080p H.264 High@5.0 at up to 9 Mbit/s; cheap TV decoders
 refuse them (Chrome: PIPELINE_ERROR_DECODE). Each client/public/assets/**/*.mp4
-gets a copy at media-lite/assets/<same path>: at most 1280x720, H.264 Main@3.1,
-~2.5 Mbit/s cap, fast start; the sound is copied as it is (already leveled).
-The server sends these to devices in the "lite" video mode (cookie qg_video=lite,
+gets a copy at media-lite/assets/<same path>: at most 960x540, H.264 Main@3.1,
+~1.5 Mbit/s cap, fast start; the sound is copied as it is (already leveled).
+The server sends these to devices in the "lite" video mode (/lite/assets URLs,
 see server/server.js and client/src/game/deviceMode.js). A copy is remade when
 its source is newer. media-lite/ is not in git — run this after adding videos.
 Needs ffmpeg on PATH.
@@ -46,9 +46,9 @@ def work(job):
     cmd = [
         "ffmpeg", "-v", "error", "-y", "-i", src,
         "-map", "0:v:0", "-map", "0:a:0?",
-        "-vf", "scale=w=1280:h=720:force_original_aspect_ratio=decrease,scale=trunc(iw/2)*2:trunc(ih/2)*2",
-        "-c:v", "libx264", "-profile:v", "main", "-level", "3.1", "-preset", "slow", "-crf", "23",
-        "-maxrate", "2500k", "-bufsize", "5000k", "-pix_fmt", "yuv420p", "-refs", "3",
+        "-vf", "scale=w=960:h=540:force_original_aspect_ratio=decrease,scale=trunc(iw/2)*2:trunc(ih/2)*2",
+        "-c:v", "libx264", "-profile:v", "main", "-level", "3.1", "-preset", "slow", "-crf", "25",
+        "-maxrate", "1500k", "-bufsize", "3000k", "-pix_fmt", "yuv420p", "-refs", "3",
         "-c:a", "copy", "-movflags", "+faststart", tmp,
     ]
     r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
