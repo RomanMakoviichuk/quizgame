@@ -64,6 +64,20 @@ app.get("/api/admin/exams", requireAuth, (_req, res) => res.json({ exams: exam.l
 app.get("/api/admin/exams/:id/results.csv", requireAuth, (req, res) => sendCsv(res, exam.csvFor({ id: req.params.id })));
 
 app.get("/health", (_req, res) => res.json({ ok: true }));
+// what a TV browser reports about its videos and sounds (client/src/game/mediaGuard.js):
+// one line per event in the server log and in server/logs/client-media.log
+const CLIENT_LOG = path.join(__dirname, "logs", "client-media.log");
+app.post("/api/client-log", (req, res) => {
+  const b = req.body && typeof req.body === "object" ? req.body : {};
+  const clip = (v) => String(v ?? "").slice(0, 300);
+  const line = `${new Date().toISOString()} ${req.headers["cf-connecting-ip"] || req.ip} ${clip(b.event)} src=${clip(b.src)} code=${clip(b.code)} msg=${clip(b.message || b.error)} rs=${clip(b.readyState)} ns=${clip(b.networkState)} muted=${clip(b.muted)} h264=${clip(b.canH264)} sw=${clip(b.sw)} screen=${clip(b.screen)} ua=${clip(b.ua)}`;
+  console.log(`[tv-media] ${line}`);
+  try {
+    fs.mkdirSync(path.dirname(CLIENT_LOG), { recursive: true });
+    fs.appendFileSync(CLIENT_LOG, line + "\n");
+  } catch {}
+  res.status(204).end();
+});
 
 // REST API: public /api/categories + protected /api/admin/*
 app.use(apiRoutes);

@@ -39,3 +39,4 @@ yarn-error.log*
 /server/data/exams/
 /media-originals/
 /server/content/*.backup-*.json
+/server/logs/

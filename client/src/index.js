@@ -10,12 +10,15 @@ import SoundUnlock from './components/SoundUnlock';
 import ExamStudent from './exam/ExamStudent';
 import ExamTeacher from './exam/ExamTeacher';
 import { isPhoneDevice } from './game/deviceMode';
+import { installMediaGuard } from './game/mediaGuard';
 
 // sounds and videos play at their own recorded volume (the leveler is off)
 const isPhone = isPhoneDevice(); // TV or gamepad: game/deviceMode.js
 // if (!isPhone) installAudioLeveler();
 // weak TV computers drop the heaviest effects (blur over videos and the like)
 if (!isPhone) installLiteMode();
+// TV browsers that refuse autoplay or show a grey ▶ over videos (game/mediaGuard.js)
+if (!isPhone && !/^\/(test|teacher)$/.test(window.location.pathname.replace(/\/+$/, ''))) installMediaGuard();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 // «Перевірка знань»: its own pages, nothing of the game (no media, no sounds)
