@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Скидання кешу</title>
+<style>body{background:#111;color:#fff;font:24px/1.4 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}</style>
+</head>
+<body>
+<div id="m">Очищаю збережені відео…</div>
+<script>
+// whoiswho.top/reset — drops this browser's media cache and video settings, then opens the game.
+(async () => {
+  const m = document.getElementById("m");
+  try {
+    if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+  } catch (e) {}
+  try {
+    if (window.caches) for (const k of await caches.keys()) await caches.delete(k);
+  } catch (e) {}
+  try {
+    localStorage.removeItem("quizgame_video");
+    sessionStorage.clear();
+  } catch (e) {}
+  m.textContent = "Готово! Відкриваю гру…";
+  setTimeout(() => location.replace("/"), 1200);
+})();
+</script>
+</body>
+</html>

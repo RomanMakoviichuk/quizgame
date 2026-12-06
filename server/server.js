@@ -146,6 +146,11 @@ app.get("/media-sw.js", (_req, res) =>
   res.set("Cache-Control", "no-store").sendFile(path.join(__dirname, "..", "client", "build", "media-sw.js"))
 );
 
+// whoiswho.top/reset: wipes this browser's media cache and video settings (client/public/reset.html)
+app.get("/reset", (_req, res) =>
+  res.set("Cache-Control", "no-store").sendFile(path.join(__dirname, "..", "client", "build", "reset.html"))
+);
+
 // Serve the production client build when it exists. In development the CRA dev
 // server on :3000 serves the app and its assets instead — this is a no-op then.
 app.use(express.static(path.join(__dirname, "..", "client", "build")));

@@ -30,6 +30,8 @@ async function fromCache(req, key) {
   } catch {
     hit = null;
   }
+  // a light WebM copy left in the cache from the TV mode is not for a full-quality screen
+  if (hit && !LITE && /\.mp4$/i.test(key) && /webm/i.test(hit.headers.get("Content-Type") || "")) hit = null;
   if (!hit) {
     if (LITE && /\.mp4$/i.test(key)) return fetch(`/lite${key}`, { headers: req.headers });
     return fetch(req);
