@@ -5,8 +5,8 @@
  * Trigger: at least 2 living players got the quiz question wrong; they play.
  *
  * Round (decided ONCE in onStart, the same for everybody):
- *   - the level follows the game's difficulty: easy -> 2 colours, medium -> 3,
- *     hard -> 4 (the maximum); "mixed" (climbing) climbs with the quiz round:
+ *   - the level follows the game's difficulty: easy -> 3 colours, medium -> 4,
+ *     hard -> 5 (never fewer than 3, never more than 5); "mixed" (climbing) climbs with the quiz round:
  *     1-3 easy, 4-6 medium, 7+ hard — the palette is a random pick of that many colours;
  *   - COUNT different items picked at random from server/data/memoryItems.json,
  *     in a random order; the palette's colours are dealt evenly between them
@@ -34,16 +34,16 @@ const fs = require("fs");
 const path = require("path");
 
 const ID = "memory";
-const COLORS = ["blue", "red", "green", "yellow"];
+const COLORS = ["blue", "red", "green", "yellow", "purple"];
 const MODES = ["order", "color"];
 const MIN_PLAYERS = 2;
 const IMAGE_DIR = "/assets/minigames/memory"; // client/public/assets/minigames/memory
 
 // level by the quiz round (1-based): up to `untilRound` -> `colors` colours in play
 const LEVELS = [
-  { id: "easy", name: "Легкий", colors: 2, untilRound: 3 },
-  { id: "medium", name: "Середній", colors: 3, untilRound: 6 },
-  { id: "hard", name: "Максимальний", colors: 4, untilRound: Infinity },
+  { id: "easy", name: "Легкий", colors: 3, untilRound: 3 },
+  { id: "medium", name: "Середній", colors: 4, untilRound: 6 },
+  { id: "hard", name: "Максимальний", colors: 5, untilRound: Infinity },
 ];
 /** The game's difficulty sets the level; "mixed" (or none) climbs with the round. */
 const levelFor = (roundIndex, difficulty) =>
@@ -106,7 +106,7 @@ function shuffle(list) {
  * Items whose allowed colours miss the palette are left out when possible.
  */
 function makeRound(items = ITEMS, count = CONFIG.COUNT, paletteSize = COLORS.length) {
-  const palette = shuffle(COLORS).slice(0, Math.max(2, Math.min(COLORS.length, paletteSize)));
+  const palette = shuffle(COLORS).slice(0, Math.max(3, Math.min(COLORS.length, paletteSize)));
   const fits = items.filter((it) => it.colors.some((c) => palette.includes(c)));
   const pool = fits.length >= Math.min(count, items.length) ? fits : items;
   const n = Math.min(count, pool.length);
@@ -120,7 +120,7 @@ function makeRound(items = ITEMS, count = CONFIG.COUNT, paletteSize = COLORS.len
       const color = allowed.includes(deck[i]) ? deck[i] : pick(allowed.length ? allowed : palette);
       return { id: it.id, name: it.name, src: it.src, fallback: it.fallback, color };
     });
-  // keep the palette in the canonical order (blue, red, green, yellow) for the buttons
+  // keep the palette in the canonical order (blue, red, green, yellow, purple) for the buttons
   // dev: MEMORY_MODE=color|order always deals that task (to check one screen)
   const mode = MODES.includes(process.env.MEMORY_MODE) ? process.env.MEMORY_MODE : pick(MODES);
   return { lineup, mode, palette: COLORS.filter((c) => palette.includes(c)) };
@@ -167,8 +167,9 @@ function taskPayload(mg) {
   return {
     mode: s.mode,
     count: s.lineup.length,
-    // order: the items shuffled (colours visible as context); color: in order, no colours
-    items: s.mode === "order" ? shuffle(s.lineup).map((it) => card(it, true)) : s.lineup.map((it) => card(it, false)),
+    // order: the items shuffled; color: in order. Black-and-white either way — a colour
+    // on the phone would be a hint (which colour stood where)
+    items: s.mode === "order" ? shuffle(s.lineup).map((it) => card(it, false)) : s.lineup.map((it) => card(it, false)),
     colors: s.palette, // only this round's colours
     answerAt: s.answerAt,
     endAt: s.endAt,
@@ -322,6 +323,7 @@ function buildResults(mg) {
 }
 
 module.exports = {
+  taskPayload,
   ID,
   CONFIG,
   COLORS,

@@ -17,6 +17,7 @@ export const MEMORY_COLORS = {
   red: { hue: 358, label: "Червоний", css: "#ff2d44" },
   green: { hue: 128, label: "Зелений", css: "#22c55e" },
   yellow: { hue: 50, label: "Жовтий", css: "#ffd21f" },
+  purple: { hue: 280, label: "Фіолетовий", css: "#a855f7" },
 };
 export const COLOR_IDS = Object.keys(MEMORY_COLORS);
 

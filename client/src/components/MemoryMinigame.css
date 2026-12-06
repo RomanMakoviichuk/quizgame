@@ -45,6 +45,7 @@
 .mm-splash i.b1 { right: -16vmax; top: -12vmax; animation-delay: -5s; }
 .mm-splash i.b2 { left: -10vmax; bottom: -20vmax; animation-delay: -9s; }
 .mm-splash i.b3 { right: -12vmax; bottom: -18vmax; animation-delay: -13s; }
+.mm-splash i.b4 { left: 30vw; top: 30vh; animation-delay: -17s; }
 .mm-splash b {
   position: absolute;
   left: var(--x);
@@ -108,6 +109,7 @@
 .mm-palette span:nth-child(2) { animation-delay: 0.1s; }
 .mm-palette span:nth-child(3) { animation-delay: 0.2s; }
 .mm-palette span:nth-child(4) { animation-delay: 0.3s; }
+.mm-palette span:nth-child(5) { animation-delay: 0.4s; }
 .mm-getready { margin: 0; font-family: var(--mm-display); font-weight: 700; font-size: clamp(1rem, 3vh, 1.8rem); color: var(--mm-yellow); animation: mm-pulse 0.8s ease-in-out infinite alternate; }
 .mm-countdown {
   position: fixed !important;
@@ -455,6 +457,7 @@ p.mm-lives.dead { margin: 0; font-weight: 800; color: #ffd0d4; }
 }
 .mm-swatches.n2 { --n: 2; gap: 0; }
 .mm-swatches.n3 { --n: 3; }
+.mm-swatches.n5 { --n: 5; }
 .mm-swatch,
 .mm-swatches.n2 .mm-swatch,
 .mm-swatches.n3 .mm-swatch {

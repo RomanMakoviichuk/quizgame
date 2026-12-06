@@ -174,6 +174,9 @@ function serializePlayer(p) {
     characterSlot: p.characterSlot ?? 1,
     disconnected: !!p.disconnected,
     isBot: !!p.isBot,
+    // this round's verdict (set when the results are out): kept in every later players
+    // update too, or a phone reconnecting during the results turned someone's ✓ into ✕ on the TV
+    ...(typeof p.lastCorrect === "boolean" ? { lastCorrect: p.lastCorrect } : {}),
   };
 }
 
@@ -186,6 +189,7 @@ function resetPlayersAnswered(room) {
   room.players.forEach((p) => {
     p.hasAnswered = false;
     p.lastAnswerIndex = null;
+    p.lastCorrect = undefined;
   });
 }
 

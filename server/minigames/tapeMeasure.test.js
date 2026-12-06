@@ -207,3 +207,14 @@ test("the hard stop leaves room for three full rounds", () => {
   const full = CONFIG.PRACTICE_MS + 3 * (CONFIG.INTRO_MS + CONFIG.ROUND_MS + CONFIG.CLOSE_GRACE_MS) + 2 * CONFIG.RESULT_MS + CONFIG.LAST_RESULT_MS;
   assert.ok(tm.TOTAL_DURATION_MS > full);
 });
+
+test("fitTarget: a target always fits the shortest phone's tape", () => {
+  const tm = require("./tapeMeasure");
+  assert.equal(tm.fitTarget(70, []), 70, "no reach reported: unchanged");
+  assert.equal(tm.fitTarget(50, [64, 120]), 50, "fits already");
+  for (let k = 0; k < 200; k++) {
+    const t = tm.fitTarget(70, [64, 130], [10]);
+    assert.ok(t >= 10 && t <= 50 && t % 10 === 0 && t !== 10, `6.4 cm phone -> 2..5 cm, not the used 1 cm: ${t}`);
+  }
+  assert.ok(tm.fitTarget(70, [25]) <= 20, "a tiny reach still gives a target");
+});

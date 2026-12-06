@@ -72,9 +72,9 @@ test("a round: 5 different items, random order, colours from the 4, a mode", () 
   assert.ok(modes.order > 120 && modes.color > 120, `both modes ~50/50: ${JSON.stringify(modes)}`);
 });
 
-test("levels: rounds 1-3 easy (2 colours), 4-6 medium (3), 7+ hard (4)", () => {
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].map((r) => mem.levelFor(r).colors), [2, 2, 2, 3, 3, 3, 4, 4, 4]);
-  for (const size of [2, 3, 4]) {
+test("levels: rounds 1-3 easy (3 colours), 4-6 medium (4), 7+ hard (5)", () => {
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].map((r) => mem.levelFor(r).colors), [3, 3, 3, 4, 4, 4, 5, 5, 5]);
+  for (const size of [3, 4, 5]) {
     const palettes = new Set();
     for (let k = 0; k < 200; k++) {
       const r = mem.makeRound(mem.items, 5, size);
@@ -85,7 +85,7 @@ test("levels: rounds 1-3 easy (2 colours), 4-6 medium (3), 7+ hard (4)", () => {
       assert.ok(Math.max(...counts) <= Math.ceil(5 / size), `colours dealt evenly: ${counts}`);
       palettes.add(r.palette.join(","));
     }
-    if (size < 4) assert.ok(palettes.size > 1, "the palette itself is random");
+    if (size < 5) assert.ok(palettes.size > 1, "the palette itself is random");
   }
 });
 
@@ -93,7 +93,7 @@ test("the level and palette reach the clients; colour answers outside the palett
   const mg = mem.buildContest({ players: players(2), correctIndex: 2, roundIndex: 2 });
   mem.onStart(mg);
   assert.equal(mg.mem.level.id, "easy");
-  assert.equal(mg.mem.palette.length, 2);
+  assert.equal(mg.mem.palette.length, 3);
   const outside = mem.COLORS.find((c) => !mg.mem.palette.includes(c));
   mg.mem.mode = "color";
   mg.mem.answerAt = 1;
@@ -347,9 +347,20 @@ test("through phases: lives taken once, the TV gets the row, the phones do not",
 });
 
 test("levels follow the game's difficulty; mixed (climbing) climbs with the round", () => {
-  assert.equal(mem.levelFor(9, "easy").colors, 2);
-  assert.equal(mem.levelFor(1, "medium").colors, 3);
-  assert.equal(mem.levelFor(1, "hard").colors, 4);
-  assert.deepEqual([1, 4, 7].map((r) => mem.levelFor(r, "mixed").colors), [2, 3, 4]);
+  assert.equal(mem.levelFor(9, "easy").colors, 3);
+  assert.equal(mem.levelFor(1, "medium").colors, 4);
+  assert.equal(mem.levelFor(1, "hard").colors, 5);
+  assert.deepEqual([1, 4, 7].map((r) => mem.levelFor(r, "mixed").colors), [3, 4, 5]);
   assert.equal(mem.CONFIG.SHOW_MS, 10000);
+});
+
+test("never fewer than 3 colours; the order task gives the phones no colours", () => {
+  assert.equal(mem.makeRound(mem.items, 5, 2).palette.length, 3);
+  assert.equal(mem.makeRound(mem.items, 5, 9).palette.length, 5);
+  const mg = mem.buildContest({ players: players(2), correctIndex: 2, roundIndex: 2 });
+  mem.onStart(mg);
+  for (const mode of ["order", "color"]) {
+    mg.mem.mode = mode;
+    assert.ok(mem.taskPayload(mg).items.every((it) => !("color" in it)), `${mode}: no colours on the phones`);
+  }
 });

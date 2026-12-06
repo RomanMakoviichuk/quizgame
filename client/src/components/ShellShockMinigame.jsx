@@ -606,7 +606,7 @@ export default function ShellShockMinigame({
 
   // ---------------------------------------------------------------- sounds (TV)
   const musicOn = isDisplay && phase !== "wait";
-  useEffect(() => (musicOn ? loop(MUSIC, 0.22) : undefined), [musicOn]);
+  useEffect(() => (musicOn ? loop(MUSIC, 0.45) : undefined), [musicOn]);
   const soundKey = !isDisplay || !round ? null : `${round.round}:${phase}`;
   useEffect(() => {
     if (!soundKey || soundRef.current[soundKey]) return;

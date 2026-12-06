@@ -4,7 +4,9 @@
  * Trigger: at least ONE player got the quiz question wrong; everyone alive plays.
  *
  * The tape is life-size on the phone (1 cm on the glass ≈ 1 cm), the case at the
- * bottom, the blade pulled up to the top of the screen at most (8–13 cm, by phone).
+ * bottom, the blade pulled up to the top of the screen at most (6–13 cm, by phone and
+ * browser). Each phone reports that reach (tm:reach); a round's target always fits
+ * the shortest one (fitTarget).
  * While the TV explains the rules the phones already pull a practice tape (not
  * scored): the blade shows its scale, so everybody gets a feel for a few cm and
  * sees how far their phone goes. Then three rounds with a
@@ -74,6 +76,25 @@ function pickTargets(env = process.env.TAPE_TARGETS, cfg = CONFIG) {
   return ROUNDS.map((_, i) => fixed[i] ?? free[i % free.length]);
 }
 
+/**
+ * The target that fits every phone: a phone tells how much tape fits on its screen
+ * (`tm:reach`, mm — Safari's bars leave some iPhones only ~6 cm). A target past the
+ * shortest reach (less 5 mm to spare) is swapped for a random whole cm that fits,
+ * one not used in the earlier rounds when possible. No reach reported -> as it was.
+ */
+function fitTarget(targetMm, reaches, usedMm = [], cfg = CONFIG) {
+  const list = (reaches || []).map(Number).filter((mm) => Number.isFinite(mm) && mm >= 20);
+  if (!list.length) return targetMm;
+  const [lo, hi] = cfg.TARGET_CM;
+  const top = Math.max(lo + 1, Math.min(hi, Math.floor((Math.min(...list) - 5) / 10)));
+  if (targetMm <= top * 10) return targetMm;
+  const all = [];
+  for (let c = lo; c <= top; c++) all.push(c * 10);
+  const fresh = all.filter((mm) => !usedMm.includes(mm));
+  const pool = fresh.length ? fresh : all;
+  return pool[crypto.randomInt(0, pool.length)];
+}
+
 /** A lock's length in mm: a number, on the tape (0..MAX_MM), to 0.1 mm. Else null. */
 function cleanLength(mm, cfg = CONFIG) {
   const v = Number(mm);
@@ -104,6 +125,8 @@ function onStart(mg) {
     practice: null, // { startAt, endAt }
     current: -1,
     rounds: ROUNDS.map((r, i) => ({ targetMm: targets[i], introAt: 0, startAt: 0, endAt: 0, busy: {}, locks: {}, rows: null, nextAt: 0 })),
+    reach: {}, // playerId -> mm of tape that fit on that phone's screen
+    fixedTargets: !!process.env.TAPE_TARGETS,
     outcome: null,
   };
 }
@@ -171,6 +194,10 @@ function startRound(mg, i, ctx) {
   const now = ctx.now();
   const r = s.rounds[i];
   s.current = i;
+  if (!s.fixedTargets) {
+    const reaches = mg.contestantIds.map((id) => s.reach[id]).filter((v) => v != null);
+    r.targetMm = fitTarget(r.targetMm, reaches, s.rounds.slice(0, i).map((x) => x.targetMm));
+  }
   r.introAt = now;
   r.startAt = now + CONFIG.INTRO_MS;
   r.endAt = r.startAt + CONFIG.ROUND_MS;
@@ -211,6 +238,12 @@ function onClientEvent(mg, playerId, name, data, ctx) {
     sendState(mg, now, (ev, payload) => ctx.emitPlayer(playerId, ev, payload));
     const r = s.rounds[s.current];
     if (r && r.locks[playerId] != null) ctx.emitPlayer(playerId, "tm:ack", { round: s.current + 1, mm: r.locks[playerId] });
+    return;
+  }
+  if (name === "tm:reach") {
+    // how much tape fits on this phone (any time: the practice pull reports it first)
+    const mm = Number(data?.mm);
+    if (Number.isFinite(mm) && mm >= 20 && mm <= CONFIG.MAX_MM) s.reach[playerId] = Math.floor(mm);
     return;
   }
   const i = s.current;
@@ -276,6 +309,7 @@ function buildResults(mg) {
 }
 
 module.exports = {
+  fitTarget,
   ID,
   CONFIG,
   ROUNDS,

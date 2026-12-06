@@ -595,6 +595,14 @@ export default function TapeMeasureMinigame({
   // the blade never runs off the top of the phone's screen (nor past the tape's end)
   const [reach, setReach] = useState(0); // mm that fit on this phone
   const maxMm = Math.min(round?.maxMm || go?.maxMm || 200, reach || 200);
+  // tell the server how much tape fits here: every target is picked to fit the shortest phone
+  // (iPhone Safari's bars can leave only ~6 cm)
+  const sentReach = useRef(0);
+  useEffect(() => {
+    if (isDisplay || !amContestant || !reach || Math.abs(reach - sentReach.current) < 2) return;
+    sentReach.current = reach;
+    socket?.emit("minigameEvent", { name: "tm:reach", data: { mm: reach } });
+  }, [reach, isDisplay, amContestant, socket]);
 
   const setLength = useCallback(
     (v) => {
@@ -658,7 +666,7 @@ export default function TapeMeasureMinigame({
   // ---------------------------------------------------------------- sounds (TV)
   // a soft bed under the whole minigame, from the rules to the final board
   const musicOn = isDisplay && phase !== "wait";
-  useEffect(() => (musicOn ? loop(SOUND.music, 0.22) : undefined), [musicOn]);
+  useEffect(() => (musicOn ? loop(SOUND.music, 0.55) : undefined), [musicOn]);
   const workshopOn = isDisplay && phase === "pull";
   useEffect(() => (workshopOn ? loop(SOUND.workshop, 0.5) : undefined), [workshopOn]);
   const lockedCount = progress.lockedIds.length;
@@ -837,7 +845,7 @@ export default function TapeMeasureMinigame({
     }
     if (phase === "intro") {
       return (
-        <section className={cls}>
+        <section className={cls} key={`intro-${round.round}`}>
           {levelTag}
           <p className="tm-target-label">Потрібно витягнути</p>
           <p className="tm-target-big">{cm(target)} см</p>
@@ -853,7 +861,7 @@ export default function TapeMeasureMinigame({
     if (phase === "result") {
       const row = result.rows.find((r) => r.id === myPlayerId);
       return (
-        <section className={`${cls} tm-phone-result ${row?.place === 1 ? "won" : ""}`}>
+        <section className={`${cls} tm-phone-result ${row?.place === 1 ? "won" : ""}`} key={`result-${round.round}`}>
           {levelTag}
           <p className="tm-target-label">Ціль {cm(target)} см · твій замір</p>
           {row?.mm != null ? (
@@ -882,7 +890,7 @@ export default function TapeMeasureMinigame({
     const shownLen = practicing ? len : myLock != null ? myLock : len;
     const lenText = `${cm(shownLen).replace(".", ",")} см`;
     return (
-      <section className={`${cls} tm-phone-pull ${locked ? "is-locked" : ""} ${practicing ? "practice" : ""}`}>
+      <section className={`${cls} tm-phone-pull ${locked ? "is-locked" : ""} ${practicing ? "practice" : ""}`} key={practicing ? "practice" : `pull-${round.round}`}>
         <VTape
           key={`shake-${shake}`}
           mm={shownLen}
@@ -908,7 +916,7 @@ export default function TapeMeasureMinigame({
             ) : (
               <>
                 <p className="tm-side-label">Витягни</p>
-                <p className="tm-side-big">{cm(target).replace(".", ",")} см</p>
+                <p className="tm-side-big" key={`target-${round.round}`}>{cm(target).replace(".", ",")} см</p>
                 {phase === "closing" && !locked ? (
                   <p className="tm-side-note bad">Час вийшов 😬</p>
                 ) : locked ? (
@@ -1026,7 +1034,7 @@ export default function TapeMeasureMinigame({
   // intro / measuring
   const intro = phase === "intro";
   return (
-    <section className={`${cls} tm-live ${phase}`}>
+    <section className={`${cls} tm-live ${phase}`} key={`live-${round.round}`}>
       <div className="tm-live-top">
         {levelTag}
         {!intro && <TimeBar msLeft={Math.max(0, round.endAt - now)} totalMs={round.endAt - round.startAt} />}

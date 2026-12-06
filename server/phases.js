@@ -245,11 +245,9 @@ module.exports = function createPhases(io) {
     const correctIndex = roundData?.question?.correctIndex ?? 0;
     const roundIndex = room.currentRoundIndex + 1;
 
+    for (const p of room.players.values()) p.lastCorrect = !!p.hasAnswered && p.lastAnswerIndex === correctIndex;
     const playersList = [...room.players.values()]
-      .map((p) => ({
-        ...serializePlayer(p),
-        lastCorrect: p.hasAnswered && p.lastAnswerIndex === correctIndex,
-      }))
+      .map(serializePlayer)
       .sort((a, b) => b.score - a.score);
 
     // results sequence clips on the display: after-round -> reveal -> reaction

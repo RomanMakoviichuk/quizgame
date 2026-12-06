@@ -46,7 +46,7 @@ function Title({ small }) {
       <h2 className="mm-title">МЕМОРІ</h2>
       <p className="mm-sub">
         {word.split("").map((ch, i) => (
-          <span key={i} style={{ "--c": MEMORY_COLORS[COLOR_IDS[i % 4]].css, animationDelay: `${i * 0.07}s` }}>
+          <span key={i} style={{ "--c": MEMORY_COLORS[COLOR_IDS[i % COLOR_IDS.length]].css, animationDelay: `${i * 0.07}s` }}>
             {ch}
           </span>
         ))}
@@ -55,7 +55,7 @@ function Title({ small }) {
   );
 }
 
-/** Drifting paint blobs in the four colours — the "chaos" backdrop. */
+/** Drifting paint blobs in the five colours — the "chaos" backdrop. */
 function Splash() {
   return (
     <div className="mm-splash" aria-hidden="true">
@@ -63,7 +63,7 @@ function Splash() {
         <i key={c} className={`b${i}`} style={{ "--c": MEMORY_COLORS[c].css }} />
       ))}
       {Array.from({ length: 16 }, (_, i) => (
-        <b key={i} style={{ "--c": MEMORY_COLORS[COLOR_IDS[i % 4]].css, "--x": `${(i * 53) % 100}%`, "--d": `${-i * 1.3}s`, "--t": `${9 + (i % 6)}s` }} />
+        <b key={i} style={{ "--c": MEMORY_COLORS[COLOR_IDS[i % COLOR_IDS.length]].css, "--x": `${(i * 53) % 100}%`, "--d": `${-i * 1.3}s`, "--t": `${9 + (i % 6)}s` }} />
       ))}
     </div>
   );
@@ -714,7 +714,7 @@ export default function MemoryMinigame({
           </div>
           <div className="mm-mini-row">
             {task.mode === "order"
-              ? order.map((id, i) => (id ? <TintedItem key={i} item={itemById[id]} color={itemById[id]?.color} className="mm-mini-item" /> : <span key={i} className="mm-mini-empty">?</span>))
+              ? order.map((id, i) => (id ? <TintedItem key={i} item={itemById[id]} color={null} className="mm-mini-item" /> : <span key={i} className="mm-mini-empty">?</span>))
               : task.items.map((it, i) => <TintedItem key={it.id} item={it} color={colors[i]} className="mm-mini-item" />)}
           </div>
         </section>
@@ -729,7 +729,7 @@ export default function MemoryMinigame({
             {order.map((id, i) => (
               <button key={i} type="button" className={`mm-slot ${id ? "filled" : ""}`} onClick={() => unplace(i)} aria-label={`Позиція ${i + 1}`}>
                 <span className="mm-slot-num">{i + 1}</span>
-                {id && <TintedItem item={itemById[id]} color={itemById[id]?.color} className="mm-slot-item" />}
+                {id && <TintedItem item={itemById[id]} color={null} className="mm-slot-item" />}
               </button>
             ))}
           </div>
@@ -739,7 +739,7 @@ export default function MemoryMinigame({
               const used = order.includes(it.id);
               return (
                 <button key={it.id} type="button" className={`mm-pick ${used ? "used" : ""}`} disabled={used} onClick={() => placeItem(it.id)}>
-                  <TintedItem item={it} color={it.color} className="mm-pick-item" />
+                  <TintedItem item={it} color={null} className="mm-pick-item" />
                 </button>
               );
             })}
