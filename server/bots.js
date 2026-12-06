@@ -22,12 +22,14 @@ const BOT_ACCURACY = { easy: 0.75, medium: 0.6, hard: 0.45 };
 const MIXED_BY_ROUND = (round) => (round <= 3 ? 0.75 : round <= 6 ? 0.6 : 0.45);
 
 const NAMES = ["Оксана", "Тарас", "Марко", "Ліна", "Денис", "Ірина", "Богдан", "Соломія", "Остап", "Христя"];
-let ANIMALS = [];
-try {
-  ANIMALS = JSON.parse(fs.readFileSync(path.join(__dirname, "data", "ukrainianAnimals.json"), "utf8")).map((e) => e.word);
-} catch {
-  ANIMALS = [];
-}
+// «Гаряча бомба»: the words of every category (the game says which one it is)
+const bombWords = require("./minigames/hotBombWords");
+const BOMB_WORDS = {};
+const bombWordsFor = (cat) => {
+  const id = bombWords.CATEGORIES[cat] ? cat : "animals";
+  if (!BOMB_WORDS[id]) BOMB_WORDS[id] = [...bombWords.dictionary(id).byKey.values()].map((e) => e.word);
+  return BOMB_WORDS[id];
+};
 
 const bots = new Map(); // playerId -> { socket, roomCode }
 
@@ -174,7 +176,7 @@ function wire(bot) {
     if (!(d.alive || []).includes(bot.id)) return;
     later(rnd(800, 4000), () => mg("rps:choose", { choice: pick(["rock", "scissors", "paper", "solder", "yanukovych"]) }));
   });
-  // Гаряча бомба: names real animals, sometimes too slowly
+  // Гаряча бомба: names real words of the game's category, sometimes too slowly
   s.on("hb:state", (d) => {
     if (d.phase !== "live" || d.holderId !== bot.id) return;
     const seq = d.seq;
@@ -187,8 +189,8 @@ function wire(bot) {
       return;
     }
     mg("hb:target", { seq, targetId: to });
-    const used = new Set((d.chain || []).map((c) => c.word));
-    const options = ANIMALS.filter((w) => w.replace(/ґ/g, "г")[0] === d.letter && !used.has(w));
+    const used = new Set((d.chain || []).map((c) => bombWords.normalize(c.word)));
+    const options = bombWordsFor(d.category?.id).filter((w) => bombWords.normalize(w)[0] === d.letter && !used.has(bombWords.normalize(w)));
     const think = rnd(2000, 9000);
     if (Math.random() < 0.25) later(think * 0.5, () => mg("hb:word", { seq, text: d.letter + "абвгд" }));
     if (options.length) later(think, () => mg("hb:word", { seq, text: pick(options) }));

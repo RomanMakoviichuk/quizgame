@@ -32,6 +32,16 @@ const MISS_REASON = {
   empty: "порожньо",
 };
 const EXAMPLE = ["тигр", "рись", "сова", "антилопа"];
+// the game's category comes with the state (server: hotBombWords.CATEGORIES); animals until it does
+const DEFAULT_CATEGORY = {
+  id: "animals",
+  label: "Тварини",
+  sub: "ланцюжок тварин",
+  noun: "тварину",
+  hint: "тварина",
+  empty: "Напиши назву тварини",
+  example: EXAMPLE,
+};
 
 /**
  * Sounds live in client/public/assets/minigames/hot-bomb/ (see README there).
@@ -259,7 +269,14 @@ const clockText = (ms) => {
   return secs >= 60 ? `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}` : String(secs);
 };
 
-function TimerRing({ msLeft, totalMs }) {
+function TimerRing({ msLeft, totalMs, overtime = false }) {
+  if (overtime) {
+    return (
+      <div className="hb-timer hot hb-overtime-badge">
+        <span>ОВЕРТАЙМ</span>
+      </div>
+    );
+  }
   const r = 17;
   const c = 2 * Math.PI * r;
   const frac = totalMs ? Math.max(0, Math.min(1, msLeft / totalMs)) : 0;
@@ -275,11 +292,11 @@ function TimerRing({ msLeft, totalMs }) {
   );
 }
 
-function Title({ small }) {
+function Title({ small, sub = DEFAULT_CATEGORY.sub }) {
   return (
     <header className={`hb-head ${small ? "small" : ""}`}>
       <h2 className="hb-title">{TITLE}</h2>
-      <p className="hb-sub">ланцюжок тварин · не тримай довго!</p>
+      <p className="hb-sub">{sub} · не тримай довго!</p>
     </header>
   );
 }
@@ -311,6 +328,8 @@ export default function HotBombMinigame({
   const isDisplay = uiMode === "display";
   const [go, setGo] = useState(null); // { startAt, endsAt, offset }
   const [st, setSt] = useState(null);
+  const cat = st?.category || results?.category || DEFAULT_CATEGORY;
+  const overtime = !!st?.overtime;
   const [offset, setOffset] = useState(0);
   const [boom, setBoom] = useState(null); // { id, at }
   const [miss, setMiss] = useState(null); // { by, text, reason, n }
@@ -548,7 +567,7 @@ export default function HotBombMinigame({
     e?.preventDefault?.();
     if (!iHold || st.awaitingTarget) return;
     if (!text.trim()) {
-      setError((x) => ({ message: "Напиши назву тварини", n: (x?.n || 0) + 1 }));
+      setError((x) => ({ message: cat.empty || DEFAULT_CATEGORY.empty, n: (x?.n || 0) + 1 }));
       return;
     }
     socket?.emit("minigameEvent", { name: "hb:word", data: { seq: st.seq, text } });
@@ -574,7 +593,7 @@ export default function HotBombMinigame({
       return (
         <section className={cls}>
           <Embers />
-          <Title small />
+          <Title small sub={cat.sub} />
           <p className={`hb-big-status ${mine ? "bad" : "good"}`}>{mine ? "💥 Мінус життя" : "😮‍💨 Ти вцілів!"}</p>
           <p className="hb-muted">Твоїх слів: {wordsBy[myPlayerId] || 0}</p>
         </section>
@@ -583,7 +602,7 @@ export default function HotBombMinigame({
     return (
       <section className={`${cls} hb-end`}>
         <Embers />
-        <Title small />
+        <Title small sub={cat.sub} />
         <h3 className="hb-end-title">{ex.length ? "Бомба відгриміла!" : "Ніхто не підірвався!"}</h3>
         <div className="hb-victims">
           {ex.map((e, i) => (
@@ -615,7 +634,7 @@ export default function HotBombMinigame({
     return (
       <section className={cls}>
         <Embers />
-        <Title />
+        <Title sub={cat.sub} />
         <Bomb letter={null} danger={0.15} big />
         <p className="hb-muted">{isDisplay ? "Приготуйтесь…" : "Дивіться на головний екран"}</p>
       </section>
@@ -627,23 +646,27 @@ export default function HotBombMinigame({
     return (
       <section className={`${cls} hb-prep`}>
         <Embers />
-        <Title small={!isDisplay} />
+        <Title small={!isDisplay} sub={cat.sub} />
+        <div className="hb-category">
+          <small>Категорія цієї гри</small>
+          <b>{cat.label}</b>
+        </div>
         <div className="hb-example">
-          {EXAMPLE.map((w, i) => (
+          {(cat.example || EXAMPLE).map((w, i, ex) => (
             <span key={w} className="hb-example-step" style={{ animationDelay: `${0.3 + i * 0.5}s` }}>
               <span className="hb-chip">
                 <span>
-                  <WordWithLetter word={w} letter={EXAMPLE[i + 1]?.[0]} />
+                  <WordWithLetter word={w} letter={ex[i + 1]?.[0]} />
                 </span>
               </span>
-              {i < EXAMPLE.length - 1 && <span className="hb-arrow">→</span>}
+              {i < ex.length - 1 && <span className="hb-arrow">→</span>}
             </span>
           ))}
         </div>
         <div className="hb-rules">
           <div className="hb-rule" style={{ animationDelay: "0.2s" }}>
             <b>💣</b>
-            <span>Бомба в тебе — за 15 секунд напиши тварину на останню літеру попереднього слова</span>
+            <span>Бомба в тебе — за 15 секунд напиши {cat.noun} на останню літеру попереднього слова</span>
           </div>
           <div className="hb-rule" style={{ animationDelay: "0.35s" }}>
             <b>👉</b>
@@ -655,7 +678,7 @@ export default function HotBombMinigame({
           </div>
           <div className="hb-rule bad" style={{ animationDelay: "0.65s" }}>
             <b>💥</b>
-            <span>Не встиг за 15 с — БУМ: −1 життя і вибуваєш. Раунд 2 хвилини; якщо ніхто не вибухнув, бомба рветься в того, у кого вона наприкінці</span>
+            <span>Не встиг за 15 с — БУМ: −1 життя і вибуваєш. Раунд 2 хвилини, а коли час вийде — ОВЕРТАЙМ: граємо, доки бомба не вибухне в когось</span>
           </div>
         </div>
         {countdownNum <= 3 ? (
@@ -691,8 +714,8 @@ export default function HotBombMinigame({
       <section className={`${cls} ${danger >= 0.5 ? "hb-alarm" : ""} ${shake ? `shake-${(shake % 2) + 1}` : ""}`}>
         <Embers />
         <div className="hb-topbar">
-          <Title small />
-          <TimerRing msLeft={msLeft} totalMs={playMs} />
+          <Title small sub={cat.sub} />
+          <TimerRing msLeft={msLeft} totalMs={playMs} overtime={overtime} />
         </div>
         <div className="hb-arena" ref={arenaRef}>
           <canvas ref={fxCanvasRef} className="hb-fx" />
@@ -735,7 +758,8 @@ export default function HotBombMinigame({
           )}
         </div>
         <Chain chain={st?.chain || []} namesById={namesById} max={7} />
-        {st?.phase === "done" && <div className="hb-banner">Час вийшов!</div>}
+        {st?.phase === "done" && <div className="hb-banner">{overtime ? "Бомба своє взяла — кінець!" : "Час вийшов!"}</div>}
+        {overtime && st?.phase !== "done" && <div className="hb-overtime">ОВЕРТАЙМ · граємо до першого вибуху!</div>}
         {boomOverlay}
       </section>
     );
@@ -746,7 +770,7 @@ export default function HotBombMinigame({
     return (
       <section className={cls}>
         <Embers />
-        <Title small />
+        <Title small sub={cat.sub} />
         <p className="hb-muted">Дивись на головний екран</p>
       </section>
     );
@@ -773,7 +797,7 @@ export default function HotBombMinigame({
     <section className={`${cls} ${iHold ? "hb-holding" : ""}`}>
       <Embers />
       <div className="hb-phone-top">
-        <span className={`hb-phone-time ${msLeft <= 5000 ? "hot" : ""}`}>⏱ {clockText(msLeft)}</span>
+        <span className={`hb-phone-time ${msLeft <= 5000 || overtime ? "hot" : ""}`}>{overtime ? "🔥 ОВЕРТАЙМ" : `⏱ ${clockText(msLeft)}`}</span>
         <span className="hb-phone-danger">
           <span className="hb-phone-danger-fill" style={{ transform: `scaleX(${Math.min(1, danger)})` }} />
         </span>
@@ -814,7 +838,7 @@ export default function HotBombMinigame({
                 className="hb-input"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder={`тварина на «${String(st.letter || "").toUpperCase()}»…`}
+                placeholder={`${cat.hint} на «${String(st.letter || "").toUpperCase()}»…`}
                 lang="uk"
                 inputMode="text"
                 autoComplete="off"
@@ -859,7 +883,7 @@ export default function HotBombMinigame({
               {targets}
             </>
           ) : (
-            <p className="hb-muted">{st?.phase === "done" ? "Час вийшов!" : "Бомба перезаряджається…"}</p>
+            <p className="hb-muted">{st?.phase === "done" ? (overtime ? "Кінець гри!" : "Час вийшов!") : "Бомба перезаряджається…"}</p>
           )}
           <Chain chain={(st?.chain || []).slice(-6)} namesById={namesById} />
         </div>

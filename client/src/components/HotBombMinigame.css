@@ -475,3 +475,18 @@
   .hb-display .hb-need { font-size: clamp(0.85rem, 1.5vw, 1.25rem); }
   .hb-display .hb-holder-line { font-size: clamp(0.8rem, 1.3vw, 1.1rem); }
 }
+
+/* the game's category on the rules screen */
+.hb-category { display: flex; flex-direction: column; align-items: center; gap: 0.3em; margin: 0.6em 0 0.2em; animation: hb-pop 0.5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.hb-category small { font-size: clamp(0.8rem, 1.8vh, 1.1rem); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+.hb-category b { font-size: clamp(1.4rem, 4.4vh, 3rem); color: #ffd54a; text-shadow: 0 0 2vh rgba(255, 140, 0, 0.7); }
+
+/* overtime: the clock is gone, the next explosion ends the game */
+.hb-overtime-badge span { font-size: clamp(0.7rem, 1.6vh, 1rem); font-weight: 900; letter-spacing: 0.06em; color: #ff5a3c; }
+.hb-overtime {
+  position: absolute; left: 50%; top: 11vh; transform: translateX(-50%); z-index: 5;
+  padding: 0.5em 1.4em; border-radius: 999px; background: rgba(160, 20, 0, 0.85); color: #fff;
+  font-weight: 900; font-size: clamp(1rem, 3vh, 2rem); letter-spacing: 0.05em; white-space: nowrap;
+  box-shadow: 0 0 3vh rgba(255, 80, 0, 0.7); animation: hb-overtime-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes hb-overtime-pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.06); } }

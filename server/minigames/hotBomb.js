@@ -1,5 +1,9 @@
 /**
- * «Гаряча бомба» — animal word chain with a bomb (server-authoritative).
+ * «Гаряча бомба» — a word chain with a bomb (server-authoritative).
+ *
+ * Every game draws its category — animals, cities / towns of Ukraine, first
+ * names (hotBombWords.CATEGORIES) — in a cycle: no category comes back before
+ * the others have been played (content/usage.js).
  *
  * Trigger: at least one player got the quiz question wrong (like Тупоматика).
  * Participants: EVERY living player.
@@ -8,10 +12,11 @@
  * bomb restarts with a random remaining player and a fresh word.
  *
  * Two clocks, both on the server:
- *   - round clock: PLAY_MS (2 min) for the whole minigame. When it runs out
- *     and nobody has exploded yet, the bomb blows up in the current holder's
- *     hands (so the round always costs somebody a life); otherwise the round
- *     just ends.
+ *   - round clock: PLAY_MS (2 min). When it runs out the game does NOT stop:
+ *     overtime — the chain goes on (shorter fuse) until the bomb goes off in
+ *     somebody's hands; that explosion ends the minigame (3 left -> 1 blows,
+ *     2 win). An explosion still on screen when the time runs out ends it too.
+ *     Overtime is capped (OVERTIME_MAX_MS): then the bomb blows in the holder's hands.
  *   - fuse: FUSE_MIN..FUSE_MAX (15s each by default) from every pass — the
  *     time a holder has to name an animal and pass the bomb on.
  *
@@ -27,6 +32,7 @@
  */
 const crypto = require("crypto");
 const words = require("./hotBombWords");
+const usage = require("../content/usage");
 
 const ID = "hotBomb";
 
@@ -36,13 +42,27 @@ const CONFIG = {
   FUSE_MIN_MS: Number(process.env.HOT_BOMB_FUSE_MIN_MS) || 15000, // time per holder
   FUSE_MAX_MS: Number(process.env.HOT_BOMB_FUSE_MAX_MS) || 15000,
   BOOM_PAUSE_MS: 2800, // explosion scene before the bomb comes back
+  OVERTIME_FUSE_MS: Number(process.env.HOT_BOMB_OVERTIME_FUSE_MS) || 10000, // after the clock: shorter, it has to end
+  OVERTIME_MAX_MS: 90000, // a chain that never breaks: the bomb blows after this much overtime
   MIN_WORD_GAP_MS: 350, // flood guard: one word attempt per 350ms
   CHAIN_SHOWN: 12,
 };
-const TOTAL_DURATION_MS = CONFIG.PREP_MS + CONFIG.PLAY_MS + 8000; // server hard stop
+const TOTAL_DURATION_MS = CONFIG.PREP_MS + CONFIG.PLAY_MS + CONFIG.OVERTIME_MAX_MS + CONFIG.FUSE_MAX_MS + CONFIG.BOOM_PAUSE_MS + 8000; // server hard stop
 
 const pick = (arr) => arr[crypto.randomInt(0, arr.length)];
-const fuseLength = () => crypto.randomInt(CONFIG.FUSE_MIN_MS, CONFIG.FUSE_MAX_MS + 1);
+const fuseLength = (overtime = false) =>
+  overtime ? CONFIG.OVERTIME_FUSE_MS : crypto.randomInt(CONFIG.FUSE_MIN_MS, CONFIG.FUSE_MAX_MS + 1);
+
+/** This game's category: the next one of the cycle (dev: HOT_BOMB_CATEGORY=places|names|animals). */
+function drawCategory() {
+  const forced = process.env.HOT_BOMB_CATEGORY;
+  if (words.CATEGORIES[forced]) return forced;
+  try {
+    return usage.draw("hotBomb:category", words.CATEGORY_IDS, 1, { idOf: (x) => x })[0] || "animals";
+  } catch {
+    return pick(words.CATEGORY_IDS);
+  }
+}
 
 // ---------------------------------------------------------------- contest
 
@@ -59,7 +79,11 @@ function buildContest({ players, correctIndex, roundIndex }) {
 }
 
 function onStart(mg) {
+  const category = drawCategory();
   mg.hb = {
+    category,
+    dict: words.dictionary(category),
+    overtime: false, // the clock ran out: the next explosion ends the game
     phase: "prep", // prep | live | boom | done
     holder: null,
     seq: 0,
@@ -122,8 +146,10 @@ function publicState(mg, now) {
     startAt: s.startAt,
     endsAt: s.endsAt,
     serverNow: now,
-    fuseMinMs: CONFIG.FUSE_MIN_MS,
-    fuseMaxMs: CONFIG.FUSE_MAX_MS,
+    fuseMinMs: s.overtime ? CONFIG.OVERTIME_FUSE_MS : CONFIG.FUSE_MIN_MS,
+    fuseMaxMs: s.overtime ? CONFIG.OVERTIME_FUSE_MS : CONFIG.FUSE_MAX_MS,
+    overtime: s.overtime,
+    category: words.categoryInfo(s.category),
   };
 }
 
@@ -136,6 +162,7 @@ function arm(mg, ctx) {
   let next;
   if (s.phase === "prep") next = s.startAt;
   else if (s.phase === "boom") next = s.finalBoom ? s.boomUntil : Math.min(s.boomUntil, s.endsAt);
+  else if (s.overtime) next = Math.min(s.fuseEndsAt, s.endsAt + CONFIG.OVERTIME_MAX_MS);
   else next = Math.min(s.fuseEndsAt, s.endsAt); // the fuse burns while choosing a target too
   ctx.setTimer(() => tick(mg, ctx), Math.max(0, next - ctx.now()));
 }
@@ -149,9 +176,22 @@ function tick(mg, ctx) {
     return newBomb(mg, ctx, null);
   }
   if (now >= s.endsAt) {
-    // time is up: nobody blew up yet -> the bomb goes off in the holder's hands
-    if (s.phase === "live" && s.explosions.length === 0) return explode(mg, ctx, true);
-    if (s.phase === "boom" && s.finalBoom && now < s.boomUntil) return arm(mg, ctx);
+    if (s.phase === "live") {
+      // time is up: overtime — the chain goes on until the bomb blows in somebody's hands
+      if (!s.overtime) {
+        s.overtime = true;
+        s.fuseEndsAt = Math.min(s.fuseEndsAt, now + CONFIG.OVERTIME_FUSE_MS);
+        broadcast(mg, ctx, { overtimeStart: true });
+        return arm(mg, ctx);
+      }
+      if (now >= s.fuseEndsAt || now >= s.endsAt + CONFIG.OVERTIME_MAX_MS) return explode(mg, ctx, true);
+      return arm(mg, ctx);
+    }
+    // an explosion on screen when the time ran out ends the game once it has been shown
+    if (s.phase === "boom" && now < s.boomUntil) {
+      s.finalBoom = true;
+      return arm(mg, ctx);
+    }
     return finish(mg, ctx);
   }
   if (s.phase === "live" && now >= s.fuseEndsAt) return explode(mg, ctx);
@@ -167,12 +207,12 @@ function newBomb(mg, ctx, notTo) {
   const s = mg.hb;
   const ids = active(mg);
   if (ids.length < 2) return finish(mg, ctx);
-  const start = words.randomStartWord(s.used);
+  const start = words.randomStartWord(s.used, s.dict);
   if (!start) return finish(mg, ctx);
   s.used.add(start.key);
   s.word = start.word;
   s.chain.push({ word: start.word, by: null });
-  s.letter = words.chainLetter(start.key, s.used);
+  s.letter = words.chainLetter(start.key, s.used, s.dict);
   const on = online(mg, ctx);
   const pool = on.filter((id) => id !== notTo);
   giveBomb(mg, ctx, pick(pool.length ? pool : on));
@@ -186,7 +226,7 @@ function giveBomb(mg, ctx, to) {
   s.seq += 1;
   s.awaitingTarget = false;
   s.passedAt = now;
-  s.fuseEndsAt = now + fuseLength();
+  s.fuseEndsAt = now + fuseLength(s.overtime);
   if (s.target[to] && !active(mg).includes(s.target[to])) delete s.target[to];
   broadcast(mg, ctx);
   arm(mg, ctx);
@@ -195,7 +235,7 @@ function giveBomb(mg, ctx, to) {
 function explode(mg, ctx, final = false) {
   const s = mg.hb;
   if (s.phase !== "live" || !s.holder) return;
-  s.finalBoom = final; // the round-end explosion: show the scene, then finish
+  s.finalBoom = final || s.overtime; // the last explosion (overtime): show the scene, then finish
   const victim = s.holder;
   s.out.push(victim);
   s.explosions.push({ id: victim, at: ctx.now(), word: s.word, letter: s.letter });
@@ -269,9 +309,9 @@ function onClientEvent(mg, playerId, name, data, ctx) {
   s.lastTry[playerId] = now;
 
   const text = String(data?.text ?? "").slice(0, 40);
-  const res = words.validateAnimalWord(text, s.letter, s.used);
+  const res = words.validateAnimalWord(text, s.letter, s.used, s.dict, s.category);
   if (!res.ok) {
-    if (res.reason === "unknown") words.noteUnknown(text);
+    if (res.reason === "unknown") words.noteUnknown(text, s.category);
     ctx.emitPlayer(playerId, "hb:reject", { seq, reason: res.reason, message: res.message, text });
     ctx.emitAll("hb:miss", { by: playerId, text: text.trim().slice(0, 24), reason: res.reason });
     return; // the fuse keeps burning
@@ -280,7 +320,7 @@ function onClientEvent(mg, playerId, name, data, ctx) {
   s.used.add(res.key);
   s.word = res.word;
   s.chain.push({ word: res.word, by: playerId });
-  s.letter = words.chainLetter(res.key, s.used);
+  s.letter = words.chainLetter(res.key, s.used, s.dict);
   ctx.emitPlayer(playerId, "hb:accept", { seq, word: res.word });
 
   // a right word passes the bomb at once: to the player picked in advance, else the next one round the circle
@@ -327,6 +367,8 @@ function buildResults(mg) {
   for (const c of s.chain) if (c.by) wordsBy[c.by] = (wordsBy[c.by] || 0) + 1;
   return {
     minigameScores: wordsBy,
+    category: words.categoryInfo(s.category),
+    overtime: !!s.overtime,
     explosions: s.explosions,
     chain: s.chain.slice(-30),
     wordsBy,

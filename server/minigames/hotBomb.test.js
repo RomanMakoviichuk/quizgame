@@ -1,4 +1,5 @@
 process.env.NODE_ENV = "test";
+process.env.HOT_BOMB_CATEGORY = "animals"; // the game tests play the animal chain
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const words = require("./hotBombWords");
@@ -255,38 +256,9 @@ test("with two players the first explosion ends the round", () => {
   assert.equal(hotBomb.resolveLosers(h.mg).length, 1);
 });
 
-test("round clock: nobody blew up -> the bomb goes off in the holder's hands at the end", () => {
-  const h = harness(["A", "B", "C", "D"]);
-  // keep passing fast so the fuse never blows
-  const until = hotBomb.CONFIG.PLAY_MS + 2000;
-  for (let t = 0; t < until && h.s().phase === "live"; t += 1000) {
-    const holder = h.s().holder;
-    const next = h.s().contestantIds?.[0];
-    void next;
-    const w = validWord(h);
-    if (w) {
-      h.word(holder, w);
-      const to = ["A", "B", "C", "D"].find((x) => x !== holder);
-      h.target(holder, to);
-    }
-    h.advance(1000);
-  }
-  // the round-end explosion plays its scene first, then the round resolves
-  for (let k = 0; k < 10 && h.s().phase !== "done"; k++) h.advance(1000);
-  assert.equal(h.s().phase, "done");
-  assert.equal(h.resolved, 1);
-  assert.equal(h.s().explosions.length, 1);
-  assert.deepEqual(hotBomb.resolveLosers(h.mg), [h.s().explosions[0].id]);
-  h.advance(60000);
-  assert.equal(h.resolved, 1);
-});
-
-test("round clock: after an earlier explosion the round just ends, no extra one", () => {
-  const h = harness(["A", "B", "C", "D"]);
-  h.advance(hotBomb.CONFIG.FUSE_MAX_MS + 10); // first holder never answers -> boom
-  assert.equal(h.s().explosions.length, 1);
-  const until = hotBomb.CONFIG.PLAY_MS + 2000;
-  for (let t = 0; t < until && h.s().phase !== "done"; t += 1000) {
+/** Keep the chain going (right words, quick passes) for `ms`. */
+function keepPlaying(h, ms) {
+  for (let t = 0; t < ms && h.s().phase !== "done"; t += 1000) {
     if (h.s().phase === "live") {
       const holder = h.s().holder;
       const w = validWord(h);
@@ -297,9 +269,51 @@ test("round clock: after an earlier explosion the round just ends, no extra one"
     }
     h.advance(1000);
   }
+}
+
+test("round clock: when time is up the game goes on (overtime) until the bomb blows in somebody's hands", () => {
+  const h = harness(["A", "B", "C", "D"]);
+  keepPlaying(h, hotBomb.CONFIG.PLAY_MS + 3000);
+  assert.equal(h.s().phase, "live", "no explosion just because the clock ran out");
+  assert.equal(h.s().overtime, true);
+  assert.equal(h.s().explosions.length, 0);
+  // the holder stalls: the (shorter) overtime fuse blows, and that ends the minigame
+  h.advance(hotBomb.CONFIG.OVERTIME_FUSE_MS + 10);
+  assert.equal(h.s().explosions.length, 1);
+  for (let k = 0; k < 10 && h.s().phase !== "done"; k++) h.advance(1000);
   assert.equal(h.s().phase, "done");
   assert.equal(h.resolved, 1);
+  assert.deepEqual(hotBomb.resolveLosers(h.mg), [h.s().explosions[0].id]);
+  h.advance(60000);
+  assert.equal(h.resolved, 1);
+});
+
+test("round clock: an earlier explosion doesn't end it — overtime still needs one more", () => {
+  const h = harness(["A", "B", "C", "D"]);
+  h.advance(hotBomb.CONFIG.FUSE_MAX_MS + 10); // first holder never answers -> boom
   assert.equal(h.s().explosions.length, 1);
+  keepPlaying(h, hotBomb.CONFIG.PLAY_MS + 3000);
+  assert.equal(h.s().overtime, true);
+  assert.equal(h.s().phase, "live");
+  h.advance(hotBomb.CONFIG.OVERTIME_FUSE_MS + 10);
+  for (let k = 0; k < 10 && h.s().phase !== "done"; k++) h.advance(1000);
+  assert.equal(h.s().phase, "done");
+  assert.equal(h.s().explosions.length, 2, "3 left at the end of time -> 1 blows, 2 win");
+});
+
+test("overtime is capped: a chain that never breaks still ends with a bang", () => {
+  const h = harness(["A", "B", "C", "D"]);
+  keepPlaying(h, hotBomb.CONFIG.PLAY_MS + hotBomb.CONFIG.OVERTIME_MAX_MS + 20000);
+  for (let k = 0; k < 10 && h.s().phase !== "done"; k++) h.advance(1000);
+  assert.equal(h.s().phase, "done");
+  assert.equal(h.s().explosions.length, 1);
+});
+
+test("categories: every one has a dictionary, and games cycle through them", () => {
+  for (const c of words.CATEGORY_IDS) assert.ok(words.dictionary(c).byKey.size >= 200, `${c}: too few words`);
+  assert.equal(words.validateAnimalWord("Біла Церква", "б", new Set(), words.dictionary("places"), "places").ok, true);
+  assert.equal(words.validateAnimalWord("Олена", "о", new Set(), words.dictionary("names"), "names").ok, true);
+  assert.match(words.validateAnimalWord("Хогвартс", "х", new Set(), words.dictionary("places"), "places").message, /міста/);
 });
 
 test("the holder leaving hands the bomb on, no life lost; fewer than 2 left ends the round", () => {
