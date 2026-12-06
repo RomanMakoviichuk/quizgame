@@ -149,7 +149,17 @@ export default function IntroScene({ players, onFinished }) {
         audio.play().catch(() => {});
       }
 
-      video.play().catch(() => done());
+      video.play().catch((err) => {
+        // a computer's Chrome refuses sound before the first click: the clip runs
+        // muted (the sound comes back on a click, game/mediaGuard.js) instead of being skipped
+        if (err?.name === "NotAllowedError" && !settled) {
+          video.muted = true;
+          window.__mediaGuard?.autoMuted?.add(video);
+          video.play().catch(() => done());
+          return;
+        }
+        done();
+      });
     });
 
   useEffect(() => {
