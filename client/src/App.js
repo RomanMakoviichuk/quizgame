@@ -23,7 +23,7 @@ const MINIGAME_GAP_MS = 1200;
 const PRE_ROUND_DARK_MS = 1500; // after the welcome, before round 1
 const ROUND_INTRO_VOLUME = 1; // the files themselves are leveled now (server/tools/normalize-media.py)
 const PHONE_MG_RESULT_MS = 6500; // phone: how long a minigame's result screen stays // a pause in the dark between the round's results and its minigame
-const ANSWER_SECONDS = 25; // fallback; the server sends the real answer time with answerPhase
+const ANSWER_SECONDS = 30; // fallback; the server sends the real answer time with answerPhase
 const QUESTION_REVEAL_MS = 2500; // the question scene's video plays alone this long before the question appears
 import DarkPause from "./components/DarkPause";
 import FunBackdrop from "./components/FunBackdrop";
