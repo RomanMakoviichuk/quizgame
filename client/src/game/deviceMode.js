@@ -63,8 +63,16 @@ export function setDeviceMode(mode) {
 const VIDEO_KEY = "quizgame_video"; // "lite" | "full"
 function detectVideo() {
   if (typeof window === "undefined") return "full";
+  const ua = navigator.userAgent || "";
+  // a computer always gets the full videos (a remembered "lite" from a test or an
+  // auto-switch must not stick there); only ?video=lite in the address, this load only
+  const weak = TV_UA.test(ua) || /Android|Linux arm|aarch64/i.test(ua);
   try {
     const q = new URLSearchParams(window.location.search).get("video");
+    if (!weak) {
+      if (window.localStorage.getItem(VIDEO_KEY) === "lite") window.localStorage.removeItem(VIDEO_KEY);
+      return q === "lite" ? "lite" : "full";
+    }
     if (q === "lite" || q === "full") {
       window.localStorage.setItem(VIDEO_KEY, q);
       return q;
@@ -72,8 +80,7 @@ function detectVideo() {
     const saved = window.localStorage.getItem(VIDEO_KEY);
     if (saved === "lite" || saved === "full") return saved;
   } catch {}
-  const ua = navigator.userAgent || "";
-  return TV_UA.test(ua) || /Android|Linux arm|aarch64/i.test(ua) ? "lite" : "full";
+  return weak ? "lite" : "full";
 }
 export const VIDEO_MODE = detectVideo();
 export const isLiteVideo = () => VIDEO_MODE === "lite";
