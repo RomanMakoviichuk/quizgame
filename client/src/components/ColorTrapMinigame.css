@@ -78,7 +78,7 @@
   height: 32vh;
   border-radius: 1.2vh;
   border: 0.5vh solid var(--ct-blood);
-  background: url("/assets/characters/alive/1.png") center / 70% no-repeat, radial-gradient(circle, #3a1414, #120606);
+  background: url("../../public/assets/characters/alive/1.png") center / 70% no-repeat, radial-gradient(circle, #3a1414, #120606);
   filter: blur(14px);
   animation: ct-demo 6s ease-in-out infinite;
   display: grid;
