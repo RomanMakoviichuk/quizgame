@@ -27,6 +27,9 @@ const bombWords = require("./minigames/hotBombWords");
 const mapUkraine = require("./minigames/mapUkraine");
 let MAP_CITIES = null;
 const mapCities = () => (MAP_CITIES = MAP_CITIES || mapUkraine.loadCatalog());
+const globe = require("./minigames/globe");
+let GLOBE_COUNTRIES = null;
+const globeCountries = () => (GLOBE_COUNTRIES = GLOBE_COUNTRIES || globe.loadCatalog());
 const BOMB_WORDS = {};
 const bombWordsFor = (cat) => {
   const id = bombWords.CATEGORIES[cat] ? cat : "animals";
@@ -181,6 +184,18 @@ function wire(bot) {
     const { x, y } = mapUkraine.toMap(lat, lon);
     const startsIn = Number(d.startAt) - Number(d.serverNow);
     later(startsIn + rnd(2500, 12000), () => mg("map:pin", { index: d.index, x, y }));
+  });
+  // Глобус: a third of the time right in the middle of the country, else 200-1500 km off; now and then none
+  s.on("globe:round", (d) => {
+    if (!bot.inMg || Math.random() < 0.08) return;
+    const c = globeCountries().find((x) => x.name === d.country);
+    if (!c) return;
+    const km = Math.random() < 0.33 ? 0 : rnd(200, 1500);
+    const angle = Math.random() * 2 * Math.PI;
+    const lat = Math.max(-85, Math.min(85, c.lat + (km * Math.sin(angle)) / 111));
+    const lon = c.lon + (km * Math.cos(angle)) / (111 * Math.cos((c.lat * Math.PI) / 180));
+    const startsIn = Number(d.startAt) - Number(d.serverNow);
+    later(startsIn + rnd(3000, 16000), () => mg("globe:pin", { index: d.index, lat, lon }));
   });
   // Не кліпай: the bots don't see the cups — a guess once the answers open; now and then none
   s.on("ss:round", (d) => {

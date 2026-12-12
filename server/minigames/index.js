@@ -18,8 +18,9 @@
  *   perfectSecond — 1+ player wrong, everyone plays (stop the clock at 10.00 s)
  *   tapeMeasure — 1+ player wrong, everyone plays (pull the tape to N cm)
  *   shellShock — 1+ player wrong, everyone plays (the shell game, 3 rounds)
- *   blur      — 1+ player wrong, every living player plays (5 blurred photos)
- *   map       — 1+ player wrong, every living player plays (3 cities on the map)
+ *   blur      — 1+ player wrong, every living player plays (3 blurred photos)
+ *   map       — 1+ player wrong, every living player plays (3 cities on the map); only in «Захист України»
+ *   globe     — 1+ player wrong, every living player plays (3 countries on a globe); every other category
  *
  * Candidates — a minigame NEVER repeats within a game: only the ones not played
  * yet, in random order. From RARE_FROM_ROUND on, a RARE minigame still unplayed
@@ -43,8 +44,9 @@ const tapeMeasure = require("./tapeMeasure");
 const shellShock = require("./shellShock");
 const blurPicture = require("./blurPicture");
 const mapUkraine = require("./mapUkraine");
+const globe = require("./globe");
 
-const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine];
+const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine, globe];
 
 const REGISTRY = Object.fromEntries(MINIGAMES.map((def) => [def.ID, def]));
 
@@ -59,13 +61,19 @@ function shuffle(list, rng) {
 
 const RARE_FROM_ROUND = 5;
 
-function selectForRound(roundIndex, history = [], rng = Math.random) {
+/**
+ * categoryName: the quiz's category (the host's choice). A minigame with
+ * FOR_CATEGORY(name) plays only where it says yes («Карта України» only in
+ * «Захист України», «Глобус» everywhere else). Unknown category: no filter.
+ */
+function selectForRound(roundIndex, history = [], rng = Math.random, { categoryName } = {}) {
   // Dev/demo only: MINIGAME_DEMO=rps runs that minigame after every round.
   const forced = REGISTRY[process.env.MINIGAME_DEMO];
   if (forced) return forced === mathRush ? [mathRush] : [forced, mathRush];
 
   const played = new Set(history);
-  const fresh = shuffle(MINIGAMES.filter((def) => !played.has(def.ID)), rng);
+  const fits = (def) => !def.FOR_CATEGORY || categoryName == null || def.FOR_CATEGORY(categoryName);
+  const fresh = shuffle(MINIGAMES.filter((def) => !played.has(def.ID) && fits(def)), rng);
   if ((Number(roundIndex) || 1) < RARE_FROM_ROUND) return fresh;
   return [...fresh.filter((def) => def.RARE), ...fresh.filter((def) => !def.RARE)];
 }

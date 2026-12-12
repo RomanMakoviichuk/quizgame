@@ -51,6 +51,7 @@ const {
   resetPlayersAnswered,
 } = require("./rooms");
 const minigames = require("./minigames");
+const store = require("./content/store");
 
 module.exports = function createPhases(io) {
   const to = (room) => io.to(room.code);
@@ -715,7 +716,13 @@ module.exports = function createPhases(io) {
       : living.filter(wrong);
 
     room.minigameHistory ??= [];
-    const candidates = minigames.selectForRound(roundIndex, room.minigameHistory);
+    let categoryName;
+    try {
+      categoryName = room.categoryId ? store.getCategory(room.categoryId)?.name : undefined;
+    } catch {
+      categoryName = undefined; // no category: every minigame may play
+    }
+    const candidates = minigames.selectForRound(roundIndex, room.minigameHistory, Math.random, { categoryName });
     for (const def of candidates) {
       const contest = def.buildContest({
         players: pool,

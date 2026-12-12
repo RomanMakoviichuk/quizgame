@@ -4,6 +4,8 @@
  *
  * Trigger: at least one player got the quiz question wrong; every living
  * player plays (like «Розмита картинка»: the bottom of the table loses lives).
+ * Only in the «Захист України» category (FOR_CATEGORY); other categories get
+ * «Глобус» (globe.js) instead.
  *
  * Catalogue: server/data/mapCities.json — big cities with latitude/longitude.
  * The map itself (oblasts of Ukraine with Crimea, MapSVG, CC BY 4.0) is
@@ -33,6 +35,7 @@ const fs = require("fs");
 const path = require("path");
 
 const usage = require("../content/usage");
+const { isDefenceCategory } = require("./categories");
 
 const ID = "map";
 const CATALOG_FILE = path.join(__dirname, "..", "data", "mapCities.json");
@@ -50,6 +53,9 @@ const CONFIG = {
 };
 const ROUND_MS = () => CONFIG.ANNOUNCE_MS + CONFIG.PLAY_MS + CONFIG.RESULT_MS;
 const TOTAL_DURATION_MS = CONFIG.INTRO_MS + CONFIG.ROUNDS * ROUND_MS() + 15000;
+
+/** Plays only in the «Захист України» category (elsewhere: «Глобус»). */
+const FOR_CATEGORY = (name) => isDefenceCategory(name);
 
 // ---------------------------------------------------------------- the map
 
@@ -356,6 +362,7 @@ function buildResults(mg) {
 module.exports = {
   ID,
   CONFIG,
+  FOR_CATEGORY,
   PROJECTION,
   TOTAL_DURATION_MS,
   ROUND_MS,
