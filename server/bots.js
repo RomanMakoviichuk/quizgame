@@ -240,10 +240,35 @@ function wire(bot) {
   });
 
   // ---------------------------------------------------------------- final
+  // trap cards: a bot aims a random card at a random rival most of the time,
+  // and uses «Оберіг» on the first card aimed at it
+  let hand = [];
+  s.on("finalTrapHand", (d) => (hand = Array.isArray(d?.cards) ? d.cards : []));
+  s.on("finalTrapPick", (d) => {
+    if (!(d.eligible || []).includes(bot.id)) return;
+    later(rnd(1200, Math.max(1500, Number(d.pickMs || 6000) - 1500)), () => {
+      const race = getRoom(bot.roomCode)?.finalBattle;
+      const attacks = hand.filter((k) => k !== "ward");
+      const rivals = (race?.participants || []).filter(
+        (p) => p.id !== bot.id && p.status === "racing" && !(d.shields || []).includes(p.id)
+      );
+      if (!attacks.length || Math.random() < 0.25) return s.emit("finalTrapPass", {}, () => {});
+      const kind = pick(attacks);
+      const target = rivals.length ? pick(rivals).id : null;
+      const data = { kind, targetId: kind === "trip" && (!target || Math.random() < 0.4) ? null : target };
+      if (kind === "trap") data.guess = pick([0, 1, 2, 3, 4]);
+      s.emit("finalTrapPlay", data, (r) => r?.ok || s.emit("finalTrapPass", {}, () => {}));
+    });
+  });
+  s.on("finalTrapReveal", (d) => {
+    const mine = (d.plays || []).filter((p) => p.targetId === bot.id && !p.warded);
+    if (!mine.length || !hand.includes("ward") || Math.random() < 0.3) return;
+    later(rnd(700, 2200), () => s.emit("finalTrapWard", { playId: pick(mine).id }, () => {}));
+  });
   s.on("finalQuestion", (q) => {
     const room = getRoom(bot.roomCode);
     const deck = room?.finalDeck || [];
-    const card = deck.length ? deck[Number(q.step) % deck.length] : null;
+    const card = deck.find((c) => c.text === q.text) || null;
     const correct = card && card.text === q.text ? card.correctIndex : -1;
     const idx = chooseAnswer(correct, accuracy(bot.roomCode, 9));
     later(rnd(1500, 7000), () => s.emit("finalAnswer", { answerIndex: idx }));

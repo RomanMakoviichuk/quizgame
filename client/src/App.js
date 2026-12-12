@@ -34,6 +34,7 @@ import SceneGuard from "./components/SceneGuard";
 import TrueFalseAftermath from "./components/TrueFalseAftermath";
 import FinalBattle, { FinalCredits, FinalResults } from "./components/FinalBattle";
 import { createFinalPreview } from "./components/finalBattlePreview";
+import { TrapCardNotice } from "./components/FinalTraps";
 import "./App.css";
 import gameClock from "./game/gameClock";
 import PauseOverlay from "./components/PauseOverlay";
@@ -2605,6 +2606,9 @@ function App() {
       {!isMobile() && isDisplay && gameState === GAME_PHASE.FINISHED && finalResult?.standings?.length > 0 && !creditsDone && (
         <FinalCredits result={finalResult} onDone={() => setCreditsDone(true)} />
       )}
+
+      {/* a minigame winner drew a trap card for the final */}
+      <TrapCardNotice socket={socket} isDisplay={isDisplay} myPlayerId={myPlayerId} />
 
       {gameState === GAME_PHASE.FINAL_BATTLE && isMobile() && (
         <SceneGuard name="final (phone)" key={`final-m-${roomCode}`}>

@@ -90,6 +90,26 @@ module.exports = {
      * After `grace` questions it advances `delta` per question, phase by phase:
      * 2, 2, 4, 6, 8, 10, 13, 16, ..., 28, 31 -> past the exit on question 13.
      */
+    /**
+     * Trap cards (server/finalTraps.js). Minigame winners draw a random card; the
+     * lowest rating at the start of the final gets one too. Before every final
+     * question the holders aim one card each at a rival; the TV shows who aimed
+     * at whom, and a target holding «Оберіг» can cancel one of them.
+     */
+    TRAPS: {
+      ENABLED: true,
+      HAND_MAX: 2, // a winner with a full hand gets no new card
+      CATCH_UP: true, // the lowest rating at the start of the final draws one card
+      PICK_MS: 6000, // the holders choose a card and a target (all at once)
+      REVEAL_MS: 4500, // the TV shows who aimed at whom...
+      WARD_MS: 3000, // ...and the targets have this long to use «Оберіг»
+      MAX_PER_TARGET: 3, // cards aimed at one player per question, all of different kinds
+      SHIELD_AFTER: 2, // hit by this many: nobody may aim at them on the next question
+      TRIP_SELF: 4, // «Підніжка», first correct answer: +4 to yourself...
+      TRIP_OTHER: 3, // ...or -3 to the player you chose
+      TRAP_BACK: 2, // «Пастка»: guessed the target's move right -> 2 cells back
+      GUESSES: [0, 1, 2, 3, 4], // «Пастка»: how far the target moves this question
+    },
     DARKNESS: [
       {
         maxPlayers: Infinity,

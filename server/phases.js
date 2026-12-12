@@ -17,7 +17,8 @@
  *          - no minigame       -> advanceRound()
  *   ...loop x TOTAL_ROUNDS
  *   FINAL_BATTLE      emit "finalBattle" (intro) -> display: "finalBattleIntroDone"
- *     -> loop: "finalQuestion" -> answers / 10s -> "finalStepResult"
+ *     -> loop: [trap cards: "finalTrapPick" -> plays / 6s -> "finalTrapReveal" (Оберіг)]
+ *              "finalQuestion" -> answers / 10s -> "finalStepResult"
  *     -> someone escaped / darkness took everyone -> FINISHED emit "gameFinished"
  *
  * Rating: only awardScore() changes player.score; a ghost (lives hit 0 in
@@ -41,6 +42,7 @@ const {
 } = require("./config");
 const { getRounds, getFinalDeck, markPlayed } = require("./questions");
 const finalBattle = require("./finalBattle");
+const finalTraps = require("./finalTraps");
 const clock = require("./clock");
 const media = require("./media");
 const {
@@ -125,6 +127,7 @@ module.exports = function createPhases(io) {
     room.currentRoundIndex = 0;
     room.rounds = result.rounds;
     room.minigameHistory = [];
+    for (const p of room.players.values()) p.trapCards = []; // trap cards are won anew each game
     room.announceVideos = {}; // this game's "РАУНД N" clips (media.announceVideo)
     room.questionVideos = {}; // and question backgrounds (media.questionVideo)
     emitQuestionAnnounce(room);
@@ -294,6 +297,132 @@ module.exports = function createPhases(io) {
     }, ms);
   }
 
+  // ------------------------------------------------------------ trap cards
+  //
+  // Rules in finalTraps.js (pure). A hand is player.trapCards (card kinds); only
+  // its owner's phone sees it ("finalTrapHand"), everyone sees how many cards
+  // each player holds (cardCounts).
+
+  const TRAPS = FINAL.TRAPS;
+  const trapRng = (room) => room.trapRng || Math.random;
+
+  function trapHands(room) {
+    const hands = new Map();
+    for (const p of room.players.values()) {
+      if (!Array.isArray(p.trapCards)) p.trapCards = [];
+      hands.set(p.id, p.trapCards);
+    }
+    return hands;
+  }
+
+  function sendHand(room, playerId) {
+    const p = [...room.players.values()].find((x) => x.id === playerId);
+    if (p) emitToPlayer(room, playerId, "finalTrapHand", { cards: [...(p.trapCards || [])] });
+  }
+
+  function trapsPublic(room) {
+    const cardCounts = {};
+    for (const p of room.players.values()) cardCounts[p.id] = (p.trapCards || []).length;
+    return { cardCounts, shields: [...(room.finalBattle?.traps?.shields || [])] };
+  }
+
+  /** After the intro and after every reveal: the trap phase if anyone can play, else the question. */
+  function nextFinalStep(room) {
+    const race = room.finalBattle;
+    if (room.gameState !== GAME_STATE.FINAL_BATTLE || !race || race.ending) return;
+    if (["question", "traps", "trapReveal"].includes(race.stage)) return;
+    if (!TRAPS.ENABLED) return startFinalStep(room);
+    const eligible = finalTraps.openPick(race, trapHands(room));
+    if (eligible.length === 0) {
+      finalTraps.closePick(race);
+      return startFinalStep(room);
+    }
+    race.stage = "traps";
+    const now = clock.now(room);
+    race.trapPhase = { step: race.step + 1, endsAt: now + TRAPS.PICK_MS, pickMs: TRAPS.PICK_MS, eligible, doneIds: [] };
+    to(room).emit("finalTrapPick", { ...race.trapPhase, ...trapsPublic(room), serverNow: now });
+    setFinalTimer(room, () => endTrapPick(room), TRAPS.PICK_MS);
+  }
+
+  /** A phone aims a card: { kind, targetId, guess }. Returns the ack for the phone. */
+  function playFinalTrap(room, playerId, data) {
+    const race = room.finalBattle;
+    if (room.gameState !== GAME_STATE.FINAL_BATTLE || race?.stage !== "traps") return { error: "closed" };
+    const r = finalTraps.playCard(race, trapHands(room), playerId, {
+      kind: data?.kind,
+      targetId: data?.targetId,
+      guess: data?.guess,
+    });
+    if (!r.ok) return { error: r.reason };
+    sendHand(room, playerId);
+    trapPickProgress(room);
+    return { ok: true, play: { ...finalTraps.publicPlay(r.play), guess: r.play.guess } };
+  }
+
+  /** "Nothing this time." */
+  function passFinalTrap(room, playerId) {
+    const race = room.finalBattle;
+    if (room.gameState !== GAME_STATE.FINAL_BATTLE || race?.stage !== "traps") return { error: "closed" };
+    if (!finalTraps.passPick(race, playerId)) return { error: "already" };
+    trapPickProgress(room);
+    return { ok: true };
+  }
+
+  function trapPickProgress(room) {
+    const race = room.finalBattle;
+    const pick = race.traps?.pick;
+    if (!pick) return;
+    race.trapPhase.doneIds = [...pick.done];
+    to(room).emit("finalTrapProgress", { step: pick.step, doneIds: [...pick.done], ...trapsPublic(room) });
+    if (finalTraps.pickDone(race)) endTrapPick(room);
+  }
+
+  /** Choosing is over: the TV shows who aimed at whom; the targets may use «Оберіг». */
+  function endTrapPick(room) {
+    const race = room.finalBattle;
+    if (room.gameState !== GAME_STATE.FINAL_BATTLE || race?.stage !== "traps") return;
+    const plays = finalTraps.closePick(race);
+    race.trapPhase = null;
+    if (plays.length === 0) return startFinalStep(room);
+    race.stage = "trapReveal";
+    const now = clock.now(room);
+    const hands = trapHands(room);
+    const canWard = plays.some((pl) => pl.targetId && (hands.get(pl.targetId) || []).includes(finalTraps.CARD.WARD));
+    const revealMs = canWard ? TRAPS.REVEAL_MS : Math.max(2500, TRAPS.REVEAL_MS - TRAPS.WARD_MS + 1000);
+    race.trapReveal = {
+      step: race.step + 1,
+      plays,
+      wardEndsAt: canWard ? now + TRAPS.WARD_MS : now,
+      wardMs: canWard ? TRAPS.WARD_MS : 0,
+      revealMs,
+    };
+    to(room).emit("finalTrapReveal", { ...race.trapReveal, ...trapsPublic(room), serverNow: now });
+    setFinalTimer(room, () => startFinalStep(room), revealMs);
+  }
+
+  /** A target cancels a card aimed at them (during the reveal). */
+  function useFinalWard(room, playerId, playId) {
+    const race = room.finalBattle;
+    if (room.gameState !== GAME_STATE.FINAL_BATTLE || race?.stage !== "trapReveal") return { error: "closed" };
+    if (clock.now(room) > race.trapReveal.wardEndsAt + 400) return { error: "late" };
+    const r = finalTraps.useWard(race, trapHands(room), playerId, playId);
+    if (!r.ok) return { error: r.reason };
+    race.trapReveal.plays = race.trapReveal.plays.map((pl) => (pl.id === r.play.id ? { ...pl, warded: true } : pl));
+    sendHand(room, playerId);
+    to(room).emit("finalTrapWarded", { playId: r.play.id, by: playerId, plays: race.trapReveal.plays, ...trapsPublic(room) });
+    return { ok: true };
+  }
+
+  /** A minigame winner draws a card (after the results scene, with the rating bonus). */
+  function awardTrapCard(room, playerId, kind) {
+    const p = [...room.players.values()].find((x) => x.id === playerId);
+    if (!p || !kind) return;
+    if (!Array.isArray(p.trapCards)) p.trapCards = [];
+    const given = finalTraps.giveCard(p.trapCards, kind);
+    emitToPlayer(room, playerId, "trapCardGained", { card: given ? kind : null, full: !given, cards: [...p.trapCards] });
+    if (given) to(room).emit("trapCardAwarded", { playerId, name: p.name, cardCounts: trapsPublic(room).cardCounts });
+  }
+
   /** After round 9 (its minigame and lives are already settled). Runs once. */
   function startFinalBattle(room) {
     if (room.gameState === GAME_STATE.FINAL_BATTLE || room.gameState === GAME_STATE.FINISHED)
@@ -314,6 +443,14 @@ module.exports = function createPhases(io) {
       return finishGame(room);
     }
 
+    // the lowest rating gets one card to fight back with
+    let catchUpId = null;
+    if (TRAPS.ENABLED && TRAPS.CATCH_UP) {
+      const id = finalTraps.catchUpPlayer(race);
+      const hand = id && trapHands(room).get(id);
+      if (hand && finalTraps.giveCard(hand, finalTraps.drawCard(trapRng(room)))) catchUpId = id;
+    }
+
     to(room).emit("finalBattle", {
       stage: "intro",
       ...finalBattle.publicState(race),
@@ -323,15 +460,17 @@ module.exports = function createPhases(io) {
         otherMove: FINAL.MOVE_OTHER_CORRECT,
         answerMs: FINAL.ANSWER_MS,
       },
+      traps: TRAPS.ENABLED ? { ...trapsPublic(room), catchUpId } : null,
     });
-    setFinalTimer(room, () => startFinalStep(room), FINAL.INTRO_MAX_MS);
+    if (TRAPS.ENABLED) for (const p of room.players.values()) sendHand(room, p.id);
+    setFinalTimer(room, () => nextFinalStep(room), FINAL.INTRO_MAX_MS);
   }
 
   /** Display finished the intro (title, line-up, rules, 3-2-1). */
   function handleFinalIntroDone(room) {
     if (room.gameState !== GAME_STATE.FINAL_BATTLE) return;
     if (room.finalBattle?.stage !== "intro") return;
-    startFinalStep(room);
+    nextFinalStep(room);
   }
 
   function startFinalStep(room) {
@@ -344,6 +483,9 @@ module.exports = function createPhases(io) {
     if (q?.id && room.categoryId) markPlayed(room.categoryId, [q.id]);
     finalBattle.beginStep(race, q.correctIndex);
     race.stage = "question";
+    race.trapReveal = null;
+    // the cards that reached this question (Оберіг already took its pick)
+    race.stepFx = TRAPS.ENABLED ? finalTraps.stepEffects(race) : {};
     const now = clock.now(room);
     race.question = {
       step: race.step,
@@ -351,6 +493,7 @@ module.exports = function createPhases(io) {
       options: q.options,
       endsAt: now + FINAL.ANSWER_MS,
       answerMs: FINAL.ANSWER_MS,
+      curses: race.stepFx.curses || {},
     };
     to(room).emit("finalQuestion", { ...race.question, serverNow: now });
     setFinalTimer(room, () => resolveFinalStep(room), FINAL.ANSWER_MS);
@@ -377,14 +520,27 @@ module.exports = function createPhases(io) {
     const race = room.finalBattle;
     if (room.gameState !== GAME_STATE.FINAL_BATTLE || race?.stage !== "question") return;
     race.stage = "reveal";
-    const result = finalBattle.resolveStep(race);
-    to(room).emit("finalStepResult", { ...result, ...finalBattle.publicState(race) });
+    const result = finalBattle.resolveStep(race, race.stepFx || {});
+    race.stepFx = null;
+    let returnedTrips = [];
+    if (TRAPS.ENABLED) {
+      const hands = trapHands(room);
+      returnedTrips = finalTraps.afterStep(race, hands, result).returned;
+      for (const r of returnedTrips) sendHand(room, r.id);
+    }
+    to(room).emit("finalStepResult", {
+      ...result,
+      ...finalBattle.publicState(race),
+      ...(TRAPS.ENABLED ? { ...trapsPublic(room), returnedTrips } : {}),
+    });
 
     if (race.ending) {
       race.stage = "done";
       setFinalTimer(room, () => finishGame(room), FINAL.END_SCENE_MS);
     } else {
-      setFinalTimer(room, () => startFinalStep(room), FINAL.REVEAL_MS);
+      // knocks back need a little longer on the TV
+      const extra = result.knocks?.length ? 1500 : 0;
+      setFinalTimer(room, () => nextFinalStep(room), FINAL.REVEAL_MS + extra);
     }
   }
 
@@ -393,6 +549,7 @@ module.exports = function createPhases(io) {
     const race = room.finalBattle;
     if (room.gameState !== GAME_STATE.FINAL_BATTLE || !race || !playerId) return;
     finalBattle.markDisconnected(race, playerId);
+    if (race.stage === "traps" && finalTraps.pickDone(race)) return endTrapPick(room);
     if (race.stage !== "question") return;
     const nobodyLeft = race.participants.every((p) => p.status !== "racing" || p.disconnected);
     if (nobodyLeft || finalBattle.allAnswered(race)) resolveFinalStep(room);
@@ -417,11 +574,20 @@ module.exports = function createPhases(io) {
     if (room.gameState !== GAME_STATE.FINAL_BATTLE || !race) return null;
     const open = race.stage === "question" && race.open && race.question;
     const mine = open ? race.answers.get(playerId) : null;
+    const me = playerId ? [...room.players.values()].find((p) => p.id === playerId) : null;
     return {
       stage: race.stage,
       ...finalBattle.publicState(race),
       question: open ? race.question : null,
       myAnswer: mine ? Number(mine.answerIndex) : null,
+      ...(TRAPS.ENABLED
+        ? {
+            ...trapsPublic(room),
+            trapPhase: race.stage === "traps" ? race.trapPhase : null,
+            trapReveal: race.stage === "trapReveal" ? race.trapReveal : null,
+            myCards: me ? [...(me.trapCards || [])] : null,
+          }
+        : {}),
       serverNow: clock.now(room),
     };
   }
@@ -705,6 +871,8 @@ module.exports = function createPhases(io) {
     const shielded = new Set(mg.protectedIds || []);
     mg.pendingLoserIds = mg.minigameLoserIds.filter((id) => !shielded.has(id));
     mg.pendingWinnerId = mg.def.resolveWinner?.(mg) || null;
+    // the winner also draws a trap card for the final (given with the bonus, after the scene)
+    mg.pendingTrapCard = TRAPS.ENABLED && mg.pendingWinnerId ? finalTraps.drawCard(trapRng(room)) : null;
 
     const namesById = {};
     const livesById = {};
@@ -727,6 +895,7 @@ module.exports = function createPhases(io) {
       ...extra,
       bonusWinnerId: mg.pendingWinnerId,
       bonusPoints: mg.pendingWinnerId ? MINIGAME_WIN_BONUS : 0,
+      trapCardWinnerId: mg.pendingTrapCard ? mg.pendingWinnerId : null,
       safePoints: MINIGAME_SAFE_POINTS, // every other contestant who kept their life
     };
     to(room).emit("trueFalseResults", mg.resultsPayload);
@@ -748,6 +917,7 @@ module.exports = function createPhases(io) {
 
     // rating: the winner +MINIGAME_WIN_BONUS, every other contestant who kept their life +MINIGAME_SAFE_POINTS
     if (mg.pendingWinnerId) awardScore(playerById(mg.pendingWinnerId), MINIGAME_WIN_BONUS);
+    if (mg.pendingWinnerId && mg.pendingTrapCard) awardTrapCard(room, mg.pendingWinnerId, mg.pendingTrapCard);
     const losers = new Set(mg.minigameLoserIds || mg.pendingLoserIds);
     for (const id of mg.contestantIds || []) {
       if (id === mg.pendingWinnerId || losers.has(id)) continue;
@@ -860,6 +1030,9 @@ module.exports = function createPhases(io) {
     awardScore,
     startFinalBattle,
     handleFinalIntroDone,
+    playFinalTrap,
+    passFinalTrap,
+    useFinalWard,
     submitFinalAnswer,
     resolveFinalStep,
     handleFinalDeparture,

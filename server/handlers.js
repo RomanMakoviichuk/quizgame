@@ -278,6 +278,26 @@ module.exports = function registerHandlers(io) {
       callback?.(phases.finalSnapshot(room, player?.id ?? null));
     });
 
+    // trap cards: aim one before a question, pass, or cancel one aimed at you (Оберіг)
+    onGame("finalTrapPlay", (data, callback) => {
+      const room = roomOf();
+      const ack = typeof callback === "function" ? callback : () => {};
+      if (!room || room.gameState !== GAME_STATE.FINAL_BATTLE) return ack({ error: "closed" });
+      ack(phases.playFinalTrap(room, socket.playerId, data));
+    });
+    onGame("finalTrapPass", (data, callback) => {
+      const room = roomOf();
+      const ack = typeof callback === "function" ? callback : () => {};
+      if (!room || room.gameState !== GAME_STATE.FINAL_BATTLE) return ack({ error: "closed" });
+      ack(phases.passFinalTrap(room, socket.playerId));
+    });
+    onGame("finalTrapWard", (data, callback) => {
+      const room = roomOf();
+      const ack = typeof callback === "function" ? callback : () => {};
+      if (!room || room.gameState !== GAME_STATE.FINAL_BATTLE) return ack({ error: "closed" });
+      ack(phases.useFinalWard(room, socket.playerId, data?.playId ?? null));
+    });
+
     onGame("finalAnswer", (data) => {
       const room = roomOf();
       if (!room || room.gameState !== GAME_STATE.FINAL_BATTLE) return;
@@ -303,6 +323,9 @@ module.exports = function registerHandlers(io) {
           }
         });
         room.rounds = [];
+        // trap cards to try out: two random ones each (as if they had won minigames)
+        const { drawCard } = require("./finalTraps");
+        list.forEach((p) => (p.trapCards = [drawCard(), drawCard()]));
         phases.startFinalBattle(room);
       });
     }

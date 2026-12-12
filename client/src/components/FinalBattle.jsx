@@ -5,6 +5,18 @@ import gameClock from "../game/gameClock";
 import { markAutoMuted } from "../game/audioLeveler";
 import { playKillAndDeath, preloadDeathSounds } from "../game/deathSounds";
 import { randomVictory } from "../game/victory";
+import {
+  CurseBanner,
+  InkBlot,
+  PhoneHand,
+  PhoneTrapPicker,
+  PhoneTrapReveal,
+  TvKnockBadge,
+  TvRacerTraps,
+  TvTrapOverlay,
+  cardOf,
+  cursedText,
+} from "./FinalTraps";
 
 /**
  * Фінальна гонка гри «Хто є хто!».
@@ -21,7 +33,10 @@ import { randomVictory } from "../game/victory";
  * always covers whole strips: whoever stands in a covered strip is out.
  *
  * Wire events: finalBattle (intro, via `intro` prop) · finalQuestion ·
- * finalAnswerAck · finalAnswerProgress · finalStepResult.
+ * finalAnswerAck · finalAnswerProgress · finalStepResult; trap cards
+ * (FinalTraps.jsx): finalTrapHand · finalTrapPick · finalTrapProgress ·
+ * finalTrapReveal · finalTrapWarded, and back finalTrapPlay / finalTrapPass /
+ * finalTrapWard.
  */
 
 const SLOT = (n) => (n >= 1 && n <= 8 ? n : 1);
@@ -159,7 +174,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
     winnerId: null,
     ending: null,
   }));
-  const [stage, setStage] = useState("intro"); // intro | question | reveal | done
+  const [stage, setStage] = useState("intro"); // intro | traps | trapReveal | question | reveal | done
   const [introPart, setIntroPart] = useState("title"); // title | rules | count
   const [countNum, setCountNum] = useState(3);
   const [question, setQuestion] = useState(null);
@@ -169,6 +184,16 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
   const [result, setResult] = useState(null);
   const [shake, setShake] = useState(0);
   const introDoneRef = useRef(false);
+  // trap cards
+  const [hand, setHand] = useState([]); // my cards (phone)
+  const [trapPhase, setTrapPhase] = useState(null); // choosing: { step, endsAt, eligible, doneIds }
+  const [trapReveal, setTrapReveal] = useState(null); // { step, plays, wardEndsAt, endsAt }
+  const [cardCounts, setCardCounts] = useState(() => intro?.traps?.cardCounts || {});
+  const [shields, setShields] = useState(() => intro?.traps?.shields || []);
+  const trapsPublic = (d) => {
+    if (d?.cardCounts) setCardCounts(d.cardCounts);
+    if (Array.isArray(d?.shields)) setShields(d.shields);
+  };
 
   const audio = {
     ambient: useRef(null),
@@ -202,7 +227,31 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
     };
     const onAck = (d) => setMyAnswer(Number(d?.answerIndex));
     const onProgress = (d) => setAnsweredIds(d?.answeredIds || []);
+    const onHand = (d) => setHand(Array.isArray(d?.cards) ? d.cards : []);
+    const onTrapPick = (d) => {
+      clock.sync(d?.serverNow);
+      trapsPublic(d);
+      setTrapReveal(null);
+      setTrapPhase({ ...d, doneIds: d.doneIds || [] });
+      setStage("traps");
+    };
+    const onTrapProgress = (d) => {
+      trapsPublic(d);
+      setTrapPhase((ph) => (ph && ph.step === d.step ? { ...ph, doneIds: d.doneIds || [] } : ph));
+    };
+    const onTrapReveal = (d) => {
+      clock.sync(d?.serverNow);
+      trapsPublic(d);
+      setTrapPhase(null);
+      setTrapReveal({ ...d, endsAt: Number(d.serverNow) + Number(d.revealMs || 0) });
+      setStage("trapReveal");
+    };
+    const onTrapWarded = (d) => {
+      trapsPublic(d);
+      setTrapReveal((r) => (r ? { ...r, plays: d.plays || r.plays } : r));
+    };
     const onResult = (d) => {
+      trapsPublic(d);
       setResult(d);
       setStage(d.ending ? "done" : "reveal");
       setRace({
@@ -218,7 +267,17 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
     socket.on("finalAnswerAck", onAck);
     socket.on("finalAnswerProgress", onProgress);
     socket.on("finalStepResult", onResult);
+    socket.on("finalTrapHand", onHand);
+    socket.on("finalTrapPick", onTrapPick);
+    socket.on("finalTrapProgress", onTrapProgress);
+    socket.on("finalTrapReveal", onTrapReveal);
+    socket.on("finalTrapWarded", onTrapWarded);
     return () => {
+      socket.off("finalTrapHand", onHand);
+      socket.off("finalTrapPick", onTrapPick);
+      socket.off("finalTrapProgress", onTrapProgress);
+      socket.off("finalTrapReveal", onTrapReveal);
+      socket.off("finalTrapWarded", onTrapWarded);
       socket.off("finalQuestion", onQuestion);
       socket.off("finalAnswerAck", onAck);
       socket.off("finalAnswerProgress", onProgress);
@@ -242,6 +301,9 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
         // the TV keeps its own intro show; after a reload mid-race it takes the snapshot
         if (isDisplay && d.stage === "intro") return;
         clock.sync(d.serverNow);
+        if (Array.isArray(d.myCards)) setHand(d.myCards);
+        if (d.cardCounts) setCardCounts(d.cardCounts);
+        if (Array.isArray(d.shields)) setShields(d.shields);
         setRace({
           exit: d.exit,
           darkness: d.darkness,
@@ -256,6 +318,12 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
           setMyAnswer(Number.isInteger(d.myAnswer) ? d.myAnswer : null);
           setPendingAnswer(null);
           setResult(null);
+        } else if (d.stage === "traps" && d.trapPhase) {
+          setTrapPhase((ph) => (ph?.step === d.trapPhase.step ? { ...ph, ...d.trapPhase } : d.trapPhase));
+          setStage("traps");
+        } else if (d.stage === "trapReveal" && d.trapReveal) {
+          setTrapReveal({ ...d.trapReveal, endsAt: Number(d.serverNow) + 1500 });
+          setStage("trapReveal");
         } else if (d.stage === "reveal" || d.stage === "done") {
           setStage(d.stage);
         }
@@ -345,15 +413,29 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
   // watchdog: a screen that missed an event (a dropped connection, a sleeping tab)
   // would freeze on the old scene. The server moves the race on by itself, so a
   // question past its end or a reveal that has run its course asks where things are.
-  const deadline = stage === "question" ? question?.endsAt : null;
+  const deadline =
+    stage === "question"
+      ? question?.endsAt
+      : stage === "traps"
+        ? trapPhase?.endsAt
+        : stage === "trapReveal"
+          ? trapReveal?.endsAt
+          : null;
+  const timed = stage === "question" || stage === "traps" || stage === "trapReveal";
   useEffect(() => {
     const t = gameClock.setInterval(() => {
       if (stage === "intro" && isDisplay) return; // the TV's own show; the server falls back anyway
-      const overdue = stage === "question" ? deadline != null && clock.now() > deadline + 3000 : true;
+      const overdue = timed ? deadline != null && clock.now() > deadline + 3000 : true;
       if (overdue) syncRef.current?.();
-    }, stage === "question" ? 2000 : 8000);
+    }, timed ? 2000 : 8000);
     return () => gameClock.clearInterval(t);
-  }, [stage, deadline, isDisplay, clock]);
+  }, [stage, deadline, timed, isDisplay, clock]);
+
+  // the TV: a sting when the cards are revealed
+  useEffect(() => {
+    if (isDisplay && stage === "trapReveal") play(audio.sting, 0.7);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDisplay, stage, trapReveal?.step]);
 
   const msLeft = useMsLeft(!isDisplay && stage === "question" ? question?.endsAt : null, clock);
 
@@ -381,6 +463,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
         shake={shake}
         moves={intro?.rules?.moves || [4, 3, 2]}
         otherMove={intro?.rules?.otherMove ?? 1}
+        traps={{ enabled: !!intro?.traps, phase: trapPhase, reveal: trapReveal, cardCounts, shields, clock }}
       />
     );
   }
@@ -399,13 +482,14 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
       result={result}
       winner={winner}
       onAnswer={sendAnswer}
+      traps={{ hand, phase: trapPhase, reveal: trapReveal, shields, clock, socket }}
     />
   );
 }
 
 // ======================================================================= TV
 
-function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, answeredIds, result, winner, audio, winSrc, shake, moves, otherMove }) {
+function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, answeredIds, result, winner, audio, winSrc, shake, moves, otherMove, traps }) {
   const { exit, darkness, participants } = race;
   const vp = useViewport();
   const n = Math.max(1, participants.length);
@@ -423,6 +507,23 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
   const answered = new Set(answeredIds);
   const moverById = Object.fromEntries((result?.movers || []).map((m) => [m.id, m]));
   const consumedNow = new Set(result?.consumed || []);
+  // cards that pushed racers back this step: shown after the move (racer waits on knock.from)
+  const knockById = {};
+  if (stage !== "question")
+    for (const k of result?.knocks || []) {
+      const was = knockById[k.id];
+      knockById[k.id] = was ? { ...was, to: k.to } : { ...k };
+    }
+  const [knocksLanded, setKnocksLanded] = useState(true);
+  useEffect(() => {
+    if (!result?.knocks?.length) return setKnocksLanded(true);
+    setKnocksLanded(false);
+    const t = gameClock.setTimeout(() => setKnocksLanded(true), 1500);
+    return () => gameClock.clearTimeout(t);
+  }, [result]);
+  const shownPos = (p) => (knockById[p.id] && !knocksLanded ? knockById[p.id].from : p.pos);
+  const cursesNow = stage === "question" ? question?.curses || {} : {};
+  const shielded = new Set(traps?.shields || []);
   const dust = useParticles(36, 7);
   const sw = stripW(exit);
   const showPanel = stage === "question" && question;
@@ -502,8 +603,10 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
           const mv = moverById[p.id];
           const dyingNow = consumedNow.has(p.id);
           const row = rowById[p.id] ?? rowsRef.current[p.id] ?? 0;
+          const knock = knockById[p.id];
           const cls = [
             "fb-racer",
+            knock ? "fb-racer-knocked" : "",
             p.wasGhost ? "fb-racer-ghost" : "",
             p.status === "consumed" ? (dyingNow ? "fb-racer-dying" : "fb-racer-gone") : "",
             p.status === "escaped" ? "fb-racer-escaped" : "",
@@ -515,7 +618,7 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
               key={p.id}
               className={cls}
               style={{
-                left: `${cellX(p.pos, exit)}%`,
+                left: `${cellX(shownPos(p), exit)}%`,
                 top: `${ROWS_TOP + rowH * row + rowH * 0.42}%`,
                 zIndex: 20 + row,
                 animationDelay: stage === "intro" ? `${0.8 + row * 0.25}s` : undefined,
@@ -523,7 +626,19 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
               }}
             >
               {mv && stage !== "question" && (
-                <span className={`fb-move-badge fb-rank-${mv.rank}`}>+{mv.to - mv.from}</span>
+                <span className={`fb-move-badge fb-rank-${mv.rank}`}>
+                  +{mv.to - mv.from}
+                  {mv.iced ? " 🧊" : ""}
+                  {mv.tripBonus ? " 🦶" : ""}
+                </span>
+              )}
+              {stage === "reveal" && <TvKnockBadge knock={knock} />}
+              {traps?.enabled && p.status === "racing" && (
+                <TvRacerTraps
+                  count={traps.cardCounts?.[p.id] || 0}
+                  curses={cursesNow[p.id]}
+                  shielded={shielded.has(p.id) && stage !== "question"}
+                />
               )}
               {stage === "question" && answered.has(p.id) && (
                 <span className="fb-answered">
@@ -596,6 +711,10 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
         )}
       </div>
 
+      {traps?.enabled && (
+        <TvTrapOverlay stage={stage} phase={traps.phase} reveal={traps.reveal} race={race} clock={traps.clock} />
+      )}
+
       {correctText && stage === "reveal" && (
         <div className="fb-correct-chip" key={`chip-${result.step}`}>
           <span>Правильно:</span> <b>{LETTERS[result.correctIndex]}</b> {correctText}
@@ -627,6 +746,10 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
               <li>Хто першим дістанеться світла на смузі {exit} — переміг.</li>
               <li>Позаду насувається тінь. Кого вона накриє — той вибуває.</li>
               <li>👻 Привиди теж біжать. У них ще є шанс вирватися.</li>
+              <li>
+                🎴 Картки пасток з міні-ігор: перед кожним питанням можна кинути одну на суперника. 🛡 Оберіг
+                знімає пастку.
+              </li>
             </ul>
           </div>
         </div>
@@ -1109,7 +1232,7 @@ function MobileTrack({ race, me }) {
   );
 }
 
-function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswer, acknowledged, result, winner, rules, onAnswer }) {
+function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswer, acknowledged, result, winner, rules, onAnswer, traps }) {
   if (!me) {
     return (
       <section className="fb-mobile">
@@ -1155,6 +1278,11 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
     else if (racing) feedback = { cls: "bad", icon: "⏳", title: "Не встиг", text: "стоїш на місці" };
   }
 
+  // cards that hit me: pushed back after the move, and curses on this question's answers
+  const myKnocks = showResult ? (result.knocks || []).filter((k) => k.id === me.id) : [];
+  const nameOf = (id) => race.participants.find((p) => p.id === id)?.name || "?";
+  const myCurses = (stage === "question" && question?.curses?.[me.id]) || [];
+
   const correctText = showResult && question ? question.options?.[result.correctIndex] : null;
   const shortOptions = question?.options?.every((o) => String(o).length <= 14);
   const statusText = me.wasGhost && racing ? "Привид у гонці" : statusLabel(me);
@@ -1198,6 +1326,7 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
         </div>
 
         <MobileTrack race={race} me={me} />
+        {stage !== "traps" && <PhoneHand cards={traps?.hand} />}
 
         {racing && (
           <div className="fb-m-chips">
@@ -1222,6 +1351,30 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
           </div>
         )}
 
+        {stage === "traps" && traps?.phase && racing && (
+          <PhoneTrapPicker
+            phase={traps.phase}
+            race={race}
+            me={me}
+            cards={traps.hand || []}
+            shields={traps.shields}
+            clock={traps.clock}
+            socket={traps.socket}
+            eligible={(traps.phase.eligible || []).includes(me.id)}
+          />
+        )}
+
+        {stage === "trapReveal" && traps?.reveal && racing && (
+          <PhoneTrapReveal
+            reveal={traps.reveal}
+            race={race}
+            me={me}
+            cards={traps.hand || []}
+            clock={traps.clock}
+            socket={traps.socket}
+          />
+        )}
+
         {stage === "question" && question && racing && (
           <div className="fb-m-panel fb-m-q" key={question.step}>
             <div className="fb-m-qhead">
@@ -1241,24 +1394,27 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
               </svg>
               <h3 className="fb-m-question">{question.text}</h3>
             </div>
-            <div className={`fb-m-options ${shortOptions ? "grid" : ""}`}>
-              {question.options.map((o, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  className={[
-                    "fb-m-option",
-                    myAnswer === idx ? "selected" : "",
-                    myAnswer !== null && myAnswer !== idx ? "dim" : "",
-                  ].join(" ")}
-                  disabled={myAnswer !== null}
-                  onClick={() => onAnswer(idx)}
-                >
-                  <b>{LETTERS[idx]}</b>
-                  <span>{o}</span>
-                </button>
-              ))}
-            </div>
+            <CurseBanner curses={myCurses} />
+            <InkBlot active={myCurses.includes("ink")} seed={`${question.step}-${me.id}`}>
+              <div className={`fb-m-options ${shortOptions ? "grid" : ""}`}>
+                {question.options.map((o, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    className={[
+                      "fb-m-option",
+                      myAnswer === idx ? "selected" : "",
+                      myAnswer !== null && myAnswer !== idx ? "dim" : "",
+                    ].join(" ")}
+                    disabled={myAnswer !== null}
+                    onClick={() => onAnswer(idx)}
+                  >
+                    <b>{LETTERS[idx]}</b>
+                    <span>{cursedText(o, myCurses)}</span>
+                  </button>
+                ))}
+              </div>
+            </InkBlot>
             {myAnswer !== null && (
               <p className="fb-m-wait">
                 <span className="fb-m-dot" />
@@ -1277,6 +1433,18 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
             </div>
           </div>
         )}
+
+        {myKnocks.map((k, i) => (
+          <div className="fb-m-feedback bad" key={`knock-${result.step}-${i}`}>
+            <span className="icon">{cardOf(k.kind).emoji}</span>
+            <div>
+              <b>
+                {cardOf(k.kind).name} від гравця {nameOf(k.by)}
+              </b>
+              <small>−{k.from - k.to} назад</small>
+            </div>
+          </div>
+        ))}
 
         {correctText && stage === "reveal" && (
           <div className="fb-m-correct">

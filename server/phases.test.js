@@ -62,6 +62,13 @@ function fakeIo() {
 
 const events = (io, name) => io.log.filter((e) => e.event === name);
 
+/** Turn the final's trap cards off for one test (they have their own tests). */
+function noTraps(t) {
+  const was = FINAL.TRAPS.ENABLED;
+  FINAL.TRAPS.ENABLED = false;
+  t.after(() => (FINAL.TRAPS.ENABLED = was));
+}
+
 /** A room mid-game with `n` players and 9 scripted rounds (correctIndex 0). */
 function setup(n = 3) {
   const io = fakeIo();
@@ -195,6 +202,7 @@ test("ghosts sit minigames out; one survivor -> no minigame", (t) => {
 test("the final starts once after round 9, with ghosts in the race", (t) => {
   const { io, phases, room, players, cleanup } = setup(3);
   t.after(cleanup);
+  noTraps(t); // the race alone (trap cards: see the tests below)
   t.mock.timers.enable({ apis: ["setTimeout"] });
   players[1].isGhost = true;
   room.currentRoundIndex = TOTAL_ROUNDS - 1;
@@ -216,6 +224,7 @@ test("the final starts once after round 9, with ghosts in the race", (t) => {
 test("final race end to end: questions, 3/2/1, winner once, gameFinished", (t) => {
   const { io, phases, room, players, cleanup } = setup(3);
   t.after(cleanup);
+  noTraps(t); // the race alone (trap cards: see the tests below)
   t.mock.timers.enable({ apis: ["setTimeout"] });
   players[0].score = 90; // the leader: starts in the middle (15)
   players[2].isGhost = true; // 0 points: starts on 6, still races
@@ -270,6 +279,7 @@ test("final race end to end: questions, 3/2/1, winner once, gameFinished", (t) =
 test("final: unanswered questions time out and the darkness ends the game", (t) => {
   const { io, phases, room, cleanup } = setup(2);
   t.after(cleanup);
+  noTraps(t); // the race alone (trap cards: see the tests below)
   t.mock.timers.enable({ apis: ["setTimeout"] });
   room.currentRoundIndex = TOTAL_ROUNDS;
   phases.startFinalBattle(room);
@@ -289,6 +299,7 @@ test("pause: the answer window and the final race stand still until resume", (t)
   const { ANSWER_TIMER_MS, ANSWER_GRACE_MS } = require("./config");
   const { io, phases, room, cleanup } = setup(2);
   t.after(cleanup);
+  noTraps(t); // the race alone (trap cards: see the tests below)
   t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: 0 });
 
   // main quiz: 30s answer window
@@ -359,6 +370,7 @@ test("one survivor left -> the game goes on (no draw)", (t) => {
 test("final: a departing player is no longer waited for", (t) => {
   const { io, phases, room, players, cleanup } = setup(2);
   t.after(cleanup);
+  noTraps(t); // the race alone (trap cards: see the tests below)
   t.mock.timers.enable({ apis: ["setTimeout"] });
   room.currentRoundIndex = TOTAL_ROUNDS;
   phases.startFinalBattle(room);
@@ -551,4 +563,124 @@ test("no repeats: a new question of another difficulty beats a repeat of the wan
   const ids = rounds.map((r) => r.question.id);
   assert.ok(ids.every((id) => !played.has(id)), "no played question while new ones exist");
   assert.equal(ids.filter((id) => id.startsWith("e")).length, 3, "all new easy ones are taken first");
+});
+
+// -------------------------------------------------------------- trap cards
+
+test("trap cards: a minigame winner draws one (hand of 2 max), told privately", (t) => {
+  const { io, phases, room, players, cleanup } = setup(3);
+  t.after(cleanup);
+  room.trapRng = () => 0; // always the first kind: «Підніжка»
+  fakeResolvedMinigame(room, { winner: players[1].id });
+  room.minigame.pendingTrapCard = "trip";
+  phases.applyMinigameLives(room);
+  assert.deepEqual(players[1].trapCards, ["trip"]);
+  const gained = events(io, "trapCardGained");
+  assert.equal(gained.length, 1);
+  assert.equal(gained[0].target, "sock1");
+  assert.equal(gained[0].data.card, "trip");
+  const shown = events(io, "trapCardAwarded")[0].data;
+  assert.equal(shown.playerId, players[1].id);
+  assert.equal("card" in shown, false, "the TV doesn't see which card");
+
+  players[1].trapCards = ["ice", "ink"];
+  fakeResolvedMinigame(room, { winner: players[1].id });
+  room.minigame.pendingTrapCard = "trip";
+  phases.applyMinigameLives(room);
+  assert.deepEqual(players[1].trapCards, ["ice", "ink"]);
+  assert.equal(events(io, "trapCardGained")[1].data.full, true);
+});
+
+test("trap cards: pick -> reveal with Оберіг -> question with curses -> knocks", (t) => {
+  const { io, phases, room, players, cleanup } = setup(3);
+  t.after(cleanup);
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: 0 });
+  const [a, b, c] = players;
+  a.score = 90;
+  b.score = 60;
+  c.score = 50;
+  room.trapRng = () => 0.999; // the catch-up card for c (lowest): «Оберіг»
+  a.trapCards = ["ink", "trap"];
+  b.trapCards = ["trip"];
+  room.currentRoundIndex = TOTAL_ROUNDS;
+  phases.startFinalBattle(room);
+  assert.deepEqual(c.trapCards, ["ward"]);
+  assert.equal(events(io, "finalBattle")[0].data.traps.catchUpId, c.id);
+  assert.ok(events(io, "finalTrapHand").length >= 3);
+
+  phases.handleFinalIntroDone(room);
+  assert.equal(events(io, "finalQuestion").length, 0);
+  const pick = events(io, "finalTrapPick")[0].data;
+  assert.deepEqual(pick.eligible.sort(), [a.id, b.id].sort());
+  assert.equal(pick.endsAt - pick.serverNow, FINAL.TRAPS.PICK_MS);
+
+  assert.equal(phases.playFinalTrap(room, a.id, { kind: "ink", targetId: a.id }).error, "self");
+  assert.equal(phases.playFinalTrap(room, a.id, { kind: "ink", targetId: c.id }).ok, true);
+  assert.deepEqual(a.trapCards, ["trap"]);
+  // b: «Підніжка» aimed at a, then everybody has played -> the reveal starts at once
+  assert.equal(phases.playFinalTrap(room, b.id, { kind: "trip", targetId: a.id }).ok, true);
+  const reveal = events(io, "finalTrapReveal")[0].data;
+  assert.equal(reveal.plays.length, 2);
+  assert.equal(reveal.wardMs, FINAL.TRAPS.WARD_MS); // c holds «Оберіг»
+  assert.equal(phases.playFinalTrap(room, b.id, { kind: "trip" }).error, "closed");
+
+  // c cancels the ink with «Оберіг»
+  const ink = reveal.plays.find((p) => p.kind === "ink");
+  assert.equal(phases.useFinalWard(room, c.id, ink.id).ok, true);
+  assert.deepEqual(c.trapCards, []);
+  assert.equal(events(io, "finalTrapWarded")[0].data.plays.find((p) => p.id === ink.id).warded, true);
+
+  t.mock.timers.tick(reveal.revealMs);
+  const q = events(io, "finalQuestion")[0].data;
+  assert.deepEqual(q.curses, { [a.id]: ["trip"] }); // the ink was cancelled
+
+  // b answers first: the trip fires, a (+3) is knocked back 3
+  const startA = room.finalBattle.participants.find((p) => p.id === a.id).pos;
+  phases.submitFinalAnswer(room, b.id, room.finalBattle.correctIndex);
+  phases.submitFinalAnswer(room, a.id, room.finalBattle.correctIndex);
+  phases.submitFinalAnswer(room, c.id, (room.finalBattle.correctIndex + 1) % 4);
+  const res = events(io, "finalStepResult")[0].data;
+  assert.deepEqual(res.trips, [{ by: b.id, targetId: a.id, fired: true }]);
+  assert.deepEqual(res.knocks.map((k) => [k.id, k.kind, k.from - k.to]), [[a.id, "trip", 3]]);
+  assert.equal(res.participants.find((p) => p.id === a.id).pos, startA);
+  assert.equal(res.cardCounts[a.id], 1);
+
+  // next question: a still holds «Пастка» -> another pick, nobody else can play
+  t.mock.timers.tick(FINAL.REVEAL_MS + 1500);
+  const pick2 = events(io, "finalTrapPick")[1].data;
+  assert.deepEqual(pick2.eligible, [a.id]);
+  // a passes -> straight into the question (no reveal)
+  assert.equal(phases.passFinalTrap(room, a.id).ok, true);
+  assert.equal(events(io, "finalTrapReveal").length, 1);
+  assert.equal(events(io, "finalQuestion").length, 2);
+
+  // a phone that reloads mid-question still gets its curses and its hand
+  const snap = phases.finalSnapshot(room, a.id);
+  assert.deepEqual(snap.myCards, ["trap"]);
+  assert.deepEqual(snap.question.curses, {});
+});
+
+test("trap cards: the pick times out; plays made in time still count", (t) => {
+  const { io, phases, room, players, cleanup } = setup(3);
+  t.after(cleanup);
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: 0 });
+  const [a, b, c] = players;
+  a.score = 10;
+  b.score = 20;
+  c.score = 30;
+  room.trapRng = () => 0.4; // catch-up for a: «Лід» (index 2)
+  b.trapCards = ["flip"];
+  room.currentRoundIndex = TOTAL_ROUNDS;
+  phases.startFinalBattle(room);
+  assert.deepEqual(a.trapCards, ["ice"]);
+  phases.handleFinalIntroDone(room);
+  phases.playFinalTrap(room, b.id, { kind: "flip", targetId: c.id });
+  // a never answers
+  t.mock.timers.tick(FINAL.TRAPS.PICK_MS);
+  const reveal = events(io, "finalTrapReveal")[0].data;
+  assert.equal(reveal.plays.length, 1);
+  assert.equal(reveal.wardMs, 0); // nobody can cancel it: a shorter reveal
+  t.mock.timers.tick(reveal.revealMs);
+  assert.deepEqual(events(io, "finalQuestion")[0].data.curses, { [c.id]: ["flip"] });
+  assert.deepEqual(a.trapCards, ["ice"]); // not played: still in the hand
 });
