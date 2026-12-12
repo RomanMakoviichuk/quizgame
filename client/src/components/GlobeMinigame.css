@@ -322,3 +322,6 @@
 .gl-controls button:active { transform: scale(0.92); }
 .gl-controls button:disabled { opacity: 0.35; }
 .gl-hint { position: absolute; top: 1vh; left: 0; right: 0; text-align: center; font-size: 0.8rem; font-weight: 700; opacity: 0.75; pointer-events: none; }
+.gl-map .rg.marsh { fill: url(#gl-hatch); stroke: #7d7440; }
+.gl-map .rg.marsh.hot { fill: url(#gl-hatch); stroke: #ff6b6b; stroke-width: 2; }
+.gl-map .marsh-label { fill: #d8cf8a; font-family: var(--gl-title); letter-spacing: 0.08em; paint-order: stroke; stroke: #1a1a0c; stroke-width: 3px; pointer-events: none; opacity: 0.9; }

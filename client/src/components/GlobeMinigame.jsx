@@ -51,6 +51,8 @@ const FINAL_SCENE_MS = 11000;
 const START_VIEW = { lon: 15, lat: 30, k: 1 }; // Europe and Africa in front
 const ZOOMS = [1, 1.6, 2.6, 4, 6];
 const TAP_PX = 10; // a finger that moved less than this is a tap, more is a swipe
+// Countries drawn hatched with a word written across them instead of a colour (never a task).
+const MARSH = { "643": { label: "Болота", lat: 62, lon: 96 } };
 
 function sfx(src, volume = 0.6) {
   if (!src) return;
@@ -294,6 +296,10 @@ export function Globe({ world, view, size = 600, hotId = null, targetId = null, 
   return (
     <svg ref={svgRef} className={`gl-map ${className}`} viewBox={`0 0 ${size} ${size}`} preserveAspectRatio="xMidYMid meet" {...handlers}>
       <defs>
+        <pattern id="gl-hatch" patternUnits="userSpaceOnUse" width={size / 90} height={size / 90} patternTransform="rotate(45)">
+          <rect width={size / 90} height={size / 90} fill="#3d3a22" />
+          <line x1="0" y1="0" x2="0" y2={size / 90} stroke="#7d7440" strokeWidth={size / 300} />
+        </pattern>
         <radialGradient id="gl-ocean" cx="40%" cy="35%" r="70%">
           <stop offset="0%" stopColor="#24415e" />
           <stop offset="100%" stopColor="#0c1828" />
@@ -305,8 +311,17 @@ export function Globe({ world, view, size = 600, hotId = null, targetId = null, 
         <path key={`g${i}`} d={d} className="grat" />
       ))}
       {paths.map((p) => (
-        <path key={p.id} d={p.d} className={`rg ${p.id === targetId ? "target" : p.id === hotId ? "hot" : ""}`} />
+        <path key={p.id} d={p.d} className={`rg ${MARSH[p.id] ? "marsh" : ""} ${p.id === targetId ? "target" : p.id === hotId ? "hot" : ""}`} />
       ))}
+      {Object.entries(MARSH).map(([id, m]) => {
+        const [x, y, f] = front(m.lat, m.lon);
+        if (!f || !paths.some((p) => p.id === id)) return null;
+        return (
+          <text key={`m${id}`} x={x} y={y} className="marsh-label" fontSize={(size / 14) * Math.min(view.k || 1, 2.5)} textAnchor="middle" dominantBaseline="middle">
+            {m.label}
+          </text>
+        );
+      })}
       {lines.map((l) => {
         const [x1, y1, f1] = front(l.a.lat, l.a.lon);
         const [x2, y2, f2] = front(l.b.lat, l.b.lon);
