@@ -77,7 +77,10 @@ function contains(polygons, lat, lon) {
 
 /** km from the point to the nearest border segment (local flat approximation, fine for a game). */
 function distanceToShapeKm(polygons, lat, lon) {
-  if (contains(polygons, lat, lon)) return 0;
+  return contains(polygons, lat, lon) ? 0 : edgeKm(polygons, lat, lon);
+}
+/** km from the point to the nearest border segment, inside or out. */
+function edgeKm(polygons, lat, lon) {
   const k = Math.cos(lat * RAD);
   const xy = ([x, y]) => [wrapLon(x - lon) * k * KM_PER_DEG, (y - lat) * KM_PER_DEG];
   let best = Infinity;
@@ -104,6 +107,7 @@ function distanceToShapeKm(polygons, lat, lon) {
 function centerOf(polygons) {
   let bestArea = -1;
   let center = null;
+  let part = null;
   for (const p of polygons) {
     const ring = p[0];
     let a = 0;
@@ -118,9 +122,30 @@ function centerOf(polygons) {
     if (Math.abs(a) > bestArea && a !== 0) {
       bestArea = Math.abs(a);
       center = { lat: cy / (3 * a), lon: cx / (3 * a) };
+      part = p;
     }
   }
-  return center;
+  if (!center || contains([part], center.lat, center.lon)) return center;
+  // a bent country (Norway, Croatia, Vietnam…): its centroid lies outside it, so take the point deepest inside instead
+  const ring = part[0];
+  const lons = ring.map((q) => q[0]);
+  const lats = ring.map((q) => q[1]);
+  const [x0, x1, y0, y1] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
+  const N = 40;
+  let best = null;
+  let depth = -1;
+  for (let i = 0; i <= N; i++)
+    for (let j = 0; j <= N; j++) {
+      const lat = y0 + ((y1 - y0) * i) / N;
+      const lon = x0 + ((x1 - x0) * j) / N;
+      if (!contains([part], lat, lon)) continue;
+      const d = edgeKm([part], lat, lon);
+      if (d > depth) {
+        depth = d;
+        best = { lat, lon };
+      }
+    }
+  return best || center;
 }
 
 function pointsFor(km) {

@@ -1,0 +1,455 @@
+/**
+ * «Намалюй фігуру» (id: draw) — 3 rounds of "draw what you saw". The TV shows a
+ * shape for a few seconds, then hides it; everybody draws it from memory on the
+ * phone with a finger. The server compares each drawing with the shape and
+ * gives a per cent; the TV then shows all the drawings side by side.
+ *
+ * Rounds get harder: 1 — a simple shape (коло, трикутник, квадрат, ромб),
+ * 2 — a trickier one (зірка, шестикутник, восьмикутник, серце),
+ * 3 — a 3D one drawn in lines (куб, паралелепіпед, піраміда).
+ *
+ * The per cent: both the shape and the drawing are centred and scaled by their
+ * larger side (so where and how big you draw does not matter, the proportions
+ * do), the drawing is tried a little turned, and two things are measured:
+ *   precision — how far the drawn lines are from the shape's lines,
+ *   coverage  — how far the shape's lines are from the drawn ones (what you missed).
+ * Their mean error `d` (in shape sizes) becomes 100 · e^(−d / TAU). Far more
+ * ink than the shape has (scribbling it all over) adds to the error.
+ * Points: the per cent × 10. Losers, ties and the bonus: as in globe.js.
+ *
+ * Server-authoritative: the shape's lines go to the TV only while it is shown
+ * and to everybody with the result; the phones send their strokes, the server scores.
+ */
+const crypto = require("crypto");
+
+const ID = "draw";
+
+const CONFIG = {
+  ROUNDS: 3,
+  INTRO_MS: Number(process.env.DRAW_INTRO_MS) || 12000,
+  SHOW_MS: Number(process.env.DRAW_SHOW_MS) || 4000, // the shape on the TV
+  DRAW_MS: Number(process.env.DRAW_DRAW_MS) || 15000,
+  DRAW_3D_MS: Number(process.env.DRAW_DRAW_3D_MS) || 20000, // round 3 (3D) gets more time
+  GRACE_MS: 1500, // the last drawings still accepted after the end
+  RESULT_MS: Number(process.env.DRAW_RESULT_MS) || 9000,
+  TAU: 0.085, // the per-cent curve: error 0.02 -> ~79%, 0.05 -> ~56%, 0.1 -> ~31%
+  EXCESS_FREE: 1.8, // up to this much more ink than the shape's own lines is free (shaky hands)...
+  EXCESS_PENALTY: 0.04, // ...each extra shape-length of ink adds this to the error
+  MAX_STROKES: 40,
+  MAX_POINTS: 4000, // all strokes together
+  CANVAS: 1000, // the phones send coordinates 0..CANVAS
+  TIE_SHARE_LAST: true,
+};
+const TOTAL_DURATION_MS =
+  CONFIG.INTRO_MS + CONFIG.ROUNDS * (CONFIG.SHOW_MS + CONFIG.GRACE_MS + CONFIG.RESULT_MS) + 2 * CONFIG.DRAW_MS + CONFIG.DRAW_3D_MS + 15000;
+
+// ---------------------------------------------------------------- shapes
+// Lines in a 0..1 box, y down. Every shape is a list of polylines; a closed
+// outline repeats its first point at the end.
+
+const close = (pts) => [...pts, pts[0]];
+const regular = (n, turnDeg = 0) =>
+  close(
+    Array.from({ length: n }, (_, k) => {
+      const a = ((turnDeg + (360 * k) / n - 90) * Math.PI) / 180;
+      return [0.5 + 0.5 * Math.cos(a), 0.5 + 0.5 * Math.sin(a)];
+    })
+  );
+const circle = () => close(Array.from({ length: 72 }, (_, k) => [0.5 + 0.5 * Math.cos((k * Math.PI) / 36), 0.5 + 0.5 * Math.sin((k * Math.PI) / 36)]));
+const star = () =>
+  close(
+    Array.from({ length: 10 }, (_, k) => {
+      const r = k % 2 ? 0.19 : 0.5;
+      const a = ((k * 36 - 90) * Math.PI) / 180;
+      return [0.5 + r * Math.cos(a), 0.5 + r * Math.sin(a)];
+    })
+  );
+const heart = () =>
+  close(
+    Array.from({ length: 72 }, (_, k) => {
+      const t = (k * Math.PI) / 36;
+      const x = 16 * Math.sin(t) ** 3;
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+      return [0.5 + x / 34, 0.46 - y / 34];
+    })
+  );
+/** A box in oblique view: front w×h, the depth goes up-right by (dx, dy); only the visible edges. */
+function box(w, h, dx, dy) {
+  const F = [
+    [0, dy],
+    [w, dy],
+    [w, dy + h],
+    [0, dy + h],
+  ];
+  const B = F.map(([x, y]) => [x + dx, y - dy]);
+  return [close(F), [F[0], B[0], B[1], F[1]], [B[1], B[2], F[2]]];
+}
+function pyramid() {
+  const A = [0.5, 0];
+  const L = [0, 0.86];
+  const R = [0.7, 0.86];
+  const RB = [1, 0.66];
+  return [[L, R, RB], [L, A, R], [A, RB]];
+}
+
+const SHAPES = [
+  { id: "circle", name: "Коло", tier: 0, lines: [circle()] },
+  { id: "triangle", name: "Трикутник", tier: 0, lines: [regular(3)] },
+  { id: "square", name: "Квадрат", tier: 0, lines: [regular(4, 45)] },
+  { id: "rhombus", name: "Ромб", tier: 0, lines: [close([[0.5, 0], [0.8, 0.5], [0.5, 1], [0.2, 0.5]])] },
+  { id: "star", name: "Зірка", tier: 1, lines: [star()] },
+  { id: "hexagon", name: "Шестикутник", tier: 1, lines: [regular(6, 30)] },
+  { id: "octagon", name: "Восьмикутник", tier: 1, lines: [regular(8, 22.5)] },
+  { id: "heart", name: "Серце", tier: 1, lines: [heart()] },
+  { id: "cube", name: "Куб", tier: 2, lines: box(0.7, 0.7, 0.3, 0.3) },
+  { id: "cuboid", name: "Паралелепіпед", tier: 2, lines: box(0.8, 0.38, 0.2, 0.24) },
+  { id: "pyramid", name: "Піраміда", tier: 2, lines: pyramid() },
+];
+const round4 = (v) => Math.round(v * 10000) / 10000;
+const publicLines = (shape) => shape.lines.map((l) => l.map(([x, y]) => [round4(x), round4(y)]));
+
+// ---------------------------------------------------------------- scoring
+
+function bbox(lines) {
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  for (const l of lines)
+    for (const [x, y] of l) {
+      if (x < x0) x0 = x;
+      if (y < y0) y0 = y;
+      if (x > x1) x1 = x;
+      if (y > y1) y1 = y;
+    }
+  return { x0, y0, x1, y1, w: x1 - x0, h: y1 - y0 };
+}
+/** Centre on (0,0) and scale so the larger side is 1. */
+function normalize(lines) {
+  const b = bbox(lines);
+  const s = Math.max(b.w, b.h) || 1;
+  const cx = (b.x0 + b.x1) / 2;
+  const cy = (b.y0 + b.y1) / 2;
+  return lines.map((l) => l.map(([x, y]) => [(x - cx) / s, (y - cy) / s]));
+}
+function rotate(lines, deg) {
+  if (!deg) return lines;
+  const a = (deg * Math.PI) / 180;
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return lines.map((l) => l.map(([x, y]) => [x * c - y * s, x * s + y * c]));
+}
+/** Points along the lines every `step` (a single-point line stays a point). */
+function resample(lines, step) {
+  const out = [];
+  for (const l of lines) {
+    if (!l.length) continue;
+    out.push(l[0]);
+    let carry = 0;
+    for (let i = 1; i < l.length; i++) {
+      const [ax, ay] = l[i - 1];
+      const [bx, by] = l[i];
+      const len = Math.hypot(bx - ax, by - ay);
+      let t = step - carry;
+      while (t <= len) {
+        out.push([ax + ((bx - ax) * t) / len, ay + ((by - ay) * t) / len]);
+        t += step;
+      }
+      carry = len - (t - step);
+    }
+  }
+  return out;
+}
+function segments(lines) {
+  const segs = [];
+  for (const l of lines) {
+    if (l.length === 1) segs.push([l[0], l[0]]);
+    for (let i = 1; i < l.length; i++) segs.push([l[i - 1], l[i]]);
+  }
+  return segs;
+}
+function distToSegs(px, py, segs) {
+  let best = Infinity;
+  for (const [[ax, ay], [bx, by]] of segs) {
+    const vx = bx - ax;
+    const vy = by - ay;
+    const l2 = vx * vx + vy * vy;
+    let t = l2 ? ((px - ax) * vx + (py - ay) * vy) / l2 : 0;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const dx = px - (ax + t * vx);
+    const dy = py - (ay + t * vy);
+    const d = dx * dx + dy * dy;
+    if (d < best) best = d;
+  }
+  return Math.sqrt(best);
+}
+const pathLength = (lines) => segments(lines).reduce((n, [[ax, ay], [bx, by]]) => n + Math.hypot(bx - ax, by - ay), 0);
+const meanDist = (pts, segs) => (pts.length ? pts.reduce((s, [x, y]) => s + distToSegs(x, y, segs), 0) / pts.length : Infinity);
+
+/** The error of a drawing against a shape (both as polylines), in shape sizes; Infinity for nothing. */
+function errorOf(shapeLines, drawn) {
+  const strokes = (drawn || []).filter((l) => Array.isArray(l) && l.length);
+  const total = strokes.reduce((n, l) => n + l.length, 0);
+  if (total < 2) return Infinity;
+  const b = bbox(strokes);
+  if (Math.max(b.w, b.h) < 1e-6) return Infinity;
+  const T = normalize(shapeLines);
+  const tSegs = segments(T);
+  const tPts = resample(T, 0.012);
+  // scribbling everything over is not drawing: far more ink than the shape has costs extra
+  const ratio = pathLength(normalize(strokes)) / (pathLength(T) || 1);
+  const excess = CONFIG.EXCESS_PENALTY * Math.max(0, ratio - CONFIG.EXCESS_FREE);
+  let best = Infinity;
+  for (const deg of [-12, -6, 0, 6, 12]) {
+    const D = normalize(rotate(normalize(strokes), deg));
+    let step = 0.012;
+    let dPts = resample(D, step);
+    while (dPts.length > 1200) dPts = resample(D, (step *= 1.5));
+    const precision = meanDist(dPts, tSegs);
+    const coverage = meanDist(tPts, segments(D));
+    best = Math.min(best, (precision + coverage) / 2);
+  }
+  return best + excess;
+}
+const percentFor = (err) => (Number.isFinite(err) ? Math.max(0, Math.min(100, Math.round(100 * Math.exp(-err / CONFIG.TAU)))) : 0);
+const scoreDrawing = (shapeLines, drawn) => percentFor(errorOf(shapeLines, drawn));
+
+/** The strokes a phone sent, checked and trimmed; null when it is not a drawing. */
+function cleanStrokes(raw) {
+  if (!Array.isArray(raw)) return null;
+  const out = [];
+  let total = 0;
+  for (const s of raw.slice(0, CONFIG.MAX_STROKES)) {
+    if (!Array.isArray(s)) continue;
+    const pts = [];
+    for (const p of s) {
+      if (total >= CONFIG.MAX_POINTS) break;
+      const x = Number(p?.[0]);
+      const y = Number(p?.[1]);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+      pts.push([Math.round(Math.max(0, Math.min(CONFIG.CANVAS, x))), Math.round(Math.max(0, Math.min(CONFIG.CANVAS, y)))]);
+      total += 1;
+    }
+    if (pts.length) out.push(pts);
+  }
+  return out;
+}
+
+const losersFor = (n) => (n >= 4 ? 3 : n >= 2 ? 1 : 0);
+const pick = (list) => list[crypto.randomInt(0, list.length)];
+
+// ---------------------------------------------------------------- contest
+
+function buildContest({ players, correctIndex, roundIndex }) {
+  if (players.length < 2) return null;
+  const anyWrong = players.some((p) => !(p.hasAnswered && p.lastAnswerIndex === correctIndex));
+  if (!anyWrong) return null;
+  return { minigameId: ID, mode: "rounds_drawing", roundIndex, contestantIds: players.map((p) => p.id) };
+}
+
+function onStart(mg) {
+  mg.draw = {
+    rounds: Array.from({ length: CONFIG.ROUNDS }, (_, i) => {
+      const shape = pick(SHAPES.filter((s) => s.tier === Math.min(i, 2)));
+      return { shape, drawMs: shape.tier === 2 ? CONFIG.DRAW_3D_MS : CONFIG.DRAW_MS, status: "pending", drawings: {}, showAt: 0, startAt: 0, endAt: 0 };
+    }),
+    index: -1,
+    introEndsAt: 0,
+    totals: Object.fromEntries(mg.contestantIds.map((id) => [id, 0])),
+    pctSum: Object.fromEntries(mg.contestantIds.map((id) => [id, 0])),
+    seq: 0,
+    outcome: null,
+  };
+}
+
+const goPayload = (mg, now) => ({
+  rounds: mg.draw.rounds.length,
+  introEndsAt: mg.draw.introEndsAt,
+  serverNow: now,
+  showMs: CONFIG.SHOW_MS,
+  drawMs: CONFIG.DRAW_MS,
+  losers: losersFor(mg.contestantIds.length),
+});
+const publicRound = (mg, i) => {
+  const r = mg.draw.rounds[i];
+  return { index: i, total: mg.draw.rounds.length, shape: { id: r.shape.id, name: r.shape.name, tier: r.shape.tier }, showAt: r.showAt, startAt: r.startAt, endAt: r.endAt, status: r.status };
+};
+const progressPayload = (mg, i) => ({ index: i, done: Object.keys(mg.draw.rounds[i]?.drawings || {}).length, total: mg.contestantIds.length });
+
+function roundResult(mg, i) {
+  const r = mg.draw.rounds[i];
+  const ranked = [...mg.contestantIds].sort((a, b) => (r.drawings[b]?.pct ?? -1) - (r.drawings[a]?.pct ?? -1) || (r.drawings[a]?.seq ?? 1e9) - (r.drawings[b]?.seq ?? 1e9));
+  return {
+    index: i,
+    total: mg.draw.rounds.length,
+    shape: { id: r.shape.id, name: r.shape.name, tier: r.shape.tier, lines: publicLines(r.shape) },
+    players: ranked.map((id, k) => {
+      const d = r.drawings[id];
+      return d ? { id, rank: k + 1, pct: d.pct, points: d.points, strokes: d.strokes } : { id, rank: null, pct: 0, points: 0, strokes: [] };
+    }),
+    totals: { ...mg.draw.totals },
+  };
+}
+
+// timeline -----------------------------------------------------------------
+
+function onSync(mg, nowTs, ctx) {
+  mg.draw.introEndsAt = nowTs + CONFIG.INTRO_MS;
+  ctx.emitAll("draw:go", goPayload(mg, nowTs));
+  ctx.setTimer(() => startRound(mg, 0, ctx), CONFIG.INTRO_MS);
+}
+
+function startRound(mg, i, ctx) {
+  const t = mg.draw;
+  if (i >= t.rounds.length) return finishGame(mg, ctx);
+  const now = ctx.now();
+  const r = t.rounds[i];
+  t.index = i;
+  r.status = "show";
+  r.showAt = now;
+  r.startAt = now + CONFIG.SHOW_MS;
+  r.endAt = r.startAt + r.drawMs;
+  ctx.emitAll("draw:round", { ...publicRound(mg, i), serverNow: now });
+  ctx.emitDisplay("draw:sample", { index: i, lines: publicLines(r.shape) }); // the phones never see it before the result
+  ctx.emitAll("draw:progress", progressPayload(mg, i));
+  ctx.setTimer(() => {
+    if (t.index !== i || r.status !== "show") return;
+    r.status = "draw";
+    ctx.emitAll("draw:round", { ...publicRound(mg, i), serverNow: ctx.now() });
+    ctx.setTimer(() => closeRound(mg, i, ctx), Math.max(0, r.endAt + CONFIG.GRACE_MS - ctx.now()));
+  }, CONFIG.SHOW_MS);
+}
+
+function closeRound(mg, i, ctx) {
+  const t = mg.draw;
+  const r = t.rounds[i];
+  if (!r || (r.status !== "draw" && r.status !== "show")) return;
+  r.status = "done";
+  for (const [id, d] of Object.entries(r.drawings)) {
+    t.totals[id] += d.points;
+    t.pctSum[id] += d.pct;
+  }
+  const now = ctx.now();
+  ctx.emitAll("draw:result", { ...roundResult(mg, i), serverNow: now, nextAt: now + CONFIG.RESULT_MS });
+  ctx.setTimer(() => startRound(mg, i + 1, ctx), CONFIG.RESULT_MS);
+}
+
+function finishGame(mg, ctx) {
+  ctx.resolveNow();
+}
+
+// events -------------------------------------------------------------------
+
+function sendState(mg, send, playerId, now, isDisplay) {
+  const t = mg.draw;
+  send("draw:go", goPayload(mg, now));
+  const i = t.index;
+  if (i < 0) return;
+  const r = t.rounds[i];
+  send("draw:round", { ...publicRound(mg, i), serverNow: now });
+  send("draw:progress", progressPayload(mg, i));
+  if (isDisplay && r.status === "show") send("draw:sample", { index: i, lines: publicLines(r.shape) });
+  if (playerId && r.drawings[playerId]) send("draw:ack", { index: i });
+  if (r.status === "done") send("draw:result", { ...roundResult(mg, i), serverNow: now });
+}
+
+function onClientEvent(mg, playerId, name, data, ctx) {
+  const t = mg.draw;
+  if (!t) return;
+  const now = ctx.now();
+  if (name === "draw:hello") {
+    sendState(mg, (ev, d) => ctx.emitPlayer(playerId, ev, d), playerId, now, false);
+    return;
+  }
+  if (name !== "draw:submit") return;
+  const i = t.index;
+  const r = t.rounds[i];
+  if (!r || r.status !== "draw" || now < r.startAt || now > r.endAt + CONFIG.GRACE_MS) return;
+  if (Number(data?.index) !== i || r.drawings[playerId] || !mg.contestantIds.includes(playerId)) return;
+  const strokes = cleanStrokes(data?.strokes);
+  if (!strokes) return;
+  const lines = strokes.map((s) => s.map(([x, y]) => [x / CONFIG.CANVAS, y / CONFIG.CANVAS]));
+  const pct = scoreDrawing(r.shape.lines, lines);
+  r.drawings[playerId] = { strokes, pct, points: pct * 10, at: now, seq: ++t.seq };
+  ctx.emitPlayer(playerId, "draw:ack", { index: i });
+  ctx.emitAll("draw:progress", progressPayload(mg, i));
+  const present = new Set(ctx.players().filter((p) => !p.disconnected).map((p) => p.id));
+  if (mg.contestantIds.every((id) => r.drawings[id] || !present.has(id))) closeRound(mg, i, ctx);
+}
+
+function onDisplayHello(mg, send, ctx) {
+  if (!mg.draw || !mg.draw.introEndsAt) return;
+  sendState(mg, send, null, ctx.now(), true);
+}
+
+// ---------------------------------------------------------------- final
+
+function decideLosers(ids, totals, { shareLast = CONFIG.TIE_SHARE_LAST } = {}) {
+  const k = losersFor(ids.length);
+  if (!k) return { loserIds: [], tie: false };
+  const scores = ids.map((id) => totals[id] || 0);
+  if (Math.min(...scores) === Math.max(...scores)) return { loserIds: [], tie: false, allEqual: true };
+  const order = [...ids].sort((a, b) => (totals[a] || 0) - (totals[b] || 0) || (a < b ? -1 : 1));
+  const border = totals[order[k - 1]] || 0;
+  if (!shareLast) return { loserIds: order.slice(0, k), tie: false };
+  const loserIds = order.filter((id) => (totals[id] || 0) <= border);
+  return { loserIds, tie: loserIds.length > k };
+}
+
+function outcomeOf(mg) {
+  const t = mg.draw;
+  if (t.outcome) return t.outcome;
+  const ids = mg.contestantIds;
+  const { loserIds, tie, allEqual } = decideLosers(ids, t.totals);
+  const ranked = [...ids].sort((a, b) => t.totals[b] - t.totals[a] || (a < b ? -1 : 1));
+  const best = Math.max(...ids.map((id) => t.totals[id]));
+  const top = ids.filter((id) => t.totals[id] === best);
+  t.outcome = { loserIds, tie: !!tie, allEqual: !!allEqual, ranked, winnerId: best > 0 && top.length === 1 ? top[0] : null, topIds: best > 0 ? top : [] };
+  return t.outcome;
+}
+
+const resolveLosers = (mg) => [...outcomeOf(mg).loserIds];
+const resolveWinner = (mg) => outcomeOf(mg).winnerId;
+
+function buildResults(mg) {
+  const t = mg.draw;
+  const o = outcomeOf(mg);
+  const played = t.rounds.filter((r) => r.status === "done");
+  return {
+    minigameScores: { ...t.totals },
+    draw: {
+      totals: { ...t.totals },
+      avgPct: Object.fromEntries(mg.contestantIds.map((id) => [id, played.length ? Math.round(t.pctSum[id] / played.length) : 0])),
+      ranked: [...o.ranked],
+      topIds: [...o.topIds],
+      tie: o.tie,
+      allEqual: o.allEqual,
+      plannedLosers: losersFor(mg.contestantIds.length),
+      shapes: t.rounds.map((r) => r.shape.name),
+      played: played.length,
+    },
+  };
+}
+
+module.exports = {
+  ID,
+  CONFIG,
+  SHAPES,
+  TOTAL_DURATION_MS,
+  HELLO: "draw:hello",
+  publicLines,
+  errorOf,
+  percentFor,
+  scoreDrawing,
+  cleanStrokes,
+  losersFor,
+  decideLosers,
+  buildContest,
+  onStart,
+  onSync,
+  onClientEvent,
+  onDisplayHello,
+  resolveLosers,
+  resolveWinner,
+  buildResults,
+};

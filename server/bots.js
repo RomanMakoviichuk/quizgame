@@ -197,6 +197,37 @@ function wire(bot) {
     const startsIn = Number(d.startAt) - Number(d.serverNow);
     later(startsIn + rnd(3000, 16000), () => mg("globe:pin", { index: d.index, lat, lon }));
   });
+  // Намалюй фігуру: the shape's own lines, shaky and a bit off, sometimes nothing at all
+  s.on("draw:round", (d) => {
+    if (!bot.inMg || d.status !== "draw" || bot.drawIndex === d.index) return;
+    bot.drawIndex = d.index;
+    if (Math.random() < 0.06) return;
+    const shape = require("./minigames/drawShape").SHAPES.find((x) => x.id === d.shape?.id);
+    if (!shape) return;
+    const wob = rnd(5, 45) / 1000;
+    const size = rnd(450, 850);
+    const ox = rnd(50, 950 - size);
+    const oy = rnd(50, 950 - size);
+    const stretch = 1 + (Math.random() - 0.5) * 0.4;
+    const strokes = shape.lines.map((l) => {
+      const out = [];
+      let ph = Math.random() * 6;
+      for (let i = 1; i < l.length; i++) {
+        const [ax, ay] = l[i - 1];
+        const [bx, by] = l[i];
+        const n = Math.max(2, Math.ceil(Math.hypot(bx - ax, by - ay) / 0.02));
+        for (let k = 0; k < n; k++) {
+          const t = k / n;
+          ph += 0.12;
+          out.push([ox + size * stretch * (ax + (bx - ax) * t + wob * Math.sin(ph)), oy + size * (ay + (by - ay) * t + wob * Math.cos(ph * 0.8))]);
+        }
+      }
+      out.push([ox + size * stretch * l[l.length - 1][0], oy + size * l[l.length - 1][1]]);
+      return out;
+    });
+    const startsIn = Number(d.startAt) - Number(d.serverNow);
+    later(Math.max(0, startsIn) + rnd(4000, Math.max(5000, Number(d.endAt) - Number(d.startAt) - 1500)), () => mg("draw:submit", { index: d.index, strokes }));
+  });
   // Пастка кольору: read the rule like a human (~85% right), fall for a trap now and then, throw bombs at once
   s.on("ct:card", (d) => {
     if (!bot.inMg || !d?.card) return;
