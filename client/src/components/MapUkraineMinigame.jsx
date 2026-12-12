@@ -17,7 +17,7 @@ import { playVictory } from "../game/victory";
  *             map:round { index, total, announceAt, startAt, endAt, city }
  *             map:progress { index, answered, total }   map:ack { index, x, y }
  *             map:result { index, city, truth {x,y}, players [{id,x,y,km,points,rank}], totals, nextAt }
- * Out:        minigameEvent map:pin { index, x, y } | map:hello
+ * Out:        minigameEvent map:pin (after the marker was dragged and «Зафіксувати» pressed) { index, x, y } | map:hello
  */
 
 // ---------------------------------------------------------------- sound hooks
@@ -99,16 +99,19 @@ function useUkraineMap() {
  * The map with its overlays. Everything is given in map units (x 0..w, y 0..h);
  * `turned` draws it 90° clockwise (for a phone held upright).
  *   pins: [{ key, x, y, cls, label, img }]  lines: [{ key, x1, y1, x2, y2, cls }]  truth: { x, y, label }
- *   onPoint(x, y, final): a tap/drag on the map, in map units
+ *   dragPin + onDrag(x, y): the phone's marker. A drag anywhere on the map moves
+ *   the marker by the same distance (the finger never hides it); a tap alone
+ *   moves nothing, so a stray touch can't put the marker somewhere else.
  */
-export function UkraineMap({ map, turned = false, pins = [], lines = [], truth = null, onPoint, pinR = 9, fontSize = 18, className = "" }) {
+export function UkraineMap({ map, turned = false, pins = [], lines = [], truth = null, dragPin = null, onDrag, pinR = 9, fontSize = 18, className = "" }) {
   const svgRef = useRef(null);
-  const dragging = useRef(false);
+  const drag = useRef(null); // { pointerId, sx, sy, px, py }
   if (!map) return <div className={`mu-map ${className}`} />;
   const { w, h } = map;
   const vw = turned ? h : w;
   const vh = turned ? w : h;
   const view = (x, y) => (turned ? [h - y, x] : [x, y]);
+  const clamp = (v, max) => Math.min(max, Math.max(0, v));
 
   const toMap = (e) => {
     const svg = svgRef.current;
@@ -118,35 +121,32 @@ export function UkraineMap({ map, turned = false, pins = [], lines = [], truth =
     pt.x = e.clientX;
     pt.y = e.clientY;
     const p = pt.matrixTransform(ctm.inverse());
-    const x = turned ? p.y : p.x;
-    const y = turned ? h - p.x : p.y;
-    return { x: Math.min(w, Math.max(0, x)), y: Math.min(h, Math.max(0, y)) };
+    return turned ? { x: p.y, y: h - p.x } : { x: p.x, y: p.y };
   };
-  const handlers = onPoint
-    ? {
-        onPointerDown: (e) => {
-          const p = toMap(e);
-          if (!p) return;
-          dragging.current = true;
-          e.currentTarget.setPointerCapture?.(e.pointerId);
-          onPoint(p.x, p.y, false);
-        },
-        onPointerMove: (e) => {
-          if (!dragging.current) return;
-          const p = toMap(e);
-          if (p) onPoint(p.x, p.y, false);
-        },
-        onPointerUp: (e) => {
-          if (!dragging.current) return;
-          dragging.current = false;
-          const p = toMap(e);
-          if (p) onPoint(p.x, p.y, true);
-        },
-        onPointerCancel: () => {
-          dragging.current = false;
-        },
-      }
-    : {};
+  const handlers =
+    onDrag && dragPin
+      ? {
+          onPointerDown: (e) => {
+            if (drag.current) return; // one finger at a time
+            const p = toMap(e);
+            if (!p) return;
+            drag.current = { pointerId: e.pointerId, sx: p.x, sy: p.y, px: dragPin.x, py: dragPin.y };
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+          },
+          onPointerMove: (e) => {
+            const d = drag.current;
+            if (!d || d.pointerId !== e.pointerId) return;
+            const p = toMap(e);
+            if (p) onDrag(clamp(d.px + p.x - d.sx, w), clamp(d.py + p.y - d.sy, h));
+          },
+          onPointerUp: (e) => {
+            if (drag.current?.pointerId === e.pointerId) drag.current = null;
+          },
+          onPointerCancel: () => {
+            drag.current = null;
+          },
+        }
+      : {};
 
   return (
     <svg ref={svgRef} className={`mu-map ${className}`} viewBox={`0 0 ${vw} ${vh}`} preserveAspectRatio="xMidYMid meet" {...handlers}>
@@ -171,6 +171,12 @@ export function UkraineMap({ map, turned = false, pins = [], lines = [], truth =
             {p.img ? (
               <image href={p.img} x={x - pinR * 1.6} y={y - pinR * 3.4} width={pinR * 3.2} height={pinR * 3.2} />
             ) : null}
+            {p.cls === "draft" && (
+              <>
+                <line x1={x - pinR * 3} y1={y} x2={x + pinR * 3} y2={y} className="cross" />
+                <line x1={x} y1={y - pinR * 3} x2={x} y2={y + pinR * 3} className="cross" />
+              </>
+            )}
             <circle cx={x} cy={y} r={pinR} />
             {p.label ? (
               <text x={x} y={y + pinR + fontSize} fontSize={fontSize} textAnchor="middle">
@@ -417,19 +423,21 @@ export default function MapUkraineMinigame({
   const cls = `mu-root ${isDisplay ? "mu-display" : "mu-mobile"} phase-${phase}`;
   const locked = round ? mine[round.index] : null;
 
-  const place = (x, y) => {
+  // the phone's marker: starts in the middle of the map each round and only moves when dragged
+  const marker = round && draft && draft.index === round.index ? draft : round ? { index: round.index, x: (map?.w || 1000) / 2, y: (map?.h || 670) / 2, moved: false } : null;
+  const move = (x, y) => {
     if (!round || phase !== "live" || locked || sent === round.index) return;
-    setDraft({ index: round.index, x, y });
+    setDraft({ index: round.index, x, y, moved: true });
   };
   const lock = () => {
-    if (!round || phase !== "live" || locked || sent === round.index || !draft || draft.index !== round.index) return;
+    if (!round || phase !== "live" || locked || sent === round.index || !marker?.moved) return;
     setSent(round.index);
     try {
       navigator.vibrate?.(20);
     } catch {
       /* no vibration */
     }
-    socket?.emit("minigameEvent", { name: "map:pin", data: { index: round.index, x: draft.x, y: draft.y } });
+    socket?.emit("minigameEvent", { name: "map:pin", data: { index: round.index, x: marker.x, y: marker.y } });
   };
 
   // ================================================================== final
@@ -530,7 +538,7 @@ export default function MapUkraineMinigame({
               {go?.rounds || 3} раунди по {Math.round(playMs / 1000)} секунд. Карта буде на телефоні, повернута боком, щоб була більша: північ праворуч.
             </span>
             <span>
-              Торкнись карти там, де місто, посунь пальцем, якщо треба, і натисни «Тут!». Ближче {go?.fullKm || 15} км — {go?.maxPoints || 1000} балів, далі{" "}
+              Тягни пальцем по карті, щоб пересунути маркер на місто, і натисни «Зафіксувати». Ближче {go?.fullKm || 15} км — {go?.maxPoints || 1000} балів, далі{" "}
               {go?.zeroKm || 450} км — 0.
             </span>
           </div>
@@ -538,7 +546,7 @@ export default function MapUkraineMinigame({
       );
     }
     const me = res?.players?.find((p) => p.id === myPlayerId);
-    const myPin = res ? (me && me.x != null ? { x: me.x, y: me.y } : null) : locked || (draft && draft.index === round.index ? draft : null);
+    const myPin = res ? (me && me.x != null ? { x: me.x, y: me.y } : null) : locked || (phase === "live" ? marker : null);
     const pins = myPin ? [{ key: "me", x: myPin.x, y: myPin.y, cls: res || locked ? "locked" : "draft" }] : [];
     const lines = res && myPin ? [{ key: "l", x1: myPin.x, y1: myPin.y, x2: res.truth.x, y2: res.truth.y, cls: "mine" }] : [];
     const waiting = sent === round.index && !locked;
@@ -556,7 +564,8 @@ export default function MapUkraineMinigame({
             pins={pins}
             lines={lines}
             truth={res ? { x: res.truth.x, y: res.truth.y } : null}
-            onPoint={phase === "live" && !locked && !waiting ? place : undefined}
+            dragPin={phase === "live" && !locked && !waiting ? marker : null}
+            onDrag={move}
             pinR={11}
           />
           <span className="mu-north">Пн →</span>
@@ -573,8 +582,8 @@ export default function MapUkraineMinigame({
             <em>Усього: {res.totals?.[myPlayerId] || 0} балів</em>
           </div>
         ) : (
-          <button type="button" className="mu-lock" disabled={phase !== "live" || !!locked || waiting || !(draft && draft.index === round.index)} onClick={lock}>
-            {locked ? "✓ Прийнято — чекаємо інших" : waiting ? "Надсилаю…" : draft && draft.index === round.index ? "📍 Тут!" : phase === "live" ? "Торкнись карти" : "Готуйся…"}
+          <button type="button" className="mu-lock" disabled={phase !== "live" || !!locked || waiting || !marker?.moved} onClick={lock}>
+            {locked ? "✓ Зафіксовано — чекаємо інших" : waiting ? "Надсилаю…" : marker?.moved ? "📍 Зафіксувати" : phase === "live" ? "Тягни пальцем — маркер рухається" : "Готуйся…"}
           </button>
         )}
       </section>

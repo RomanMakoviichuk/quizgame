@@ -272,6 +272,7 @@
 .mu-map .pin.locked circle { fill: #ffd98a; }
 .mu-map .pin.draft circle { animation: mu-blink 0.9s ease-in-out infinite; }
 @keyframes mu-blink { 50% { opacity: 0.45; } }
+.mu-map .pin .cross { stroke: #fff; stroke-width: 1.5; opacity: 0.8; vector-effect: non-scaling-stroke; pointer-events: none; }
 .mu-map .pin text { fill: #fff; font-family: var(--mu-text); font-weight: 700; paint-order: stroke; stroke: #000; stroke-width: 4px; }
 
 /* TV */
