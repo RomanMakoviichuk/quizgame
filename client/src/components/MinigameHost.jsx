@@ -9,6 +9,7 @@ import NameThatTuneMinigame from "./NameThatTuneMinigame";
 import PerfectSecondMinigame from "./PerfectSecondMinigame";
 import TapeMeasureMinigame from "./TapeMeasureMinigame";
 import ShellShockMinigame from "./ShellShockMinigame";
+import BlurPictureMinigame from "./BlurPictureMinigame";
 
 /**
  * Renders the active minigame by id — the single switch point for every minigame.
@@ -31,6 +32,7 @@ const MINIGAME_COMPONENTS = {
   perfectSecond: PerfectSecondMinigame,
   tapeMeasure: TapeMeasureMinigame,
   shellShock: ShellShockMinigame,
+  blur: BlurPictureMinigame,
 };
 
 export default function MinigameHost({ minigameId = "trueFalse", ...props }) {

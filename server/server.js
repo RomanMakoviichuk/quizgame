@@ -21,6 +21,7 @@ const apiRoutes = require("./admin/routes");
 const media = require("./media");
 const tune = require("./minigames/nameThatTune");
 const shellShock = require("./minigames/shellShock");
+const blurPicture = require("./minigames/blurPicture");
 require("./content/store"); // load / seed the question database at boot
 
 const app = express();
@@ -129,6 +130,8 @@ app.use(media.LITE_URL, express.static(media.ASSETS_DIR));
 // «Вгадай мелодію»: clips are played from opaque per-round URLs, so the file
 // name (= the answer) never reaches a phone; the song folder itself is closed.
 app.get("/tune/:token", tune.serveAudio);
+// «Розмита картинка»: the same for the pictures (the file name is the answer)
+app.get("/blur/:token", blurPicture.serveImage);
 app.use((req, res, next) => {
   let p = req.path;
   try {
@@ -138,6 +141,8 @@ app.use((req, res, next) => {
   }
   // the songs are only served through /tune/<token> (background.mp3 next to them is public)
   if (p.toLowerCase().startsWith("/assets/minigames/name-that-tune/songs")) return res.sendStatus(404);
+  // the blur pictures are only served through /blur/<token> (sounds next to them are public)
+  if (p.toLowerCase().startsWith(blurPicture.IMAGE_URL_PREFIX)) return res.sendStatus(404);
   next();
 });
 
