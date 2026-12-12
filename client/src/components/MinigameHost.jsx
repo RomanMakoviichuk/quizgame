@@ -12,6 +12,7 @@ import ShellShockMinigame from "./ShellShockMinigame";
 import BlurPictureMinigame from "./BlurPictureMinigame";
 import MapUkraineMinigame from "./MapUkraineMinigame";
 import GlobeMinigame from "./GlobeMinigame";
+import ColorTrapMinigame from "./ColorTrapMinigame";
 
 /**
  * Renders the active minigame by id — the single switch point for every minigame.
@@ -37,6 +38,7 @@ const MINIGAME_COMPONENTS = {
   blur: BlurPictureMinigame,
   map: MapUkraineMinigame,
   globe: GlobeMinigame,
+  colorTrap: ColorTrapMinigame,
 };
 
 export default function MinigameHost({ minigameId = "trueFalse", ...props }) {

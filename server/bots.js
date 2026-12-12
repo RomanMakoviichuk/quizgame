@@ -197,6 +197,28 @@ function wire(bot) {
     const startsIn = Number(d.startAt) - Number(d.serverNow);
     later(startsIn + rnd(3000, 16000), () => mg("globe:pin", { index: d.index, lat, lon }));
   });
+  // Пастка кольору: read the rule like a human (~85% right), fall for a trap now and then, throw bombs at once
+  s.on("ct:card", (d) => {
+    if (!bot.inMg || !d?.card) return;
+    if (d.bombs > 0 && bot.ctBombAt !== d.round * 1000 + d.bombs) {
+      bot.ctBombAt = d.round * 1000 + d.bombs;
+      later(rnd(400, 1500), () => mg("ct:bomb", {}));
+    }
+    const key = `${d.round}:${d.seq}`;
+    if (bot.ctKey === key) return;
+    bot.ctKey = key;
+    const c = d.card;
+    const NAME = { ЧЕРВОНИЙ: "red", СИНІЙ: "blue", ЗЕЛЕНИЙ: "green", ЖОВТИЙ: "yellow", ФІОЛЕТОВИЙ: "purple" };
+    const word = NAME[c.word];
+    const wait = Math.max(0, Number(d.frozenUntil) - Number(d.serverNow)) + rnd(650, 1700);
+    if (word === c.ink && Math.random() < 0.7) {
+      later(1500 + rnd(50, 300), () => mg("ct:hold", { round: d.round, seq: d.seq }));
+      return;
+    }
+    const right = c.rule === "word" ? word : c.rule === "bg" ? c.bg : c.ink;
+    const color = Math.random() < 0.85 ? right : pick(c.buttons);
+    later(wait, () => mg("ct:tap", { round: d.round, seq: d.seq, color }));
+  });
   // Не кліпай: the bots don't see the cups — a guess once the answers open; now and then none
   s.on("ss:round", (d) => {
     if (!bot.inMg || Math.random() < 0.08) return;
