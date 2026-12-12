@@ -24,6 +24,9 @@ const MIXED_BY_ROUND = (round) => (round <= 3 ? 0.75 : round <= 6 ? 0.6 : 0.45);
 const NAMES = ["Оксана", "Тарас", "Марко", "Ліна", "Денис", "Ірина", "Богдан", "Соломія", "Остап", "Христя"];
 // «Гаряча бомба»: the words of every category (the game says which one it is)
 const bombWords = require("./minigames/hotBombWords");
+const mapUkraine = require("./minigames/mapUkraine");
+let MAP_CITIES = null;
+const mapCities = () => (MAP_CITIES = MAP_CITIES || mapUkraine.loadCatalog());
 const BOMB_WORDS = {};
 const bombWordsFor = (cat) => {
   const id = bombWords.CATEGORIES[cat] ? cat : "animals";
@@ -165,6 +168,19 @@ function wire(bot) {
     const spread = 9; // by eye: a few mm off
     const mm = Number(d.targetMm) + (Math.random() + Math.random() - 1) * spread;
     later(startsIn + rnd(4000, 16000), () => mg("tm:lock", { round: d.round, mm }));
+  });
+  // Карта України: knows roughly where the city is — a pin 10-200 km off; now and then none
+  s.on("map:round", (d) => {
+    if (!bot.inMg || Math.random() < 0.08) return;
+    const city = mapCities().find((c) => c.name === d.city);
+    if (!city) return;
+    const km = rnd(10, 200);
+    const angle = Math.random() * 2 * Math.PI;
+    const lat = city.lat + (km * Math.sin(angle)) / 111;
+    const lon = city.lon + (km * Math.cos(angle)) / (111 * Math.cos((city.lat * Math.PI) / 180));
+    const { x, y } = mapUkraine.toMap(lat, lon);
+    const startsIn = Number(d.startAt) - Number(d.serverNow);
+    later(startsIn + rnd(2500, 12000), () => mg("map:pin", { index: d.index, x, y }));
   });
   // Не кліпай: the bots don't see the cups — a guess once the answers open; now and then none
   s.on("ss:round", (d) => {

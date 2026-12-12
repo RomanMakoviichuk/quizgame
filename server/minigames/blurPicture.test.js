@@ -45,7 +45,7 @@ test("missing files, duplicates of the answer and too few wrong answers are skip
   const pics = blur.loadCatalog(dir, cat);
   assert.deepEqual(pics.map((p) => p.file), ["a.jpg"]);
   assert.deepEqual(pics[0].wrong, ["Пес", "Лис", "Вовк"]);
-  assert.match(blur.catalogProblem(pics), /5 картинок/);
+  assert.match(blur.catalogProblem(pics), /щонайменше 3 картинок/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -141,10 +141,11 @@ test("trigger: 2+ players and someone wrong", () => {
   assert.deepEqual(blur.buildContest({ players: players(3, 1), correctIndex: 2, roundIndex: 1 }).contestantIds, ["P1", "P2", "P3"]);
 });
 
-test("5 rounds, 5 different pictures; options without the answer; the picture only on the TV", () => {
+test("3 rounds, 3 different pictures; options without the answer; the picture only on the TV", () => {
   const h = harness(3);
-  assert.equal(h.t().rounds.length, 5);
-  assert.equal(new Set(h.t().rounds.map((r) => r.pic.id)).size, 5);
+  assert.equal(h.t().rounds.length, blur.CONFIG.ROUNDS);
+  assert.equal(blur.CONFIG.ROUNDS, 3);
+  assert.equal(new Set(h.t().rounds.map((r) => r.pic.id)).size, 3);
   startFirstRound(h);
   const roundMsg = h.all.find(([ev]) => ev === "blur:round")[1];
   assert.equal(roundMsg.options.length, 6);
@@ -210,25 +211,25 @@ test("everybody answered -> the round closes early; a player who left isn't wait
   assert.equal(r.status, "done");
 });
 
-test("five rounds are summed; the game ends once; results and bonus", () => {
+test("all rounds are summed; the game ends once; results and bonus", () => {
   const h = harness(3);
   startFirstRound(h);
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < blur.CONFIG.ROUNDS; i++) {
     const r = h.r();
     h.runTo(r.startAt + 1000);
     h.answer("P1", r.correctIndex);
-    if (i < 3) h.answer("P2", r.correctIndex);
+    if (i < blur.CONFIG.ROUNDS - 1) h.answer("P2", r.correctIndex);
     h.runTo(r.endAt + blur.CONFIG.RESULT_MS + blur.CONFIG.ANNOUNCE_MS);
   }
   assert.equal(h.resolved, 1);
   assert.equal(h.t().phase, "done");
   const res = blur.buildResults(h.mg);
-  assert.equal(res.minigameScores.P1, 5 * blur.pointsAt(1000));
+  assert.equal(res.minigameScores.P1, blur.CONFIG.ROUNDS * blur.pointsAt(1000));
   assert.equal(res.minigameScores.P3, 0);
   assert.deepEqual(res.blur.ranked, ["P1", "P2", "P3"]);
   assert.equal(blur.resolveWinner(h.mg), "P1");
   assert.deepEqual(blur.resolveLosers(h.mg), ["P3"]);
-  assert.equal(res.blur.rounds.length, 5);
+  assert.equal(res.blur.rounds.length, blur.CONFIG.ROUNDS);
   assert.ok(res.blur.rounds.every((r) => r.played && r.answer));
 });
 

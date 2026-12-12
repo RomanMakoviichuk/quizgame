@@ -1,5 +1,5 @@
 /**
- * «Розмита картинка» (id: blur) — 5 rounds of "what is in the blurred photo?",
+ * «Розмита картинка» (id: blur) — 3 rounds of "what is in the blurred photo?",
  * speed scoring.
  *
  * Trigger: at least one player got the quiz question wrong; every living
@@ -8,7 +8,7 @@
  * Catalogue: server/data/blurPictures.json — one entry per picture in
  * client/public/assets/minigames/blur-picture/images: the file, the right
  * answer, 5 believable wrong answers and the photo credit. An entry whose file
- * is missing, or that has fewer than 3 wrong answers, is skipped. Fewer than 5
+ * is missing, or that has fewer than 3 wrong answers, is skipped. Fewer than ROUNDS
  * usable pictures -> the game doesn't start (logged).
  *
  * Fairness / anti-cheat:
@@ -30,7 +30,7 @@
  * Points for a right answer: from MAX_POINTS (answered at once) down to
  * MIN_POINTS (answered in the last moment), linear in the time the server
  * received it, rounded to 10. Wrong / no answer = 0.
- * Lives after 5 rounds: 4+ players -> the 3 lowest totals; 2-3 -> the lowest.
+ * Lives after the last round: 4+ players -> the 3 lowest totals; 2-3 -> the lowest.
  * Everybody equal -> nobody. Ties on the border all go down together
  * (TIE_SHARE_LAST). The single best total gets the usual minigame bonus.
  *
@@ -51,7 +51,7 @@ const IMAGE_EXT = /\.(jpe?g|png|webp|gif)$/i;
 const MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
 
 const CONFIG = {
-  ROUNDS: 5,
+  ROUNDS: 3,
   OPTIONS: 6, // 2 x 3 buttons on a phone; fewer if a picture has fewer wrong answers (min 4)
   SPARE_PICTURES: 2, // replacements for a picture the TV can't load
   INTRO_MS: Number(process.env.BLUR_INTRO_MS) || 10000, // title + rules (+ the TV loads the pictures)
@@ -147,7 +147,7 @@ function loadCatalog(dir = IMAGE_DIR, catalogFile = CATALOG_FILE) {
 
 /** Is there enough to play? -> null or a message for the organiser. */
 function catalogProblem(catalog) {
-  if (catalog.length < CONFIG.ROUNDS) return `потрібно щонайменше ${CONFIG.ROUNDS} картинок, знайдено ${catalog.length}`;
+  if (catalog.length < CONFIG.ROUNDS) return `потрібно щонайменше ${CONFIG.ROUNDS} картинок(и), знайдено ${catalog.length}`;
   return null;
 }
 

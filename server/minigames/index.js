@@ -19,6 +19,7 @@
  *   tapeMeasure — 1+ player wrong, everyone plays (pull the tape to N cm)
  *   shellShock — 1+ player wrong, everyone plays (the shell game, 3 rounds)
  *   blur      — 1+ player wrong, every living player plays (5 blurred photos)
+ *   map       — 1+ player wrong, every living player plays (3 cities on the map)
  *
  * Candidates — a minigame NEVER repeats within a game: only the ones not played
  * yet, in random order. From RARE_FROM_ROUND on, a RARE minigame still unplayed
@@ -41,8 +42,9 @@ const perfectSecond = require("./perfectSecond");
 const tapeMeasure = require("./tapeMeasure");
 const shellShock = require("./shellShock");
 const blurPicture = require("./blurPicture");
+const mapUkraine = require("./mapUkraine");
 
-const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture];
+const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine];
 
 const REGISTRY = Object.fromEntries(MINIGAMES.map((def) => [def.ID, def]));
 

@@ -60,6 +60,14 @@ function sfx(src, volume = 0.6) {
   }
 }
 const sound = (key) => sfx(SOUNDS[key], VOLUME[key] ?? 0.6);
+/** Ukrainian plural: plural(3, "раунд", "раунди", "раундів"). */
+function plural(n, one, few, many) {
+  const a = Math.abs(n) % 100;
+  const b = a % 10;
+  if (a > 10 && a < 20) return many;
+  if (b === 1) return one;
+  return b >= 2 && b <= 4 ? few : many;
+}
 
 /** Same formula as the server (pointsAt): what a right answer is worth now. */
 function pointsNow(msIn, playMs, max = 1000, min = 100) {
@@ -250,7 +258,7 @@ export default function BlurPictureMinigame({
       "blur:go": (d) =>
         setGo({
           introEndsAt: +d.introEndsAt,
-          rounds: +d.rounds || 5,
+          rounds: +d.rounds || 3,
           maxPoints: +d.maxPoints || 1000,
           minPoints: +d.minPoints || 100,
           playMs: +d.playMs || 20000,
@@ -492,7 +500,7 @@ export default function BlurPictureMinigame({
           <div className="bp-phone-card">
             <b>👁 Картинка — на головному екрані</b>
             <span>
-              {go?.rounds || 5} раундів по {Math.round(playMs / 1000)} секунд. Фото сильно розмите і поступово стає чіткішим.
+              {go?.rounds || 3} {plural(go?.rounds || 3, "раунд", "раунди", "раундів")} по {Math.round(playMs / 1000)} секунд. Фото сильно розмите і поступово стає чіткішим.
             </span>
             <span>Чим раніше вгадаєш — тим більше балів: від {go?.maxPoints || 1000} до {go?.minPoints || 100}. Одна спроба на раунд, помилка — 0.</span>
           </div>
@@ -570,7 +578,7 @@ export default function BlurPictureMinigame({
             <div className="bp-rule">
               <b>🔍</b>
               <span>
-                <strong>{go?.rounds || 5} картинок.</strong> Знайомий предмет дуже зблизька і дуже розмитий. Кожні кілька секунд він стає чіткішим.
+                <strong>{go?.rounds || 3} {plural(go?.rounds || 3, "картинка", "картинки", "картинок")}.</strong> Знайомий предмет дуже зблизька і дуже розмитий. Кожні кілька секунд він стає чіткішим.
               </span>
             </div>
             <div className="bp-rule">
