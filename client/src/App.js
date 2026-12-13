@@ -39,6 +39,8 @@ import "./App.css";
 import gameClock from "./game/gameClock";
 import PauseOverlay from "./components/PauseOverlay";
 import { playKillAndDeath, preloadDeathSounds } from "./game/deathSounds";
+import PhoneScreenGuard from "./components/PhoneScreenGuard";
+import { enterFullscreen as enterPhoneFullscreen } from "./game/phoneScreen";
 
 // The game server serves this page itself (production build on :3001, or a
 // domain through a tunnel/proxy), so it is the same origin. Only the CRA dev
@@ -1492,6 +1494,7 @@ function App() {
   // step 1: code + name -> see which characters are still free
   const handleJoinRoom = (e) => {
     e.preventDefault();
+    if (isMobile()) enterPhoneFullscreen(); // the tap that joins also opens the game full screen (Android)
     setJoinError("");
     if (!socket || !connected) return;
     if (!joinCodeInput.trim()) {
@@ -1531,6 +1534,7 @@ function App() {
 
   // step 2: the picked character -> join
   const handleJoinWithCharacter = () => {
+    if (isMobile()) enterPhoneFullscreen();
     if (!socket || !connected) return;
     const name = (playerName || "Гравець").trim();
     socket.emit("joinRoom", { roomCode: joinCode(), playerName: name, characterSlot: pickedSlot }, (data) => {
@@ -1719,6 +1723,12 @@ function App() {
         onResume={() => socket?.emit("resumeGame")}
         onAbort={() => socket?.emit("abortGame")}
       />
+      {isMobile() && !isDisplay && (
+        <PhoneScreenGuard
+          inGame={!!roomCode && ["lobby", "countdown", "mobileWait", "game"].includes(screen)}
+          showButton={["join", "lobby", "mobileWait"].includes(screen)}
+        />
+      )}
       {tabClosed && (
         <div className="tab-closed" role="dialog" aria-modal="true">
           <p className="tab-closed-title">Дякуємо за гру!</p>

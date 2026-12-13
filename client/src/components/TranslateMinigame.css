@@ -254,8 +254,6 @@
 .tr-lives.dead { margin: 0; color: var(--tr-bad-text); font-weight: 700; }
 
 @media (prefers-reduced-motion: reduce) {
-  .tr-fog, .tr-title em, .tr-intro-demo, .tr-ring.hot b { animation: none; }
-@media (prefers-reduced-motion: reduce) {
   .tr-fog, .tr-title em, .tr-intro-demo, .tr-ring.hot b, .tr-letters i, .tr-lane.burning, .tr-streak.hot { animation: none; }
 }
 
@@ -420,3 +418,8 @@
 .tr-event.k-wrong { background: rgba(107, 29, 29, 0.9); }
 .tr-event.k-right { background: rgba(140, 70, 10, 0.9); color: #ffe0b0; }
 .tr-final-row .cr { font-weight: 700; opacity: 0.85; white-space: nowrap; }
+/* the phone's 3-2-1 sits over the rules (in the flow it pushed them off a small screen) */
+.tr-mobile .tr-countdown.phone { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; background: rgba(0, 0, 0, 0.6); }
+/* a long word or answer wraps instead of leaving its card */
+.tr-option-text, .tr-feedback { overflow-wrap: anywhere; }
+.tr-lane .stats { white-space: nowrap; }

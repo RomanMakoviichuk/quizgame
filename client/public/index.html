@@ -10,7 +10,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#2a170b" />
     <!-- dark brown right away, before any CSS or picture has loaded (no grey flash on phones) -->
-    <style>html,body{background:#2a170b;}html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;}</style>
+    <!-- added to the Home Screen, the game opens full screen: no address bar to tap by accident -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Хто є хто!" />
+    <!-- touch-action is not inherited: every element gets "manipulation" (no double-tap zoom on fast
+         taps); an element that needs "none" (drawing, dragging, the globe) sets it by its class.
+         No long-press bubble ("save image", "copy") on a fast-tapping finger. -->
+    <style>html,body{background:#2a170b;}html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;}html *{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}html.phone-locked *{-webkit-touch-callout:none;}</style>
     <script>
       // iOS Safari ignores user-scalable=no: stop its pinch zoom by hand
       // (double-tap zoom is off through touch-action: quick taps in the minigames stay taps)
