@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./BlurPictureMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { FancyTitle, FilmFrame, LensHero, Particles } from "./mgFancy";
 
 /**
  * «Розмита картинка» (id: blur) — 5 rounds, speed scoring. Server-authoritative
@@ -82,11 +83,7 @@ function stepIndex(msIn, playMs, steps) {
 
 function Title({ small }) {
   return (
-    <header className={`bp-head ${small ? "small" : ""}`}>
-      <h2 className="bp-title">
-        Розмита <em>картинка</em>
-      </h2>
-    </header>
+    <FancyTitle prefix="bp" small={small} fx="focus" parts={[{ t: "Розмита" }, { t: "картинка", cls: "acc" }]} />
   );
 }
 
@@ -94,6 +91,8 @@ function Title({ small }) {
 function Stage() {
   return (
     <div className="bp-stage" aria-hidden="true">
+      <Particles kind="bokeh" count={14} />
+      <FilmFrame />
       <span className="bp-fog f1" />
       <span className="bp-fog f2" />
       <span className="bp-vignette" />
@@ -566,14 +565,12 @@ export default function BlurPictureMinigame({
     const secs = go ? Math.max(0, Math.ceil((go.introEndsAt - now) / 1000)) : null;
     const losers = go?.losers || 3;
     return (
-      <section className={`${cls} bp-intro`}>
+      <section className={`${cls} bp-intro mgf-intro`}>
         <Stage />
         <Title />
         <p className="bp-tagline">Що ховається в тумані?</p>
         <div className="bp-intro-body">
-          <div className="bp-intro-demo" aria-hidden="true">
-            <span>?</span>
-          </div>
+          <LensHero />
           <div className="bp-rules">
             <div className="bp-rule">
               <b>🔍</b>
@@ -595,7 +592,7 @@ export default function BlurPictureMinigame({
             </div>
           </div>
         </div>
-        <p className="bp-loading">
+        <p className="bp-loading mgf-start">
           Завантажую картинки: {loaded}
           {secs != null && secs > 0 ? ` · старт за ${secs}` : ""}
         </p>

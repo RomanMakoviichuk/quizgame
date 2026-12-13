@@ -4,13 +4,13 @@
 .ds-root {
   --ds-title: "Bebas Neue", Georgia, serif;
   --ds-text: "Playpen Sans", cursive;
-  --ds-blood: #8b2020;
-  --ds-deep: #4a1515;
-  --ds-dark: #5c1010;
+  --ds-blood: #8a5a32;
+  --ds-deep: #25392f;
+  --ds-dark: #5a3a20;
   --ds-ink: #e8e0e0;
   --ds-paper: #f5e6d3;
-  --ds-gold: #ffd98a;
-  --ds-panel: rgba(20, 8, 8, 0.85);
+  --ds-gold: #f6e58d;
+  --ds-panel: rgba(14, 26, 20, 0.85);
   --ds-good: #2d5c2d;
   --ds-good-text: #8fdf8f;
   --ds-bad: #6b1d1d;
@@ -27,8 +27,8 @@
   box-sizing: border-box;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(139, 32, 32, 0.28), transparent 60%),
-    linear-gradient(180deg, #0a0a0a 0%, #1a0a0a 40%, #0d0505 75%, #000 100%);
+    radial-gradient(ellipse at 50% 35%, rgba(138, 90, 50, 0.28), transparent 60%),
+    linear-gradient(180deg, #17231d 0%, #1e2d25 45%, #16211b 78%, #0b110e 100%);
   color: var(--ds-ink);
   font-family: var(--ds-text);
   text-align: center;
@@ -65,7 +65,7 @@
   letter-spacing: 0.04em;
   line-height: 0.95;
   color: var(--ds-paper);
-  text-shadow: 0 0 0.35em rgba(139, 32, 32, 0.9), 0 0.06em 0 #000;
+  text-shadow: 0 0 0.35em rgba(138, 90, 50, 0.9), 0 0.06em 0 #000;
 }
 .ds-title em { font-style: normal; color: var(--ds-gold); display: inline-block; }
 .ds-head.small .ds-title { font-size: clamp(1.8rem, 6vh, 3.6rem); }
@@ -78,7 +78,7 @@
   height: 32vh;
   border-radius: 1.2vh;
   border: 0.5vh solid var(--ds-blood);
-  background: url("../../public/assets/characters/alive/1.png") center / 70% no-repeat, radial-gradient(circle, #3a1414, #120606);
+  background: url("../../public/assets/characters/alive/1.png") center / 70% no-repeat, radial-gradient(circle, #1f2d27, #0b110e);
   filter: blur(14px);
   animation: ds-demo 6s ease-in-out infinite;
   display: grid;
@@ -107,7 +107,7 @@
   border-radius: 1.4vh;
   overflow: hidden;
   border: 0.6vh solid var(--ds-blood);
-  box-shadow: 0 0 4vh rgba(139, 32, 32, 0.55), inset 0 0 3vh rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 4vh rgba(138, 90, 50, 0.55), inset 0 0 3vh rgba(0, 0, 0, 0.7);
   background: #070303;
 }
 .ds-frame img {
@@ -127,7 +127,7 @@
 .ds-steps i.now { background: #d94a4a; box-shadow: 0 0 1vh #d94a4a; }
 .ds-credit { margin: 0; font-size: clamp(0.7rem, 1.5vh, 0.95rem); opacity: 0.6; }
 
-.ds-side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1.6vh; padding: 2vh 1.4vw; background: var(--ds-panel); border-radius: 1.4vh; border: 1px solid rgba(139, 32, 32, 0.6); }
+.ds-side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1.6vh; padding: 2vh 1.4vw; background: var(--ds-panel); border-radius: 1.4vh; border: 1px solid rgba(138, 90, 50, 0.6); }
 .ds-worth { font-family: var(--ds-title); color: var(--ds-gold); font-size: 1.6rem; }
 .ds-worth.big { display: flex; flex-direction: column; line-height: 1; }
 .ds-worth.big small { font-family: var(--ds-text); font-size: clamp(0.8rem, 1.8vh, 1.1rem); color: var(--ds-ink); opacity: 0.8; }
@@ -135,7 +135,7 @@
 .ds-answered { margin: 0; font-size: clamp(0.9rem, 2.2vh, 1.4rem); }
 .ds-answered b { color: var(--ds-gold); }
 .ds-options-tv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1vh 1vw; width: 100%; }
-.ds-options-tv li { display: flex; align-items: center; gap: 0.6vw; padding: 0.8vh 0.8vw; background: rgba(74, 21, 21, 0.7); border-radius: 0.8vh; text-align: left; font-size: clamp(0.8rem, 2vh, 1.25rem); font-weight: 600; line-height: 1.15; }
+.ds-options-tv li { display: flex; align-items: center; gap: 0.6vw; padding: 0.8vh 0.8vw; background: rgba(37, 57, 47, 0.7); border-radius: 0.8vh; text-align: left; font-size: clamp(0.8rem, 2vh, 1.25rem); font-weight: 600; line-height: 1.15; }
 
 .ds-letter { flex: none; display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--ds-blood); color: var(--ds-paper); font-family: var(--ds-title); font-size: 1.05em; }
 
@@ -203,7 +203,7 @@
 }
 .ds-answer:active:not(:disabled) { transform: scale(0.96); }
 .ds-answer:disabled { cursor: default; }
-.ds-answer.chosen { background: linear-gradient(180deg, #8b2020, #5c1010); border-color: var(--ds-gold); }
+.ds-answer.chosen { background: linear-gradient(180deg, #8a5a32, #5a3a20); border-color: var(--ds-gold); }
 .ds-answer.dim { opacity: 0.4; }
 .ds-answer.right { background: var(--ds-good); border-color: var(--ds-good-text); color: #fff; }
 .ds-answer.wrong { background: var(--ds-bad); border-color: var(--ds-bad-text); }
@@ -279,7 +279,7 @@
   border-radius: 1.6vh;
   border: 0.6vh solid var(--ds-blood);
   background: radial-gradient(circle, #1f0b0b, #070303);
-  box-shadow: 0 0 4vh rgba(139, 32, 32, 0.55), inset 0 0 3vh rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 4vh rgba(138, 90, 50, 0.55), inset 0 0 3vh rgba(0, 0, 0, 0.7);
   padding: 3vh;
   box-sizing: border-box;
   display: grid;
@@ -304,7 +304,7 @@
   padding: 1vh;
   border-radius: 1.2vh;
   background: var(--ds-panel);
-  border: 2px solid rgba(139, 32, 32, 0.6);
+  border: 2px solid rgba(138, 90, 50, 0.6);
   animation: ds-pop 0.45s ease-out both;
   animation-delay: calc(var(--k) * 0.18s);
 }
@@ -335,7 +335,7 @@
   border-radius: 1.6vh;
   border: 3px solid var(--ds-blood);
   background: #f5e6d3;
-  box-shadow: 0 0 3vh rgba(139, 32, 32, 0.5);
+  box-shadow: 0 0 3vh rgba(138, 90, 50, 0.5);
   overflow: hidden;
 }
 .ds-phone-pad-frame.result { background: #0b0404; padding: 1vh; box-sizing: border-box; }

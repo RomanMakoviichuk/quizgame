@@ -4,13 +4,13 @@
 .mu-root {
   --mu-title: "Bebas Neue", Georgia, serif;
   --mu-text: "Playpen Sans", cursive;
-  --mu-blood: #8b2020;
-  --mu-deep: #4a1515;
-  --mu-dark: #5c1010;
+  --mu-blood: #1f5fae;
+  --mu-deep: #0d2a52;
+  --mu-dark: #0b3a75;
   --mu-ink: #e8e0e0;
   --mu-paper: #f5e6d3;
-  --mu-gold: #ffd98a;
-  --mu-panel: rgba(20, 8, 8, 0.85);
+  --mu-gold: #ffd500;
+  --mu-panel: rgba(6, 14, 30, 0.85);
   --mu-good: #2d5c2d;
   --mu-good-text: #8fdf8f;
   --mu-bad: #6b1d1d;
@@ -27,8 +27,8 @@
   box-sizing: border-box;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 35%, rgba(139, 32, 32, 0.28), transparent 60%),
-    linear-gradient(180deg, #0a0a0a 0%, #1a0a0a 40%, #0d0505 75%, #000 100%);
+    radial-gradient(ellipse at 50% 35%, rgba(31, 95, 174, 0.28), transparent 60%),
+    linear-gradient(180deg, #050b17 0%, #0a1a33 45%, #08111f 78%, #020409 100%);
   color: var(--mu-ink);
   font-family: var(--mu-text);
   text-align: center;
@@ -65,7 +65,7 @@
   letter-spacing: 0.04em;
   line-height: 0.95;
   color: var(--mu-paper);
-  text-shadow: 0 0 0.35em rgba(139, 32, 32, 0.9), 0 0.06em 0 #000;
+  text-shadow: 0 0 0.35em rgba(31, 95, 174, 0.9), 0 0.06em 0 #000;
 }
 .mu-title em { font-style: normal; color: var(--mu-gold); display: inline-block; }
 .mu-head.small .mu-title { font-size: clamp(1.8rem, 6vh, 3.6rem); }
@@ -78,7 +78,7 @@
   height: 32vh;
   border-radius: 1.2vh;
   border: 0.5vh solid var(--mu-blood);
-  background: url("../../public/assets/characters/alive/1.png") center / 70% no-repeat, radial-gradient(circle, #3a1414, #120606);
+  background: url("../../public/assets/characters/alive/1.png") center / 70% no-repeat, radial-gradient(circle, #12294a, #050b17);
   filter: blur(14px);
   animation: mu-demo 6s ease-in-out infinite;
   display: grid;
@@ -107,7 +107,7 @@
   border-radius: 1.4vh;
   overflow: hidden;
   border: 0.6vh solid var(--mu-blood);
-  box-shadow: 0 0 4vh rgba(139, 32, 32, 0.55), inset 0 0 3vh rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 4vh rgba(31, 95, 174, 0.55), inset 0 0 3vh rgba(0, 0, 0, 0.7);
   background: #070303;
 }
 .mu-frame img {
@@ -127,7 +127,7 @@
 .mu-steps i.now { background: #d94a4a; box-shadow: 0 0 1vh #d94a4a; }
 .mu-credit { margin: 0; font-size: clamp(0.7rem, 1.5vh, 0.95rem); opacity: 0.6; }
 
-.mu-side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1.6vh; padding: 2vh 1.4vw; background: var(--mu-panel); border-radius: 1.4vh; border: 1px solid rgba(139, 32, 32, 0.6); }
+.mu-side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1.6vh; padding: 2vh 1.4vw; background: var(--mu-panel); border-radius: 1.4vh; border: 1px solid rgba(31, 95, 174, 0.6); }
 .mu-worth { font-family: var(--mu-title); color: var(--mu-gold); font-size: 1.6rem; }
 .mu-worth.big { display: flex; flex-direction: column; line-height: 1; }
 .mu-worth.big small { font-family: var(--mu-text); font-size: clamp(0.8rem, 1.8vh, 1.1rem); color: var(--mu-ink); opacity: 0.8; }
@@ -135,7 +135,7 @@
 .mu-answered { margin: 0; font-size: clamp(0.9rem, 2.2vh, 1.4rem); }
 .mu-answered b { color: var(--mu-gold); }
 .mu-options-tv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1vh 1vw; width: 100%; }
-.mu-options-tv li { display: flex; align-items: center; gap: 0.6vw; padding: 0.8vh 0.8vw; background: rgba(74, 21, 21, 0.7); border-radius: 0.8vh; text-align: left; font-size: clamp(0.8rem, 2vh, 1.25rem); font-weight: 600; line-height: 1.15; }
+.mu-options-tv li { display: flex; align-items: center; gap: 0.6vw; padding: 0.8vh 0.8vw; background: rgba(13, 42, 82, 0.7); border-radius: 0.8vh; text-align: left; font-size: clamp(0.8rem, 2vh, 1.25rem); font-weight: 600; line-height: 1.15; }
 
 .mu-letter { flex: none; display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--mu-blood); color: var(--mu-paper); font-family: var(--mu-title); font-size: 1.05em; }
 
@@ -203,7 +203,7 @@
 }
 .mu-answer:active:not(:disabled) { transform: scale(0.96); }
 .mu-answer:disabled { cursor: default; }
-.mu-answer.chosen { background: linear-gradient(180deg, #8b2020, #5c1010); border-color: var(--mu-gold); }
+.mu-answer.chosen { background: linear-gradient(180deg, #1f5fae, #0b3a75); border-color: var(--mu-gold); }
 .mu-answer.dim { opacity: 0.4; }
 .mu-answer.right { background: var(--mu-good); border-color: var(--mu-good-text); color: #fff; }
 .mu-answer.wrong { background: var(--mu-bad); border-color: var(--mu-bad-text); }
@@ -259,8 +259,8 @@
 
 /* ------------------------------------------------------------ the map */
 .mu-map { display: block; width: 100%; height: 100%; touch-action: none; -webkit-tap-highlight-color: transparent; }
-.mu-map .rg { fill: #3a1414; stroke: #c98a7a; stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.mu-map .rg.city { fill: #4a1818; }
+.mu-map .rg { fill: #12294a; stroke: #d9c36a; stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mu-map .rg.city { fill: #183660; }
 .mu-map .outline { fill: none; stroke: var(--mu-gold); stroke-width: 2.4; opacity: 0.55; vector-effect: non-scaling-stroke; pointer-events: none; }
 .mu-map .truth circle.core { fill: #ffd98a; stroke: #1a0a0a; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .mu-map .truth circle.wave { fill: none; stroke: #ffd98a; stroke-width: 3; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: mu-wave 1.4s ease-out infinite; }
@@ -276,14 +276,14 @@
 .mu-map .pin text { fill: #fff; font-family: var(--mu-text); font-weight: 700; paint-order: stroke; stroke: #000; stroke-width: 4px; }
 
 /* TV */
-.mu-map-frame { position: relative; flex: 1; min-height: 0; width: 100%; border-radius: 1.4vh; border: 0.6vh solid var(--mu-blood); background: radial-gradient(ellipse at 50% 60%, #1d2430, #0b0f16 75%); box-shadow: 0 0 4vh rgba(139, 32, 32, 0.55); padding: 1.5vh 1.5vw; box-sizing: border-box; }
+.mu-map-frame { position: relative; flex: 1; min-height: 0; width: 100%; border-radius: 1.4vh; border: 0.6vh solid var(--mu-blood); background: radial-gradient(ellipse at 50% 60%, #1d2430, #0b0f16 75%); box-shadow: 0 0 4vh rgba(31, 95, 174, 0.55); padding: 1.5vh 1.5vw; box-sizing: border-box; }
 .mu-map-frame.result { border-color: #c9a227; }
 .mu-map-frame .mu-countdown { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, 0.45); border-radius: 1vh; }
 .mu-city { margin: 0; font-family: var(--mu-title); font-weight: 400; line-height: 1; color: var(--mu-gold); text-shadow: 0 0 0.3em rgba(255, 217, 138, 0.35); }
 .mu-display .mu-city { font-size: clamp(2.4rem, 9vh, 6.4rem); }
 .mu-find { margin: 0; opacity: 0.8; font-size: clamp(0.9rem, 2vh, 1.3rem); }
 .mu-km-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.7vh; width: 100%; }
-.mu-km-list li { display: grid; grid-template-columns: 2.2em 4vh 1fr auto auto; align-items: center; gap: 0.7vw; padding: 0.5vh 0.8vw; border-radius: 0.8vh; background: rgba(74, 21, 21, 0.65); font-size: clamp(0.85rem, 2.1vh, 1.35rem); font-weight: 600; text-align: left; animation: mu-pop 0.4s ease-out both; animation-delay: calc(var(--k) * 0.15s); }
+.mu-km-list li { display: grid; grid-template-columns: 2.2em 4vh 1fr auto auto; align-items: center; gap: 0.7vw; padding: 0.5vh 0.8vw; border-radius: 0.8vh; background: rgba(13, 42, 82, 0.65); font-size: clamp(0.85rem, 2.1vh, 1.35rem); font-weight: 600; text-align: left; animation: mu-pop 0.4s ease-out both; animation-delay: calc(var(--k) * 0.15s); }
 .mu-km-list li.top { background: rgba(92, 72, 16, 0.7); }
 .mu-km-list li.none { opacity: 0.5; }
 .mu-km-list img { width: 4vh; height: 4vh; object-fit: contain; }
@@ -301,7 +301,7 @@
 .mu-phone-mapbox .mu-map { max-height: 100%; }
 .mu-phone-mapbox.locked { border-color: var(--mu-gold); }
 .mu-north { position: absolute; top: 1vh; right: 2vw; font-size: 0.8rem; font-weight: 700; opacity: 0.7; pointer-events: none; }
-.mu-lock { flex: none; width: 100%; min-height: 7vh; border: 2px solid var(--mu-gold); border-radius: 1.4vh; background: linear-gradient(180deg, #8b2020, #5c1010); color: var(--mu-paper); font-family: var(--mu-text); font-size: 1.25rem; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mu-lock { flex: none; width: 100%; min-height: 7vh; border: 2px solid var(--mu-gold); border-radius: 1.4vh; background: linear-gradient(180deg, #1f5fae, #0b3a75); color: var(--mu-paper); font-family: var(--mu-text); font-size: 1.25rem; font-weight: 800; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .mu-lock:disabled { opacity: 0.45; border-color: var(--mu-blood); cursor: default; }
 .mu-lock:active:not(:disabled) { transform: scale(0.97); }
 .mu-phone-map .mu-phone-result { flex: none; }

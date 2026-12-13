@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./DrawShapeMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { ChalkHero, FancyTitle, Particles, StartPill } from "./mgFancy";
 
 /**
  * «Намалюй фігуру» (id: draw) — 3 rounds: the TV shows a shape for a few
@@ -125,17 +126,14 @@ export function ShapeView({ lines = null, strokes = null, className = "" }) {
 
 function Title({ small }) {
   return (
-    <header className={`ds-head ${small ? "small" : ""}`}>
-      <h2 className="ds-title">
-        Намалюй <em>фігуру</em>
-      </h2>
-    </header>
+    <FancyTitle prefix="ds" small={small} fx="chalk" parts={[{ t: "Намалюй" }, { t: "фігуру", cls: "acc" }]} />
   );
 }
 
 function Stage() {
   return (
     <div className="ds-stage" aria-hidden="true">
+      <Particles kind="chalk" count={30} />
       <span className="ds-fog f1" />
       <span className="ds-fog f2" />
       <span className="ds-vignette" />
@@ -597,14 +595,12 @@ export default function DrawShapeMinigame({
     const losers = go?.losers || 3;
     const n = go?.rounds || 3;
     return (
-      <section className={`${cls} ds-intro`}>
+      <section className={`${cls} ds-intro mgf-intro`}>
         <Stage />
         <Title />
         <p className="ds-tagline">Запам'ятай — і намалюй по пам'яті!</p>
         <div className="ds-intro-body">
-          <div className="ds-intro-demo">
-            <ShapeView lines={DEMO_STAR} />
-          </div>
+          <ChalkHero />
           <div className="ds-rules">
             <div className="ds-rule">
               <b>👀</b>
@@ -632,7 +628,7 @@ export default function DrawShapeMinigame({
             </div>
           </div>
         </div>
-        {secs != null && secs > 0 && <p className="ds-loading">Старт за {secs}</p>}
+        <StartPill prefix="ds" secs={secs} />
       </section>
     );
   }
@@ -705,12 +701,3 @@ export default function DrawShapeMinigame({
     </section>
   );
 }
-
-// a star for the TV intro (the same shape as the server's «Зірка»)
-const DEMO_STAR = [
-  [...Array.from({ length: 10 }, (_, k) => {
-    const r = k % 2 ? 0.19 : 0.5;
-    const a = ((k * 36 - 90) * Math.PI) / 180;
-    return [0.5 + r * Math.cos(a), 0.5 + r * Math.sin(a)];
-  }), [0.5, 0]],
-];

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import "./TranslateMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { FancyTitle, Particles, Scanlines, StartPill } from "./mgFancy";
 
 /**
  * «Translate or Die» (id: translate) — 30 seconds of English -> Ukrainian at
@@ -77,17 +78,15 @@ const pointsWord = (n) => plural(n, "бал", "бали", "балів");
 
 function Title({ small }) {
   return (
-    <header className={`tr-head ${small ? "small" : ""}`}>
-      <h2 className="tr-title">
-        Translate <small>or</small> <em>Die</em>
-      </h2>
-    </header>
+    <FancyTitle prefix="tr" small={small} fx="glitch" parts={[{ t: "Translate" }, { t: "or", cls: "or" }, { t: "Die", cls: "acc" }]} />
   );
 }
 
 function Stage() {
   return (
     <div className="tr-stage" aria-hidden="true">
+      <Particles kind="letters" count={26} />
+      <Scanlines />
       <span className="tr-fog f1" />
       <span className="tr-fog f2" />
       <span className="tr-letters">
@@ -534,7 +533,7 @@ export default function TranslateMinigame({
     const losers = go?.losers || 3;
     const lv = LEVEL[go?.level] || LEVEL.easy;
     return (
-      <section className={`${cls} tr-intro`}>
+      <section className={`${cls} tr-intro mgf-intro`}>
         <Stage />
         <Title />
         <p className="tr-tagline">Перекладай — або помри!</p>
@@ -579,7 +578,7 @@ export default function TranslateMinigame({
             {countdown}
           </div>
         ) : (
-          secs != null && secs > 0 && <p className="tr-loading">Старт за {secs}</p>
+          <StartPill prefix="tr" secs={secs} />
         )}
       </section>
     );

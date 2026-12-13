@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./ColorTrapMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { Drips, FancyTitle, Particles, StartPill } from "./mgFancy";
 
 /**
  * «Пастка кольору» (id: colorTrap) — a Stroop race in 3 rounds. Server-
@@ -97,25 +98,15 @@ function demoCard(mode, k) {
 
 function Title({ small }) {
   return (
-    <header className={`ct-head ${small ? "small" : ""}`}>
-      <h2 className="ct-title">
-        <em>
-          <span style={{ color: HEX.red }}>П</span>
-          <span style={{ color: HEX.yellow }}>а</span>
-          <span style={{ color: HEX.green }}>с</span>
-          <span style={{ color: HEX.blue }}>т</span>
-          <span style={{ color: HEX.purple }}>к</span>
-          <span style={{ color: HEX.red }}>а</span>
-        </em>{" "}
-        кольору
-      </h2>
-    </header>
+    <FancyTitle prefix="ct" small={small} fx="paint" parts={[{ t: "Пастка", cls: "acc", colors: [HEX.red, HEX.yellow, HEX.green, HEX.blue, HEX.purple, HEX.red] }, { t: "кольору" }]} />
   );
 }
 
 function Stage() {
   return (
     <div className="ct-stage" aria-hidden="true">
+      <Particles kind="splats" count={12} />
+      <Drips />
       <span className="ct-fog f1" />
       <span className="ct-fog f2" />
       <span className="ct-vignette" />
@@ -623,7 +614,7 @@ export default function ColorTrapMinigame({
     const losers = go?.losers || 3;
     const n = go?.rounds || 3;
     return (
-      <section className={`${cls} ct-intro`}>
+      <section className={`${cls} ct-intro mgf-intro`}>
         <Stage />
         <Title />
         <p className="ct-tagline">Тисни колір, а не слово!</p>
@@ -665,7 +656,7 @@ export default function ColorTrapMinigame({
             </div>
           </div>
         </div>
-        {secs != null && secs > 0 && <p className="ct-loading">Старт за {secs}</p>}
+        <StartPill prefix="ct" secs={secs} />
       </section>
     );
   }

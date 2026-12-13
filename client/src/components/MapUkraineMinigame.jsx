@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./MapUkraineMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { FancyTitle, Particles, StartPill, Vyshyvanka } from "./mgFancy";
 
 /**
  * «Карта України» (id: map) — 3 rounds, distance scoring. Server-authoritative
@@ -153,7 +154,7 @@ export function UkraineMap({ map, turned = false, pins = [], lines = [], truth =
       <g transform={turned ? `translate(${h} 0) rotate(90)` : undefined}>
         {map.regions.map((r) =>
           HIDDEN_BORDERS.has(r.id) ? (
-            <path key={r.id} d={r.path} className="rg" style={{ stroke: "#3a1414", strokeWidth: 3 }} />
+            <path key={r.id} d={r.path} className="rg" style={{ stroke: "#12294a", strokeWidth: 3 }} />
           ) : (
             <path key={r.id} d={r.path} className="rg" />
           )
@@ -167,7 +168,7 @@ export function UkraineMap({ map, turned = false, pins = [], lines = [], truth =
       {pins.map((p) => {
         const [x, y] = view(p.x, p.y);
         return (
-          <g key={p.key} className={`pin ${p.cls || ""}`}>
+          <g key={p.key} className={`pin ${p.cls || ""}`} style={p.style}>
             {p.img ? (
               <image href={p.img} x={x - pinR * 1.6} y={y - pinR * 3.4} width={pinR * 3.2} height={pinR * 3.2} />
             ) : null}
@@ -207,17 +208,21 @@ export function UkraineMap({ map, turned = false, pins = [], lines = [], truth =
 
 function Title({ small }) {
   return (
-    <header className={`mu-head ${small ? "small" : ""}`}>
-      <h2 className="mu-title">
-        Карта <em>України</em>
-      </h2>
-    </header>
+    <FancyTitle prefix="mu" small={small} parts={[{ t: "Карта" }, { t: "України", cls: "acc" }]} />
   );
 }
+
+// The title screen's cities (map coordinates, as the server's projection puts them): they pop up in turn.
+const INTRO_CITIES = [
+  ["Київ", 465, 173], ["Львів", 106, 225], ["Одеса", 476, 503], ["Харків", 781, 212], ["Дніпро", 716, 341],
+  ["Чернігів", 508, 81], ["Сімферополь", 663, 624], ["Полтава", 688, 246], ["Луганськ", 952, 332],
+].map(([label, x, y], i) => ({ key: label, x, y, label, cls: "locked", style: { "--d": `${2 + i * 0.6}s` } }));
 
 function Stage() {
   return (
     <div className="mu-stage" aria-hidden="true">
+      <Vyshyvanka />
+      <Particles kind="petals" count={22} />
       <span className="mu-fog f1" />
       <span className="mu-fog f2" />
       <span className="mu-vignette" />
@@ -595,13 +600,13 @@ export default function MapUkraineMinigame({
     const secs = go ? Math.max(0, Math.ceil((go.introEndsAt - now) / 1000)) : null;
     const losers = go?.losers || 3;
     return (
-      <section className={`${cls} mu-intro`}>
+      <section className={`${cls} mu-intro mgf-intro`}>
         <Stage />
         <Title />
         <p className="mu-tagline">Де це місто?</p>
         <div className="mu-intro-body">
           <div className="mu-intro-map">
-            <UkraineMap map={map} />
+            <UkraineMap map={map} pins={INTRO_CITIES} pinR={11} fontSize={26} />
           </div>
           <div className="mu-rules">
             <div className="mu-rule">
@@ -624,7 +629,7 @@ export default function MapUkraineMinigame({
             </div>
           </div>
         </div>
-        {secs != null && secs > 0 && <p className="mu-loading">Старт за {secs}</p>}
+        <StartPill prefix="mu" secs={secs} />
       </section>
     );
   }
