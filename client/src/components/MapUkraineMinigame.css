@@ -364,7 +364,11 @@
 }
 .mu-land.mu-mobile { overflow-y: auto; }
 .mu-land.mu-phone-map { overflow: hidden; }
-.mu-land .mu-title { font-size: clamp(1.6rem, 9vh, 2.6rem); font-size: clamp(1.6rem, 9svh, 2.6rem); }
+/* the phone's title always fits: no wider than the screen, and in landscape (a short screen) a single line with room
+   above the tall Cyrillic letters, which a tight line-height let stick out past the top of the scrolling screen */
+.mu-mobile .mu-title { font-size: clamp(2rem, min(11vh, 22vw), 7.5rem); font-size: clamp(2rem, min(11svh, 22vw), 7.5rem); }
+.mu-land .mu-head { padding-top: 0.8vh; padding-top: max(0.8svh, env(safe-area-inset-top)); }
+.mu-land .mu-title { font-size: clamp(1.3rem, min(9vh, 4.6vw), 2.4rem); font-size: clamp(1.3rem, min(9svh, 4.6vw), 2.4rem); line-height: 1.2; white-space: nowrap; }
 
 /* the oblast under the marker lights up (as a country on the globe) */
 .mu-map .rg { transition: fill 0.25s ease; }

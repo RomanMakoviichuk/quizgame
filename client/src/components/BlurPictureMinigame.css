@@ -182,33 +182,39 @@
 .bp-phone-top .bp-worth { font-size: 2.2rem; }
 .bp-mobile .bp-frame { flex: none; height: 26vh; height: 26svh; }
 .bp-phone-hint { margin: 0; font-weight: 700; font-size: 1.15rem; }
-.bp-answers { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1.4vh 3vw; gap: 1.4svh 3vw; width: 100%; flex: 1; max-height: 58vh; max-height: 58svh; }
+/* answers: compact cards, two columns (one when a word is long); the font shrinks so the longest word stays whole */
+.bp-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vh 2.6vw; gap: 1.2svh 2.6vw; width: 100%; align-content: start; }
+.bp-answers.one { grid-template-columns: 1fr; }
 .bp-answer {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 2.4vw;
-  min-height: 9vh; min-height: 9svh;
-  padding: 1vh 2.4vw; padding: 1svh 2.4vw;
-  border: 2px solid var(--bp-blood);
+  gap: 2.6vw;
+  min-width: 0;
+  min-height: 7.5vh; min-height: 7.5svh;
+  padding: 1.1vh 3vw; padding: 1.1svh 3vw;
+  border: 1px solid rgba(255, 217, 138, 0.16);
   border-radius: 1.4vh; border-radius: 1.4svh;
-  background: linear-gradient(180deg, var(--bp-deep), #2a0b0b);
+  background: linear-gradient(180deg, #3b1212, #230808);
+  box-shadow: 0 0.5vh 0 #140404, inset 0 1px 0 rgba(255, 255, 255, 0.07); box-shadow: 0 0.5svh 0 #140404, inset 0 1px 0 rgba(255, 255, 255, 0.07);
   color: var(--bp-ink);
   font-family: var(--bp-text);
-  font-size: clamp(0.85rem, 4vw, 1.1rem);
+  font-size: clamp(0.78rem, calc(var(--fit, 28) * 1.6vw / var(--len, 8)), 1.15rem);
   font-weight: 700;
   line-height: 1.15;
   text-align: left;
   cursor: pointer;
-  transition: transform 0.12s, opacity 0.2s, background 0.2s;
+  transition: transform 0.12s, opacity 0.2s, background 0.2s, box-shadow 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-.bp-answer:active:not(:disabled) { transform: scale(0.96); }
+.bp-answer .bp-letter { width: 1.7em; height: 1.7em; font-size: 0.95em; background: rgba(139, 32, 32, 0.85); color: var(--bp-gold); box-shadow: inset 0 0 0 1px rgba(255, 217, 138, 0.25); }
+.bp-answer:active:not(:disabled) { transform: translateY(0.4vh); transform: translateY(0.4svh); box-shadow: 0 0.1vh 0 #140404; box-shadow: 0 0.1svh 0 #140404; }
 .bp-answer:disabled { cursor: default; }
-.bp-answer.chosen { background: linear-gradient(180deg, #8b2020, #5c1010); border-color: var(--bp-gold); }
-.bp-answer.dim { opacity: 0.4; }
+.bp-answer.chosen { background: linear-gradient(180deg, #8b2020, #5c1010); border-color: var(--bp-gold); box-shadow: 0 0 1.4vh rgba(255, 217, 138, 0.35), 0 0.5vh 0 #140404; box-shadow: 0 0 1.4svh rgba(255, 217, 138, 0.35), 0 0.5svh 0 #140404; }
+.bp-answer.dim { opacity: 0.45; }
 .bp-answer.right { background: var(--bp-good); border-color: var(--bp-good-text); color: #fff; }
 .bp-answer.wrong { background: var(--bp-bad); border-color: var(--bp-bad-text); }
-.bp-answer-text { flex: 1; overflow-wrap: anywhere; }
+.bp-answer-text { flex: 1; min-width: 0; overflow-wrap: break-word; hyphens: manual; } /* whole words only; break-word is a last resort for a word that still cannot fit */
 .bp-phone-result { display: flex; flex-direction: column; gap: 0.6vh; gap: 0.6svh; padding: 1.4vh 4vw; padding: 1.4svh 4vw; border-radius: 1.4vh; border-radius: 1.4svh; background: var(--bp-panel); width: 100%; box-sizing: border-box; }
 .bp-phone-result b { font-size: 1.3rem; }
 .bp-phone-result.good b { color: var(--bp-good-text); }

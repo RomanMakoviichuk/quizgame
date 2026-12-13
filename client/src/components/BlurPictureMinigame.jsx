@@ -46,6 +46,8 @@ const VOLUME = { music: 0.35, intro: 0.6, countdown: 0.4, roundStart: 0.6, blurS
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
+/** Letters in the longest word of an answer: the button's font shrinks so that word fits on one line. */
+const longestWord = (text) => String(text || "").split(/[\s-]+/).reduce((n, w) => Math.max(n, w.length), 0);
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
 const DEFAULT_STEPS = [48, 36, 26, 18, 12, 7];
@@ -531,6 +533,8 @@ export default function BlurPictureMinigame({
     }
     const res = resultForRound;
     const me = res?.players?.find((p) => p.id === myPlayerId);
+    // a long word gets the whole width (one column) instead of breaking letter by letter
+    const oneCol = round.options.some((o) => longestWord(o) > 12 || String(o).length > 24);
     return (
       <section className={`${cls} bp-phone-play`}>
         <Stage />
@@ -552,12 +556,12 @@ export default function BlurPictureMinigame({
         ) : (
           <p className="bp-phone-hint">{myChoice != null ? "✓ Відповідь прийнята — чекаємо інших" : "Що на картинці?"}</p>
         )}
-        <div className="bp-answers">
+        <div className={`bp-answers ${oneCol ? "one" : ""}`}>
           {round.options.map((o, i) => {
             const chosen = myChoice === i;
             const state = res && !res.void ? (i === res.correctIndex ? "right" : chosen ? "wrong" : "dim") : chosen ? "chosen" : myChoice != null ? "dim" : "";
             return (
-              <button key={i} type="button" className={`bp-answer ${state}`} disabled={myChoice != null || !!res} onClick={() => answer(i)}>
+              <button key={i} type="button" className={`bp-answer ${state}`} style={{ "--len": Math.max(7, longestWord(o)), "--fit": oneCol ? 70 : 28 }} disabled={myChoice != null || !!res} onClick={() => answer(i)}>
                 <span className="bp-letter">{LETTERS[i]}</span>
                 <span className="bp-answer-text">{o}</span>
               </button>
