@@ -4329,6 +4329,27 @@ html.phone-locked *::-webkit-scrollbar { width: 0; height: 0; }
   .felt-day .score-item .rank { color: #8a6a4a; }
   .felt-day .score-item .score { color: #e65100; }
   .felt-day .score-item.me { background: #fff3e0 !important; border-color: #ff9800; box-shadow: none; }
+
+  /* room inside the stitches: the button's padding keeps the sewing-button letter clear of the
+     dashed line (6px in from the edge), and the gap between buttons is more than their 5px
+     felt edge underneath, so they never seem to touch. .app.app-game-mobile.felt-day outranks
+     the general phone rules (opts-l / opts-xl included), !important as theirs are. */
+  .app.app-game-mobile.felt-day .options {
+    gap: clamp(12px, 1.9svh, 18px) !important;
+    padding: 2px 2px 8px !important; /* the felt edge and the shadow of the last button */
+  }
+  .app.app-game-mobile.felt-day .option {
+    gap: 12px;
+    padding: clamp(10px, 1.5svh, 13px) 18px clamp(10px, 1.5svh, 13px) 14px !important;
+    min-height: calc(2.3rem + 22px);
+    max-height: none;
+  }
+  .app.app-game-mobile.felt-day .opt-letter { flex: none; aspect-ratio: 1; height: 2.3rem; }
+  @media (max-height: 600px) {
+    .app.app-game-mobile.felt-day .options { gap: 10px !important; }
+    .app.app-game-mobile.felt-day .option { padding: 8px 14px 8px 12px !important; min-height: calc(2rem + 18px); }
+    .app.app-game-mobile.felt-day .opt-letter { width: 2rem !important; height: 2rem; font-size: 1.1rem !important; }
+  }
 }
 
 /* =====================================================================
