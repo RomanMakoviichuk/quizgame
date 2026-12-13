@@ -14,6 +14,7 @@ import MapUkraineMinigame from "./MapUkraineMinigame";
 import GlobeMinigame from "./GlobeMinigame";
 import ColorTrapMinigame from "./ColorTrapMinigame";
 import DrawShapeMinigame from "./DrawShapeMinigame";
+import TranslateMinigame from "./TranslateMinigame";
 
 /**
  * Renders the active minigame by id — the single switch point for every minigame.
@@ -41,6 +42,7 @@ const MINIGAME_COMPONENTS = {
   globe: GlobeMinigame,
   colorTrap: ColorTrapMinigame,
   draw: DrawShapeMinigame,
+  translate: TranslateMinigame,
 };
 
 export default function MinigameHost({ minigameId = "trueFalse", ...props }) {

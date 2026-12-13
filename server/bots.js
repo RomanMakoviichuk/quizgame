@@ -40,6 +40,7 @@ const bombWordsFor = (cat) => {
 const bots = new Map(); // playerId -> { socket, roomCode }
 
 const rnd = (a, b) => a + Math.random() * (b - a);
+let translateDict = null; // «Translate or Die»: en -> uk, read on first use
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
 function accuracy(roomCode, round) {
@@ -249,6 +250,24 @@ function wire(bot) {
     const right = c.rule === "word" ? word : c.rule === "bg" ? c.bg : c.ink;
     const color = Math.random() < 0.85 ? right : pick(c.buttons);
     later(wait, () => mg("ct:tap", { round: d.round, seq: d.seq, color }));
+  });
+  // Translate or Die: the bots know ~75% of the words, skip a few and think 0.9–2.4 s
+  s.on("tr:card", (d) => {
+    if (!bot.inMg || !d?.card) return;
+    const key = `tr:${d.seq}`;
+    if (bot.trKey === key) return;
+    bot.trKey = key;
+    const wait = Math.max(0, Number(d.pausedUntil) - Number(d.serverNow)) + rnd(900, 2400);
+    if (Math.random() < 0.08) return later(wait, () => mg("tr:skip", { seq: d.seq }));
+    // a bot reads the same dictionary as the server (it never gets the answer over the socket)
+    if (!translateDict) {
+      translateDict = new Map();
+      const words = require("./minigames/translate").loadWords();
+      for (const list of Object.values(words)) for (const w of list) translateDict.set(w.en, w.uk);
+    }
+    const knows = Math.random() < 0.75 ? d.card.options.indexOf(translateDict.get(d.card.en)) : -1;
+    const option = knows >= 0 ? knows : Math.floor(Math.random() * 4);
+    later(wait, () => mg("tr:pick", { seq: d.seq, option }));
   });
   // Не кліпай: the bots don't see the cups — a guess once the answers open; now and then none
   s.on("ss:round", (d) => {

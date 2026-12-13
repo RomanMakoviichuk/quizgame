@@ -23,6 +23,7 @@
  *   globe     — 1+ player wrong, every living player plays (3 countries on a globe); every other category
  *   colorTrap — 1+ player wrong, every living player plays (Stroop race, 3 rounds, traps and paint bombs)
  *   draw      — 1+ player wrong, every living player plays (draw a shape from memory, 3 rounds, scored in %)
+ *   translate — 1+ player wrong, every living player plays («Translate or Die»: 30 s of English -> Ukrainian, level by difficulty)
  *
  * Candidates — a minigame NEVER repeats within a game: only the ones not played
  * yet, in random order. From RARE_FROM_ROUND on, a RARE minigame still unplayed
@@ -49,8 +50,9 @@ const mapUkraine = require("./mapUkraine");
 const globe = require("./globe");
 const colorTrap = require("./colorTrap");
 const drawShape = require("./drawShape");
+const translate = require("./translate");
 
-const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine, globe, colorTrap, drawShape];
+const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine, globe, colorTrap, drawShape, translate];
 
 const REGISTRY = Object.fromEntries(MINIGAMES.map((def) => [def.ID, def]));
 
