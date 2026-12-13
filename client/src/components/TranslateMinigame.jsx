@@ -240,7 +240,7 @@ export default function TranslateMinigame({
             setSentSeq(null); // a new round starts its words from 0 again
             setFx(null);
           }
-          return { ...d, playMs: +d.playMs || 25000, round: +d.round || 0, rounds: +d.rounds || 1, streakAt: +d.streakAt || 5, streakPoints: +d.streakPoints || 2 };
+          return { ...d, playMs: +d.playMs || 30000, round: +d.round || 0, rounds: +d.rounds || 1, streakAt: +d.streakAt || 5, streakPoints: +d.streakPoints || 2 };
         });
       },
       "tr:card": (d) => {
@@ -296,7 +296,7 @@ export default function TranslateMinigame({
             : "countdown";
   const countdown = phase === "countdown" ? Math.max(1, Math.ceil((go.startAt - now) / 1000)) : null;
   const msLeft = go ? Math.max(0, go.endAt - now) : 0;
-  const playMs = go?.playMs || 25000;
+  const playMs = go?.playMs || 30000;
   const level = (phase === "live" && mine?.card?.level) || go?.level || "easy";
   const nextLevel = go?.levels?.[roundNo + 1] || null;
   // the round's points: from the server at the break, else from the board

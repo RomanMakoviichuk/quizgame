@@ -41,7 +41,7 @@ const LEVELS = [
 const CONFIG = {
   INTRO_MS: Number(process.env.TRANSLATE_INTRO_MS) || 12000,
   COUNTDOWN_MS: Number(process.env.TRANSLATE_COUNTDOWN_MS) || 3500,
-  PLAY_MS: Number(process.env.TRANSLATE_PLAY_MS) || 25000, // one round
+  PLAY_MS: Number(process.env.TRANSLATE_PLAY_MS) || 30000, // one round, the same 30 s as «Правда / Брехня»
   ROUND_LEVELS: ["easy", "medium", "hard"], // every round harder than the one before
   BREAK_MS: Number(process.env.TRANSLATE_BREAK_MS) || 5000, // the round's result
   NEXT_COUNTDOWN_MS: Number(process.env.TRANSLATE_NEXT_COUNTDOWN_MS) || 4500, // the next level, 3-2-1
