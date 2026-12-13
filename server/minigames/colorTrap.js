@@ -287,7 +287,7 @@ function answer(mg, playerId, color, now) {
     st.hits += 1;
     st.pts += delta;
     t.totals[playerId] += delta;
-    prev = { kind: "trapPass", ok: true, delta };
+    prev = { kind: "trapPass", ok: true, delta, word: card.word };
   } else if (isRight(card, color)) {
     const delta = CONFIG.BASE * multFor(st.streak);
     st.streak += 1;
@@ -303,7 +303,8 @@ function answer(mg, playerId, color, now) {
     st.pts += delta;
     t.totals[playerId] += delta;
     st.frozenUntil = now + (card.trap ? CONFIG.TRAP_FREEZE_MS : CONFIG.FREEZE_MS);
-    prev = { kind: card.trap ? "trap" : "miss", ok: false, delta, answer: card.trap ? null : card.answer };
+    // the phone explains the mistake: which rule the card had and what was right (or that it was a trap)
+    prev = { kind: card.trap ? "trap" : "miss", ok: false, delta, answer: card.trap ? null : card.answer, rule: card.rule, word: card.word, tapped: color };
   }
   st.best = Math.max(st.best, st.streak);
   if (prev.ok && st.streak % CONFIG.BOMB_EVERY === 0 && st.bombs < CONFIG.MAX_BOMBS) {

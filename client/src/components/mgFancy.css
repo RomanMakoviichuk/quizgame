@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Oswald:wght@600&display=swap");
 
 /* Shared eye candy for the minigames (see mgFancy.jsx). Pure CSS, no library. */
 
@@ -19,7 +19,8 @@
   animation: mgf-drop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both, mgf-shine 3.4s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.07s), calc(1.2s + var(--i) * 0.1s);
 }
-.mgf-word.acc .mgf-ch { background-image: linear-gradient(100deg, var(--mgf-a1) 0%, var(--mgf-a1) 38%, #fffbe9 50%, var(--mgf-a1) 62%, var(--mgf-a2) 100%); }
+/* glitch, chalk and paint paint their letters themselves: no gradient box behind them */
+.mgf-title:not(.fx-glitch):not(.fx-chalk):not(.fx-paint) .mgf-word.acc .mgf-ch { background-image: linear-gradient(100deg, var(--mgf-a1) 0%, var(--mgf-a1) 38%, #fffbe9 50%, var(--mgf-a1) 62%, var(--mgf-a2) 100%); }
 @keyframes mgf-drop { from { opacity: 0; transform: translateY(-0.9em) rotate(-12deg) scale(1.3); } to { opacity: 1; transform: none; } }
 @keyframes mgf-shine { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0% 0; } }
 /* an in-game (small) title only fades in, no show */
@@ -203,3 +204,35 @@
   linear-gradient(180deg, #17231d 0%, #1e2d25 45%, #16211b 78%, #0b110e 100%); }
 /* while the colour game is on, the splats stay quiet so they never compete with the cards */
 .ct-root:not(.phase-intro) .mgf-splats, .ct-root:not(.phase-intro) .mgf-drips { opacity: 0.45; }
+
+/* ============================================================ how to play (HowTo): the phone intro's rules */
+.mgf-howto { --hw-acc: #ffd98a; position: relative; z-index: 2; width: min(100%, 26rem); margin: 0 auto; display: flex; flex-direction: column; gap: 0.55rem; text-align: left; color: #f6f2ea; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.mgf-howto-goal { margin: 0; display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.9rem; border-radius: 1rem;
+  background: rgba(20, 22, 34, 0.78); border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--hw-acc) 30%, transparent), color-mix(in srgb, var(--hw-acc) 8%, rgba(10, 12, 22, 0.7)));
+  border: 1px solid color-mix(in srgb, var(--hw-acc) 55%, transparent); box-shadow: 0 0.5rem 1.6rem rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  font-weight: 800; font-size: clamp(1.05rem, 2.8svh, 1.3rem); line-height: 1.2; letter-spacing: 0.01em; animation: mgf-hw-in 0.55s 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+.mgf-howto-goal .ico { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 0.8rem; background: rgba(0, 0, 0, 0.35); font-size: 1.35rem; animation: mgf-wiggle 3s 1.6s ease-in-out infinite; }
+.mgf-howto-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.mgf-howto-facts li { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.28rem 0.7rem; border-radius: 99px; background: rgba(8, 10, 18, 0.6); border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: clamp(0.78rem, 1.9svh, 0.9rem); font-weight: 700; white-space: nowrap; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: mgf-hw-in 0.45s both; animation-delay: calc(0.7s + var(--k) * 0.08s); }
+.mgf-howto-facts i { font-style: normal; }
+.mgf-howto-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; counter-reset: hw; }
+.mgf-step { position: relative; display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.8rem 0.55rem 0.55rem; border-radius: 0.95rem; counter-increment: hw;
+  background: rgba(10, 12, 22, 0.66); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 0.35rem 1.1rem rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: mgf-hw-in 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) both; animation-delay: calc(0.95s + var(--k) * 0.14s); }
+.mgf-step::after { content: counter(hw); position: absolute; top: 0.35rem; right: 0.55rem; font-size: 0.7rem; font-weight: 800; opacity: 0.35; }
+.mgf-step .ico { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 0.75rem; font-size: 1.2rem; font-weight: 900; color: #11131c;
+  background: var(--hw-acc);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--hw-acc) 95%, #fff), color-mix(in srgb, var(--hw-acc) 70%, #000)); box-shadow: 0 0.2rem 0.6rem color-mix(in srgb, var(--hw-acc) 35%, transparent); }
+.mgf-step .txt { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; padding-right: 0.6rem; }
+.mgf-step strong { font-size: clamp(0.92rem, 2.2svh, 1.05rem); font-weight: 800; line-height: 1.2; }
+.mgf-step small { font-size: clamp(0.78rem, 1.9svh, 0.9rem); line-height: 1.3; color: rgba(246, 242, 234, 0.72); }
+.mgf-step.t-good { border-color: rgba(98, 230, 140, 0.4); }
+.mgf-step.t-good .ico { background: linear-gradient(145deg, #7df0a2, #1f9e54); }
+.mgf-step.t-bad { border-color: rgba(255, 90, 90, 0.42); }
+.mgf-step.t-bad .ico { background: linear-gradient(145deg, #ff8a80, #c62828); color: #fff; }
+.mgf-step.t-trap { border-color: rgba(255, 196, 0, 0.5); background: linear-gradient(120deg, rgba(255, 196, 0, 0.14), rgba(10, 12, 22, 0.7)); }
+.mgf-step.t-trap .ico { background: repeating-linear-gradient(-45deg, #ffcc00 0 0.35rem, #1b1b1b 0.35rem 0.7rem); color: #fff; text-shadow: 0 0 0.3rem #000; }
+@keyframes mgf-hw-in { from { opacity: 0; transform: translateY(0.9rem) scale(0.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mgf-howto *, .mgf-howto-goal { animation: none !important; } }

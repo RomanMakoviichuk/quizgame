@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./ColorTrapMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
-import { Drips, FancyTitle, Particles, StartPill } from "./mgFancy";
+import { Drips, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 
 /**
  * «Пастка кольору» (id: colorTrap) — a Stroop race in 3 rounds. Server-
@@ -61,6 +61,40 @@ const MODE = {
   chaos: { name: "Хаос", text: "Додається «ФОН» — колір самої картки. І кнопки щоразу міняються місцями!" },
 };
 const TRAP_TEXT = "Слово написане своїм кольором — це пастка: нічого не тисни!";
+// what the rule badge means, in one line (the phone's announce screen and the intro)
+const RULE_HOW = {
+  ink: "дивись, ЯКИМ кольором написано",
+  word: "читай, ЩО написано",
+  bg: "дивись на колір самої картки",
+};
+const WHY_MS = 2600; // how long the phone explains a mistake
+
+/** Under the card: why the last move was wrong (or right), else the trap reminder. */
+function Why({ fx, now }) {
+  const recent = fx && now - fx.at < WHY_MS ? fx : null;
+  if (recent?.kind === "trap") {
+    return (
+      <p className="ct-why bad" key={`w${recent.key}`}>
+        🚫 <b style={{ color: HEX[recent.word] }}>{NAMES[recent.word]}</b> було написано своїм кольором — це пастка, її не тиснуть
+      </p>
+    );
+  }
+  if (recent?.kind === "miss" && recent.answer) {
+    return (
+      <p className="ct-why bad" key={`w${recent.key}`}>
+        ✗ Правило «{RULE[recent.rule]?.label || "КОЛІР БУКВ"}» — треба було <i className="ct-swatch" style={{ background: HEX[recent.answer] }} /> <b>{SHORT[recent.answer]}</b>
+      </p>
+    );
+  }
+  if (recent?.kind === "trapPass") {
+    return (
+      <p className="ct-why good" key={`w${recent.key}`}>
+        ✓ Не повівся на пастку!
+      </p>
+    );
+  }
+  return <p className="ct-why hint">🚫 Слово своїм кольором? Руки геть!</p>;
+}
 
 function sfx(src, volume = 0.6) {
   if (!src) return;
@@ -287,7 +321,7 @@ export default function ColorTrapMinigame({
       "ct:card": (d) => {
         sync(d);
         setMine(d);
-        if (d.prev) setFx({ key: `${d.round}:${d.seq}`, ...d.prev });
+        if (d.prev) setFx({ key: `${d.round}:${d.seq}`, at: Number(d.serverNow) || 0, ...d.prev });
       },
       "ct:board": (d) => {
         sync(d);
@@ -507,15 +541,23 @@ export default function ColorTrapMinigame({
         <section className={cls}>
           <Stage />
           <Title />
-          <div className="ct-phone-card">
-            <b>🎨 Тисни КОЛІР, а не слово</b>
-            <span>
-              {n} {plural(n, "раунд", "раунди", "раундів")} по {Math.round(playMs / 1000)} секунд, і кожен підступніший.
-            </span>
-            <span>🚫 {TRAP_TEXT}</span>
-            <span>🔥 Правильно поспіль — множник ×2, ×3, ×4. Помилка — мінус бали й заморозка.</span>
-            <span>💣 {go?.bombEvery || 5} правильних поспіль — фарбова бомба в лідера!</span>
-          </div>
+          <HowTo
+            className="ct-howto"
+            accent="#ff5fd2"
+            goal={{ icon: "🎨", text: "Тисни те, що каже правило над карткою" }}
+            facts={[
+              { icon: "🔁", text: `${n} ${plural(n, "раунд", "раунди", "раундів")}` },
+              { icon: "⏱", text: `${Math.round(playMs / 1000)} с` },
+              { icon: "🔥", text: "комбо до ×4" },
+            ]}
+            steps={[
+              { icon: "1", title: "Колір букв", text: "СИНІЙ написано червоним — тисни червоний" },
+              { icon: "2", title: "Перемикач", text: "Над карткою то «КОЛІР БУКВ», то «СЛОВО» — дивись щоразу" },
+              { icon: "3", title: "Хаос", text: "Додається «ФОН», а кнопки міняються місцями" },
+              { icon: "🚫", title: "Пастка: слово своїм кольором", text: "ЧЕРВОНИЙ червоним — нічого не тисни, просто чекай", tone: "trap" },
+              { icon: "💣", title: `${go?.bombEvery || 5} поспіль — бомба фарбою`, text: "Заляпує телефон лідера", tone: "good" },
+            ]}
+          />
         </section>
       );
     }
@@ -527,10 +569,18 @@ export default function ColorTrapMinigame({
             Раунд {round.index + 1}/{round.total}
           </span>
           <p className="ct-mode-name">{MODE[mode].name}</p>
-          <div className="ct-phone-card">
-            <span>{MODE[mode].text}</span>
-            <span>🚫 {TRAP_TEXT}</span>
-          </div>
+          <HowTo
+            className="ct-howto"
+            accent="#ff5fd2"
+            steps={[
+              mode === "ink"
+                ? { icon: "🎨", title: "Тисни колір букв", text: "Не те, що написано, а яким кольором" }
+                : mode === "switch"
+                  ? { icon: "🔀", title: "Правило над карткою міняється", text: `«КОЛІР БУКВ» — ${RULE_HOW.ink}; «СЛОВО» — ${RULE_HOW.word}` }
+                  : { icon: "🌀", title: "Три правила й кнопки навмання", text: `«ФОН» — ${RULE_HOW.bg}` },
+              { icon: "🚫", title: "Слово своїм кольором — пастка", text: "Нічого не тисни, хоч би що казало правило", tone: "trap" },
+            ]}
+          />
           <div className="ct-countdown phone" key={countdown}>
             {countdown}
           </div>
@@ -580,6 +630,7 @@ export default function ColorTrapMinigame({
         <div className="ct-play-area">
           {card && <RuleBadge rule={card.rule} />}
           <Card card={card} flash={flash} key={cardKey || "none"} />
+          <Why fx={fx} now={now} />
           {pop && (
             <span className={`ct-pop k-${pop.kind}`} key={`pop-${pop.key}`}>
               {pop.kind === "trapPass" ? "Не повівся! " : pop.kind === "trap" ? "Пастка! " : ""}
@@ -596,7 +647,7 @@ export default function ColorTrapMinigame({
           </div>
           {frozen && (
             <div className="ct-freeze">
-              <b>❄ Заморожено</b>
+              <b>{pop?.kind === "trap" ? "🚫 Пастка" : "❄ Не той колір"}</b>
             </div>
           )}
           {mine && <Splash seed={Number(mine.splashUntil) || 1} until={Number(mine.splashUntil) || 0} now={now} />}
@@ -633,7 +684,7 @@ export default function ColorTrapMinigame({
             <div className="ct-rule">
               <b>🚫</b>
               <span>
-                <strong>Пастка:</strong> слово своїм кольором — нічого не тисни!
+                <strong>Пастка:</strong> слово своїм кольором (ЧЕРВОНИЙ червоним) — нічого не тисни, хоч би що казало правило!
               </span>
             </div>
             <div className="ct-rule">

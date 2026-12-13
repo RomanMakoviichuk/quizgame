@@ -39,10 +39,9 @@ test("cards: 4 different options, the answer among them, shuffled", () => {
   assert.equal(bare.options[bare.answer], "ікс");
 });
 
-test("level: the game's difficulty, «Змішаний» climbs with the round and inside the sprint", () => {
-  assert.equal(tr.levelFor(1, "hard").id, "hard");
-  assert.equal(tr.levelFor(9, "easy").id, "easy");
-  assert.deepEqual([1, 3, 4, 6, 7, 12].map((r) => tr.levelFor(r, "mixed").id), ["easy", "easy", "medium", "medium", "hard", "hard"]);
+test("levels: 3 rounds, every one harder; a deck keeps to its level", () => {
+  assert.equal(tr.ROUNDS, 3);
+  assert.deepEqual(tr.CONFIG.ROUND_LEVELS, ["easy", "medium", "hard"]);
   const ramp = tr.makeDeck(tr.LEVELS[0], { ramp: true, record: false });
   assert.equal(ramp.length, tr.CONFIG.DECK_SIZE);
   assert.ok(ramp.slice(0, tr.CONFIG.RAMP_AFTER).every((c) => c.level === "easy"));
@@ -143,10 +142,32 @@ test("a sprint: the phone never sees the answer; +1/−1, the streak bonus, skip
   assert.equal(board.players.A.pts, 8);
   assert.equal(board.last.id, "B");
 
+  // round 1 ends: a break with the round's points, nothing counts
   h.advance(tr.CONFIG.PLAY_MS);
-  assert.equal(h.mg.tr.phase, "done");
+  assert.equal(h.mg.tr.phase, "break");
+  const brk = [...h.sent].reverse().find((m) => m.ev === "tr:go").d;
+  assert.deepEqual([brk.round, brk.rounds, brk.roundPts.A, brk.roundPts.C], [0, 3, 8, 0]);
   h.wrong("C");
   assert.equal(h.mg.tr.players.C.cursor, 0, "nothing counts after the time");
+
+  // round 2: medium words, a fresh deck, the streak from 0, the points go on
+  h.advance(tr.CONFIG.BREAK_MS);
+  assert.equal(h.mg.tr.phase, "countdown");
+  assert.equal([...h.sent].reverse().find((m) => m.ev === "tr:go").d.level, "medium");
+  h.advance(tr.CONFIG.NEXT_COUNTDOWN_MS);
+  assert.equal(h.mg.tr.phase, "live");
+  assert.equal(h.lastCard("A").card.level, "medium");
+  assert.deepEqual([h.mg.tr.players.A.cursor, h.mg.tr.players.A.streak, h.mg.tr.players.A.pts], [0, 0, 8]);
+  h.right("A");
+  assert.equal(h.mg.tr.players.A.pts, 9);
+  h.advance(tr.CONFIG.PLAY_MS + tr.CONFIG.BREAK_MS + tr.CONFIG.NEXT_COUNTDOWN_MS);
+
+  // round 3: hard
+  assert.equal(h.mg.tr.phase, "live");
+  assert.equal(h.lastCard("B").card.level, "hard");
+  h.wrong("A");
+  h.advance(tr.CONFIG.PLAY_MS);
+  assert.equal(h.mg.tr.phase, "done");
   h.advance(tr.CONFIG.END_MS);
   assert.equal(h.mg.resolved, true);
 
@@ -154,6 +175,7 @@ test("a sprint: the phone never sees the answer; +1/−1, the streak bonus, skip
   assert.equal(tr.resolveWinner(h.mg), "A");
   const res = tr.buildResults(h.mg);
   assert.deepEqual(res.minigameScores, { A: 8, B: 3, C: 0 });
+  assert.deepEqual(res.translate.rounds.map((r) => [r.level, r.pts.A]), [["easy", 8], ["medium", 1], ["hard", -1]]);
   assert.deepEqual(res.translate.ranked, ["A", "B", "C"]);
   assert.equal(res.translate.best.A, 7);
 });

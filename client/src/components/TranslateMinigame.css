@@ -2,7 +2,7 @@
 
 /* «Translate or Die» — the game's own look (base shared with «Глобус»): near-black red room, fog, blood-red frame */
 .tr-root {
-  --tr-title: "Bebas Neue", Georgia, serif;
+  --tr-title: "Bebas Neue", "Oswald", Georgia, serif; /* Bebas has no Cyrillic: Cyrillic letters come from Oswald, as narrow */
   --tr-text: "Playpen Sans", cursive;
   --tr-blood: #8b2020;
   --tr-deep: #4a1515;
@@ -423,3 +423,22 @@
 /* a long word or answer wraps instead of leaving its card */
 .tr-option-text, .tr-feedback { overflow-wrap: anywhere; }
 .tr-lane .stats { white-space: nowrap; }
+
+/* ============================================================ 3 rounds: the break and the next level */
+.tr-level-big { margin: 0; font-family: var(--tr-text); font-weight: 800; font-size: clamp(2rem, 8svh, 4.5rem); line-height: 1.05; text-shadow: 0 0.06em 0 #000, 0 0 0.4em rgba(0, 0, 0, 0.6); animation: tr-count 0.7s ease-out; }
+.tr-level-big.l-easy { color: #8fdf8f; }
+.tr-level-big.l-medium { color: #ffd98a; }
+.tr-level-big.l-hard { color: #ff6b6b; }
+.tr-level-text { margin: 0; max-width: 34rem; font-weight: 600; font-size: clamp(0.95rem, 2.6svh, 1.5rem); opacity: 0.92; text-align: center; }
+.tr-mobile.tr-announce .tr-countdown.phone { position: static; background: none; font-size: 22svh; }
+.tr-next { margin: 0; max-width: 24rem; padding: 0.7rem 1rem; border-radius: 1rem; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.15); font-weight: 600; line-height: 1.35; text-align: center; }
+.tr-next.l-medium b { color: #ffd98a; }
+.tr-next.l-hard b { color: #ff6b6b; }
+.tr-lane .rp { font-style: normal; font-weight: 800; color: #8fdf8f; min-width: 3ch; text-align: right; }
+.tr-lane .rp.neg { color: #ff8a8a; }
+.tr-break-banner { position: absolute; left: 50%; bottom: 4svh; transform: translateX(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 0.6svh; max-width: 80vw;
+  padding: 1.6svh 3vw; border-radius: 2svh; background: rgba(20, 6, 6, 0.9); border: 2px solid var(--tr-blood); box-shadow: 0 1svh 4svh rgba(0, 0, 0, 0.6); text-align: center; animation: tr-count 0.6s ease-out; }
+.tr-break-banner b { font-family: var(--tr-text); font-size: clamp(1.4rem, 4.5svh, 3rem); color: var(--tr-gold); }
+.tr-break-banner span { font-weight: 600; font-size: clamp(1rem, 2.6svh, 1.6rem); }
+.tr-announce-over { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2svh; background: rgba(0, 0, 0, 0.72); text-align: center; padding: 0 6vw; }
+.tr-announce-over .tr-countdown { font-size: 22svh; }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./BlurPictureMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
-import { FancyTitle, FilmFrame, LensHero, Particles } from "./mgFancy";
+import { FancyTitle, FilmFrame, HowTo, LensHero, Particles } from "./mgFancy";
 
 /**
  * «Розмита картинка» (id: blur) — 5 rounds, speed scoring. Server-authoritative
@@ -496,13 +496,22 @@ export default function BlurPictureMinigame({
         <section className={cls}>
           <Stage />
           <Title />
-          <div className="bp-phone-card">
-            <b>👁 Картинка — на головному екрані</b>
-            <span>
-              {go?.rounds || 3} {plural(go?.rounds || 3, "раунд", "раунди", "раундів")} по {Math.round(playMs / 1000)} секунд. Фото сильно розмите і поступово стає чіткішим.
-            </span>
-            <span>Чим раніше вгадаєш — тим більше балів: від {go?.maxPoints || 1000} до {go?.minPoints || 100}. Одна спроба на раунд, помилка — 0.</span>
-          </div>
+          <HowTo
+            className="bp-howto"
+            accent="#7fd3ff"
+            goal={{ icon: "👁", text: "Вгадай, що на розмитому фото" }}
+            facts={[
+              { icon: "🔁", text: `${go?.rounds || 3} ${plural(go?.rounds || 3, "раунд", "раунди", "раундів")}` },
+              { icon: "⏱", text: `${Math.round(playMs / 1000)} с` },
+              { icon: "🏆", text: `до ${go?.maxPoints || 1000} балів` },
+            ]}
+            steps={[
+              { icon: "📺", title: "Дивись на телевізор", text: "Фото спершу дуже розмите й поступово стає чіткішим" },
+              { icon: "👆", title: "Обери відповідь тут, на телефоні", text: "Одна спроба на раунд" },
+              { icon: "⚡", title: "Чим раніше вгадаєш, тим більше", text: `Від ${go?.maxPoints || 1000} до ${go?.minPoints || 100} балів`, tone: "good" },
+              { icon: "✗", title: "Помилка — 0 балів", text: "Тож навгад краще не тиснути", tone: "bad" },
+            ]}
+          />
         </section>
       );
     }

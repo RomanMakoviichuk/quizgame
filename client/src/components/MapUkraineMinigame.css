@@ -2,7 +2,7 @@
 
 /* «Карта України» — the game's own look: near-black red room, fog, blood-red frame */
 .mu-root {
-  --mu-title: "Bebas Neue", Georgia, serif;
+  --mu-title: "Bebas Neue", "Oswald", Georgia, serif; /* Bebas has no Cyrillic: Cyrillic letters come from Oswald, as narrow */
   --mu-text: "Playpen Sans", cursive;
   --mu-blood: #1f5fae;
   --mu-deep: #0d2a52;
@@ -339,6 +339,14 @@
 .mu-land.phase-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: center; column-gap: 3vw; overflow-y: auto; }
 .mu-land.phase-intro > .mu-head { grid-column: 1 / -1; padding-right: 3.4rem; }
 .mu-land.phase-intro .mu-phone-card { padding: 1.5vh 2vw; padding: 1.5svh 2vw; font-size: 0.85rem; gap: 0.8vh; gap: 0.8svh; }
+/* sideways the rules card is short of height: smaller pieces, the goal line on top */
+.mu-land.phase-intro .mu-howto { width: 100%; gap: 0.35rem; align-self: start; }
+.mu-land.phase-intro .mu-howto .mgf-howto-goal { padding: 0.45rem 0.7rem; font-size: 0.95rem; }
+.mu-land.phase-intro .mu-howto .mgf-howto-goal .ico { width: 1.9rem; height: 1.9rem; font-size: 1.1rem; }
+.mu-land.phase-intro .mu-howto .mgf-step { padding: 0.35rem 0.6rem 0.35rem 0.4rem; gap: 0.5rem; }
+.mu-land.phase-intro .mu-howto .mgf-step .ico { width: 1.8rem; height: 1.8rem; font-size: 1rem; }
+.mu-land.phase-intro .mu-howto .mgf-step strong { font-size: 0.85rem; }
+.mu-land.phase-intro .mu-howto .mgf-step small { font-size: 0.75rem; }
 .mu-land .mu-rotate { flex-direction: column; text-align: center; padding: 1.5vh 2vw; padding: 1.5svh 2vw; gap: 1vh; gap: 1svh; }
 .mu-land .mu-rotate-art { width: clamp(4rem, 22vh, 6.5rem); width: clamp(4rem, 22svh, 6.5rem); }
 .mu-land .mu-rotate-text { text-align: center; }
@@ -357,3 +365,8 @@
 .mu-land.mu-mobile { overflow-y: auto; }
 .mu-land.mu-phone-map { overflow: hidden; }
 .mu-land .mu-title { font-size: clamp(1.6rem, 9vh, 2.6rem); font-size: clamp(1.6rem, 9svh, 2.6rem); }
+
+/* the oblast under the marker lights up (as a country on the globe) */
+.mu-map .rg { transition: fill 0.25s ease; }
+.mu-map .rg.hi { fill: #2a6fd6; stroke: #ffd500; stroke-width: 2.2; }
+.mu-map .rg.hi[style] { stroke: #2a6fd6 !important; } /* Kyiv city: no outline of its own */

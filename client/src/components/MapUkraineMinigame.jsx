@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./MapUkraineMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
-import { FancyTitle, Particles, StartPill, Vyshyvanka } from "./mgFancy";
+import { FancyTitle, HowTo, Particles, StartPill, Vyshyvanka } from "./mgFancy";
 
 /**
  * «Карта України» (id: map) — 3 rounds, distance scoring. Server-authoritative
@@ -44,6 +44,7 @@ const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
 const HIDDEN_BORDERS = new Set(["kyiv-city"]); // drawn as part of Kyiv oblast: its outline would give Kyiv away
+const hiGroup = (id) => (id === "kyiv-city" ? "kyiv" : id); // Kyiv city lights up with its oblast, for the same reason
 
 function sfx(src, volume = 0.6) {
   if (!src) return;
@@ -104,9 +105,37 @@ function useUkraineMap() {
  *   the marker by the same distance (the finger never hides it); a tap alone
  *   moves nothing, so a stray touch can't put the marker somewhere else.
  */
-export function UkraineMap({ map, turned = false, pins = [], lines = [], truth = null, dragPin = null, onDrag, pinR = 9, fontSize = 18, className = "" }) {
+export function UkraineMap({ map, turned = false, pins = [], lines = [], truth = null, dragPin = null, onDrag, hiAt = null, pinR = 9, fontSize = 18, className = "" }) {
   const svgRef = useRef(null);
-  const drag = useRef(null); // { pointerId, sx, sy, px, py }
+  const drag = useRef(null); // { pointerId, sx, sy, px, py, cx, cy, moved }
+  const pathRefs = useRef({});
+  const [hiId, setHiId] = useState(null);
+  // the oblast under hiAt lights up, as a country does on the globe
+  const hx = hiAt ? Math.round(hiAt.x) : null;
+  const hy = hiAt ? Math.round(hiAt.y) : null;
+  useEffect(() => {
+    if (hx == null || !map) {
+      setHiId(null);
+      return;
+    }
+    const svg = svgRef.current;
+    let found = null;
+    try {
+      const pt = svg.createSVGPoint();
+      pt.x = hx;
+      pt.y = hy;
+      for (const r of map.regions) {
+        const el = pathRefs.current[r.id];
+        if (el?.isPointInFill?.(pt)) {
+          found = hiGroup(r.id);
+          break;
+        }
+      }
+    } catch {
+      found = null; // an old browser: no highlight, the marker still works
+    }
+    setHiId(found);
+  }, [hx, hy, map]);
   if (!map) return <div className={`mu-map ${className}`} />;
   const { w, h } = map;
   const vw = turned ? h : w;
@@ -127,21 +156,27 @@ export function UkraineMap({ map, turned = false, pins = [], lines = [], truth =
   const handlers =
     onDrag && dragPin
       ? {
+          // a drag moves the marker by the finger's way; a tap puts it where the finger touched
           onPointerDown: (e) => {
             if (drag.current) return; // one finger at a time
             const p = toMap(e);
             if (!p) return;
-            drag.current = { pointerId: e.pointerId, sx: p.x, sy: p.y, px: dragPin.x, py: dragPin.y };
+            drag.current = { pointerId: e.pointerId, sx: p.x, sy: p.y, px: dragPin.x, py: dragPin.y, cx: e.clientX, cy: e.clientY, moved: false };
             e.currentTarget.setPointerCapture?.(e.pointerId);
           },
           onPointerMove: (e) => {
             const d = drag.current;
             if (!d || d.pointerId !== e.pointerId) return;
+            if (!d.moved && Math.hypot(e.clientX - d.cx, e.clientY - d.cy) < 8) return;
+            d.moved = true;
             const p = toMap(e);
             if (p) onDrag(clamp(d.px + p.x - d.sx, w), clamp(d.py + p.y - d.sy, h));
           },
           onPointerUp: (e) => {
-            if (drag.current?.pointerId === e.pointerId) drag.current = null;
+            const d = drag.current;
+            if (d?.pointerId !== e.pointerId) return;
+            drag.current = null;
+            if (!d.moved) onDrag(clamp(d.sx, w), clamp(d.sy, h));
           },
           onPointerCancel: () => {
             drag.current = null;
@@ -154,9 +189,9 @@ export function UkraineMap({ map, turned = false, pins = [], lines = [], truth =
       <g transform={turned ? `translate(${h} 0) rotate(90)` : undefined}>
         {map.regions.map((r) =>
           HIDDEN_BORDERS.has(r.id) ? (
-            <path key={r.id} d={r.path} className="rg" style={{ stroke: "#12294a", strokeWidth: 3 }} />
+            <path key={r.id} ref={(el) => (pathRefs.current[r.id] = el)} d={r.path} className={`rg ${hiId && hiGroup(r.id) === hiId ? "hi" : ""}`} style={{ stroke: "#12294a", strokeWidth: 3 }} />
           ) : (
-            <path key={r.id} d={r.path} className="rg" />
+            <path key={r.id} ref={(el) => (pathRefs.current[r.id] = el)} d={r.path} className={`rg ${hiId && hiGroup(r.id) === hiId ? "hi" : ""}`} />
           )
         )}
       </g>
@@ -589,16 +624,21 @@ export default function MapUkraineMinigame({
           <Stage />
           <Title />
           <RotateHint map={map} done={landscape} />
-          <div className="mu-phone-card">
-            <b>📍 Знайди місто на карті</b>
-            <span>
-              {go?.rounds || 3} раунди по {Math.round(playMs / 1000)} секунд. Карта на весь телефон, тож тримай його боком: так вона найбільша.
-            </span>
-            <span>
-              Тягни пальцем по карті, щоб пересунути маркер на місто, і натисни «Зафіксувати». Ближче {go?.fullKm || 15} км — {go?.maxPoints || 1000} балів, далі{" "}
-              {go?.zeroKm || 450} км — 0.
-            </span>
-          </div>
+          <HowTo
+            className="mu-howto"
+            accent="#ffd500"
+            goal={{ icon: "📍", text: "Знайди місто на карті України" }}
+            facts={[
+              { icon: "🔁", text: `${go?.rounds || 3} раунди` },
+              { icon: "⏱", text: `${Math.round(playMs / 1000)} с на місто` },
+              { icon: "🏆", text: `до ${go?.maxPoints || 1000} балів` },
+            ]}
+            steps={[
+              { icon: "👆", title: "Торкнись області або тягни маркер", text: "Область підсвітиться, маркер стане туди, де місто" },
+              { icon: "🔒", title: "Натисни «Зафіксувати»", text: "Після цього відповідь уже не змінити" },
+              { icon: "🎯", title: `Ближче ${go?.fullKm || 15} км — усі ${go?.maxPoints || 1000} балів`, text: `Що далі, то менше; від ${go?.zeroKm || 450} км — 0`, tone: "good" },
+            ]}
+          />
         </section>
       );
     }
@@ -623,6 +663,7 @@ export default function MapUkraineMinigame({
             truth={res ? { x: res.truth.x, y: res.truth.y } : null}
             dragPin={phase === "live" && !locked && !waiting ? marker : null}
             onDrag={move}
+            hiAt={myPin}
             pinR={11}
           />
           <span className="mu-north">{landscape ? "Пн ↑" : "Пн →"}</span>

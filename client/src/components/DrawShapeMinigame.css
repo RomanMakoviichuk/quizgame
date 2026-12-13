@@ -2,7 +2,7 @@
 
 /* «Намалюй фігуру» — the game's own look: near-black red room, fog, blood-red frame */
 .ds-root {
-  --ds-title: "Bebas Neue", Georgia, serif;
+  --ds-title: "Bebas Neue", "Oswald", Georgia, serif; /* Bebas has no Cyrillic: Cyrillic letters come from Oswald, as narrow */
   --ds-text: "Playpen Sans", cursive;
   --ds-blood: #8a5a32;
   --ds-deep: #25392f;

@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import "./TranslateMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
-import { FancyTitle, Particles, Scanlines, StartPill } from "./mgFancy";
+import { FancyTitle, HowTo, Particles, Scanlines, StartPill } from "./mgFancy";
 
 /**
- * «Translate or Die» (id: translate) — 30 seconds of English -> Ukrainian at
- * your own pace. Server-authoritative (server/minigames/translate.js): the
+ * «Translate or Die» (id: translate) — 3 rounds of English -> Ukrainian at
+ * your own pace, each round harder (easy -> medium -> hard). Server-authoritative (server/minigames/translate.js): the
  * phone gets the word and 4 options, never the answer.
  *
  * Phone: the word, 4 translations (one right, three traps: false friends,
@@ -14,7 +14,8 @@ import { FancyTitle, Particles, Scanlines, StartPill } from "./mgFancy";
  * for a wrong one; a skip is 0 but the next word waits a second.
  * TV: the rules, 3-2-1, then the race of everybody's points and streaks.
  *
- * Events in:  tr:go { phase, introEndsAt, startAt, endAt, serverNow, playMs, level, levelName, ramp, streakAt, streakPoints, skipMs, losers }
+ * Events in:  tr:go { phase (intro|live|break|countdown|done), introEndsAt, startAt, endAt, nextAt, serverNow, playMs, round, rounds, levels,
+ *                     level, levelName, roundPts, streakAt, streakPoints, skipMs, losers }
  *             tr:card { seq, card {en, options[4], level}|null, pts, streak, worth, pausedUntil, serverNow, prev? }
  *             tr:board { players { id: {pts, streak, right, wrong, skipped} }, last {id, kind, delta, streak, seq}, serverNow }
  * Out:        minigameEvent tr:pick { seq, option } | tr:skip { seq } | tr:hello
@@ -234,7 +235,13 @@ export default function TranslateMinigame({
     const handlers = {
       "tr:go": (d) => {
         sync(d);
-        setGo({ ...d, playMs: +d.playMs || 30000, streakAt: +d.streakAt || 5, streakPoints: +d.streakPoints || 2 });
+        setGo((was) => {
+          if (d.phase === "live" && was?.phase !== "live") {
+            setSentSeq(null); // a new round starts its words from 0 again
+            setFx(null);
+          }
+          return { ...d, playMs: +d.playMs || 25000, round: +d.round || 0, rounds: +d.rounds || 1, streakAt: +d.streakAt || 5, streakPoints: +d.streakPoints || 2 };
+        });
       },
       "tr:card": (d) => {
         sync(d);
@@ -272,32 +279,42 @@ export default function TranslateMinigame({
 
   const isFinal = !!results && results.minigameId === "translate" && !!results.translate;
   const now = gameClock.now() + offsetRef.current;
+  const roundNo = go?.round || 0;
+  const rounds = go?.rounds || 3;
+  const lastRound = roundNo >= rounds - 1;
+  const timeUp = go?.phase === "live" && now >= go.endAt;
   const phase = isFinal
     ? "final"
     : !go || now < go.introEndsAt
       ? "intro"
-      : go.phase === "done" || (go.phase === "live" && now >= go.endAt)
+      : go.phase === "done" || (timeUp && lastRound)
         ? "done"
-        : go.phase === "live"
-          ? "live"
-          : "countdown";
+        : go.phase === "break" || timeUp
+          ? "break"
+          : go.phase === "live"
+            ? "live"
+            : "countdown";
   const countdown = phase === "countdown" ? Math.max(1, Math.ceil((go.startAt - now) / 1000)) : null;
   const msLeft = go ? Math.max(0, go.endAt - now) : 0;
-  const playMs = go?.playMs || 30000;
-  const level = mine?.card?.level || go?.level || "easy";
+  const playMs = go?.playMs || 25000;
+  const level = (phase === "live" && mine?.card?.level) || go?.level || "easy";
+  const nextLevel = go?.levels?.[roundNo + 1] || null;
+  // the round's points: from the server at the break, else from the board
+  const roundPtsOf = (id) => Number(go?.roundPts?.[id] ?? board?.players?.[id]?.roundPts ?? 0);
 
+  // a sound plays once per key; the round number keeps the rounds apart
   const sKey = !isDisplay
     ? null
     : phase === "intro" && go
       ? "intro"
       : phase === "countdown" && countdown <= 3
-        ? `c${countdown}`
+        ? `c${countdown}.${roundNo}`
         : phase === "live"
           ? msLeft <= 5000 && msLeft > 0
-            ? "hurry"
-            : "start"
-          : phase === "done"
-            ? "time"
+            ? `hurry.${roundNo}`
+            : `start.${roundNo}`
+          : phase === "done" || phase === "break"
+            ? `time.${roundNo}`
             : phase === "final"
               ? "final"
               : null;
@@ -306,9 +323,9 @@ export default function TranslateMinigame({
     soundRef.current[sKey] = true;
     if (sKey === "intro") sound("intro");
     else if (sKey.startsWith("c")) sound("countdown");
-    else if (sKey === "hurry") sound("hurry");
-    else if (sKey === "start") sound("start");
-    else if (sKey === "time") sound("time");
+    else if (sKey.startsWith("hurry")) sound("hurry");
+    else if (sKey.startsWith("start")) sound("start");
+    else if (sKey.startsWith("time")) sound("time");
     else {
       if (SOUNDS.final) sound("final");
       else playVictory(0.5);
@@ -396,9 +413,7 @@ export default function TranslateMinigame({
       <section className={`${cls} tr-final`}>
         <Stage />
         <Title small />
-        <p className="tr-final-sub">
-          Підсумки · рівень «{t.levelName || LEVEL[t.level]?.name}»
-        </p>
+        <p className="tr-final-sub">Підсумки трьох раундів · 🟢 → 🟡 → 🔴</p>
         <div className="tr-final-board">
           {t.ranked.map((id, k) => {
             const st = statusOf(id);
@@ -438,23 +453,66 @@ export default function TranslateMinigame({
         </section>
       );
     }
-    if (phase === "intro" || phase === "countdown") {
+    if (phase === "countdown" && roundNo > 0) {
       const lv = LEVEL[go?.level] || LEVEL.easy;
+      return (
+        <section className={`${cls} tr-announce`}>
+          <Stage />
+          <span className="tr-round-pill">
+            Раунд {roundNo + 1}/{rounds}
+          </span>
+          <p className={`tr-level-big l-${go?.level}`}>
+            {lv.icon} {lv.name}
+          </p>
+          <p className="tr-level-text">{lv.text}</p>
+          <div className="tr-countdown phone" key={countdown}>
+            {countdown}
+          </div>
+        </section>
+      );
+    }
+    if (phase === "break") {
+      const rp = roundPtsOf(myPlayerId);
+      const nx = LEVEL[nextLevel];
+      return (
+        <section className={`${cls} tr-break`}>
+          <Stage />
+          <span className="tr-round-pill">
+            Раунд {roundNo + 1}/{rounds} завершено
+          </span>
+          <p className="tr-score">
+            <b>{signed(rp)}</b> {pointsWord(rp)} за раунд
+          </p>
+          <p className="tr-muted">Усього: {board?.players?.[myPlayerId]?.pts ?? mine?.pts ?? 0}</p>
+          {nx && (
+            <p className={`tr-next l-${nextLevel}`}>
+              Далі {nx.icon} <b>{nx.name}</b>: {nx.text}
+            </p>
+          )}
+        </section>
+      );
+    }
+    if (phase === "intro" || phase === "countdown") {
       return (
         <section className={cls}>
           <Stage />
           <Title />
-          <div className="tr-phone-card">
-            <b>🇬🇧 ➜ 🇺🇦 Перекладай якнайбільше за {Math.round(playMs / 1000)} секунд</b>
-            <span>✓ Правильно: +1 · ✗ Помилка: −1. Серед варіантів є пастки — не тикай навгад!</span>
-            <span>
-              🔥 {go?.streakAt || 5} правильних поспіль — і далі кожне слово дає +{go?.streakPoints || 2}.
-            </span>
-            <span>⏭ Не знаєш — пропусти: 0 балів, але секунда паузи.</span>
-            <span>
-              {lv.icon} Рівень «{lv.name}». {lv.text}
-            </span>
-          </div>
+          <HowTo
+            className="tr-howto"
+            accent="#ff4a4a"
+            goal={{ icon: "🇬🇧", text: "Обери правильний переклад українською" }}
+            facts={[
+              { icon: "🔁", text: `${rounds} раунди` },
+              { icon: "⏱", text: `${Math.round(playMs / 1000)} с кожен` },
+              { icon: "📈", text: "щораз важче" },
+            ]}
+            steps={[
+              { icon: "+1", title: "Правильно — +1", text: `${go?.streakAt || 5} поспіль — і далі по +${go?.streakPoints || 2} за слово`, tone: "good" },
+              { icon: "☠️", title: "Помилка — −1", text: "Серед варіантів пастки: magazine — це не «магазин»", tone: "trap" },
+              { icon: "⏭", title: "Не знаєш — пропусти", text: "0 балів, але секунда паузи" },
+              { icon: "📈", title: "🟢 Легкий → 🟡 Середній → 🔴 Важкий", text: "Прості слова, потім «фальшиві друзі», потім ідіоми" },
+            ]}
+          />
           {phase === "countdown" && (
             <div className="tr-countdown phone" key={countdown}>
               {countdown}
@@ -528,10 +586,9 @@ export default function TranslateMinigame({
   }
 
   // ================================================================== TV
-  if (phase === "intro" || phase === "countdown") {
+  if (phase === "intro" || (phase === "countdown" && roundNo === 0)) {
     const secs = go ? Math.max(0, Math.ceil((go.introEndsAt - now) / 1000)) : null;
     const losers = go?.losers || 3;
-    const lv = LEVEL[go?.level] || LEVEL.easy;
     return (
       <section className={`${cls} tr-intro mgf-intro`}>
         <Stage />
@@ -543,7 +600,10 @@ export default function TranslateMinigame({
             <div className="tr-rule">
               <b>⏱</b>
               <span>
-                <strong>{Math.round(playMs / 1000)} секунд.</strong> Англійське слово — обери правильний переклад з чотирьох.
+                <strong>
+                  {rounds} раунди по {Math.round(playMs / 1000)} секунд.
+                </strong>{" "}
+                Англійське слово — обери правильний переклад з чотирьох.
               </span>
             </div>
             <div className="tr-rule">
@@ -559,10 +619,9 @@ export default function TranslateMinigame({
               </span>
             </div>
             <div className="tr-rule">
-              <b>{lv.icon}</b>
+              <b>📈</b>
               <span>
-                <strong>Рівень «{lv.name}».</strong> {lv.text}
-                {go?.ramp ? " Через 10 слів — складніше!" : ""}
+                <strong>Кожен раунд важчий:</strong> 🟢 прості слова → 🟡 «фальшиві друзі» → 🔴 ідіоми.
               </span>
             </div>
             <div className="tr-rule">
@@ -596,7 +655,7 @@ export default function TranslateMinigame({
       <div className="tr-tv-top">
         <Title small />
         <span className={`tr-level big l-${go?.level || "easy"}`}>
-          {LEVEL[go?.level]?.icon} {LEVEL[go?.level]?.name || "Легкий"}
+          Раунд {roundNo + 1}/{rounds} · {LEVEL[go?.level]?.icon} {LEVEL[go?.level]?.name || "Легкий"}
         </span>
         {phase === "live" ? <Ring msLeft={msLeft} totalMs={playMs} /> : <span className="tr-ring-spacer" />}
       </div>
@@ -614,6 +673,7 @@ export default function TranslateMinigame({
                 ✓{r.right || 0} ✗{r.wrong || 0}
                 {(r.streak || 0) >= 3 && <i className="fire">🔥{r.streak}</i>}
               </span>
+              {phase === "break" && <i className={`rp ${roundPtsOf(r.id) < 0 ? "neg" : ""}`}>{signed(roundPtsOf(r.id))}</i>}
               <b className="pts">{r.pts || 0}</b>
             </div>
           );
@@ -627,6 +687,30 @@ export default function TranslateMinigame({
         ))}
       </div>
       {phase === "done" && <p className="tr-time over">ЧАС!</p>}
+      {phase === "break" && (
+        <div className="tr-break-banner">
+          <b>Раунд {roundNo + 1} завершено!</b>
+          {nextLevel && (
+            <span>
+              Далі {LEVEL[nextLevel]?.icon} {LEVEL[nextLevel]?.name}: {LEVEL[nextLevel]?.text}
+            </span>
+          )}
+        </div>
+      )}
+      {phase === "countdown" && (
+        <div className="tr-announce-over" key={`a${roundNo}`}>
+          <span className="tr-round-pill">
+            Раунд {roundNo + 1}/{rounds}
+          </span>
+          <p className={`tr-level-big l-${go?.level}`}>
+            {LEVEL[go?.level]?.icon} {LEVEL[go?.level]?.name}
+          </p>
+          <p className="tr-level-text">{LEVEL[go?.level]?.text}</p>
+          <b className="tr-countdown" key={countdown}>
+            {countdown}
+          </b>
+        </div>
+      )}
     </section>
   );
 }

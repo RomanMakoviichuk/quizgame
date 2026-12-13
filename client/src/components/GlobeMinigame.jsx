@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import "./GlobeMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { HowTo } from "./mgFancy";
 
 /**
  * «Глобус» (id: globe) — 3 rounds: a country's name appears, everybody finds it
@@ -889,13 +890,21 @@ export default function GlobeMinigame({
           <div className="gl-phone-intro-globe">
             <IntroGlobe world={world} slots={[slotsById[myPlayerId]].filter(Boolean)} compact />
           </div>
-          <div className="gl-phone-card">
-            <b>🌍 Знайди країну на глобусі</b>
-            <span>
-              {n} {plural(n, "раунд", "раунди", "раундів")} по {Math.round(playMs / 1000)} секунд. Крути глобус пальцем або стрілками, «+» наближує.
-            </span>
-            <span>Торкнись країни, вона підсвітиться, і натисни «Зафіксувати». Влучив — {go?.maxPoints || 1000} балів, промахнувся — що ближче, то більше.</span>
-          </div>
+          <HowTo
+            className="gl-howto"
+            accent="#5ad1ff"
+            goal={{ icon: "🌍", text: "Знайди країну на глобусі" }}
+            facts={[
+              { icon: "🔁", text: `${n} ${plural(n, "раунд", "раунди", "раундів")}` },
+              { icon: "⏱", text: `${Math.round(playMs / 1000)} с` },
+              { icon: "🏆", text: `до ${go?.maxPoints || 1000} балів` },
+            ]}
+            steps={[
+              { icon: "🔄", title: "Крути глобус пальцем", text: "Або стрілками; «+» наближує" },
+              { icon: "👆", title: "Торкнись країни", text: "Вона підсвітиться, потім «Зафіксувати»" },
+              { icon: "🎯", title: `Влучив — ${go?.maxPoints || 1000} балів`, text: "Промахнувся: що ближче, то більше", tone: "good" },
+            ]}
+          />
         </section>
       );
     }

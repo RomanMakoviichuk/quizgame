@@ -1,5 +1,7 @@
 /**
- * «Translate or Die» (id: translate) — a 30-second translation sprint.
+ * «Translate or Die» (id: translate) — a translation sprint in 3 rounds, each
+ * harder than the one before: round 1 easy words, round 2 tricky words and
+ * false friends, round 3 phrasal verbs and idioms.
  *
  * Everybody plays at their own pace on the phone: an English word (or a phrasal
  * verb / idiom) and 4 Ukrainian options — the right one and three traps (false
@@ -10,10 +12,10 @@
  *   skip   0, the streak stays, but the next word comes only after SKIP_MS
  * The TV shows the race: everybody's score, streaks and the last hits/misses.
  *
- * Level: the game's difficulty («Легкий» -> easy words, «Середній» -> medium,
- * «Важкий» -> phrasal verbs and idioms); «Змішаний» climbs with the quiz round
- * (1–3 easy, 4–6 medium, 7+ hard) and inside the sprint it moves one level up
- * after RAMP_AFTER words.
+ * Rounds: ROUND_LEVELS (easy -> medium -> hard), PLAY_MS each. The points add
+ * up over the rounds; the streak starts again with every round. Between the
+ * rounds the TV and the phones show the round's result for BREAK_MS, then the
+ * next level is announced with a 3-2-1.
  *
  * Losers: as in colorTrap — the fewest points lose a life (1 of 2–3 players,
  * 3 of 4+), ties at the border share it, more mistakes lose a tie first.
@@ -39,7 +41,10 @@ const LEVELS = [
 const CONFIG = {
   INTRO_MS: Number(process.env.TRANSLATE_INTRO_MS) || 12000,
   COUNTDOWN_MS: Number(process.env.TRANSLATE_COUNTDOWN_MS) || 3500,
-  PLAY_MS: Number(process.env.TRANSLATE_PLAY_MS) || 30000, // the same 30 s as «Правда / Брехня»
+  PLAY_MS: Number(process.env.TRANSLATE_PLAY_MS) || 25000, // one round
+  ROUND_LEVELS: ["easy", "medium", "hard"], // every round harder than the one before
+  BREAK_MS: Number(process.env.TRANSLATE_BREAK_MS) || 5000, // the round's result
+  NEXT_COUNTDOWN_MS: Number(process.env.TRANSLATE_NEXT_COUNTDOWN_MS) || 4500, // the next level, 3-2-1
   END_MS: Number(process.env.TRANSLATE_END_MS) || 3000, // «Час!» on the TV before the final scene
   RIGHT: 1,
   STREAK_AT: 5, // after this many right in a row every right answer gives STREAK_POINTS
@@ -50,7 +55,9 @@ const CONFIG = {
   RAMP_AFTER: 10, // «Змішаний»: after this many words the level goes one up
   TIE_SHARE_LAST: true,
 };
-const TOTAL_DURATION_MS = CONFIG.INTRO_MS + CONFIG.COUNTDOWN_MS + CONFIG.PLAY_MS + CONFIG.END_MS + 15000;
+const ROUNDS = CONFIG.ROUND_LEVELS.length;
+const TOTAL_DURATION_MS =
+  CONFIG.INTRO_MS + CONFIG.COUNTDOWN_MS + ROUNDS * CONFIG.PLAY_MS + (ROUNDS - 1) * (CONFIG.BREAK_MS + CONFIG.NEXT_COUNTDOWN_MS) + CONFIG.END_MS + 15000;
 
 const losersFor = (n) => (n >= 4 ? 3 : n >= 2 ? 1 : 0);
 const pointsFor = (streak) => (streak >= CONFIG.STREAK_AT ? CONFIG.STREAK_POINTS : CONFIG.RIGHT);
@@ -127,16 +134,22 @@ function buildContest({ players, correctIndex, roundIndex, difficulty }) {
   return { minigameId: ID, mode: "sprint", roundIndex, difficulty, contestantIds: players.map((p) => p.id) };
 }
 
-const blank = () => ({ cursor: 0, streak: 0, best: 0, pts: 0, right: 0, wrong: 0, skipped: 0, pausedUntil: 0 });
+const blank = () => ({ cursor: 0, streak: 0, best: 0, pts: 0, roundPts: 0, right: 0, wrong: 0, skipped: 0, pausedUntil: 0 });
+const levelById = (id) => LEVELS.find((l) => l.id === id) || LEVELS[0];
 
 function onStart(mg) {
-  const level = levelFor(mg.roundIndex, mg.difficulty);
-  const ramp = !LEVELS.some((l) => l.id === mg.difficulty);
+  const words = loadWords();
+  const rounds = CONFIG.ROUND_LEVELS.map((id) => {
+    const level = levelById(id);
+    return { level, deck: makeDeck(level, { words }), pts: {} };
+  });
   mg.tr = {
-    level,
-    ramp,
-    deck: makeDeck(level, { ramp }),
-    phase: "intro",
+    rounds,
+    index: 0,
+    level: rounds[0].level,
+    deck: rounds[0].deck,
+    phase: "intro", // intro -> live -> break -> countdown -> live ... -> done
+    nextAt: 0,
     introEndsAt: 0,
     startAt: 0,
     endAt: 0,
@@ -158,9 +171,13 @@ const goPayload = (mg, now) => {
     endAt: t.endAt,
     serverNow: now,
     playMs: CONFIG.PLAY_MS,
+    round: t.index,
+    rounds: t.rounds.length,
+    levels: t.rounds.map((r) => r.level.id),
     level: t.level.id,
     levelName: t.level.name,
-    ramp: t.ramp,
+    nextAt: t.nextAt,
+    roundPts: t.phase === "break" || t.phase === "done" ? { ...t.rounds[t.index].pts } : null,
     streakAt: CONFIG.STREAK_AT,
     streakPoints: CONFIG.STREAK_POINTS,
     skipMs: CONFIG.SKIP_MS,
@@ -192,7 +209,7 @@ function boardPayload(mg, now) {
     players: Object.fromEntries(
       mg.contestantIds.map((id) => {
         const st = t.players[id];
-        return [id, { pts: st.pts, streak: st.streak, right: st.right, wrong: st.wrong, skipped: st.skipped }];
+        return [id, { pts: st.pts, roundPts: st.roundPts, streak: st.streak, right: st.right, wrong: st.wrong, skipped: st.skipped }];
       })
     ),
   };
@@ -212,7 +229,7 @@ function onSync(mg, nowTs, ctx) {
 
 function goLive(mg, ctx) {
   const t = mg.tr;
-  if (t.phase !== "intro") return;
+  if (t.phase !== "intro" && t.phase !== "countdown") return;
   const now = ctx.now();
   t.phase = "live";
   t.endAt = now + CONFIG.PLAY_MS;
@@ -224,11 +241,34 @@ function goLive(mg, ctx) {
 function close(mg, ctx) {
   const t = mg.tr;
   if (t.phase !== "live") return;
-  t.phase = "done";
   const now = ctx.now();
+  t.rounds[t.index].pts = Object.fromEntries(mg.contestantIds.map((id) => [id, t.players[id].roundPts]));
+  const last = t.index >= t.rounds.length - 1;
+  t.phase = last ? "done" : "break";
+  t.nextAt = last ? 0 : now + CONFIG.BREAK_MS;
   ctx.emitAll("tr:go", goPayload(mg, now));
   ctx.emitAll("tr:board", boardPayload(mg, now));
-  ctx.setTimer(() => ctx.resolveNow(), CONFIG.END_MS);
+  if (last) ctx.setTimer(() => ctx.resolveNow(), CONFIG.END_MS);
+  else ctx.setTimer(() => nextRound(mg, ctx), CONFIG.BREAK_MS);
+}
+
+/** The next, harder round: a fresh deck, everybody from its first word, the streak from 0. */
+function nextRound(mg, ctx) {
+  const t = mg.tr;
+  if (t.phase !== "break") return;
+  const now = ctx.now();
+  t.index += 1;
+  const r = t.rounds[t.index];
+  t.level = r.level;
+  t.deck = r.deck;
+  for (const id of mg.contestantIds) Object.assign(t.players[id], { cursor: 0, streak: 0, roundPts: 0, pausedUntil: 0 });
+  t.phase = "countdown";
+  t.nextAt = 0;
+  t.startAt = now + CONFIG.NEXT_COUNTDOWN_MS;
+  t.endAt = t.startAt + CONFIG.PLAY_MS;
+  ctx.emitAll("tr:go", goPayload(mg, now));
+  ctx.emitAll("tr:board", boardPayload(mg, now));
+  ctx.setTimer(() => goLive(mg, ctx), CONFIG.NEXT_COUNTDOWN_MS);
 }
 
 // events -------------------------------------------------------------------
@@ -255,11 +295,13 @@ function answer(mg, playerId, option, now) {
     st.streak += 1;
     st.right += 1;
     st.pts += delta;
+    st.roundPts += delta;
     prev = { kind: "right", ok: true, delta, en: card.en, answer: card.answer, picked: option };
   } else {
     st.streak = 0;
     st.wrong += 1;
     st.pts -= CONFIG.WRONG;
+    st.roundPts -= CONFIG.WRONG;
     prev = { kind: "wrong", ok: false, delta: -CONFIG.WRONG, en: card.en, answer: card.answer, picked: option, right: card.options[card.answer] };
   }
   st.best = Math.max(st.best, st.streak);
@@ -348,6 +390,7 @@ function buildResults(mg) {
       plannedLosers: losersFor(mg.contestantIds.length),
       level: t.level.id,
       levelName: t.level.name,
+      rounds: t.rounds.map((r) => ({ level: r.level.id, pts: { ...r.pts } })),
     },
   };
 }
@@ -357,6 +400,7 @@ module.exports = {
   CONFIG,
   LEVELS,
   TOTAL_DURATION_MS,
+  ROUNDS,
   HELLO: "tr:hello",
   levelFor,
   pointsFor,

@@ -2,7 +2,7 @@
 
 /* «Пастка кольору» — the game's own look: near-black red room, fog, blood-red frame */
 .ct-root {
-  --ct-title: "Bebas Neue", Georgia, serif;
+  --ct-title: "Bebas Neue", "Oswald", Georgia, serif; /* Bebas has no Cyrillic: Cyrillic letters come from Oswald, as narrow */
   --ct-text: "Playpen Sans", cursive;
   --ct-blood: #8b2020;
   --ct-deep: #4a1515;
@@ -290,12 +290,14 @@
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.03em;
-  font-size: min(17vw, calc(150vw / var(--len, 6)));
+  font-size: min(17vw, calc(100vw / var(--len, 6)));
+  white-space: nowrap; /* ФІОЛЕТОВИЙ stays one word: the size above already fits it */
+  max-width: 100%;
   -webkit-text-stroke: 0.035em #fff;
   paint-order: stroke fill;
   text-shadow: 0 0.04em 0.12em rgba(0, 0, 0, 0.7);
 }
-.ct-card.big .ct-word { font-size: min(11vh, calc(60vh / var(--len, 6))); font-size: min(11svh, calc(60svh / var(--len, 6))); }
+.ct-card.big .ct-word { font-size: min(11vh, calc(52vh / var(--len, 6))); font-size: min(11svh, calc(52svh / var(--len, 6))); }
 
 /* the rule badge */
 .ct-rule-badge { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.4vh 1.2em; padding: 0.4svh 1.2em; border-radius: 999px; font-weight: 800; font-size: 1.1rem; letter-spacing: 0.06em; background: #3a2a10; border: 2px solid var(--ct-gold); color: var(--ct-gold); }
@@ -395,3 +397,13 @@
 @media (prefers-reduced-motion: reduce) {
   .ct-mult.m4, .ct-bomb:not(:disabled), .ct-card.bad { animation: none; }
 }
+
+/* under the card: why the last move was wrong, else the trap reminder */
+.ct-why { position: relative; z-index: 5; margin: 0; min-height: 2.6em; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.3em; padding: 0.35rem 0.8rem; border-radius: 0.8rem;
+  font-weight: 700; font-size: clamp(0.82rem, 2svh, 1rem); line-height: 1.25; text-align: center; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.12); animation: ct-pop 0.3s ease-out; }
+.ct-why.hint { animation: none; opacity: 0.75; font-weight: 600; }
+.ct-why.bad { background: rgba(110, 20, 20, 0.85); border-color: #ff6b6b; color: #ffe1e1; }
+.ct-why.good { background: rgba(20, 80, 40, 0.85); border-color: #8fdf8f; color: #dcffe4; }
+.ct-why b { -webkit-text-stroke: 0.04em #fff; paint-order: stroke fill; }
+.ct-swatch { display: inline-block; width: 1em; height: 1em; border-radius: 0.25em; border: 2px solid #fff; vertical-align: -0.15em; }
+.ct-freeze b { font-size: 2.4rem; }

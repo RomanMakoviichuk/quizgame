@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./DrawShapeMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
-import { ChalkHero, FancyTitle, Particles, StartPill } from "./mgFancy";
+import { ChalkHero, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 
 /**
  * «Намалюй фігуру» (id: draw) — 3 rounds: the TV shows a shape for a few
@@ -515,14 +515,22 @@ export default function DrawShapeMinigame({
         <section className={cls}>
           <Stage />
           <Title />
-          <div className="ds-phone-card">
-            <b>✏️ Запам'ятай і намалюй</b>
-            <span>
-              {n} {plural(n, "фігура", "фігури", "фігур")}, кожна складніша. На телевізорі фігуру покажуть лише на кілька секунд — дивись уважно!
-            </span>
-            <span>Потім малюй її пальцем тут, можна кількома лініями. Важать форма й пропорції, а не розмір.</span>
-            <span>Хто намалює найточніше, отримає найбільший відсоток.</span>
-          </div>
+          <HowTo
+            className="ds-howto"
+            accent="#f6e58d"
+            goal={{ icon: "✏️", text: "Запам'ятай фігуру і намалюй її" }}
+            facts={[
+              { icon: "🔷", text: `${n} ${plural(n, "фігура", "фігури", "фігур")}` },
+              { icon: "📈", text: "кожна складніша" },
+              { icon: "🎯", text: "точність у %" },
+            ]}
+            steps={[
+              { icon: "👀", title: "Дивись на телевізор", text: "Фігуру покажуть лише на кілька секунд" },
+              { icon: "☝️", title: "Малюй пальцем тут", text: "Можна кількома лініями, без поспіху" },
+              { icon: "📐", title: "Важать форма й пропорції", text: "Розмір і місце на екрані не важливі" },
+              { icon: "🏆", title: "Найточніший малюнок виграє", text: "У кого найбільший відсоток збігу", tone: "good" },
+            ]}
+          />
         </section>
       );
     }

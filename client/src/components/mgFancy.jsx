@@ -11,6 +11,7 @@ import "./mgFancy.css";
  *       fx: drop | focus (blur -> sharp) | glitch | chalk | paint
  *   <Particles kind="petals" count={18} />   kinds: petals | bokeh | splats | chalk | letters
  *   <StartPill secs={5} prefix="mu" />       «Старт за 5» in a pill, the number pops each second
+ *   <HowTo goal facts steps accent />        the rules card of a phone intro, the same look in every game
  */
 
 // stable pseudo-random numbers: the same layout on every render
@@ -97,6 +98,49 @@ export function StartPill({ secs, prefix, text = "Старт за" }) {
     <p className={`${prefix}-loading mgf-start`}>
       {text} <b key={secs}>{secs}</b>
     </p>
+  );
+}
+
+/**
+ * How to play, one look for every minigame's phone intro:
+ *   <HowTo accent="#ffd400" goal={{ icon: "📍", text: "Знайди місто на карті" }}
+ *          facts={[{ icon: "🔁", text: "3 раунди" }, { icon: "⏱", text: "20 с" }]}
+ *          steps={[{ icon: "👆", title: "Тягни маркер", text: "на місто, потім «Зафіксувати»" }, { icon: "💀", title: "…", tone: "bad" }]} />
+ * goal: the one-line task; facts: small chips; steps: numbered cards (tone good | bad | trap).
+ */
+export function HowTo({ goal, facts = [], steps = [], accent, className = "" }) {
+  return (
+    <div className={`mgf-howto ${className}`} style={accent ? { "--hw-acc": accent } : undefined}>
+      {goal && (
+        <p className="mgf-howto-goal">
+          {goal.icon && <span className="ico" aria-hidden="true">{goal.icon}</span>}
+          <span>{goal.text}</span>
+        </p>
+      )}
+      {facts.length > 0 && (
+        <ul className="mgf-howto-facts">
+          {facts.filter(Boolean).map((f, k) => (
+            <li key={k} style={{ "--k": k }}>
+              {f.icon && <i aria-hidden="true">{f.icon}</i>}
+              {f.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      <ol className="mgf-howto-steps">
+        {steps.filter(Boolean).map((s, k) => (
+          <li key={k} className={`mgf-step ${s.tone ? `t-${s.tone}` : ""}`} style={{ "--k": k }}>
+            <b className="ico" aria-hidden="true">
+              {s.icon}
+            </b>
+            <span className="txt">
+              <strong>{s.title}</strong>
+              {s.text && <small>{s.text}</small>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
