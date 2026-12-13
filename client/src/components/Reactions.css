@@ -1,0 +1,50 @@
+/* ============================================================ Реакції — the phone */
+.rx-bar { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); z-index: 19990; /* under the pause overlay */
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
+.rx-bar > * { pointer-events: auto; }
+.rx-toggle { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 50%; font-size: 22px; line-height: 1; color: #fff; cursor: pointer;
+  border: 1px solid rgba(255, 215, 106, 0.55); background: radial-gradient(circle at 35% 30%, rgba(80, 56, 24, 0.9), rgba(20, 14, 8, 0.9));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(255, 215, 106, 0.2); opacity: 0.78; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease, opacity 0.2s ease; }
+.rx-bar.open .rx-toggle { opacity: 1; font-size: 18px; }
+.rx-toggle:active { transform: scale(0.9); }
+.rx-row { display: grid; grid-template-columns: repeat(4, 50px); gap: 6px; padding: 8px; border-radius: 18px; max-width: calc(100vw - 24px); box-sizing: border-box;
+  background: rgba(14, 12, 20, 0.86); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transform-origin: 20px 0; animation: rx-open 0.22s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.rx-emoji { width: 50px; height: 50px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.08); font-size: 28px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease, background 0.2s ease; }
+.rx-emoji:active { transform: scale(0.86); background: rgba(255, 215, 106, 0.25); }
+.rx-emoji > span { display: block; }
+.rx-emoji.pop > span { animation: rx-pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.rx-row.cooling .rx-emoji { opacity: 0.35; }
+.rx-wait { grid-column: 1 / -1; text-align: center; font: 700 12px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #ffd98a; }
+@keyframes rx-open { from { opacity: 0; transform: scale(0.6) translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes rx-pop { 0% { transform: scale(1); } 40% { transform: scale(1.45) translateY(-4px); } 100% { transform: scale(1); } }
+
+/* ============================================================ Реакції — the TV */
+.rx-layer { position: fixed; inset: 0; z-index: 19000; pointer-events: none; overflow: hidden; }
+.rx-fly { position: absolute; bottom: -2vh; display: flex; flex-direction: column; align-items: center; gap: 0.4vh; transform: translateX(-50%);
+  animation: rx-rise var(--fly, 3600ms) cubic-bezier(0.25, 0.6, 0.35, 1) forwards; will-change: transform, opacity; }
+.rx-big { font-size: clamp(42px, 4.6vw, 110px); line-height: 1; filter: drop-shadow(0 0.6vh 1vh rgba(0, 0, 0, 0.55)) drop-shadow(0 0 1.2vh var(--c, #fff)); rotate: var(--tilt, 0deg);
+  animation: rx-wobble 0.9s ease-in-out infinite alternate; }
+.rx-who { display: inline-flex; align-items: center; gap: 0.5vh; padding: 0.3vh 1vh 0.3vh 0.4vh; border-radius: 99px; white-space: nowrap;
+  background: rgba(10, 10, 16, 0.78); border: 2px solid var(--c, #fff); box-shadow: 0 0 1.4vh color-mix(in srgb, var(--c, #fff) 45%, transparent);
+  font: 800 clamp(13px, 1.5vw, 30px)/1.1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; }
+.rx-who img { width: clamp(20px, 2.3vw, 46px); height: clamp(20px, 2.3vw, 46px); object-fit: contain; border-radius: 50%; background: color-mix(in srgb, var(--c, #fff) 30%, transparent); }
+.rx-who b { color: var(--c, #fff); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); max-width: 14vw; overflow: hidden; text-overflow: ellipsis; }
+@keyframes rx-rise {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.4); }
+  10% { opacity: 1; transform: translate(-50%, -12vh) scale(1.1); }
+  35% { transform: translate(calc(-50% + var(--sway)), -35vh) scale(1); }
+  65% { opacity: 1; transform: translate(calc(-50% - var(--sway)), -60vh) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -88vh) scale(0.9); }
+}
+@keyframes rx-wobble { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .rx-fly { animation: rx-fade var(--fly, 3600ms) ease forwards; bottom: 12vh; }
+  .rx-big, .rx-emoji.pop > span, .rx-row { animation: none; }
+  @keyframes rx-fade { 0% { opacity: 0; } 10%, 75% { opacity: 1; } 100% { opacity: 0; } }
+}
+
+/* the question screens: the «me» card moves its character right so the button never sits on it */
+@media (max-width: 768px) {
+  body:has(.rx-bar) .app-game-mobile .m-me { padding-left: 54px; }
+}

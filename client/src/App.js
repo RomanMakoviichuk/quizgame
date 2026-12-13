@@ -40,6 +40,7 @@ import gameClock from "./game/gameClock";
 import PauseOverlay from "./components/PauseOverlay";
 import { playKillAndDeath, preloadDeathSounds } from "./game/deathSounds";
 import PhoneScreenGuard from "./components/PhoneScreenGuard";
+import { ReactionBar, ReactionLayer } from "./components/Reactions";
 import { enterFullscreen as enterPhoneFullscreen } from "./game/phoneScreen";
 
 // The game server serves this page itself (production build on :3001, or a
@@ -1729,6 +1730,9 @@ function App() {
           showButton={["join", "lobby", "mobileWait"].includes(screen)}
         />
       )}
+      {/* Реакції: emoji from the phones fly across the TV */}
+      {isMobile() && !isDisplay && !!roomCode && !!playerId && ["lobby", "mobileWait", "game"].includes(screen) && <ReactionBar socket={socket} />}
+      {isDisplay && <ReactionLayer socket={socket} />}
       {tabClosed && (
         <div className="tab-closed" role="dialog" aria-modal="true">
           <p className="tab-closed-title">Дякуємо за гру!</p>

@@ -29,6 +29,7 @@ const {
 const { categoryReadiness, normalizeGameDifficulty, NOT_ENOUGH_MESSAGE } = require("./questions");
 const store = require("./content/store");
 const clock = require("./clock");
+const reactions = require("./reactions");
 const bots = TEST_BOTS ? require("./bots") : null;
 
 module.exports = function registerHandlers(io) {
@@ -337,6 +338,16 @@ module.exports = function registerHandlers(io) {
       if (!room || !socket.isDisplay || room.gameState !== GAME_STATE.SCORES)
         return;
       phases.syncMinigame(room);
+    });
+
+    // Реакції: a phone taps an emoji and it flies across the TV (rate limited per player)
+    socket.on("reaction", (data, callback) => {
+      const room = roomOf();
+      const player = playerOf(room);
+      if (!room || !player || socket.isDisplay) return callback?.({ ok: false });
+      const res = reactions.react(room, player, String(data?.emoji || ""));
+      if (res.ok) io.to(room.code).emit("reaction", res.reaction);
+      callback?.({ ok: res.ok, retryInMs: res.retryInMs || 0 });
     });
 
     // a minigame was (re)mounted on a phone or the TV: send it the state as it is now
