@@ -324,4 +324,88 @@
 .gl-hint { position: absolute; top: 1vh; left: 0; right: 0; text-align: center; font-size: 0.8rem; font-weight: 700; opacity: 0.75; pointer-events: none; }
 .gl-map .rg.marsh { fill: url(#gl-hatch); stroke: #7d7440; }
 .gl-map .rg.marsh.hot { fill: url(#gl-hatch); stroke: #ff6b6b; stroke-width: 2; }
-.gl-map .marsh-label { fill: #d8cf8a; font-family: var(--gl-title); letter-spacing: 0.08em; paint-order: stroke; stroke: #1a1a0c; stroke-width: 3px; pointer-events: none; opacity: 0.9; }
+.gl-map .marsh-label { fill: #d8cf8a; font-family: var(--gl-title); letter-spacing: 0.08em; paint-order: stroke; stroke: #1a1a0c; stroke-linejoin: round; pointer-events: none; opacity: 0.9; }
+.gl-map .marsh-label-wrap { pointer-events: none; }
+
+/* ============================================================ the intro (title screen) */
+/* stars */
+.gl-stars { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.gl-stars i { position: absolute; border-radius: 50%; background: #fff6e0; box-shadow: 0 0 6px rgba(255, 240, 200, 0.9); opacity: 0.2; animation: gl-twinkle 3s ease-in-out infinite; }
+@keyframes gl-twinkle { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 50% { opacity: 0.95; transform: scale(1.15); } }
+.gl-shoot { position: absolute; width: 18vh; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 246, 216, 0), #fff6d8); opacity: 0; transform: rotate(-24deg); animation: gl-shoot 7s ease-in infinite; }
+.gl-shoot.s1 { top: 12%; left: 8%; animation-delay: 1.2s; }
+.gl-shoot.s2 { top: 30%; left: 55%; animation-delay: 4.6s; animation-duration: 9s; }
+@keyframes gl-shoot {
+  0% { opacity: 0; transform: rotate(-24deg) translateX(0); }
+  3% { opacity: 1; }
+  12% { opacity: 0; transform: rotate(-24deg) translateX(60vh); }
+  100% { opacity: 0; transform: rotate(-24deg) translateX(60vh); }
+}
+.gl-intro { background:
+  radial-gradient(ellipse at 50% 55%, rgba(36, 65, 94, 0.45), transparent 55%),
+  radial-gradient(ellipse at 50% 35%, rgba(139, 32, 32, 0.3), transparent 60%),
+  linear-gradient(180deg, #07080d 0%, #140a0c 45%, #0d0505 75%, #000 100%); }
+
+/* «ГЛОБУС»: letters fall in, then a gold shine runs across */
+.gl-title-fancy { display: flex; justify-content: center; gap: 0.02em; text-shadow: none; filter: drop-shadow(0 0 0.25em rgba(255, 180, 90, 0.45)) drop-shadow(0 0.06em 0 #000); }
+.gl-title-fancy span {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(100deg, #ffd98a 0%, #ffd98a 38%, #fffbe9 50%, #ffd98a 62%, #e0a54a 100%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gl-letter 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both, gl-shine 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.09s), calc(1s + var(--i) * 0.12s);
+}
+@keyframes gl-letter { from { opacity: 0; transform: translateY(-0.9em) rotate(-12deg) scale(1.3); } to { opacity: 1; transform: none; } }
+@keyframes gl-shine { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0% 0; } }
+.gl-tagline-fancy { display: inline-flex; align-items: center; gap: 0.4em; animation: gl-rise 0.6s 0.6s ease-out both; }
+.gl-tag-pin { display: inline-block; transform-origin: 50% 100%; animation: gl-hop 1.4s 1.2s ease-in-out infinite; }
+@keyframes gl-hop { 0%, 60%, 100% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(-0.45em) scale(0.92, 1.08); } 40% { transform: translateY(0) scale(1.15, 0.85); } }
+@keyframes gl-rise { from { opacity: 0; transform: translateY(0.8em); } to { opacity: 1; transform: none; } }
+
+/* the globe in its orbit */
+.gl-intro .gl-intro-map { width: 54vh; height: 54vh; flex: none; }
+.gl-orbit { position: relative; width: 100%; height: 100%; animation: gl-pop 0.8s 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.gl-orbit-glow { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(90, 150, 210, 0.38), rgba(90, 150, 210, 0) 70%); filter: blur(6px); animation: gl-breathe 3.4s ease-in-out infinite; }
+@keyframes gl-breathe { 50% { transform: scale(1.12); opacity: 0.7; } }
+.gl-orbit-globe { position: absolute; inset: 15%; }
+.gl-orbit-path { position: absolute; border-radius: 50%; border: 1px dashed rgba(255, 217, 138, 0.28); pointer-events: none; }
+.gl-orbit-path.p1 { inset: 2%; }
+.gl-orbit-path.p2 { inset: 9%; border-style: dotted; border-color: rgba(255, 255, 255, 0.18); }
+.gl-orbit-ring { position: absolute; inset: 2%; animation: gl-orbit 46s linear infinite; }
+.gl-sat { position: absolute; top: 50%; left: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(var(--orbit-r, 25.5vh)) rotate(calc(-1 * var(--a))); }
+.gl-sat i { position: absolute; left: -0.6em; top: -0.6em; font-style: normal; font-size: 4.4vh; line-height: 1; filter: drop-shadow(0 0 0.25em rgba(255, 217, 138, 0.5)); animation: gl-orbit 46s linear infinite reverse; }
+.gl-orbit-plane { position: absolute; inset: 9%; animation: gl-orbit 9s linear infinite; pointer-events: none; }
+.gl-orbit-plane span { position: absolute; top: 50%; right: -0.55em; margin-top: -0.55em; font-size: 4vh; line-height: 1; transform: rotate(135deg); filter: drop-shadow(0 0.2em 0.2em rgba(0, 0, 0, 0.6)); }
+@keyframes gl-orbit { to { transform: rotate(360deg); } }
+.gl-intro-globe { width: 100%; height: 100%; }
+
+/* players' characters land on the globe */
+.gl-map .pin.drop { animation: gl-drop 0.65s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes gl-drop { from { transform: translateY(-60px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+.gl-map .pin .ripple { fill: none; stroke: #ffd98a; stroke-width: 2.5; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; animation: gl-wave 1.2s 0.45s ease-out both; }
+
+/* rules slide in one after another */
+.gl-intro .gl-rule { animation: gl-slide 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) both; animation-delay: calc(0.9s + var(--i) * 0.35s); box-shadow: 0 0.6vh 2vh rgba(0, 0, 0, 0.45); }
+.gl-intro .gl-rule b { display: inline-block; animation: gl-wiggle 2.6s ease-in-out infinite; animation-delay: calc(2s + var(--i) * 0.5s); }
+@keyframes gl-slide { from { opacity: 0; transform: translateX(8vw) rotate(2deg); } to { opacity: 1; transform: none; } }
+@keyframes gl-wiggle { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-14deg) scale(1.2); } 88% { transform: rotate(10deg) scale(1.1); } }
+
+/* «Старт за 5» */
+.gl-start-pill { padding: 0.6vh 2.4vw; border-radius: 99px; border: 1px solid rgba(255, 217, 138, 0.45); background: rgba(40, 10, 10, 0.7); opacity: 1; letter-spacing: 0.04em; }
+.gl-start-pill b { display: inline-block; min-width: 1.2em; color: var(--gl-gold); font-family: var(--gl-title); font-weight: 400; font-size: 1.4em; animation: gl-count 0.6s ease-out; }
+
+/* phone: a small spinning globe above the rules card */
+.gl-phone-intro { justify-content: center; padding-top: max(env(safe-area-inset-top, 0px), 2vh); padding-bottom: max(env(safe-area-inset-bottom, 0px), 2vh); }
+.gl-phone-intro .gl-title-fancy { font-size: clamp(2.6rem, 9svh, 4.4rem); }
+.gl-phone-intro-globe { flex: none; width: min(62vw, 30svh); height: min(62vw, 30svh); }
+.gl-phone-intro .gl-orbit-plane span { font-size: min(6vw, 3svh); }
+.gl-phone-intro .gl-phone-card { animation: gl-rise 0.6s 0.8s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-stars i, .gl-shoot, .gl-title-fancy span, .gl-tagline-fancy, .gl-tag-pin, .gl-orbit, .gl-orbit-glow, .gl-orbit-ring, .gl-sat i, .gl-orbit-plane,
+  .gl-map .pin.drop, .gl-map .pin .ripple, .gl-intro .gl-rule, .gl-intro .gl-rule b, .gl-phone-intro .gl-phone-card { animation: none !important; }
+}
+.gl-root > .gl-stars { position: absolute; z-index: 1; }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import "./GlobeMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -52,7 +52,9 @@ const START_VIEW = { lon: 15, lat: 30, k: 1 }; // Europe and Africa in front
 const ZOOMS = [1, 1.6, 2.6, 4, 6];
 const TAP_PX = 10; // a finger that moved less than this is a tap, more is a swipe
 // Countries drawn hatched with a word written across them instead of a colour (never a task).
-const MARSH = { "643": { label: "Болота", lat: 62, lon: 96 } };
+// The word is printed on the land: anchored at (lat, lon), `size` = its letters' height in degrees of arc,
+// it turns, shrinks at the globe's edge and zooms with the country, and never spills onto a neighbour.
+const MARSH = { "643": { label: "Болота", lat: 63, lon: 97, size: 9 } };
 
 function sfx(src, volume = 0.6) {
   if (!src) return;
@@ -185,6 +187,39 @@ function projector(view, cx, cy, r) {
   return { project, invert };
 }
 
+/**
+ * Text printed on the globe's surface at (lat, lon): an SVG matrix that maps the text's own units
+ * (100 = one radian of arc, x to the east, y to the south) onto the screen, so the word turns and
+ * foreshortens with the land under it. null when that spot faces away; `fade` dims it near the edge.
+ */
+function surfaceFrame(view, lat, lon, cx, cy, r) {
+  const l0 = view.lon * RAD;
+  const sp0 = Math.sin(view.lat * RAD);
+  const cp0 = Math.cos(view.lat * RAD);
+  const l = lon * RAD - l0;
+  const p = lat * RAD;
+  const sp = Math.sin(p);
+  const cp = Math.cos(p);
+  const sl = Math.sin(l);
+  const cl = Math.cos(l);
+  const depth = sp0 * sp + cp0 * cp * cl; // 1 = facing us, 0 = on the edge
+  if (depth <= 0.08) return null;
+  const x = cp * sl;
+  const y = cp0 * sp - sp0 * cp * cl;
+  // screen direction of one radian of arc to the east (d/dlon / cos(lat)) and to the north (d/dlat)
+  const ex = cl;
+  const ey = -(sp0 * sl);
+  const nx = -sp * sl;
+  const ny = -(cp0 * cp + sp0 * sp * cl);
+  // text units are 1/100 radian: a tiny font-size inside a big scale draws badly in some browsers
+  const k = r / 100;
+  const f = (v) => v.toFixed(4);
+  return {
+    matrix: `matrix(${f(k * ex)} ${f(k * ey)} ${f(-k * nx)} ${f(-k * ny)} ${f(cx + r * x)} ${f(cy - r * y)})`,
+    fade: Math.min(1, (depth - 0.08) / 0.22),
+  };
+}
+
 function ringPath(ring, project) {
   let d = "";
   let anyFront = false;
@@ -231,6 +266,7 @@ function lineOnFront(pts, project) {
 export function Globe({ world, view, size = 600, hotId = null, targetId = null, pins = [], lines = [], onTap, onTurn, className = "" }) {
   const svgRef = useRef(null);
   const drag = useRef(null);
+  const uid = `gl${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const c = size / 2;
   const r = (size / 2 - 6) * (view.k || 1);
   const { project, invert } = projector(view, c, c, r);
@@ -314,12 +350,21 @@ export function Globe({ world, view, size = 600, hotId = null, targetId = null, 
         <path key={p.id} d={p.d} className={`rg ${MARSH[p.id] ? "marsh" : ""} ${p.id === targetId ? "target" : p.id === hotId ? "hot" : ""}`} />
       ))}
       {Object.entries(MARSH).map(([id, m]) => {
-        const [x, y, f] = front(m.lat, m.lon);
-        if (!f || !paths.some((p) => p.id === id)) return null;
+        const shape = paths.find((p) => p.id === id);
+        const at = shape && surfaceFrame(view, m.lat, m.lon, c, c, r);
+        if (!at) return null;
+        const clip = `${uid}-m${id}`;
         return (
-          <text key={`m${id}`} x={x} y={y} className="marsh-label" fontSize={(size / 14) * Math.min(view.k || 1, 2.5)} textAnchor="middle" dominantBaseline="middle">
-            {m.label}
-          </text>
+          <g key={`m${id}`} className="marsh-label-wrap" style={{ opacity: at.fade }}>
+            <clipPath id={clip}>
+              <path d={shape.d} />
+            </clipPath>
+            <g clipPath={`url(#${clip})`}>
+              <text transform={at.matrix} className="marsh-label" fontSize={m.size * RAD * 100} strokeWidth={m.size * RAD * 100 * 0.08} textAnchor="middle" dominantBaseline="middle">
+                {m.label}
+              </text>
+            </g>
+          </g>
         );
       })}
       {lines.map((l) => {
@@ -341,6 +386,7 @@ export function Globe({ world, view, size = 600, hotId = null, targetId = null, 
                 <line x1={x} y1={y - pr * 3} x2={x} y2={y + pr * 3} className="cross" />
               </>
             )}
+            {p.cls?.includes("drop") && <circle cx={x} cy={y} r={pr} className="ripple" />}
             <circle cx={x} cy={y} r={pr} />
             {p.label ? (
               <text x={x} y={y + pr + size / 32} fontSize={size / 32} textAnchor="middle">
@@ -442,6 +488,108 @@ function useMusic(enabled) {
       a.removeAttribute("src");
     };
   }, [enabled]);
+}
+
+// ---------------------------------------------------------------- the intro (title screen)
+
+// Places the intro drops pins on (only to look alive, never a task).
+const INTRO_PLACES = [
+  [50.45, 30.52], [48.86, 2.35], [51.5, -0.12], [40.71, -74], [-22.9, -43.2], [30.04, 31.24], [35.68, 139.7], [-33.87, 151.2],
+  [-33.92, 18.42], [19.43, -99.13], [39.9, 116.4], [28.6, 77.2], [-34.6, -58.4], [-12.05, -77.04], [-1.29, 36.82], [61.2, -149.9],
+  [64.15, -21.94], [-6.2, 106.85], [41.9, 12.5], [55.75, 37.6], [1.35, 103.8], [-41.3, 174.8], [64.8, -147.7], [25.2, 55.27],
+];
+const LANDMARKS = ["🗽", "🗼", "🗿", "🏯", "🐪", "🦘", "🐧", "🌋", "🕌", "🏰"];
+
+/** Twinkling stars and a shooting star or two behind everything (pure CSS). */
+function Stars({ count = 46 }) {
+  const stars = useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => {
+        const h = (n) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1; // stable pseudo-random
+        return { x: h(1) * 100, y: h(2) * 100, s: 1 + h(3) * 2.4, d: h(4) * 4, t: 2.4 + h(5) * 3 };
+      }),
+    [count]
+  );
+  return (
+    <div className="gl-stars" aria-hidden="true">
+      {stars.map((st, i) => (
+        <i key={i} style={{ left: `${st.x}%`, top: `${st.y}%`, width: st.s, height: st.s, animationDelay: `${st.d}s`, animationDuration: `${st.t}s` }} />
+      ))}
+      <b className="gl-shoot s1" />
+      <b className="gl-shoot s2" />
+    </div>
+  );
+}
+
+/** «ГЛОБУС»: the letters drop in one by one, then a gold shine runs across them. */
+function IntroTitle() {
+  return (
+    <header className="gl-head gl-intro-head">
+      <h2 className="gl-title gl-title-fancy" aria-label="Глобус">
+        {"Глобус".split("").map((ch, i) => (
+          <span key={i} style={{ "--i": i }} aria-hidden="true">
+            {ch}
+          </span>
+        ))}
+      </h2>
+    </header>
+  );
+}
+
+/** A spinning globe that the players' characters keep landing on, with landmarks and a plane around it. */
+function IntroGlobe({ world, slots = [], compact = false }) {
+  const [spin, setSpin] = useState(START_VIEW.lon - 40);
+  const [drops, setDrops] = useState([]);
+  const spinRef = useRef(spin);
+  spinRef.current = spin;
+  useEffect(() => {
+    const id = gameClock.setInterval(() => setSpin((l) => wrapLon(l + 0.5)), 50);
+    return () => gameClock.clearInterval(id);
+  }, []);
+  useEffect(() => {
+    let n = 0;
+    const drop = () => {
+      // a place that is on the front and has just come round the edge, so it stays in sight a while
+      const fresh = INTRO_PLACES.filter(([, lon]) => {
+        const d = wrapLon(lon - spinRef.current);
+        return d > -10 && d < 55;
+      });
+      if (!fresh.length) return;
+      const [lat, lon] = fresh[Math.floor(Math.random() * fresh.length)];
+      const slot = slots.length ? slots[n % slots.length] : (n % 8) + 1;
+      n += 1;
+      setDrops((list) => [...list.slice(-4), { key: `d${n}`, lat, lon, cls: "locked drop", img: SPRITE(slot) }]);
+    };
+    const first = gameClock.setTimeout(drop, 500);
+    const id = gameClock.setInterval(drop, 1300);
+    return () => {
+      gameClock.clearTimeout(first);
+      gameClock.clearInterval(id);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slots.join(",")]);
+  return (
+    <div className={`gl-orbit ${compact ? "compact" : ""}`}>
+      <span className="gl-orbit-glow" />
+      <span className="gl-orbit-path p1" />
+      <span className="gl-orbit-path p2" />
+      <div className="gl-orbit-globe">
+        <Globe world={world} view={{ lon: spin, lat: 22, k: 1 }} pins={drops} className="gl-intro-globe" />
+      </div>
+      {!compact && (
+        <div className="gl-orbit-ring">
+          {LANDMARKS.map((e, i) => (
+            <span key={e} className="gl-sat" style={{ "--a": `${(360 / LANDMARKS.length) * i}deg` }}>
+              <i>{e}</i>
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="gl-orbit-plane">
+        <span>✈️</span>
+      </div>
+    </div>
+  );
 }
 
 /** The TV globe: spins slowly while the players search, turns to the country at the result. */
@@ -734,9 +882,13 @@ export default function GlobeMinigame({
     if (phase === "intro") {
       const n = go?.rounds || 3;
       return (
-        <section className={cls}>
+        <section className={`${cls} gl-phone-intro`}>
           <Stage />
-          <Title />
+          <Stars count={28} />
+          <IntroTitle />
+          <div className="gl-phone-intro-globe">
+            <IntroGlobe world={world} slots={[slotsById[myPlayerId]].filter(Boolean)} compact />
+          </div>
           <div className="gl-phone-card">
             <b>🌍 Знайди країну на глобусі</b>
             <span>
@@ -830,14 +982,17 @@ export default function GlobeMinigame({
     return (
       <section className={`${cls} gl-intro`}>
         <Stage />
-        <Title />
-        <p className="gl-tagline">Де ця країна?</p>
+        <Stars />
+        <IntroTitle />
+        <p className="gl-tagline gl-tagline-fancy">
+          <span className="gl-tag-pin">📍</span> Де ця країна?
+        </p>
         <div className="gl-intro-body">
           <div className="gl-intro-map">
-            <TvGlobe world={world} res={null} nm={nm} slotsById={slotsById} spinning />
+            <IntroGlobe world={world} slots={contestantIds.map((id) => slotsById[id]).filter(Boolean)} />
           </div>
           <div className="gl-rules">
-            <div className="gl-rule">
+            <div className="gl-rule" style={{ "--i": 0 }}>
               <b>🌍</b>
               <span>
                 <strong>
@@ -846,13 +1001,13 @@ export default function GlobeMinigame({
                 Тут з'являється назва, а ви шукаєте її на глобусі в телефоні.
               </span>
             </div>
-            <div className="gl-rule">
+            <div className="gl-rule" style={{ "--i": 1 }}>
               <b>🎯</b>
               <span>
                 <strong>Влучив у країну — {go?.maxPoints || 1000}.</strong> Промахнувся — що ближче, то більше, далі {go?.zeroKm || 2500} км — нуль.
               </span>
             </div>
-            <div className="gl-rule">
+            <div className="gl-rule" style={{ "--i": 2 }}>
               <b>💀</b>
               <span>
                 <strong>Найменше балів — мінус життя</strong> ({losers === 1 ? "1 гравець" : `${losers} гравці`}).
@@ -860,7 +1015,11 @@ export default function GlobeMinigame({
             </div>
           </div>
         </div>
-        {secs != null && secs > 0 && <p className="gl-loading">Старт за {secs}</p>}
+        {secs != null && secs > 0 && (
+          <p className="gl-loading gl-start-pill">
+            Старт за <b key={secs}>{secs}</b>
+          </p>
+        )}
       </section>
     );
   }
