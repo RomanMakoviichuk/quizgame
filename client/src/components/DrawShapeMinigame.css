@@ -372,3 +372,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-intro-demo .ds-shape .sample, .ds-hidden { animation: none; stroke-dashoffset: 0; }
 }
+
+/* «Готово» sits at the very bottom, far from «Назад» / «Стерти», so a miss-tap does not send the drawing */
+.ds-phone-draw .ds-done { margin-top: auto; margin-bottom: max(env(safe-area-inset-bottom, 0px), 1.5svh); }
+.ds-phone-draw .ds-tools { margin-bottom: 6svh; }

@@ -9,12 +9,19 @@
  * 3 — a 3D one drawn in lines (куб, паралелепіпед, піраміда).
  *
  * The per cent: both the shape and the drawing are centred and scaled by their
- * larger side (so where and how big you draw does not matter, the proportions
- * do), the drawing is tried a little turned, and two things are measured:
+ * larger side (so where and how big you draw does not matter), the drawing is
+ * tried a little turned and a little stretched (a hand never gets the width
+ * exactly), and it is judged strictly:
  *   precision — how far the drawn lines are from the shape's lines,
- *   coverage  — how far the shape's lines are from the drawn ones (what you missed).
- * Their mean error `d` (in shape sizes) becomes 100 · e^(−d / TAU). Far more
- * ink than the shape has (scribbling it all over) adds to the error.
+ *   coverage  — how far the shape's lines are from the drawn ones (what you missed),
+ * both as a mean and as the worst tenth, plus two shares:
+ *   missed — the part of the shape with no drawn line within NEAR,
+ *   stray  — the part of the drawing with no shape line within NEAR.
+ * error = mean + P90_WEIGHT · worst tenth, and the per cent is
+ * 100 · e^(−error / TAU) · (1 − missed)^MISSED_POW · (1 − stray)^STRAY_POW,
+ * so a few random lines (half the shape missing, the ink off the lines) score
+ * about 10%, not 50–60%. Far more ink than the shape has (scribbling it all
+ * over) adds to the error.
  * Points: the per cent × 10. Losers, ties and the bonus: as in globe.js.
  *
  * Server-authoritative: the shape's lines go to the TV only while it is shown
@@ -32,7 +39,14 @@ const CONFIG = {
   DRAW_3D_MS: Number(process.env.DRAW_DRAW_3D_MS) || 20000, // round 3 (3D) gets more time
   GRACE_MS: 1500, // the last drawings still accepted after the end
   RESULT_MS: Number(process.env.DRAW_RESULT_MS) || 9000,
-  TAU: 0.085, // the per-cent curve: error 0.02 -> ~79%, 0.05 -> ~56%, 0.1 -> ~31%
+  // the per cent (calibrated: a neat hand ~85–90%, a shaky one ~70–80%, random lines ~10%, a wrong shape ≤ ~20%)
+  TAU: 0.12, // the curve over the distance error: 0.02 -> ~85%, 0.05 -> ~66%
+  P90_WEIGHT: 0.3, // how much the worst tenth of the points adds to the mean
+  NEAR: 0.07, // a point farther than this from the other's lines counts as missed / stray
+  MISSED_POW: 4,
+  STRAY_POW: 3,
+  TURNS: [-12, -6, 0, 6, 12], // degrees tried
+  STRETCH: [0.8, 0.9, 1, 1.1, 1.25], // width ÷ height tried
   EXCESS_FREE: 1.8, // up to this much more ink than the shape's own lines is free (shaky hands)...
   EXCESS_PENALTY: 0.04, // ...each extra shape-length of ink adds this to the error
   MAX_STROKES: 40,
@@ -184,9 +198,18 @@ function distToSegs(px, py, segs) {
   return Math.sqrt(best);
 }
 const pathLength = (lines) => segments(lines).reduce((n, [[ax, ay], [bx, by]]) => n + Math.hypot(bx - ax, by - ay), 0);
-const meanDist = (pts, segs) => (pts.length ? pts.reduce((s, [x, y]) => s + distToSegs(x, y, segs), 0) / pts.length : Infinity);
+const mean = (a) => (a.length ? a.reduce((n, v) => n + v, 0) / a.length : Infinity);
+const worstTenth = (a) => {
+  if (!a.length) return Infinity;
+  const s = [...a].sort((x, y) => x - y);
+  return s[Math.min(s.length - 1, Math.floor(0.9 * s.length))];
+};
+const shareFar = (a) => (a.length ? a.filter((d) => d > CONFIG.NEAR).length / a.length : 1);
 
-/** The error of a drawing against a shape (both as polylines), in shape sizes; Infinity for nothing. */
+/**
+ * The error of a drawing against a shape (both as polylines), so that
+ * percentFor(error) is the per cent (see the top of the file); Infinity for nothing.
+ */
 function errorOf(shapeLines, drawn) {
   const strokes = (drawn || []).filter((l) => Array.isArray(l) && l.length);
   const total = strokes.reduce((n, l) => n + l.length, 0);
@@ -199,16 +222,33 @@ function errorOf(shapeLines, drawn) {
   // scribbling everything over is not drawing: far more ink than the shape has costs extra
   const ratio = pathLength(normalize(strokes)) / (pathLength(T) || 1);
   const excess = CONFIG.EXCESS_PENALTY * Math.max(0, ratio - CONFIG.EXCESS_FREE);
-  let best = Infinity;
-  for (const deg of [-12, -6, 0, 6, 12]) {
-    const D = normalize(rotate(normalize(strokes), deg));
-    let step = 0.012;
-    let dPts = resample(D, step);
-    while (dPts.length > 1200) dPts = resample(D, (step *= 1.5));
-    const precision = meanDist(dPts, tSegs);
-    const coverage = meanDist(tPts, segments(D));
-    best = Math.min(best, (precision + coverage) / 2);
+  // the same lines with evenly spaced points, at most ~400 of them, so a long drawing is quick to score
+  const N = normalize(strokes);
+  let step = 0.008;
+  const even = () => N.map((l) => (l.length > 1 ? [...resample([l], step), l[l.length - 1]] : l));
+  let E = total <= 400 ? N : even();
+  while (E.reduce((n, l) => n + l.length, 0) > 400) {
+    step *= 1.5;
+    E = even();
   }
+  let best = Infinity;
+  for (const deg of CONFIG.TURNS)
+    for (const stretch of CONFIG.STRETCH) {
+      const turned = normalize(rotate(E, deg));
+      const D = normalize(stretch === 1 ? turned : turned.map((l) => l.map(([x, y]) => [x * stretch, y])));
+      const dPts = resample(D, Math.max(0.012, step));
+      const precision = dPts.map(([x, y]) => distToSegs(x, y, tSegs));
+      const dSegs = segments(D);
+      const coverage = tPts.map(([x, y]) => distToSegs(x, y, dSegs));
+      const missed = shareFar(coverage);
+      const stray = shareFar(precision);
+      if (missed >= 1 || stray >= 1) continue;
+      const dist =
+        (mean(precision) + mean(coverage)) / 2 + (CONFIG.P90_WEIGHT * (worstTenth(precision) + worstTenth(coverage))) / 2;
+      // the shares folded into the same error, so that e^(−err / TAU) multiplies by (1 − share)^POW
+      const err = dist - CONFIG.TAU * (CONFIG.MISSED_POW * Math.log(1 - missed) + CONFIG.STRAY_POW * Math.log(1 - stray));
+      if (err < best) best = err;
+    }
   return best + excess;
 }
 const percentFor = (err) => (Number.isFinite(err) ? Math.max(0, Math.min(100, Math.round(100 * Math.exp(-err / CONFIG.TAU)))) : 0);

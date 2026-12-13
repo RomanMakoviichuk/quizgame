@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./RatMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -672,9 +673,18 @@ export default function RatMinigame({
           {bg}
           {board}
           <img className="rat-phone-charger" src={CHARGER} alt="" />
-          <div className="rat-phone-rules">
-            <RulesList />
-          </div>
+          <HowTo
+            className="rat-howto"
+            accent="#ffb84d"
+            goal={{ icon: "🔌", text: "Підмути зарядку — або довірся іншим" }}
+            facts={[{ icon: "🤫", text: "голосування таємне" }]}
+            steps={[
+              { icon: "✋", title: "Ніхто не підмутив", text: "Ніхто не програє", tone: "good" },
+              { icon: "🐀", title: "Рівно один підмутив — він виграє", text: "Решта −1 ❤", tone: "trap" },
+              { icon: "🐀🐀", title: "Кілька крис", text: "Криси −1 ❤, решта в безпеці", tone: "bad" },
+              { icon: "💀", title: "Підмутили всі", text: "Усі −1 ❤", tone: "bad" },
+            ]}
+          />
           <p className="rat-muted">Голосування за {countdownNum}…</p>
           {countdownNum <= 3 && (
             <div className="rat-countdown" key={countdownNum}>

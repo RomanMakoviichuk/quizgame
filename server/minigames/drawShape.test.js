@@ -45,6 +45,15 @@ test("per cent: the same shape anywhere and any size is 100, a neat drawing high
   assert.ok(pct("square", hand(S.circle)) < 50, "a circle is not a square");
   assert.ok(pct("star", hand(S.circle)) < 40, "a circle is not a star");
   assert.ok(pct("cube", hand(S.square)) < 55, "a square is not a cube");
+  // three random lines for a pyramid (a real drawing from a phone): low, not 50–60%
+  const conv = ([x, y]) => [(x - 45) / 0.835, (y - 355) / 0.84];
+  const random3 = [
+    [[398, 548], [365, 595], [340, 670], [300, 760], [265, 900], [215, 1025], [175, 1118]],
+    [[398, 638], [510, 790], [620, 990], [660, 1080], [695, 1170]],
+    [[408, 668], [415, 720], [460, 930], [520, 1075], [560, 1185]],
+  ].map((l) => l.map(conv));
+  assert.ok(pct("pyramid", random3) <= 25, `random lines for a pyramid ${pct("pyramid", random3)}`);
+  assert.ok(pct("pyramid", hand(S.triangle)) <= 30, "a triangle is not a pyramid");
   const scribble = [Array.from({ length: 300 }, (_, k) => [(k * 379) % 1000, (k * 613) % 1000])];
   assert.equal(pct("star", scribble), 0);
   assert.equal(pct("circle", []), 0);

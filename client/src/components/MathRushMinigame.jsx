@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./MathRushMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -435,30 +436,45 @@ export default function MathRushMinigame({
             ))}
           </div>
         </div>
-        <div className="mr-rule-cards">
-          <div className="mr-rule" style={{ animationDelay: "0.1s" }}>
-            <b>⚡</b>
-            <span>Тисни правильну відповідь — одразу наступний приклад</span>
-          </div>
-          {go?.maxLevel && (
-            <div className="mr-rule" style={{ animationDelay: "0.18s" }}>
-              <b>×</b>
-              <span>Максимальний рівень: є множення до 15 × 15!</span>
+        {isDisplay ? (
+          <div className="mr-rule-cards">
+            <div className="mr-rule" style={{ animationDelay: "0.1s" }}>
+              <b>⚡</b>
+              <span>Тисни правильну відповідь — одразу наступний приклад</span>
             </div>
-          )}
-          <div className="mr-rule" style={{ animationDelay: "0.25s" }}>
-            <b>±1</b>
-            <span>+1 за правильну відповідь, −1 за помилку — не тисни навмання!</span>
+            {go?.maxLevel && (
+              <div className="mr-rule" style={{ animationDelay: "0.18s" }}>
+                <b>×</b>
+                <span>Максимальний рівень: є множення до 15 × 15!</span>
+              </div>
+            )}
+            <div className="mr-rule" style={{ animationDelay: "0.25s" }}>
+              <b>±1</b>
+              <span>+1 за правильну відповідь, −1 за помилку — не тисни навмання!</span>
+            </div>
+            <div className="mr-rule bad" style={{ animationDelay: "0.4s" }}>
+              <b>💀</b>
+              <span>Найменше балів — мінус життя</span>
+            </div>
+            <div className="mr-rule good" style={{ animationDelay: "0.55s" }}>
+              <b>👑</b>
+              <span>Найбільше — +10 балів у рейтинг, решта, хто вцілів, — +5</span>
+            </div>
           </div>
-          <div className="mr-rule bad" style={{ animationDelay: "0.4s" }}>
-            <b>💀</b>
-            <span>Найменше балів — мінус життя</span>
-          </div>
-          <div className="mr-rule good" style={{ animationDelay: "0.55s" }}>
-            <b>👑</b>
-            <span>Найбільше — +10 балів у рейтинг, решта, хто вцілів, — +5</span>
-          </div>
-        </div>
+        ) : (
+          <HowTo
+            className="mr-howto"
+            accent="#4fd1ff"
+            goal={{ icon: "🧮", text: "Розв'яжи якнайбільше прикладів" }}
+            facts={[{ icon: "±1", text: "+1 / −1 за відповідь" }, go?.maxLevel && { icon: "×", text: "множення до 15 × 15" }]}
+            steps={[
+              { icon: "⚡", title: "Тисни правильну відповідь", text: "Одразу з'являється наступний приклад" },
+              { icon: "🎯", title: "Помилка — мінус бал", text: "Не тисни навмання!", tone: "trap" },
+              { icon: "💀", title: "Найменше балів — мінус життя", tone: "bad" },
+              { icon: "👑", title: "Найбільше — +10 у рейтинг", text: "Решта, хто вцілів, — +5", tone: "good" },
+            ]}
+          />
+        )}
         {countdownNum <= 3 ? (
           <div className="mr-countdown" key={countdownNum}>
             {countdownNum}

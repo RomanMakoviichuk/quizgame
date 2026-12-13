@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./TapeMeasureMinigame.css";
 import gameClock from "../game/gameClock";
 import { randomVictory } from "../game/victory";
@@ -835,11 +836,22 @@ export default function TapeMeasureMinigame({
       return (
         <section className={cls}>
           <Title />
-          <div className="tm-phone-hint">
-            <b>📏 Рулетка справжнього розміру</b>
-            <span>1 см на екрані — це 1 см. Тягни пальцем угору, вниз — щоб укоротити; можна кілька разів.</span>
-            <span>Спершу тестовий замір зі шкалою, далі три заміри на око. Підкоригуй і тисни «ЗАФІКСУВАТИ».</span>
-          </div>
+          <HowTo
+            className="tm-howto"
+            accent="#ffd23f"
+            goal={{ icon: "📏", text: "Витягни рулетку рівно на потрібні сантиметри" }}
+            facts={[
+              { icon: "📐", text: "1 см на екрані = 1 см" },
+              { icon: "🔁", text: "3 заміри" },
+            ]}
+            steps={[
+              { icon: "👉", title: "Тягни пальцем угору", text: "Вниз — щоб укоротити, можна кілька разів" },
+              { icon: "🧪", title: "Спершу тестовий замір зі шкалою", text: "Запам'ятай, як виглядають сантиметри" },
+              { icon: "🙈", title: "Далі три заміри без шкали", text: "Тільки на око", tone: "trap" },
+              { icon: "🔒", title: "Підкоригуй і тисни «ЗАФІКСУВАТИ»", text: "Найточніший +5 · другий +3 · третій +2 · решта +1", tone: "good" },
+              { icon: "💀", title: "Найменше балів за 3 заміри — мінус життя", tone: "bad" },
+            ]}
+          />
         </section>
       );
     }

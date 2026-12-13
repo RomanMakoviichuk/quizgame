@@ -1,4 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./RockPaperScissorsMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -592,8 +593,22 @@ export default function RockPaperScissorsMinigame({
         <div className="rps-prep-grid">
           {isDisplay && <RuleWheel spot={spot} />}
           <div className="rps-prep-side">
+            {!isDisplay && (
+              <HowTo
+                className="rps-howto"
+                accent="#ff5d73"
+                goal={{ icon: "✊", text: "Обери, що б'є найбільше інших" }}
+                facts={[{ icon: "🖐", text: "5 знаків: кожен б'є двох" }]}
+                steps={[
+                  { icon: "👆", title: "Обери знак на телефоні", text: "Поки не вийшов час" },
+                  { icon: "±1", title: "+1 за кожного, кого б'єш", text: "−1 за кожного, хто б'є тебе" },
+                  { icon: "🥇", title: "Один знак б'є всіх — далі йде тільки він", tone: "good" },
+                  { icon: "💀", title: "Хто вилетить останнім — втрачає життя", tone: "bad" },
+                ]}
+              />
+            )}
             <RuleList spot={spot} />
-            <ul className="rps-group-rules">
+            {isDisplay && <ul className="rps-group-rules">
               <li>Кожен б'є двох і програє двом.</li>
               <li>Один вибір б'є всіх інших — далі йде тільки він.</li>
               <li>
@@ -603,7 +618,7 @@ export default function RockPaperScissorsMinigame({
               <li>
                 Хто вилетить <b>останнім</b> — втрачає життя.
               </li>
-            </ul>
+            </ul>}
           </div>
         </div>
         {countdownNum <= 3 ? (

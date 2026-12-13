@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./TrueFalseMinigame.css";
 import gameClock from "../game/gameClock";
 import FadeVideo from "./FadeVideo";
@@ -416,18 +417,21 @@ export default function TrueFalseMinigame({
           {instructing && (
             <div className="tf-phone-intro">
               {Brand({})}
-              <p className="tf-wait">Слухай ведучого на головному екрані</p>
-              <ul className="tf-phone-rules">
-                <li>
-                  <b className="ok">+1</b> за правильну
-                </li>
-                <li>
-                  <b className="ice">❄ 3 с</b> заморозка за помилку
-                </li>
-                <li>
-                  <b className="bad">💀</b> найменше балів — мінус життя
-                </li>
-              </ul>
+              <HowTo
+                className="tf-howto"
+                accent="#4ade80"
+                goal={{ icon: "⚖️", text: "Правда чи брехня? Відповідай якнайшвидше" }}
+                facts={[
+                  { icon: "⏱", text: `${TOTAL_PLAY_SECONDS} с` },
+                  { icon: "🎙", text: "слухай ведучого на екрані" },
+                ]}
+                steps={[
+                  { icon: "👆", title: "Тисни ПРАВДА або БРЕХНЯ", text: "Поки не скінчиться час" },
+                  { icon: "+1", title: "+1 за кожну правильну відповідь", tone: "good" },
+                  { icon: "❄", title: "Помилка заморожує телефон на 3 с", tone: "trap" },
+                  { icon: "💀", title: "Найменше балів — мінус життя", tone: "bad" },
+                ]}
+              />
             </div>
           )}
 

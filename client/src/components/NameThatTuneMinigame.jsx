@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./NameThatTuneMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -678,11 +679,21 @@ export default function NameThatTuneMinigame({
         <section className={cls}>
           <Stage />
           <Title />
-          <div className="nt-phone-card">
-            <b>🎧 Музика грає на головному екрані</b>
-            <span>5 раундів по 15 секунд. Тисни правильну назву якнайшвидше: перший правильний — 100 балів, далі 80, 60…</span>
-            <span>Одна спроба на раунд. Помилка або мовчання — 0.</span>
-          </div>
+          <HowTo
+            className="nt-howto"
+            accent="#ff6fb1"
+            goal={{ icon: "🎧", text: "Вгадай пісню якнайшвидше" }}
+            facts={[
+              { icon: "🔁", text: `${go?.rounds || 5} раундів` },
+              { icon: "⏱", text: `${Math.round(playMs / 1000)} с на раунд` },
+            ]}
+            steps={[
+              { icon: "📺", title: "Музика грає на головному екрані", text: "Слухай уважно" },
+              { icon: "👆", title: "Тисни правильну назву тут", text: "Одна спроба на раунд" },
+              { icon: "⚡", title: "Перший правильний — 100 балів", text: "Далі 80, 60…", tone: "good" },
+              { icon: "✗", title: "Помилка або мовчання — 0", tone: "bad" },
+            ]}
+          />
         </section>
       );
     }

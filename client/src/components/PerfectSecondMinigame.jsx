@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./PerfectSecondMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory, randomVictory } from "../game/victory";
@@ -493,10 +494,18 @@ export default function PerfectSecondMinigame({
       return (
         <section className={cls}>
           <Title />
-          <div className="ps-phone-hint">
-            <b>👀 Дивись на головний екран</b>
-            <span>Таймер зникне — рахуй подумки й тисни СТОП рівно на 10.00</span>
-          </div>
+          <HowTo
+            className="ps-howto"
+            accent="#7ee0c3"
+            goal={{ icon: "⏱", text: `Зупини час рівно на ${secs(target)}` }}
+            facts={[{ icon: "🔁", text: `${go?.rounds?.length || 3} раунди` }]}
+            steps={[
+              { icon: "📺", title: "Таймер біжить на головному екрані", text: "Старт для всіх одночасно" },
+              { icon: "🙈", title: "Потім таймер зникне", text: "Рахуй подумки, з кожним раундом він ховається раніше", tone: "trap" },
+              { icon: "✋", title: `Тисни СТОП рівно на ${secs(target)}`, text: "Найточніший +5 · другий +3 · третій +2 · решта +1", tone: "good" },
+              { icon: "💀", title: "Найменше балів за 3 раунди — мінус життя", tone: "bad" },
+            ]}
+          />
         </section>
       );
     }

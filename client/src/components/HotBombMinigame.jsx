@@ -1,4 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./HotBombMinigame.css";
 import gameClock from "../game/gameClock";
 import { playKillAndDeath } from "../game/deathSounds";
@@ -663,24 +664,42 @@ export default function HotBombMinigame({
             </span>
           ))}
         </div>
-        <div className="hb-rules">
-          <div className="hb-rule" style={{ animationDelay: "0.2s" }}>
-            <b>💣</b>
-            <span>Бомба в тебе — за 15 секунд напиши {cat.noun} на останню літеру попереднього слова</span>
+        {isDisplay ? (
+          <div className="hb-rules">
+            <div className="hb-rule" style={{ animationDelay: "0.2s" }}>
+              <b>💣</b>
+              <span>Бомба в тебе — за 15 секунд напиши {cat.noun} на останню літеру попереднього слова</span>
+            </div>
+            <div className="hb-rule" style={{ animationDelay: "0.35s" }}>
+              <b>👉</b>
+              <span>Слово правильне — передай бомбу будь-кому</span>
+            </div>
+            <div className="hb-rule" style={{ animationDelay: "0.5s" }}>
+              <b>Ь</b>
+              <span>Ь, Й, И та апостроф пропускаємо: рись → «С»</span>
+            </div>
+            <div className="hb-rule bad" style={{ animationDelay: "0.65s" }}>
+              <b>💥</b>
+              <span>Не встиг за 15 с — БУМ: −1 життя і вибуваєш. Раунд 2 хвилини, а коли час вийде — ОВЕРТАЙМ: граємо, доки бомба не вибухне в когось</span>
+            </div>
           </div>
-          <div className="hb-rule" style={{ animationDelay: "0.35s" }}>
-            <b>👉</b>
-            <span>Слово правильне — передай бомбу будь-кому</span>
-          </div>
-          <div className="hb-rule" style={{ animationDelay: "0.5s" }}>
-            <b>Ь</b>
-            <span>Ь, Й, И та апостроф пропускаємо: рись → «С»</span>
-          </div>
-          <div className="hb-rule bad" style={{ animationDelay: "0.65s" }}>
-            <b>💥</b>
-            <span>Не встиг за 15 с — БУМ: −1 життя і вибуваєш. Раунд 2 хвилини, а коли час вийде — ОВЕРТАЙМ: граємо, доки бомба не вибухне в когось</span>
-          </div>
-        </div>
+        ) : (
+          <HowTo
+            className="hb-howto"
+            accent="#ff8a3d"
+            goal={{ icon: "💣", text: "Не дай бомбі вибухнути у твоїх руках" }}
+            facts={[
+              { icon: "⏱", text: "15 с на слово" },
+              { icon: "🕑", text: "раунд 2 хв + овертайм" },
+            ]}
+            steps={[
+              { icon: "✍️", title: `Бомба в тебе — напиши ${cat.noun}`, text: "На останню літеру попереднього слова" },
+              { icon: "👉", title: "Слово правильне — передай бомбу", text: "Будь-кому з гравців" },
+              { icon: "Ь", title: "Ь, Й, И та апостроф пропускаємо", text: "рись → «С»" },
+              { icon: "💥", title: "Не встиг за 15 с — БУМ", text: "−1 життя і вибуваєш. Після 2 хвилин — овертайм, доки бомба не вибухне", tone: "bad" },
+            ]}
+          />
+        )}
         {countdownNum <= 3 ? (
           <div className="hb-countdown" key={countdownNum}>
             {countdownNum}

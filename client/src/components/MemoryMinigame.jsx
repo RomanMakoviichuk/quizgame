@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./MemoryMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -642,18 +643,29 @@ export default function MemoryMinigame({
         <section className={cls}>
           <Splash />
           <Title />
-          <div className="mm-phone-hint">
-            <b>👀 Дивись на головний екран</b>
-            <span>Запам'ятай предмети, їхній порядок і кольори. Потім — завдання на телефоні.</span>
-            {go?.level && (
-              <span className="mm-phone-palette">
-                {go.level.name} рівень:{" "}
-                {(go.palette || COLOR_IDS).map((c) => (
-                  <ColorDot key={c} color={c} small />
-                ))}
-              </span>
-            )}
-          </div>
+          <HowTo
+            className="mm-howto"
+            accent="#b78cff"
+            goal={{ icon: "👀", text: "Запам'ятай предмети, їхній порядок і кольори" }}
+            facts={[
+              go && { icon: "⏱", text: `${Math.round((go.scrambleAt - go.showAt) / 1000)} с на запам'ятати` },
+              go?.level && { icon: "🎨", text: `${go.level.name} рівень · ${go.level.colors} кольори` },
+            ]}
+            steps={[
+              { icon: "📺", title: "Дивись на головний екран", text: "Там з'являться предмети" },
+              { icon: "🌀", title: "Вони перемішаються й перефарбуються", text: "Щоб збити тебе. Пам'ятай оригінал!", tone: "trap" },
+              { icon: "🎲", title: "Завдання тут, на телефоні", text: "Розставити по порядку або пригадати кольори" },
+              { icon: "⭐", title: "+1 бал за кожну правильну позицію", tone: "good" },
+              { icon: "💀", title: "Найменше балів — мінус життя", text: "Однаково в усіх — ніхто не програє", tone: "bad" },
+            ]}
+          />
+          {go?.level && (
+            <span className="mm-phone-palette">
+              {(go.palette || COLOR_IDS).map((c) => (
+                <ColorDot key={c} color={c} small />
+              ))}
+            </span>
+          )}
           {countdown != null && countdown <= 3 && (
             <div className="mm-countdown" key={countdown}>
               {countdown}

@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./TugOfWarMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -653,7 +654,20 @@ export default function TugOfWarMinigame({
                   </span>
                 ))}
               </div>
-              <p className="tw-muted">Тисни кнопку якомога частіше, коли почнеться!</p>
+              <HowTo
+                className="tw-howto"
+                accent={myTeam === "red" ? "#ff5a5a" : "#4f9dff"}
+                goal={{ icon: "🪢", text: "Перетягни канат на свій бік" }}
+                facts={[
+                  { icon: "⏱", text: "раунди по 10 с" },
+                  { icon: "🏆", text: `гра до ${winsNeeded} перемог` },
+                ]}
+                steps={[
+                  { icon: "👆", title: "Тисни «ТЯГНИ!» якомога частіше", text: "Що швидше тисне вся команда, то сильніше тягне" },
+                  { icon: "🤝", title: "Нічия — переграємо", text: "Але дві нічиї поспіль — усі −1 життя", tone: "trap" },
+                  { icon: "💀", title: "Програла команда — кожен −1 життя", tone: "bad" },
+                ]}
+              />
             </>
           ) : (
             <p className="tw-muted">Дивись на головний екран</p>

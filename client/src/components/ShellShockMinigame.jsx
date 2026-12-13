@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { HowTo } from "./mgFancy";
 import "./ShellShockMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -762,11 +763,21 @@ export default function ShellShockMinigame({
       return (
         <section className={cls}>
           <Title />
-          <div className="ss-phone-hint">
-            <b>👀 Дивись на головний екран</b>
-            <span>Під одним зі стаканчиків — річ. Стеж за ним, поки вони крутяться, і вкажи, де він опинився.</span>
-            <span>3 раунди, щоразу швидше. Відповідь — одна, змінити не можна.</span>
-          </div>
+          <HowTo
+            className="ss-howto"
+            accent="#e7b25a"
+            goal={{ icon: "🥤", text: "Стеж за стаканчиком із річчю" }}
+            facts={[
+              { icon: "🔁", text: `${go?.rounds?.length || 3} раунди, щоразу швидше` },
+              { icon: "☝️", text: "одна відповідь" },
+            ]}
+            steps={[
+              { icon: "👀", title: "Запам'ятай, під яким стаканчиком річ", text: "Дивись на головний екран" },
+              { icon: "🌀", title: "Стаканчики міняються місцями", text: "Не зводь очей з потрібного", tone: "trap" },
+              { icon: "📱", title: "Тисни 1, 2 або 3 тут", text: "Де він стоїть наприкінці. Змінити не можна" },
+              { icon: "💀", title: "Найменше балів — мінус життя", text: "Однаково в усіх — ніхто не програє", tone: "bad" },
+            ]}
+          />
         </section>
       );
     }
