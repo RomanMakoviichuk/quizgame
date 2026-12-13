@@ -3988,6 +3988,23 @@ html.phone-locked *::-webkit-scrollbar { width: 0; height: 0; }
   .app-game-mobile .option { height: auto; }
 }
 
+/* minigames on any phone (no media query: .app-game-mobile is the phone in any position,
+   also held sideways): nothing leaves the screen. A long word breaks instead of pushing
+   past the edge, and a screen that is still taller than the phone (a small phone, a big
+   browser bar) scrolls instead of hiding its bottom. Maps, globes and drawing pads keep
+   touch-action: none, so a drag there never scrolls the page. */
+.app-game-mobile [class*="-root"][class*="-mobile"] {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.app-game-mobile [class*="-root"][class*="-mobile"] img { max-width: 100%; }
+.app-game-mobile [class*="-root"][class*="-mobile"] :is(h1, h2, h3, p) { max-width: 100%; }
+/* the big animated titles of the title screens: never wider than the phone */
+.app-game-mobile .mgf-head:not(.small) .mgf-title { font-size: clamp(2rem, min(11svh, 19vw), 5rem); }
+.app-game-mobile .mgf-word { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+
 /* phone answers: a long answer is never cut off. Every button is at least the comfortable
    height but grows with its text (no 2-line clamp); long answers get a smaller font and one
    column; if the four together are still taller than the card, the buttons scroll inside it. */

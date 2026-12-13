@@ -86,7 +86,7 @@
 }
 
 /* ------------------------------------------------------------ prep: wheel + rules */
-.rps-prep { justify-content: flex-start; padding-top: 2vh; }
+.rps-prep { justify-content: flex-start; padding-top: 2vh; padding-top: 2svh; }
 .rps-prep-grid {
   display: flex;
   align-items: center;
@@ -98,7 +98,7 @@
 }
 .rps-wheel {
   position: relative;
-  width: min(44vw, 64vh);
+  width: min(44vw, 64vh); width: min(44vw, 64svh);
   aspect-ratio: 1;
   flex-shrink: 0;
 }
@@ -255,7 +255,7 @@
 }
 
 /* ------------------------------------------------------------ display: round */
-.rps-display { justify-content: flex-start; padding: 2vh 2vw 3vh; }
+.rps-display { justify-content: flex-start; padding: 2vh 2vw 3vh; padding: 2svh 2vw 3svh; }
 .rps-topbar {
   width: 100%;
   display: flex;
@@ -415,7 +415,7 @@
   pointer-events: none;
 }
 
-.rps-bottom { min-height: 24vh; width: 100%; display: flex; align-items: center; justify-content: center; }
+.rps-bottom { min-height: 24vh; min-height: 24svh; width: 100%; display: flex; align-items: center; justify-content: center; }
 .rps-status-line { margin: 0; font-size: clamp(1rem, 2vw, 1.6rem); font-weight: 700; opacity: 0.9; }
 
 /* ------------------------------------------------------------ verdict */
@@ -488,7 +488,7 @@
 
 /* ------------------------------------------------------------ end screen */
 .rps-display.rps-end-screen { justify-content: center; gap: 2.4rem; }
-.rps-end-screen .rps-end-sprite { height: clamp(10rem, 34vh, 20rem); }
+.rps-end-screen .rps-end-sprite { height: clamp(10rem, 34vh, 20rem); height: clamp(10rem, 34svh, 20rem); }
 .rps-end { display: flex; gap: clamp(1rem, 4vw, 4rem); align-items: flex-end; justify-content: center; flex-wrap: wrap; }
 .rps-end-card {
   position: relative;
@@ -512,7 +512,7 @@
 }
 .rps-end-card.lose .rps-end-sprite { filter: grayscale(0.8) brightness(0.75); }
 .rps-crown { font-size: clamp(2rem, 4vw, 3.4rem); animation: rps-bob 1.4s ease-in-out infinite; }
-.rps-end-sprite { height: clamp(8rem, 26vh, 16rem); width: auto; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7)); }
+.rps-end-sprite { height: clamp(8rem, 26vh, 16rem); height: clamp(8rem, 26svh, 16rem); width: auto; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7)); }
 .rps-end-fighter {
   position: absolute;
   right: -1.2rem;
@@ -618,7 +618,7 @@
 @media (max-height: 760px) and (min-width: 641px) {
   .rps-rules li { padding: 0.1rem 0.5rem; }
   .rps-group-rules { padding: 0.45rem 0.7rem 0.45rem 1.6rem; }
-  .rps-bottom { min-height: 20vh; }
+  .rps-bottom { min-height: 20vh; min-height: 20svh; }
 }
 
 @media (prefers-reduced-motion: reduce) {

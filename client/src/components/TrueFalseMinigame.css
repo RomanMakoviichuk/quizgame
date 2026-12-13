@@ -35,7 +35,7 @@
 /* ------------------------------------------------------------ brand */
 .tf-brand {
   position: absolute;
-  top: 3vh;
+  top: 3vh; top: 3svh;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
@@ -49,7 +49,7 @@
   animation: tf-drop 0.6s cubic-bezier(.3, 1.4, .5, 1) both;
   transition: font-size 0.4s, top 0.4s;
 }
-.tf-brand.small { font-size: clamp(1rem, 2.2vw, 1.8rem); top: 2.2vh; }
+.tf-brand.small { font-size: clamp(1rem, 2.2vw, 1.8rem); top: 2.2vh; top: 2.2svh; }
 .tf-word-true { color: var(--tf-true-hi); text-shadow: 0 0 22px rgba(47, 139, 255, 0.9), 0 4px 0 #0b2d66; }
 .tf-word-false { color: var(--tf-false-hi); text-shadow: 0 0 22px rgba(255, 74, 61, 0.9), 0 4px 0 #6a1410; }
 .tf-or { font-family: var(--tf-text); font-weight: 800; font-size: 0.5em; opacity: 0.8; letter-spacing: 0.1em; }
@@ -63,7 +63,7 @@
   width: min(26vw, 24rem);
   display: flex;
   flex-direction: column;
-  gap: 1.4vh;
+  gap: 1.4vh; gap: 1.4svh;
 }
 .tf-side-left { left: 3vw; }
 .tf-side-right { right: 3vw; }
@@ -96,7 +96,7 @@
 /* ------------------------------------------------------------ TV: timer + live board */
 .tf-timer {
   position: absolute;
-  top: 9.5vh;
+  top: 9.5vh; top: 9.5svh;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
@@ -127,7 +127,7 @@
   width: min(25vw, 22rem);
   display: flex;
   flex-direction: column;
-  gap: 1.2vh;
+  gap: 1.2vh; gap: 1.2svh;
 }
 .tf-board-left { left: 2.5vw; }
 .tf-board-right { right: 2.5vw; }
@@ -169,7 +169,7 @@
 .tf-center-msg {
   position: absolute;
   left: 50%;
-  bottom: 8vh;
+  bottom: 8vh; bottom: 8svh;
   transform: translateX(-50%);
   z-index: 2;
   padding: 0.6rem 1.6rem;
@@ -226,7 +226,7 @@
 }
 .tf-mobile .tf-brand { position: static; transform: none; font-size: 1.6rem; margin-top: 1rem; animation: none; flex-wrap: wrap; justify-content: center; }
 .tf-wait { margin: 0; font-size: 1rem; font-weight: 600; opacity: 0.85; }
-.tf-phone-intro { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 8vh; }
+.tf-phone-intro { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 8vh; margin-top: 8svh; }
 .tf-phone-rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; width: min(90vw, 22rem); }
 .tf-phone-rules li {
   padding: 0.6rem 0.9rem;
@@ -265,7 +265,7 @@
 .tf-card {
   position: relative;
   width: min(94vw, 26rem);
-  min-height: 34vh;
+  min-height: 34vh; min-height: 34svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -342,7 +342,7 @@
 .tf-freeze-truth { margin: 0.4rem 0 0; font-size: 1.1rem; font-weight: 700; }
 .tf-freeze-truth b { font-family: var(--tf-display); }
 
-.tf-done { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin-top: 10vh; }
+.tf-done { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin-top: 10vh; margin-top: 10svh; }
 .tf-done-title { margin: 0; font-family: var(--tf-display); font-weight: 800; font-size: 1.8rem; color: var(--tf-gold); }
 .tf-done-score { margin: 0; font-family: var(--tf-display); font-weight: 800; font-size: 5rem; line-height: 1; color: var(--tf-green); animation: tf-pop 0.45s cubic-bezier(.3, 1.6, .5, 1); }
 

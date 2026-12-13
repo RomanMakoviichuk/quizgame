@@ -45,7 +45,7 @@
 @keyframes hb-ember {
   0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
   10% { opacity: 0.9; }
-  100% { transform: translate3d(30px, -105vh, 0) scale(0.3); opacity: 0; }
+  100% { transform: translate3d(30px, -105vh, 0) scale(0.3); transform: translate3d(30px, -105svh, 0) scale(0.3); opacity: 0; }
 }
 
 /* ------------------------------------------------------------ title */
@@ -136,7 +136,7 @@
 }
 
 /* ------------------------------------------------------------ prep */
-.hb-prep { gap: clamp(0.8rem, 2.4vh, 1.6rem); }
+.hb-prep { gap: clamp(0.8rem, 2.4vh, 1.6rem); gap: clamp(0.8rem, 2.4svh, 1.6rem); }
 .hb-example { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
 .hb-example-step { display: inline-flex; align-items: center; gap: 0.4rem; animation: hb-pop 0.45s cubic-bezier(.3, 1.6, .5, 1) both; }
 .hb-arrow { font-family: var(--hb-display); font-weight: 800; color: var(--hb-fire); font-size: clamp(1rem, 2vw, 1.6rem); }
@@ -179,8 +179,8 @@
 .hb-getready { font-family: var(--hb-display); font-weight: 700; color: var(--hb-fire); font-size: clamp(0.95rem, 2vw, 1.5rem); }
 
 /* ------------------------------------------------------------ TV */
-.hb-display { justify-content: flex-start; padding: 2vh 2vw 2vh; gap: 1vh; }
-.hb-display.hb-prep, .hb-display.hb-end { justify-content: center; gap: 3vh; }
+.hb-display { justify-content: flex-start; padding: 2vh 2vw 2vh; padding: 2svh 2vw 2svh; gap: 1vh; gap: 1svh; }
+.hb-display.hb-prep, .hb-display.hb-end { justify-content: center; gap: 3vh; gap: 3svh; }
 .hb-display.hb-alarm::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; box-shadow: inset 0 0 140px rgba(255, 59, 47, 0.55); animation: hb-alarm-fade 0.5s ease-in-out infinite alternate; will-change: opacity; }
 @keyframes hb-alarm-fade { from { opacity: 0.15; } to { opacity: 1; } }
 @keyframes hb-alarm { from { box-shadow: inset 0 0 0 rgba(255, 59, 47, 0); } to { box-shadow: inset 0 0 120px rgba(255, 59, 47, 0.45); } }
@@ -222,7 +222,7 @@
   gap: 0.1rem;
   transition: filter 0.3s;
 }
-.hb-seat img { height: clamp(4.4rem, 11vh, 7.5rem); width: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7)); transition: transform 0.3s; }
+.hb-seat img { height: clamp(4.4rem, 11vh, 7.5rem); height: clamp(4.4rem, 11svh, 7.5rem); width: auto; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7)); transition: transform 0.3s; }
 .hb-seat-name {
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
@@ -315,14 +315,14 @@
   paint-order: stroke fill;
   text-shadow: 0 0 50px rgba(255, 122, 26, 1);
 }
-.hb-boom-card img { height: clamp(7rem, 24vh, 14rem); width: auto; filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.8)); }
+.hb-boom-card img { height: clamp(7rem, 24vh, 14rem); height: clamp(7rem, 24svh, 14rem); width: auto; filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.8)); }
 .hb-boom-name { margin: 0.4rem 0 0; padding: 0.4rem 1.4rem; border-radius: 999px; background: rgba(20, 4, 0, 0.85); font-family: var(--hb-display); font-weight: 800; font-size: clamp(1.1rem, 2.6vw, 2.2rem); color: var(--hb-red); }
 @keyframes hb-flash { 0% { opacity: 1; } 12% { opacity: 0.95; } 100% { opacity: 0.55; } }
 @keyframes hb-wave { from { transform: scale(0.2); opacity: 1; } to { transform: scale(7); opacity: 0; } }
 @keyframes hb-slam { from { transform: scale(2.6) rotate(-8deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
 
 /* ------------------------------------------------------------ end screen */
-.hb-end { gap: 2vh; }
+.hb-end { gap: 2vh; gap: 2svh; }
 .hb-end-title { margin: 0; font-family: var(--hb-display); font-weight: 800; font-size: clamp(1.6rem, 4vw, 3.2rem); color: var(--hb-flame); text-shadow: 0 0 24px rgba(255, 122, 26, 0.7); }
 .hb-victims { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; }
 .hb-victim {
@@ -336,7 +336,7 @@
   border: 2px solid rgba(255, 59, 47, 0.7);
   animation: hb-slam 0.5s cubic-bezier(.3, 1.6, .5, 1) both;
 }
-.hb-victim img { height: clamp(6rem, 18vh, 10rem); width: auto; }
+.hb-victim img { height: clamp(6rem, 18vh, 10rem); height: clamp(6rem, 18svh, 10rem); width: auto; }
 .hb-victim b { font-family: var(--hb-display); font-size: clamp(1rem, 2vw, 1.5rem); }
 .hb-victim span { color: #ff6b6b; font-weight: 800; font-size: 1.2rem; }
 .hb-end-stats { display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center; font-weight: 600; font-size: clamp(0.9rem, 1.6vw, 1.2rem); }
@@ -441,7 +441,7 @@
 .hb-watch-holder b { color: var(--hb-fire); }
 .hb-watch-need { margin: 0; font-family: var(--hb-display); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; }
 .hb-watch-need b { color: var(--hb-flame); font-size: 1.3em; }
-.hb-phone-out { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-top: 4vh; }
+.hb-phone-out { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; margin-top: 4vh; margin-top: 4svh; }
 .hb-phone-out img { height: 9rem; width: auto; }
 .hb-big-status { margin: 1rem 0 0; font-family: var(--hb-display); font-weight: 800; font-size: 1.6rem; }
 .hb-big-status.bad { color: var(--hb-red); }
@@ -454,7 +454,7 @@
 
 @media (max-height: 760px) and (min-width: 641px) {
   .hb-rule { padding: 0.5rem 0.8rem; }
-  .hb-seat img { height: clamp(3.6rem, 10vh, 6rem); }
+  .hb-seat img { height: clamp(3.6rem, 10vh, 6rem); height: clamp(3.6rem, 10svh, 6rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hb-root * { animation: none !important; transition: none !important; }
@@ -466,27 +466,27 @@
 
 /* TV on a laptop (short screens): the bomb is sized by the height too, so it never
    reaches the players above and below it; the chain stays one row */
-.hb-display .hb-bomb.big { width: clamp(7rem, min(22vw, 30vh), 20rem); }
+.hb-display .hb-bomb.big { width: clamp(7rem, min(22vw, 30vh), 20rem); width: clamp(7rem, min(22vw, 30svh), 20rem); }
 .hb-display .hb-chain { flex-wrap: nowrap; max-width: 96vw; overflow: hidden; }
 .hb-chip.more { justify-content: center; opacity: 0.6; border-style: dashed; }
 @media (max-height: 760px) and (min-width: 641px) {
-  .hb-display { padding-top: 1.2vh; padding-bottom: 1.2vh; }
-  .hb-display .hb-seat img { height: clamp(3.2rem, 9vh, 5.5rem); }
+  .hb-display { padding-top: 1.2vh; padding-top: 1.2svh; padding-bottom: 1.2vh; padding-bottom: 1.2svh; }
+  .hb-display .hb-seat img { height: clamp(3.2rem, 9vh, 5.5rem); height: clamp(3.2rem, 9svh, 5.5rem); }
   .hb-display .hb-need { font-size: clamp(0.85rem, 1.5vw, 1.25rem); }
   .hb-display .hb-holder-line { font-size: clamp(0.8rem, 1.3vw, 1.1rem); }
 }
 
 /* the game's category on the rules screen */
 .hb-category { display: flex; flex-direction: column; align-items: center; gap: 0.3em; margin: 0.6em 0 0.2em; animation: hb-pop 0.5s cubic-bezier(.3, 1.6, .5, 1) both; }
-.hb-category small { font-size: clamp(0.8rem, 1.8vh, 1.1rem); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
-.hb-category b { font-size: clamp(1.4rem, 4.4vh, 3rem); color: #ffd54a; text-shadow: 0 0 2vh rgba(255, 140, 0, 0.7); }
+.hb-category small { font-size: clamp(0.8rem, 1.8vh, 1.1rem); font-size: clamp(0.8rem, 1.8svh, 1.1rem); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+.hb-category b { font-size: clamp(1.4rem, 4.4vh, 3rem); font-size: clamp(1.4rem, 4.4svh, 3rem); color: #ffd54a; text-shadow: 0 0 2vh rgba(255, 140, 0, 0.7); text-shadow: 0 0 2svh rgba(255, 140, 0, 0.7); }
 
 /* overtime: the clock is gone, the next explosion ends the game */
-.hb-overtime-badge span { font-size: clamp(0.7rem, 1.6vh, 1rem); font-weight: 900; letter-spacing: 0.06em; color: #ff5a3c; }
+.hb-overtime-badge span { font-size: clamp(0.7rem, 1.6vh, 1rem); font-size: clamp(0.7rem, 1.6svh, 1rem); font-weight: 900; letter-spacing: 0.06em; color: #ff5a3c; }
 .hb-overtime {
-  position: absolute; left: 50%; top: 11vh; transform: translateX(-50%); z-index: 5;
+  position: absolute; left: 50%; top: 11vh; top: 11svh; transform: translateX(-50%); z-index: 5;
   padding: 0.5em 1.4em; border-radius: 999px; background: rgba(160, 20, 0, 0.85); color: #fff;
-  font-weight: 900; font-size: clamp(1rem, 3vh, 2rem); letter-spacing: 0.05em; white-space: nowrap;
-  box-shadow: 0 0 3vh rgba(255, 80, 0, 0.7); animation: hb-overtime-pulse 0.9s ease-in-out infinite alternate;
+  font-weight: 900; font-size: clamp(1rem, 3vh, 2rem); font-size: clamp(1rem, 3svh, 2rem); letter-spacing: 0.05em; white-space: nowrap;
+  box-shadow: 0 0 3vh rgba(255, 80, 0, 0.7); box-shadow: 0 0 3svh rgba(255, 80, 0, 0.7); animation: hb-overtime-pulse 0.9s ease-in-out infinite alternate;
 }
 @keyframes hb-overtime-pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.06); } }
