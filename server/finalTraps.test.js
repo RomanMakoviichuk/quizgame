@@ -35,6 +35,8 @@ test("drawCard covers every kind; giveCard respects the hand limit", () => {
   const hand = [];
   assert.equal(tr.giveCard(hand, "ice"), true);
   assert.equal(tr.giveCard(hand, "ink"), true);
+  assert.equal(tr.giveCard(hand, "ward"), true);
+  assert.equal(T.HAND_MAX, 3);
   assert.equal(hand.length, T.HAND_MAX);
   assert.equal(tr.giveCard(hand, "trip"), false);
   assert.equal(tr.giveCard([], "nonsense"), false);

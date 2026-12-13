@@ -310,8 +310,11 @@
 }
 .tr-card.big { width: auto; min-width: 22vw; padding: 2vh 3vw; padding: 2svh 3vw; }
 .tr-card.big .tr-word { font-size: clamp(3rem, 9vh, 7rem); font-size: clamp(3rem, 9svh, 7rem); }
-.tr-card.ok { animation: tr-ok 0.5s ease-out; }
-.tr-card.bad { animation: tr-shake 0.45s ease-out; }
+/* tr-pop stays in the list, so it does not play again (card fading out and in) when the flash ends */
+.tr-card.ok { animation: tr-pop 0.25s ease-out both, tr-ok 0.5s ease-out; }
+.tr-card.bad { animation: tr-pop 0.25s ease-out both, tr-shake 0.45s ease-out; }
+/* the scanlines over this game's room stay steady: no periodic dimming behind the word */
+.tr-root .mgf-scan { animation: none; }
 @keyframes tr-ok { from { box-shadow: 0 0 0 1vh rgba(80, 220, 80, 0.7); box-shadow: 0 0 0 1svh rgba(80, 220, 80, 0.7); } }
 @keyframes tr-shake { 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
 

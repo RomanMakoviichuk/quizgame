@@ -567,7 +567,7 @@ test("no repeats: a new question of another difficulty beats a repeat of the wan
 
 // -------------------------------------------------------------- trap cards
 
-test("trap cards: a minigame winner draws one (hand of 2 max), told privately", (t) => {
+test("trap cards: a minigame winner draws one (hand of 3 max), told privately", (t) => {
   const { io, phases, room, players, cleanup } = setup(3);
   t.after(cleanup);
   room.trapRng = () => 0; // always the first kind: «Підніжка»
@@ -583,11 +583,11 @@ test("trap cards: a minigame winner draws one (hand of 2 max), told privately", 
   assert.equal(shown.playerId, players[1].id);
   assert.equal("card" in shown, false, "the TV doesn't see which card");
 
-  players[1].trapCards = ["ice", "ink"];
+  players[1].trapCards = ["ice", "ink", "ward"];
   fakeResolvedMinigame(room, { winner: players[1].id });
   room.minigame.pendingTrapCard = "trip";
   phases.applyMinigameLives(room);
-  assert.deepEqual(players[1].trapCards, ["ice", "ink"]);
+  assert.deepEqual(players[1].trapCards, ["ice", "ink", "ward"]);
   assert.equal(events(io, "trapCardGained")[1].data.full, true);
 });
 

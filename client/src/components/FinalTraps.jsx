@@ -632,7 +632,7 @@ export function TrapCardNotice({ socket, isDisplay, myPlayerId }) {
     };
     const onGained = (d) => {
       if (isDisplay) return;
-      show(d?.card ? { kind: "card", card: d.card } : { kind: "full" });
+      show(d?.card ? { kind: "card", card: d.card } : { kind: "full", n: d?.cards?.length || 3 });
     };
     socket.on("trapCardAwarded", onAwarded);
     socket.on("trapCardGained", onGained);
@@ -658,7 +658,7 @@ export function TrapCardNotice({ socket, isDisplay, myPlayerId }) {
     return (
       <div className="ft-notice ft-notice-phone" key={note.key}>
         <span className="ft-notice-emoji">🎴</span>
-        <span>У тебе вже 2 картки, нова не влізла.</span>
+        <span>У тебе вже {note.n} картки, це максимум. Нова не влізла.</span>
       </div>
     );
   }

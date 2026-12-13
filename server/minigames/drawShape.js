@@ -8,7 +8,7 @@
  * Rounds get harder: 1 — a simple shape (коло, трикутник, квадрат, ромб, овал),
  * 2 — a trickier one (зірка, шестикутник, восьмикутник, серце, нескінченність,
  * спіраль, півмісяць, блискавка), 3 — a hard one (куб, паралелепіпед, піраміда,
- * циліндр, конус, скрипковий ключ).
+ * циліндр, конус, скрипічний ключ).
  *
  * The per cent: both the shape and the drawing are centred and scaled by their
  * larger side (so where and how big you draw does not matter), the drawing is
@@ -174,14 +174,16 @@ function smooth(pts, per = 8) {
   out.push(pts[pts.length - 1]);
   return out;
 }
-/** 𝄞: from the curl in the middle out round the belly, up into the top loop, down the stem to the hook. */
+/** 𝄞 (traced from a printed G clef): from the curl's inner end out round the belly, up across into the tall
+ * top loop, over its tip and straight down the stem, through the belly, to the hook and dot at the bottom. */
 function trebleClef() {
   const raw = smooth([
-    [0.56, 0.66], [0.5, 0.62], [0.44, 0.66], [0.45, 0.74], [0.53, 0.78], [0.63, 0.75], [0.68, 0.66],
-    [0.65, 0.56], [0.55, 0.5], [0.42, 0.52], [0.33, 0.62], [0.33, 0.75], [0.42, 0.85], [0.55, 0.88],
-    [0.67, 0.84], [0.73, 0.74], [0.72, 0.62], [0.64, 0.52], [0.53, 0.44], [0.45, 0.34], [0.46, 0.22],
-    [0.53, 0.11], [0.6, 0.03], [0.6, 0], [0.53, 0.02], [0.47, 0.1], [0.46, 0.24], [0.49, 0.45],
-    [0.52, 0.66], [0.54, 0.86], [0.53, 0.95], [0.47, 1], [0.4, 0.97], [0.39, 0.91], [0.44, 0.89],
+    [0.34, 0.669], [0.307, 0.634], [0.3, 0.581], [0.325, 0.525], [0.378, 0.496], [0.44, 0.51], [0.479, 0.569],
+    [0.471, 0.647], [0.422, 0.704], [0.352, 0.725], [0.273, 0.708], [0.215, 0.652], [0.198, 0.565], [0.223, 0.48],
+    [0.278, 0.403], [0.34, 0.328], [0.388, 0.258], [0.414, 0.177], [0.412, 0.107], [0.39, 0.062], [0.369, 0.055],
+    [0.347, 0.075], [0.328, 0.138], [0.319, 0.225], [0.324, 0.325], [0.339, 0.425], [0.359, 0.537], [0.378, 0.65],
+    [0.395, 0.762], [0.409, 0.85], [0.403, 0.894], [0.375, 0.922], [0.331, 0.927], [0.297, 0.907], [0.287, 0.875],
+    [0.305, 0.85], [0.328, 0.86],
   ], 4);
   const b = bbox([raw]); // into the 0..1 box, centred across
   const s = Math.max(b.w, b.h);
@@ -212,7 +214,7 @@ const SHAPES = [
   { id: "pyramid", name: "Піраміда", tier: 2, lines: pyramid(), mirror: true },
   { id: "cylinder", name: "Циліндр", tier: 2, lines: cylinder() },
   { id: "cone", name: "Конус", tier: 2, lines: cone() },
-  { id: "clef", name: "Скрипковий ключ", tier: 2, lines: trebleClef(), mirror: true },
+  { id: "clef", name: "Скрипічний ключ", tier: 2, lines: trebleClef(), mirror: true },
 ];
 
 const round4 = (v) => Math.round(v * 10000) / 10000;

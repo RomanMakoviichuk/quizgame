@@ -98,7 +98,7 @@ module.exports = {
      */
     TRAPS: {
       ENABLED: true,
-      HAND_MAX: 2, // a winner with a full hand gets no new card
+      HAND_MAX: 3, // a winner with a full hand (3) keeps the 3 they have and gets no new card
       CATCH_UP: true, // the lowest rating at the start of the final draws one card
       PICK_MS: 6000, // the holders choose a card and a target (all at once)
       REVEAL_MS: 4500, // the TV shows who aimed at whom...
