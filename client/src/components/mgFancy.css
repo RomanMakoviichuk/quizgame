@@ -45,12 +45,12 @@
 
 /* chalk: the words are written by hand (Намалюй фігуру) */
 .fx-chalk { font-family: "Caveat", "Playpen Sans", cursive !important; font-weight: 700 !important; letter-spacing: 0.01em !important; line-height: 1.12 !important; filter: drop-shadow(0 0 0.12em rgba(255, 255, 255, 0.35)); }
-.fx-chalk .mgf-ch { color: #f4f1e8; -webkit-text-fill-color: currentColor; background: none; text-shadow: 0.02em 0.02em 0 rgba(255, 255, 255, 0.25), -0.02em 0 0 rgba(255, 255, 255, 0.2) !important; animation: mgf-write 0.35s linear both, mgf-wobble 4s ease-in-out infinite; animation-delay: calc(var(--i) * 0.12s), calc(var(--i) * 0.2s); }
+.fx-chalk .mgf-ch { color: #f4f1e8; -webkit-text-fill-color: currentColor; background: none; text-shadow: 0.02em 0.02em 0 rgba(255, 255, 255, 0.25) !important; white-space: nowrap; padding: 0 0.08em; animation: mgf-write calc(var(--n, 1) * 0.09s) linear both, mgf-wobble 5s ease-in-out infinite; animation-delay: calc(var(--i) * 0.09s), calc(var(--i) * 0.09s + 1s); }
 .fx-chalk .acc .mgf-ch { color: #f6e58d; }
 /* the written letter is revealed left to right; the box reaches past the letter's own span on every side,
    or the hand-written ф, і, г, у lose their tails, dots and loops, which Caveat draws outside it */
 @keyframes mgf-write { from { clip-path: inset(-0.45em calc(100% + 0.45em) -0.55em -0.45em); } 99% { clip-path: inset(-0.45em -0.45em -0.55em -0.45em); } to { clip-path: none; } }
-@keyframes mgf-wobble { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg) translateY(-0.03em); } }
+@keyframes mgf-wobble { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg) translateY(-0.02em); } }
 
 /* paint: letters in paint colours that keep swapping (Пастка кольору) */
 .fx-paint .mgf-ch { color: var(--c, var(--mgf-c1)); -webkit-text-fill-color: currentColor; background: none; animation: mgf-splat 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both, mgf-swap 6s steps(1) infinite; animation-delay: calc(var(--i) * 0.08s), calc(1.5s + var(--i) * 0.5s); }

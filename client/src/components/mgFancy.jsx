@@ -25,7 +25,19 @@ export function FancyTitle({ prefix, parts, small = false, fx = "drop" }) {
       <h2 className={`${prefix}-title mgf-title fx-${fx}`} aria-label={label}>
         {parts.map((p, pi) => (
           <span key={pi} className={`mgf-word ${p.cls || ""}`} aria-hidden="true">
-            {p.t.split("").map((ch, j) => {
+            {fx === "chalk"
+              ? // hand-written: a word is one piece of text, written left to right as a whole. Split
+                // into letters, the joined-up Caveat letters run into each other and parts look rubbed out
+                (() => {
+                  const i = k;
+                  k += p.t.length;
+                  return (
+                    <span className="mgf-ch mgf-chw" style={{ "--i": i, "--n": p.t.length }}>
+                      {p.t}
+                    </span>
+                  );
+                })()
+              : p.t.split("").map((ch, j) => {
               if (ch === " ") return <span key={j} className="mgf-sp" />;
               const i = k++;
               return (

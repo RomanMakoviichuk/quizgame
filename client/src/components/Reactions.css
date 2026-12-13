@@ -1,6 +1,11 @@
 /* ============================================================ Реакції — the phone */
 /* the button sits in the page's own layout; only its open row lies over the page, for a few seconds */
 .rx-bar { position: relative; flex: none; display: flex; align-items: center; z-index: 30; }
+/* the phone: a round button in the bottom-right corner; its emoji open above it */
+.rx-bar.fab { position: fixed; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 19990; }
+.rx-bar.fab .rx-toggle { width: 48px; height: 48px; font-size: 26px; opacity: 0.92; }
+.rx-bar.fab.open .rx-toggle { font-size: 20px; }
+.rx-bar.fab .rx-row { top: auto; bottom: calc(100% + 10px); right: 0; transform-origin: calc(100% - 24px) 100%; }
 .rx-toggle { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 50%; font-size: 22px; line-height: 1; color: #fff; cursor: pointer;
   border: 1px solid rgba(255, 215, 106, 0.55); background: radial-gradient(circle at 35% 30%, rgba(80, 56, 24, 0.9), rgba(20, 14, 8, 0.9));
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(255, 215, 106, 0.2); opacity: 0.78; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease, opacity 0.2s ease; }

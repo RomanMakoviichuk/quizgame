@@ -4671,18 +4671,28 @@ html.lite .lobby-overlay { background: rgba(0, 0, 0, 0.68); }
 html.lite .fire-glow { animation: none; opacity: 0.9; }
 html.lite .wp-buttons { display: none; }
 
-/* Реакції on the phone: the 😀 button takes its own place in the layout, and the
-   floating emoji while waiting get a row of their own, so neither covers anything */
+/* Реакції on the phone: the 😀 button sits in the bottom-right corner and the screen
+   keeps that corner free; the floating emoji while waiting get a row of their own */
 @media (max-width: 768px) {
-  .m-me { position: relative; z-index: 5; } /* the open emoji row lies over the question, not under it */
-  .m-me { gap: 8px; }
-  body:not(:has(.pause-fab)) .m-me { padding-right: 10px; } /* the room on the right is for the admin's pause button only */
-  .m-me .mc { margin-left: auto; }
-  .m-me .rx-bar.in-me .rx-toggle { width: 36px; height: 36px; font-size: 20px; }
-  .m-me-info { min-width: 3.2rem; }
+  .m-me { position: relative; z-index: 5; } /* the open list of cards lies over the question, not under it */
   .m-answer-wait { grid-area: lock; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .m-answer-wait .m-answer-locked { grid-area: auto; }
+  body:has(.rx-bar.fab) .app-game-mobile > .app-inner { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.rx-bar.fab) .lobby-mobile .lobby-mobile-inner { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
+
+  /* the «me» card: [character, name, lives] · [my cards] · [points], spread evenly */
+  .m-me {
+    display: grid;
+    grid-template-columns: auto minmax(0, auto) minmax(8px, 1fr) auto minmax(8px, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    padding-right: 66px; /* the admin's pause button */
+  }
+  body:not(:has(.pause-fab)) .m-me { padding-right: 16px; }
+  .m-me-sprite { grid-column: 1; }
+  .m-me-info { grid-column: 2; min-width: 0; }
+  .m-me .mc { grid-column: 4; }
+  .m-me-score { grid-column: 6; }
+  .m-me-lives { font-size: 0.68rem; line-height: 1.3; letter-spacing: 0.08em; }
 }
-.lobby-players-head { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.lobby-players-head > h3 { margin-left: 0; margin-right: 0; }
 .mobile-wait-card .rx-float { width: min(320px, 78vw); margin: 14px auto 0; }

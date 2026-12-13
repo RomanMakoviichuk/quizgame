@@ -30,8 +30,9 @@ function hand(lines, { wob = 0.012, x = 150, y = 200, size = 600, sx = 1 } = {})
 }
 const pct = (id, strokes) => draw.scoreDrawing(S[id], strokes.map((s) => s.map(([x, y]) => [x / 1000, y / 1000])));
 
-test("shapes: 4 simple, 4 trickier, 3 in 3D", () => {
-  assert.deepEqual([0, 1, 2].map((t) => draw.SHAPES.filter((s) => s.tier === t).length), [4, 4, 3]);
+test("shapes: 5 simple, 8 trickier, 6 hard (the treble clef, ∞ and the 3D ones among them)", () => {
+  assert.deepEqual([0, 1, 2].map((t) => draw.SHAPES.filter((s) => s.tier === t).length), [5, 8, 6]);
+  for (const id of ["clef", "infinity", "spiral", "crescent", "lightning", "cylinder", "cone", "oval"]) assert.ok(S[id], id);
   for (const s of draw.SHAPES) for (const l of s.lines) for (const [x, y] of l) assert.ok(x >= -1e-9 && x <= 1 + 1e-9 && y >= -1e-9 && y <= 1 + 1e-9, s.id);
 });
 
@@ -95,7 +96,7 @@ function harness(ids) {
   return { mg, ctx, sent, advance };
 }
 
-test("3 rounds: the sample only on the TV, scoring, early close, losers and the winner", () => {
+test("3 rounds: nobody is shown the shape before the result, scoring, early close, losers and the winner", () => {
   assert.equal(draw.buildContest({ players: players(3, 0), correctIndex: 2 }), null);
   const contest = draw.buildContest({ players: players(4, 1), correctIndex: 2, roundIndex: 1 });
   const ids = contest.contestantIds;
@@ -107,15 +108,14 @@ test("3 rounds: the sample only on the TV, scoring, early close, losers and the 
   for (let i = 0; i < 3; i++) {
     h.advance(i === 0 ? draw.CONFIG.INTRO_MS : draw.CONFIG.RESULT_MS);
     const r = h.mg.draw.rounds[i];
-    assert.equal(r.status, "show");
-    const sample = h.sent.filter((m) => m.ev === "draw:sample" && m.d.index === i);
-    assert.deepEqual(sample.map((m) => m.to), ["tv"], "the shape goes to the TV only");
+    assert.equal(r.status, "ready");
+    assert.equal(h.sent.filter((m) => m.ev === "draw:sample").length, 0, "the shape goes to nobody, not even the TV");
     const roundMsg = h.sent.filter((m) => m.ev === "draw:round" && m.d.index === i).pop();
-    assert.ok(!("lines" in roundMsg.d.shape), "the phones get the name only");
-    // too early: during the show nothing counts
+    assert.ok(!("lines" in roundMsg.d.shape), "only the name");
+    // too early: during the 3-2-1 nothing counts
     draw.onClientEvent(h.mg, "P1", "draw:submit", { index: i, strokes: hand(r.shape.lines) }, h.ctx);
     assert.equal(Object.keys(r.drawings).length, 0);
-    h.advance(draw.CONFIG.SHOW_MS);
+    h.advance(draw.CONFIG.READY_MS);
     assert.equal(r.status, "draw");
     for (const [id, wob] of Object.entries(quality)) draw.onClientEvent(h.mg, id, "draw:submit", { index: i, strokes: hand(r.shape.lines, { wob }) }, h.ctx);
     draw.onClientEvent(h.mg, "P1", "draw:submit", { index: i, strokes: [] }, h.ctx); // a second drawing is ignored
@@ -141,7 +141,7 @@ test("the round closes as soon as everybody has drawn; hello resends the state",
   const h = harness(["A", "B"]);
   draw.onStart(h.mg);
   draw.onSync(h.mg, 1_000_000, h.ctx);
-  h.advance(draw.CONFIG.INTRO_MS + draw.CONFIG.SHOW_MS);
+  h.advance(draw.CONFIG.INTRO_MS + draw.CONFIG.READY_MS);
   const r = h.mg.draw.rounds[0];
   draw.onClientEvent(h.mg, "A", "draw:submit", { index: 0, strokes: hand(r.shape.lines) }, h.ctx);
   const got = [];
@@ -150,4 +150,23 @@ test("the round closes as soon as everybody has drawn; hello resends the state",
   assert.equal(r.status, "draw");
   draw.onClientEvent(h.mg, "B", "draw:submit", { index: 0, strokes: hand(r.shape.lines, { wob: 0.03 }) }, h.ctx);
   assert.equal(r.status, "done");
+});
+
+test("a shape that is right both ways round counts the mirrored drawing; the others do not", () => {
+  const flip = (lines) => lines.map((l) => l.map(([x, y]) => [1 - x, y]));
+  const mir = (id, strokes) => draw.scoreDrawing(S[id], strokes.map((s) => s.map(([x, y]) => [x / 1000, y / 1000])), { mirror: true });
+  for (const id of ["spiral", "clef", "cube", "lightning"]) {
+    const s = draw.SHAPES.find((x) => x.id === id);
+    assert.equal(s.mirror, true, id);
+    const right = mir(id, hand(S[id]));
+    const mirrored = mir(id, hand(flip(S[id])));
+    assert.ok(Math.abs(right - mirrored) <= 3, `${id}: ${right} vs mirrored ${mirrored}`);
+    assert.ok(pct(id, hand(flip(S[id]))) < right - 15, `${id}: without mirror the mirror image scores lower`);
+  }
+  assert.ok(mir("clef", hand(S.spiral)) < 25, "a spiral is not a treble clef");
+  assert.ok(mir("infinity", hand(S.circle)) < 20, "a circle is not ∞");
+  // quick enough on the server: a long hand drawing of a long shape
+  const t = Date.now();
+  mir("clef", hand(S.clef, { wob: 0.02 }));
+  assert.ok(Date.now() - t < 600, `clef took ${Date.now() - t}ms`);
 });

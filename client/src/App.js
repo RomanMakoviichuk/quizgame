@@ -1732,6 +1732,18 @@ function App() {
         />
       )}
       {/* Реакції: emoji from the phones fly across the TV */}
+      {/* the 😀 button: bottom right on the phone (the screen keeps room for it), not over a minigame or the final */}
+      {isMobile() &&
+        !isDisplay &&
+        !!roomCode &&
+        !!playerId &&
+        (screen === "lobby" ||
+          (screen === "game" &&
+            gameState !== GAME_PHASE.FINAL_BATTLE &&
+            gameState !== GAME_PHASE.FINISHED &&
+            !(!phoneMgDone && ((trueFalseStart && trueFalseContestantIds.length > 0) || !!trueFalseResultsPayload)))) && (
+          <ReactionBar socket={socket} className="fab" />
+        )}
       {isDisplay && <ReactionLayer socket={socket} />}
       {tabClosed && (
         <div className="tab-closed" role="dialog" aria-modal="true">
@@ -2074,12 +2086,9 @@ function App() {
         ) : (
           <div className="app-inner lobby-inner lobby-mobile-inner">
             <section className="players-panel lobby-players-panel">
-              <div className="lobby-players-head">
-                <h3>
-                  Гравці ({players.length}/{MAX_ROOM_PLAYERS})
-                </h3>
-                {isMobile() && !isDisplay && !!playerId && <ReactionBar socket={socket} />}
-              </div>
+              <h3>
+                Гравці ({players.length}/{MAX_ROOM_PLAYERS})
+              </h3>
               <ul className="players-list">
                 {players.map((p) => (
                   <li
@@ -2398,7 +2407,6 @@ function App() {
             </span>
           </div>
           <MyCards socket={socket} refreshKey={gameState} />
-          <ReactionBar socket={socket} className="in-me" />
           <div className="m-me-score">
             <small>Бали</small>
             <b>{myPlayer.score ?? 0}</b>

@@ -5,21 +5,19 @@ import { playVictory } from "../game/victory";
 import { ChalkHero, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 
 /**
- * «Намалюй фігуру» (id: draw) — 3 rounds: the TV shows a shape for a few
- * seconds, then everybody draws it from memory on the phone. Server-
- * authoritative (server/minigames/drawShape.js): the shape's lines reach the
- * TV only while it is shown (and everybody with the result); the server scores
- * each drawing in per cent.
+ * «Намалюй фігуру» (id: draw) — 3 rounds: nobody is shown the shape, only its
+ * name (3-2-1), and everybody draws it on the phone from what they know. Server-
+ * authoritative (server/minigames/drawShape.js): the shape's lines reach
+ * everybody only with the result; the server scores each drawing in per cent.
  *
  * Phone: a square pad — draw with a finger in as many lines as you like,
  * «Назад» takes the last line away, «Стерти» clears, «Готово» sends (at the
  * end of the time the drawing is sent by itself).
- * TV: the shape, then "draw it!", then everybody's drawings side by side, each
+ * TV: the name, then "draw it!", then everybody's drawings side by side, each
  * with the real shape drawn faintly over it and the per cent.
  *
- * Events in:  draw:go { rounds, introEndsAt, serverNow, showMs, drawMs, losers }
+ * Events in:  draw:go { rounds, introEndsAt, serverNow, readyMs, drawMs, losers }
  *             draw:round { index, total, shape {id,name,tier}, showAt, startAt, endAt, status, serverNow }
- *             draw:sample { index, lines }   (the TV only)
  *             draw:progress { index, done, total }   draw:ack { index }
  *             draw:result { index, shape {id,name,tier,lines}, players [{id,rank,pct,points,strokes}], totals, nextAt }
  * Out:        minigameEvent draw:submit { index, strokes [[[x,y]...]...] (0..1000) } | draw:hello
@@ -33,8 +31,8 @@ const SOUNDS = {
   music: null, // `${SOUND_DIR}/background.mp3` — loops under the whole minigame
   intro: null,
   countdown: "/assets/sounds/beep.mp3",
-  show: null, // the shape appears
-  drawStart: null, // the shape hides, draw!
+  show: null, // the name appears (3-2-1)
+  drawStart: null, // draw!
   answer: null, // somebody finished a drawing
   hurry: null,
   reveal: "/assets/sounds/notification.mp3",
@@ -49,8 +47,8 @@ const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
 const CANVAS = 1000;
 const MIN_STEP = 6; // a finger moving less than this (in pad units) adds no point
-const TIER = ["Проста фігура", "Складніша фігура", "Об'ємна фігура"];
-const ACCUSATIVE = { Коло: "коло", Трикутник: "трикутник", Квадрат: "квадрат", Ромб: "ромб", Зірка: "зірку", Шестикутник: "шестикутник", Восьмикутник: "восьмикутник", Серце: "серце", Куб: "куб", Паралелепіпед: "паралелепіпед", Піраміда: "піраміду" };
+const TIER = ["Проста фігура", "Складніша фігура", "Найскладніша фігура"];
+const ACCUSATIVE = { Коло: "коло", Трикутник: "трикутник", Квадрат: "квадрат", Ромб: "ромб", Зірка: "зірку", Шестикутник: "шестикутник", Восьмикутник: "восьмикутник", Серце: "серце", Куб: "куб", Паралелепіпед: "паралелепіпед", Піраміда: "піраміду", Блискавка: "блискавку", "Скрипковий ключ": "скрипковий ключ" };
 const toDraw = (name) => ACCUSATIVE[name] || String(name || "").toLowerCase();
 
 function sfx(src, volume = 0.6) {
@@ -254,7 +252,6 @@ export default function DrawShapeMinigame({
   const isDisplay = uiMode === "display";
   const [go, setGo] = useState(null);
   const [round, setRound] = useState(null);
-  const [sample, setSample] = useState(null); // { index, lines } — TV only
   const [progress, setProgress] = useState({ index: -1, done: 0, total: 0 });
   const [acked, setAcked] = useState({}); // index -> true
   const [sent, setSent] = useState(null); // index sent, waiting for the ack
@@ -291,7 +288,6 @@ export default function DrawShapeMinigame({
           return d;
         });
       },
-      "draw:sample": (d) => setSample(d),
       "draw:progress": (d) => setProgress(d || {}),
       "draw:ack": (d) => {
         if (Number.isInteger(d?.index)) setAcked((a) => ({ ...a, [d.index]: true }));
@@ -324,8 +320,8 @@ export default function DrawShapeMinigame({
   const isFinal = !!results && results.minigameId === "draw" && !!results.draw;
   const now = gameClock.now() + offsetRef.current;
   const res = result && round && result.index === round.index ? result : null;
-  const phase = isFinal ? "final" : !round ? "intro" : res ? "result" : now < round.startAt ? "show" : "draw";
-  const countdown = phase === "show" ? Math.max(1, Math.ceil((round.startAt - now) / 1000)) : null;
+  const phase = isFinal ? "final" : !round ? "intro" : res ? "result" : now < round.startAt ? "ready" : "draw";
+  const countdown = phase === "ready" ? Math.max(1, Math.ceil((round.startAt - now) / 1000)) : null;
   const msLeft = round ? Math.max(0, round.endAt - now) : 0;
   const drawMs = round ? round.endAt - round.startAt : go?.drawMs || 15000;
   const done = round ? !!acked[round.index] : false;
@@ -360,7 +356,7 @@ export default function DrawShapeMinigame({
     ? null
     : phase === "intro" && go
       ? "intro"
-      : phase === "show"
+      : phase === "ready"
         ? countdown <= 3
           ? `c${round.index}-${countdown}`
           : `w${round.index}`
@@ -518,14 +514,14 @@ export default function DrawShapeMinigame({
           <HowTo
             className="ds-howto"
             accent="#f6e58d"
-            goal={{ icon: "✏️", text: "Запам'ятай фігуру і намалюй її" }}
+            goal={{ icon: "✏️", text: "Почуєш назву — намалюй фігуру з голови" }}
             facts={[
               { icon: "🔷", text: `${n} ${plural(n, "фігура", "фігури", "фігур")}` },
               { icon: "📈", text: "кожна складніша" },
               { icon: "🎯", text: "точність у %" },
             ]}
             steps={[
-              { icon: "👀", title: "Дивись на телевізор", text: "Фігуру покажуть лише на кілька секунд" },
+              { icon: "🧠", title: "Фігуру ніхто не покаже", text: "Лише назва: хто знає, той і намалює" },
               { icon: "☝️", title: "Малюй пальцем тут", text: "Можна кількома лініями, без поспіху" },
               { icon: "📐", title: "Важать форма й пропорції", text: "Розмір і місце на екрані не важливі" },
               { icon: "🏆", title: "Найточніший малюнок виграє", text: "У кого найбільший відсоток збігу", tone: "good" },
@@ -534,7 +530,7 @@ export default function DrawShapeMinigame({
         </section>
       );
     }
-    if (phase === "show") {
+    if (phase === "ready") {
       return (
         <section className={`${cls} ds-phone-show`}>
           <Stage />
@@ -542,7 +538,7 @@ export default function DrawShapeMinigame({
             Фігура {round.index + 1}/{round.total} · {TIER[round.shape?.tier] || ""}
           </span>
           <p className="ds-big-name">{round.shape?.name}</p>
-          <p className="ds-look">👀 Дивись на телевізор і запам'ятовуй!</p>
+          <p className="ds-look">🧠 Згадай, яка вона, і готуйся малювати!</p>
           <div className="ds-countdown phone" key={countdown}>
             {countdown}
           </div>
@@ -606,20 +602,20 @@ export default function DrawShapeMinigame({
       <section className={`${cls} ds-intro mgf-intro`}>
         <Stage />
         <Title />
-        <p className="ds-tagline">Запам'ятай — і намалюй по пам'яті!</p>
+        <p className="ds-tagline">Почуєш назву — намалюй з голови!</p>
         <div className="ds-intro-body">
           <ChalkHero />
           <div className="ds-rules">
             <div className="ds-rule">
-              <b>👀</b>
+              <b>🧠</b>
               <span>
-                <strong>Фігуру покажуть на {Math.round((go?.showMs || 4000) / 1000)} секунди.</strong> Потім вона зникне.
+                <strong>Фігуру ніхто не покаже:</strong> лише назву. Хто знає, як вона виглядає, той і виграє.
               </span>
             </div>
             <div className="ds-rule">
               <b>✏️</b>
               <span>
-                <strong>Малюйте на телефоні</strong> пальцем, можна кількома лініями. {n} {plural(n, "фігура", "фігури", "фігур")}: проста, складніша й об'ємна.
+                <strong>Малюйте на телефоні</strong> пальцем, можна кількома лініями. {n} {plural(n, "фігура", "фігури", "фігур")}: проста, складніша й найскладніша.
               </span>
             </div>
             <div className="ds-rule">
@@ -641,8 +637,7 @@ export default function DrawShapeMinigame({
     );
   }
 
-  if (phase === "show" || phase === "draw") {
-    const lines = sample && sample.index === round.index ? sample.lines : null;
+  if (phase === "ready" || phase === "draw") {
     return (
       <section className={`${cls} ds-play`}>
         <Stage />
@@ -653,10 +648,10 @@ export default function DrawShapeMinigame({
           </span>
           {phase === "draw" ? <Ring msLeft={msLeft} totalMs={drawMs} /> : <span className="ds-ring-spacer" />}
         </div>
-        <p className="ds-big-name">{phase === "show" ? `Запам'ятайте: ${round.shape?.name}` : `Малюйте: ${toDraw(round.shape?.name)}!`}</p>
+        <p className="ds-big-name">{phase === "ready" ? `Приготуйтеся: ${round.shape?.name}` : `Малюйте: ${toDraw(round.shape?.name)}!`}</p>
         <div className={`ds-tv-frame ${phase}`}>
-          {phase === "show" && lines ? <ShapeView lines={lines} /> : <span className="ds-hidden">?</span>}
-          {phase === "show" && (
+          <span className="ds-hidden">?</span>
+          {phase === "ready" && (
             <div className="ds-countdown" key={countdown}>
               {countdown}
             </div>
