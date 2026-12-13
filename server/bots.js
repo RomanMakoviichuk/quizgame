@@ -229,6 +229,23 @@ function wire(bot) {
     const startsIn = Number(d.startAt) - Number(d.serverNow);
     later(Math.max(0, startsIn) + rnd(4000, Math.max(5000, Number(d.endAt) - Number(d.startAt) - 1500)), () => mg("draw:submit", { index: d.index, strokes }));
   });
+  // Повтори ритм: the rhythm with a human wobble (steadier on the easy rounds), now and then a lost hit or an extra one
+  s.on("rhythm:round", (d) => {
+    if (!bot.inMg || d.status !== "play" || bot.rhythmIndex === d.index) return;
+    bot.rhythmIndex = d.index;
+    if (Math.random() < 0.05 || !Array.isArray(d.hits)) return;
+    const sd = rnd(12, 30) + 18 * (Number(d.tier) || 0);
+    const taps = [];
+    for (const h of d.hits) {
+      if (Math.random() < 0.05) continue;
+      taps.push(h + (Math.random() + Math.random() + Math.random() - 1.5) * sd * 1.4);
+      if (Math.random() < 0.03) taps.push(h + rnd(60, 140));
+    }
+    const first = Math.min(...taps);
+    const startsIn = Number(d.startAt) - Number(d.serverNow);
+    const span = Number(d.lengthMs) || 3000;
+    later(Math.max(0, startsIn) + rnd(800, 2500) + span, () => mg("rhythm:submit", { index: d.index, taps: taps.map((t) => t - first) }));
+  });
   // Пастка кольору: read the rule like a human (~85% right), fall for a trap now and then, throw bombs at once
   s.on("ct:card", (d) => {
     if (!bot.inMg || !d?.card) return;
