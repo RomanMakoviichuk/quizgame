@@ -51,6 +51,12 @@ const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
 const START_VIEW = { lon: 15, lat: 30, k: 1 }; // Europe and Africa in front
 const ZOOMS = [1, 1.6, 2.6, 4, 6];
+const ZOOM_MS = 380; // how long + / − takes to glide to the next step
+/** Stop a + / − zoom glide (zoomRef holds { to, raf } while one runs). */
+function stopZoomAnim(zoomRef) {
+  if (zoomRef.current) cancelAnimationFrame(zoomRef.current.raf);
+  zoomRef.current = null;
+}
 const TAP_PX = 10; // a finger that moved less than this is a tap, more is a swipe
 // Countries drawn hatched with a word written across them instead of a colour (never a task).
 // The word is printed on the land: anchored at (lat, lon), `size` = its letters' height in degrees of arc,
@@ -262,7 +268,8 @@ function lineOnFront(pts, project) {
  *   view {lon, lat, k}: the point in front and the zoom.
  *   hotId / targetId: a country lit up (the player's pick / the right one).
  *   pins: [{ key, lat, lon, cls, label, img }]   lines: [{ key, a:{lat,lon}, b:{lat,lon}, cls }]
- *   onTap(lat, lon) / onTurn(view): the phone; a swipe turns, a tap picks.
+ *   onTap(lat, lon) / onTurn(update): the phone (update: a setState updater); a swipe turns, a tap picks,
+ *   a two-finger pinch zooms.
  */
 export function Globe({ world, view, size = 600, hotId = null, targetId = null, pins = [], lines = [], onTap, onTurn, className = "" }) {
   const svgRef = useRef(null);
@@ -293,41 +300,66 @@ export function Globe({ world, view, size = 600, hotId = null, targetId = null, 
     const p = pt.matrixTransform(ctm.inverse());
     return { x: p.x, y: p.y, scale: ctm.a || 1 };
   };
-  const handlers =
-    onTap || onTurn
-      ? {
-          onPointerDown: (e) => {
-            if (drag.current) return;
-            const p = toSvg(e);
-            if (!p) return;
-            drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, px: p.x, py: p.y, view, moved: false, scale: p.scale };
-            e.currentTarget.setPointerCapture?.(e.pointerId);
-          },
-          onPointerMove: (e) => {
-            const d = drag.current;
-            if (!d || d.id !== e.pointerId) return;
-            const dx = e.clientX - d.sx;
-            const dy = e.clientY - d.sy;
-            if (!d.moved && Math.hypot(dx, dy) < TAP_PX) return;
-            d.moved = true;
-            if (!onTurn) return;
-            // one globe radius of finger travel ~ 60° of turn
-            const degPerPx = 60 / (r * d.scale);
-            onTurn({ ...d.view, lon: wrapLon(d.view.lon - dx * degPerPx), lat: clampLat(d.view.lat + dy * degPerPx) });
-          },
-          onPointerUp: (e) => {
-            const d = drag.current;
-            if (!d || d.id !== e.pointerId) return;
-            drag.current = null;
-            if (d.moved || !onTap) return;
-            const g = invert(d.px, d.py);
-            if (g) onTap(g.lat, g.lon);
-          },
-          onPointerCancel: () => {
-            drag.current = null;
-          },
-        }
-      : {};
+  // The handlers stay on the globe in every phase. They used to come off at a round's result:
+  // a finger still down at that moment never sent its "up" here, the half-finished drag stayed
+  // and every touch in the next round was ignored (the phone looked frozen).
+  // One finger: a swipe turns, a tap picks. Two fingers: a pinch zooms, smoothly.
+  const pinchSpan = (pts) => Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+  const handlers = {
+    onPointerDown: (e) => {
+      if (!onTap && !onTurn) return;
+      // a new first finger: nothing else is on the screen, so anything left over is stale
+      if (e.isPrimary || !drag.current) drag.current = { fingers: new Map() };
+      const g = drag.current;
+      const p = toSvg(e);
+      if (!p) return;
+      g.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      if (g.fingers.size === 1) {
+        Object.assign(g, { id: e.pointerId, sx: e.clientX, sy: e.clientY, px: p.x, py: p.y, view, moved: false, scale: p.scale, pinch: null });
+      } else if (g.fingers.size === 2 && onTurn) {
+        g.moved = true; // two fingers never pick
+        g.pinch = { span: pinchSpan([...g.fingers.values()]), k: view.k || 1 };
+      }
+    },
+    onPointerMove: (e) => {
+      const g = drag.current;
+      if (!g || !g.fingers.has(e.pointerId)) return;
+      g.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (g.pinch) {
+        if (g.fingers.size < 2) return;
+        const k = Math.min(ZOOMS[ZOOMS.length - 1], Math.max(ZOOMS[0], g.pinch.k * (pinchSpan([...g.fingers.values()]) / g.pinch.span)));
+        onTurn((v) => ({ ...v, k }));
+        return;
+      }
+      if (g.id !== e.pointerId) return;
+      const dx = e.clientX - g.sx;
+      const dy = e.clientY - g.sy;
+      if (!g.moved && Math.hypot(dx, dy) < TAP_PX) return;
+      g.moved = true;
+      if (!onTurn) return;
+      // one globe radius of finger travel ~ 60° of turn
+      const degPerPx = 60 / (r * g.scale);
+      onTurn((v) => ({ ...v, lon: wrapLon(g.view.lon - dx * degPerPx), lat: clampLat(g.view.lat + dy * degPerPx) }));
+    },
+    onPointerUp: (e) => {
+      const g = drag.current;
+      if (!g || !g.fingers.has(e.pointerId)) return;
+      g.fingers.delete(e.pointerId);
+      if (g.fingers.size > 0) return; // a pinch ends when the last finger lifts
+      drag.current = null;
+      if (g.moved || g.id !== e.pointerId || !onTap) return;
+      const at = invert(g.px, g.py);
+      if (at) onTap(at.lat, at.lon);
+    },
+    onPointerCancel: () => {
+      drag.current = null;
+    },
+    onLostPointerCapture: (e) => {
+      const g = drag.current;
+      if (g?.fingers.has(e.pointerId) && e.pointerId === g.id && g.fingers.size === 1) drag.current = null;
+    },
+  };
 
   const front = (lat, lon) => project(lon, lat);
   return (
@@ -632,6 +664,10 @@ export default function GlobeMinigame({
   const [draft, setDraft] = useState(null); // { index, lat, lon, countryId } — the phone's marker, not sent yet
   const [sent, setSent] = useState(null);
   const [view, setView] = useState(START_VIEW); // the phone's globe
+  const viewRef = useRef(view);
+  viewRef.current = view;
+  const zoomAnim = useRef(null); // { to, raf } while + / − glides
+  useEffect(() => () => stopZoomAnim(zoomAnim), []);
   const [result, setResult] = useState(null);
   const [, setTick] = useState(0);
   const sceneDoneRef = useRef(false);
@@ -661,7 +697,10 @@ export default function GlobeMinigame({
         }),
       "globe:round": (d) => {
         setRound((old) => {
-          if (!old || old.index !== d.index) setView(START_VIEW); // every country starts from the same globe
+          if (!old || old.index !== d.index) {
+            stopZoomAnim(zoomAnim);
+            setView(START_VIEW); // every country starts from the same globe
+          }
           return { ...d, offset: off(d) };
         });
         setDraft((dr) => (dr && dr.index === d.index ? dr : null));
@@ -783,12 +822,31 @@ export default function GlobeMinigame({
     socket?.emit("minigameEvent", { name: "globe:pin", data: { index: round.index, lat: marker.lat, lon: marker.lon } });
   };
   const turn = (dLon, dLat) => setView((v) => ({ ...v, lon: wrapLon(v.lon + dLon / v.k), lat: clampLat(v.lat + dLat / v.k) }));
-  const zoom = (dir) =>
-    setView((v) => {
-      const i = ZOOMS.findIndex((z) => z >= v.k - 1e-6);
-      const next = ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, (i < 0 ? 0 : i) + dir))];
-      return { ...v, k: next };
-    });
+  // + / −: glide to the next zoom step (an animation frame at a time) instead of jumping to it
+  const zoomTo = (to) => {
+    stopZoomAnim(zoomAnim);
+    const from = viewRef.current.k || 1;
+    if (Math.abs(to - from) < 1e-6) return;
+    const start = performance.now();
+    const anim = { to, raf: 0 };
+    const step = (t) => {
+      if (zoomAnim.current !== anim) return; // stopped, or a newer glide took over
+      const f = Math.min(1, (t - start) / ZOOM_MS);
+      const e = 1 - (1 - f) ** 3; // ease-out
+      const k = from * (to / from) ** e; // even steps to the eye: zoom is a ratio
+      setView((v) => ({ ...v, k: f >= 1 ? to : k }));
+      if (f < 1) anim.raf = requestAnimationFrame(step);
+      else zoomAnim.current = null;
+    };
+    zoomAnim.current = anim;
+    anim.raf = requestAnimationFrame(step);
+  };
+  const zoomGoal = zoomAnim.current?.to ?? view.k;
+  // the next step up or down from where the globe is (a pinch can leave it between two steps)
+  const zoom = (dir) => {
+    const next = dir > 0 ? ZOOMS.find((z) => z > zoomGoal + 1e-6) : [...ZOOMS].reverse().find((z) => z < zoomGoal - 1e-6);
+    if (next != null) zoomTo(next);
+  };
 
   // ================================================================== final
   if (isFinal) {
@@ -900,7 +958,7 @@ export default function GlobeMinigame({
               { icon: "🏆", text: `до ${go?.maxPoints || 1000} балів` },
             ]}
             steps={[
-              { icon: "🔄", title: "Крути глобус пальцем", text: "Або стрілками; «+» наближує" },
+              { icon: "🔄", title: "Крути глобус пальцем", text: "Або стрілками; «+» чи двома пальцями наближуєш" },
               { icon: "👆", title: "Торкнись країни", text: "Вона підсвітиться, потім «Зафіксувати»" },
               { icon: "🎯", title: `Влучив — ${go?.maxPoints || 1000} балів`, text: "Промахнувся: що ближче, то більше", tone: "good" },
             ]}
@@ -954,10 +1012,10 @@ export default function GlobeMinigame({
               <button type="button" aria-label="Праворуч" onClick={() => turn(25, 0)}>
                 ▶
               </button>
-              <button type="button" aria-label="Віддалити" disabled={view.k <= ZOOMS[0]} onClick={() => zoom(-1)}>
+              <button type="button" aria-label="Віддалити" disabled={zoomGoal <= ZOOMS[0] + 1e-6} onClick={() => zoom(-1)}>
                 −
               </button>
-              <button type="button" aria-label="Наблизити" disabled={view.k >= ZOOMS[ZOOMS.length - 1]} onClick={() => zoom(1)}>
+              <button type="button" aria-label="Наблизити" disabled={zoomGoal >= ZOOMS[ZOOMS.length - 1] - 1e-6} onClick={() => zoom(1)}>
                 +
               </button>
             </div>
