@@ -175,7 +175,7 @@
 .ct-phone-card { display: flex; flex-direction: column; gap: 1.2vh; padding: 2vh 5vw; background: var(--ct-panel); border-radius: 1.6vh; border-left: 0.6vh solid var(--ct-blood); text-align: left; font-size: 1rem; line-height: 1.35; }
 .ct-phone-card b { color: var(--ct-gold); font-size: 1.1rem; }
 .ct-phone-play { justify-content: flex-start; }
-.ct-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; }
+.ct-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; padding-right: 3.4rem; box-sizing: border-box; } /* room for the admin's pause button */
 .ct-phone-top .ct-ring { width: 9vh; height: 9vh; }
 .ct-phone-top .ct-ring b { font-size: 4vh; }
 .ct-phone-top .ct-worth { font-size: 2.2rem; }
@@ -315,7 +315,7 @@
 
 /* phone play */
 .ct-phone-play { justify-content: flex-start; gap: 1.2vh; padding: 1.4vh 4vw 1.6vh; }
-.ct-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 2vw; }
+.ct-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 2vw; padding-right: 3.4rem; box-sizing: border-box; }
 .ct-phone-top .ct-ring { width: 8vh; height: 8vh; }
 .ct-phone-top .ct-ring b { font-size: 3.6vh; }
 .ct-me { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }

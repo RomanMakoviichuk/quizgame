@@ -176,7 +176,7 @@
 .bp-phone-card { display: flex; flex-direction: column; gap: 1.2vh; padding: 2vh 5vw; background: var(--bp-panel); border-radius: 1.6vh; border-left: 0.6vh solid var(--bp-blood); text-align: left; font-size: 1rem; line-height: 1.35; }
 .bp-phone-card b { color: var(--bp-gold); font-size: 1.1rem; }
 .bp-phone-play { justify-content: flex-start; }
-.bp-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; }
+.bp-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; padding-right: 3.4rem; box-sizing: border-box; } /* room for the admin's pause button */
 .bp-phone-top .bp-ring { width: 9vh; height: 9vh; }
 .bp-phone-top .bp-ring b { font-size: 4vh; }
 .bp-phone-top .bp-worth { font-size: 2.2rem; }

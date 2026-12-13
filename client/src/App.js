@@ -2400,7 +2400,7 @@ function App() {
         (gameState === GAME_PHASE.QUESTION_ANNOUNCE || gameState === GAME_PHASE.QUESTION_PLAY) && (
           <section className="m-wait">
             <p className="m-wait-round">
-              Раунд {roundIndex} з {TOTAL_ROUNDS}
+              Раунд {roundIndex}/{TOTAL_ROUNDS}
             </p>
             <p className="m-wait-big">👀 Дивись на екран</p>
             <p className="m-wait-hint">Варіанти відповіді з&apos;являться тут за мить</p>
@@ -2507,7 +2507,7 @@ function App() {
           {players.find((p) => p.id === myPlayerId)?.isGhost && (
             <div className="ghost-banner">👻 ТИ ПРИВИД — відповідай далі: бали нараховуються наполовину</div>
           )}
-          <div className="question-header">Раунд {question.index} з {question.total ?? TOTAL_ROUNDS}</div>
+          <div className="question-header">Раунд {question.index}/{question.total ?? TOTAL_ROUNDS}</div>
           <h2 className="question-text">{question.text}</h2>
           <div className="bomb-timer-wrap">
             <HorrorTimer

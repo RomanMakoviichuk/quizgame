@@ -175,7 +175,7 @@
 .gl-phone-card { display: flex; flex-direction: column; gap: 1.2vh; padding: 2vh 5vw; background: var(--gl-panel); border-radius: 1.6vh; border-left: 0.6vh solid var(--gl-blood); text-align: left; font-size: 1rem; line-height: 1.35; }
 .gl-phone-card b { color: var(--gl-gold); font-size: 1.1rem; }
 .gl-phone-play { justify-content: flex-start; }
-.gl-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; }
+.gl-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; padding-right: 3.4rem; box-sizing: border-box; } /* room for the admin's pause button */
 .gl-phone-top .gl-ring { width: 9vh; height: 9vh; }
 .gl-phone-top .gl-ring b { font-size: 4vh; }
 .gl-phone-top .gl-worth { font-size: 2.2rem; }
@@ -293,7 +293,7 @@
 .gl-intro-map { width: 46vh; height: 31vh; }
 
 /* phone: the map turned 90° to fill the height */
-.gl-phone-map { justify-content: flex-start; gap: 1vh; padding: 1.4vh 3vw 1.6vh; }
+.gl-phone-map { justify-content: flex-start; gap: 1vh; padding: max(env(safe-area-inset-top, 0px), 1.4vh) 3vw max(env(safe-area-inset-bottom, 0px), 1.6vh); }
 .gl-phone-map .gl-phone-top { flex: none; }
 .gl-phone-map .gl-city { font-size: clamp(1.8rem, 9vw, 2.6rem); text-align: left; flex: 1; }
 .gl-phone-map .gl-round-pill { font-size: 0.85rem; padding: 0.4vh 3vw; }

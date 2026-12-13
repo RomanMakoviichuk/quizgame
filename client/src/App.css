@@ -3968,6 +3968,10 @@ html.phone-locked *::-webkit-scrollbar { width: 0; height: 0; }
     min-height: 0 !important;
     max-height: 100svh !important;
   }
+  /* the in-game box is exactly the visible screen: .app-inner's own min-height: 100vh is the
+     LARGE viewport on iOS Safari (toolbars hidden), which pushed the bottom of every full-screen
+     minigame (a globe's «Зафіксувати», a map's result) below the visible area */
+  .app-game-mobile > .app-inner { min-height: 0 !important; }
   .app-game-mobile > .app-inner,
   .pick-screen,
   html.phone-locked .lobby-mobile .lobby-mobile-inner {

@@ -175,7 +175,7 @@
 .ds-phone-card { display: flex; flex-direction: column; gap: 1.2vh; padding: 2vh 5vw; background: var(--ds-panel); border-radius: 1.6vh; border-left: 0.6vh solid var(--ds-blood); text-align: left; font-size: 1rem; line-height: 1.35; }
 .ds-phone-card b { color: var(--ds-gold); font-size: 1.1rem; }
 .ds-phone-play { justify-content: flex-start; }
-.ds-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; }
+.ds-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; padding-right: 3.4rem; box-sizing: border-box; } /* room for the admin's pause button */
 .ds-phone-top .ds-ring { width: 9vh; height: 9vh; }
 .ds-phone-top .ds-ring b { font-size: 4vh; }
 .ds-phone-top .ds-worth { font-size: 2.2rem; }

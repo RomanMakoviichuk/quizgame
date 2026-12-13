@@ -175,7 +175,7 @@
 .mu-phone-card { display: flex; flex-direction: column; gap: 1.2vh; padding: 2vh 5vw; background: var(--mu-panel); border-radius: 1.6vh; border-left: 0.6vh solid var(--mu-blood); text-align: left; font-size: 1rem; line-height: 1.35; }
 .mu-phone-card b { color: var(--mu-gold); font-size: 1.1rem; }
 .mu-phone-play { justify-content: flex-start; }
-.mu-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; }
+.mu-phone-top { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 3vw; padding-right: 3.4rem; box-sizing: border-box; } /* room for the admin's pause button */
 .mu-phone-top .mu-ring { width: 9vh; height: 9vh; }
 .mu-phone-top .mu-ring b { font-size: 4vh; }
 .mu-phone-top .mu-worth { font-size: 2.2rem; }
@@ -293,7 +293,7 @@
 .mu-intro-map { width: 46vh; height: 31vh; }
 
 /* phone: the map turned 90° to fill the height */
-.mu-phone-map { justify-content: flex-start; gap: 1vh; padding: 1.4vh 3vw 1.6vh; }
+.mu-phone-map { justify-content: flex-start; gap: 1vh; padding: max(env(safe-area-inset-top, 0px), 1.4vh) 3vw max(env(safe-area-inset-bottom, 0px), 1.6vh); }
 .mu-phone-map .mu-phone-top { flex: none; }
 .mu-phone-map .mu-city { font-size: clamp(1.8rem, 9vw, 2.6rem); text-align: left; flex: 1; }
 .mu-phone-map .mu-round-pill { font-size: 0.85rem; padding: 0.4vh 3vw; }
