@@ -1,15 +1,14 @@
 /* ============================================================ Реакції — the phone */
-.rx-bar { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(10px + env(safe-area-inset-left, 0px)); z-index: 19990; /* under the pause overlay */
-  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
-.rx-bar > * { pointer-events: auto; }
+/* the button sits in the page's own layout; only its open row lies over the page, for a few seconds */
+.rx-bar { position: relative; flex: none; display: flex; align-items: center; z-index: 30; }
 .rx-toggle { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 50%; font-size: 22px; line-height: 1; color: #fff; cursor: pointer;
   border: 1px solid rgba(255, 215, 106, 0.55); background: radial-gradient(circle at 35% 30%, rgba(80, 56, 24, 0.9), rgba(20, 14, 8, 0.9));
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(255, 215, 106, 0.2); opacity: 0.78; -webkit-tap-highlight-color: transparent; transition: transform 0.15s ease, opacity 0.2s ease; }
 .rx-bar.open .rx-toggle { opacity: 1; font-size: 18px; }
 .rx-toggle:active { transform: scale(0.9); }
-.rx-row { display: grid; grid-template-columns: repeat(4, 50px); gap: 6px; padding: 8px; border-radius: 18px; max-width: calc(100vw - 24px); box-sizing: border-box;
+.rx-row { position: absolute; top: calc(100% + 8px); right: -6px; z-index: 30; display: grid; grid-template-columns: repeat(4, 50px); gap: 6px; padding: 8px; border-radius: 18px; max-width: calc(100vw - 24px); box-sizing: border-box;
   background: rgba(14, 12, 20, 0.86); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transform-origin: 20px 0; animation: rx-open 0.22s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transform-origin: calc(100% - 26px) 0; animation: rx-open 0.22s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
 .rx-emoji { width: 50px; height: 50px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.08); font-size: 28px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease, background 0.2s ease; }
 .rx-emoji:active { transform: scale(0.86); background: rgba(255, 215, 106, 0.25); }
 .rx-emoji > span { display: block; }
@@ -44,7 +43,33 @@
   @keyframes rx-fade { 0% { opacity: 0; } 10%, 75% { opacity: 1; } 100% { opacity: 0; } }
 }
 
-/* the question screens: the «me» card moves its character right so the button never sits on it */
-@media (max-width: 768px) {
-  body:has(.rx-bar) .app-game-mobile .m-me { padding-left: 54px; }
+/* ============================================================ Реакції — the phone, while waiting */
+.rx-float { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-height: 0; }
+.rx-float-sky { position: relative; height: var(--rx-sky, clamp(92px, 17svh, 170px)); overflow: hidden; border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 120%, rgba(255, 215, 106, 0.16), rgba(0, 0, 0, 0) 70%), rgba(10, 8, 14, 0.35);
+  border: 1px dashed rgba(255, 230, 190, 0.18);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 22%, #000 80%, transparent 100%); }
+.rx-bubble { position: absolute; top: 100%; width: 52px; height: 52px; margin-left: -26px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 6px 14px rgba(0, 0, 0, 0.35);
+  font-size: 30px; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  animation: rx-drift var(--dur, 6s) linear var(--delay, 0s) infinite; will-change: top, transform; }
+.rx-bubble > span { display: block; transition: transform 0.12s ease; }
+.rx-bubble:active > span { transform: scale(0.8); }
+.rx-bubble.pop > span { animation: rx-pop 0.4s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.rx-float.cooling .rx-bubble { opacity: 0.35; }
+.rx-spark { position: absolute; z-index: 2; font-size: 30px; line-height: 1; pointer-events: none; translate: -50% -50%; animation: rx-spark 0.8s ease-out forwards; }
+.rx-float-hint { margin: 0; text-align: center; font: 700 12px/1.25 "Playpen Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: rgba(255, 230, 200, 0.75); }
+@keyframes rx-drift {
+  0% { top: 100%; transform: translateX(0); }
+  25% { transform: translateX(var(--sway, 8px)); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(calc(-1 * var(--sway, 8px))); }
+  100% { top: -56px; transform: translateX(0); }
 }
+@keyframes rx-spark { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translateY(-70px) scale(1.7); } }
+@media (prefers-reduced-motion: reduce) {
+  .rx-float-sky { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; height: auto; padding: 8px; -webkit-mask-image: none; mask-image: none; }
+  .rx-bubble { position: static; margin: 0; animation: none; }
+  .rx-spark { display: none; }
+}
+@media (max-height: 600px) { .rx-float-sky { --rx-sky: 72px; } .rx-bubble { width: 44px; height: 44px; margin-left: -22px; font-size: 24px; } }

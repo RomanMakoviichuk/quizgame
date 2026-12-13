@@ -15,10 +15,15 @@ export function isFullscreen() {
   return !!(d && (d.fullscreenElement || d.webkitFullscreenElement));
 }
 
-/** The page can ask for full screen here (false on the iPhone's Safari). */
+/**
+ * The page can ask for full screen here. Never on the iPhone: newer Safari does
+ * let a page go full screen, but there it draws the page lower than where it
+ * takes the taps, so every button answers only to a tap above it. On the
+ * iPhone the game goes full screen from the Home Screen icon instead.
+ */
 export function canFullscreen() {
   const d = doc();
-  if (!d) return false;
+  if (!d || isIOS()) return false;
   const el = d.documentElement;
   return !!((d.fullscreenEnabled || d.webkitFullscreenEnabled) && (el.requestFullscreen || el.webkitRequestFullscreen));
 }

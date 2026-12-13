@@ -3,6 +3,7 @@ import "./PhoneScreenGuard.css";
 import {
   canFullscreen,
   enterFullscreen,
+  exitFullscreen,
   isFullscreen,
   isInstalledApp,
   isIOS,
@@ -45,6 +46,31 @@ export default function PhoneScreenGuard({ inGame = false, showButton = false })
       document.removeEventListener("touchend", again, true);
     };
   }, [inGame, can]);
+
+  // the iPhone: never stay in the page's own full screen (taps land off target there,
+  // see canFullscreen), and after the keyboard closes put the page back in place,
+  // or Safari can leave it shifted and the taps miss the buttons by that much
+  useEffect(() => {
+    if (!ios) return undefined;
+    if (isFullscreen()) exitFullscreen();
+    const vv = window.visualViewport;
+    const settle = () => {
+      const a = document.activeElement;
+      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return; // the keyboard is still up
+      if (window.scrollX || window.scrollY || (vv && vv.offsetTop)) window.scrollTo(0, 0);
+    };
+    const later = () => setTimeout(settle, 120);
+    document.addEventListener("focusout", later, true);
+    vv?.addEventListener("resize", later);
+    vv?.addEventListener("scroll", later);
+    window.addEventListener("orientationchange", later);
+    return () => {
+      document.removeEventListener("focusout", later, true);
+      vv?.removeEventListener("resize", later);
+      vv?.removeEventListener("scroll", later);
+      window.removeEventListener("orientationchange", later);
+    };
+  }, [ios]);
 
   // the screen stays on
   useEffect(() => (inGame ? keepAwake() : undefined), [inGame]);

@@ -4670,3 +4670,19 @@ html.lite .menu-overlay,
 html.lite .lobby-overlay { background: rgba(0, 0, 0, 0.68); }
 html.lite .fire-glow { animation: none; opacity: 0.9; }
 html.lite .wp-buttons { display: none; }
+
+/* Реакції on the phone: the 😀 button takes its own place in the layout, and the
+   floating emoji while waiting get a row of their own, so neither covers anything */
+@media (max-width: 768px) {
+  .m-me { position: relative; z-index: 5; } /* the open emoji row lies over the question, not under it */
+  .m-me { gap: 8px; }
+  body:not(:has(.pause-fab)) .m-me { padding-right: 10px; } /* the room on the right is for the admin's pause button only */
+  .m-me .mc { margin-left: auto; }
+  .m-me .rx-bar.in-me .rx-toggle { width: 36px; height: 36px; font-size: 20px; }
+  .m-me-info { min-width: 3.2rem; }
+  .m-answer-wait { grid-area: lock; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .m-answer-wait .m-answer-locked { grid-area: auto; }
+}
+.lobby-players-head { flex: none; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.lobby-players-head > h3 { margin-left: 0; margin-right: 0; }
+.mobile-wait-card .rx-float { width: min(320px, 78vw); margin: 14px auto 0; }

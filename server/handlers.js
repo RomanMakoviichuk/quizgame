@@ -14,6 +14,7 @@ const {
   GAME_STATE,
   RECONNECT_GRACE_MS,
   TEST_BOTS,
+  FINAL,
 } = require("./config");
 const {
   createRoom,
@@ -348,6 +349,16 @@ module.exports = function registerHandlers(io) {
       const res = reactions.react(room, player, String(data?.emoji || ""));
       if (res.ok) io.to(room.code).emit("reaction", res.reaction);
       callback?.({ ok: res.ok, retryInMs: res.retryInMs || 0 });
+    });
+
+    // «Мої картки»: the trap cards this player won in minigames. Only to the player's
+    // own phone (the ack goes to this socket alone); the TV and the others never get it.
+    socket.on("myTrapCards", (_data, callback) => {
+      const room = roomOf();
+      const player = playerOf(room);
+      if (typeof callback !== "function") return;
+      if (!room || !player || socket.isDisplay || !FINAL?.TRAPS?.ENABLED) return callback({ ok: false, cards: [] });
+      callback({ ok: true, cards: [...(player.trapCards || [])], max: FINAL.TRAPS.HAND_MAX });
     });
 
     // a minigame was (re)mounted on a phone or the TV: send it the state as it is now

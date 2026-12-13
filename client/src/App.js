@@ -40,7 +40,8 @@ import gameClock from "./game/gameClock";
 import PauseOverlay from "./components/PauseOverlay";
 import { playKillAndDeath, preloadDeathSounds } from "./game/deathSounds";
 import PhoneScreenGuard from "./components/PhoneScreenGuard";
-import { ReactionBar, ReactionLayer } from "./components/Reactions";
+import { ReactionBar, ReactionFloat, ReactionLayer } from "./components/Reactions";
+import MyCards from "./components/MyCards";
 import { enterFullscreen as enterPhoneFullscreen } from "./game/phoneScreen";
 
 // The game server serves this page itself (production build on :3001, or a
@@ -1731,7 +1732,6 @@ function App() {
         />
       )}
       {/* Реакції: emoji from the phones fly across the TV */}
-      {isMobile() && !isDisplay && !!roomCode && !!playerId && ["lobby", "mobileWait", "game"].includes(screen) && <ReactionBar socket={socket} />}
       {isDisplay && <ReactionLayer socket={socket} />}
       {tabClosed && (
         <div className="tab-closed" role="dialog" aria-modal="true">
@@ -2074,9 +2074,12 @@ function App() {
         ) : (
           <div className="app-inner lobby-inner lobby-mobile-inner">
             <section className="players-panel lobby-players-panel">
-              <h3>
-                Гравці ({players.length}/{MAX_ROOM_PLAYERS})
-              </h3>
+              <div className="lobby-players-head">
+                <h3>
+                  Гравці ({players.length}/{MAX_ROOM_PLAYERS})
+                </h3>
+                {isMobile() && !isDisplay && !!playerId && <ReactionBar socket={socket} />}
+              </div>
               <ul className="players-list">
                 {players.map((p) => (
                   <li
@@ -2149,6 +2152,7 @@ function App() {
         <div className="mobile-wait-subtitle">
           Гра запускається на телевізорі / основному екрані
         </div>
+        {!isDisplay && !!playerId && <ReactionFloat socket={socket} hint="Поки чекаєш — тисни на емодзі, вони полетять на екран" />}
         {isAdmin && introActiveMobile && !rulesActiveMobile && (
           <button
             type="button"
@@ -2393,6 +2397,8 @@ function App() {
                 : "❤".repeat(Math.max(0, Math.min(10, Number.isFinite(Number(myPlayer.lives)) ? Number(myPlayer.lives) : 3)))}
             </span>
           </div>
+          <MyCards socket={socket} refreshKey={gameState} />
+          <ReactionBar socket={socket} className="in-me" />
           <div className="m-me-score">
             <small>Бали</small>
             <b>{myPlayer.score ?? 0}</b>
@@ -2541,9 +2547,12 @@ function App() {
             ))}
           </div>
           {isMobile() && selectedAnswer !== null && (
-            <p className="m-answer-locked">
-              {answerLate ? "⏱ Не встигли — час на відповідь вийшов" : "✅ Відповідь прийнято — чекаємо інших"}
-            </p>
+            <div className="m-answer-wait">
+              <p className="m-answer-locked">
+                {answerLate ? "⏱ Не встигли — час на відповідь вийшов" : "✅ Відповідь прийнято — чекаємо інших"}
+              </p>
+              {!isDisplay && <ReactionFloat socket={socket} />}
+            </div>
           )}
           {answerResult && !isMobile() && (
             <div className={`result-message ${answerResult.correct ? "correct" : "wrong"}`}>
