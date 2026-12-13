@@ -206,6 +206,56 @@ export function UkraineMap({ map, turned = false, pins = [], lines = [], truth =
   );
 }
 
+/** True while the phone's screen is wider than tall (it turned with the phone). */
+function useLandscape() {
+  const q = "(orientation: landscape)";
+  const get = () => typeof window !== "undefined" && !!window.matchMedia?.(q).matches;
+  const [on, setOn] = useState(get);
+  useEffect(() => {
+    const mq = window.matchMedia?.(q);
+    if (!mq) return undefined;
+    const f = () => setOn(mq.matches);
+    f();
+    mq.addEventListener ? mq.addEventListener("change", f) : mq.addListener(f);
+    return () => (mq.removeEventListener ? mq.removeEventListener("change", f) : mq.removeListener(f));
+  }, []);
+  return on;
+}
+
+/**
+ * Before the game: a phone that turns on its side, with the map on its screen
+ * coming upright, so players know to hold the phone sideways.
+ * `done`: the screen already turned with the phone.
+ */
+function RotateHint({ map, done }) {
+  return (
+    <div className={`mu-rotate ${done ? "done" : ""}`} role="img" aria-label="Поверни телефон боком">
+      <svg className="mu-rotate-art" viewBox="-20 -20 200 200" aria-hidden="true">
+        <path className="mu-rotate-arrow" d="M 150 52 A 74 74 0 0 0 52 8" />
+        <path className="mu-rotate-arrow head" d="M 62 0 L 50 8 L 62 17" />
+        <g className="mu-rotate-phone">
+          <rect x="44" y="20" width="72" height="120" rx="12" className="body" />
+          <rect x="49" y="30" width="62" height="100" rx="4" className="screen" />
+          {map && (
+            <g transform="translate(50 35) scale(0.0896)">
+              <g transform="translate(670 0) rotate(90)">
+                {map.regions.map((r) => (
+                  <path key={r.id} d={r.path} className="rg" />
+                ))}
+              </g>
+            </g>
+          )}
+          <rect x="70" y="24" width="20" height="3" rx="1.5" className="notch" />
+        </g>
+      </svg>
+      <div className="mu-rotate-text">
+        <b>{done ? "✓ Саме так!" : "↺ Поверни телефон боком"}</b>
+        <span>{done ? "Тримай його так, поки шукаєш міста" : "Карта стане більшою, північ буде вгорі"}</span>
+      </div>
+    </div>
+  );
+}
+
 function Title({ small }) {
   return (
     <FancyTitle prefix="mu" small={small} parts={[{ t: "Карта" }, { t: "України", cls: "acc" }]} />
@@ -292,6 +342,7 @@ export default function MapUkraineMinigame({
   const map = useUkraineMap();
   const [go, setGo] = useState(null);
   const [round, setRound] = useState(null);
+  const landscape = useLandscape();
   const [progress, setProgress] = useState({ index: -1, answered: 0, total: 0 });
   const [mine, setMine] = useState({}); // index -> { x, y } (server-confirmed)
   const [draft, setDraft] = useState(null); // { index, x, y } — on the phone, not sent yet
@@ -425,7 +476,7 @@ export default function MapUkraineMinigame({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [contestantIds, totals, namesById]
   );
-  const cls = `mu-root ${isDisplay ? "mu-display" : "mu-mobile"} phase-${phase}`;
+  const cls = `mu-root ${isDisplay ? "mu-display" : "mu-mobile"} phase-${phase}${!isDisplay && landscape ? " mu-land" : ""}`;
   const locked = round ? mine[round.index] : null;
 
   // the phone's marker: starts in the middle of the map each round and only moves when dragged
@@ -537,10 +588,11 @@ export default function MapUkraineMinigame({
         <section className={cls}>
           <Stage />
           <Title />
+          <RotateHint map={map} done={landscape} />
           <div className="mu-phone-card">
             <b>📍 Знайди місто на карті</b>
             <span>
-              {go?.rounds || 3} раунди по {Math.round(playMs / 1000)} секунд. Карта буде на телефоні, повернута боком, щоб була більша: північ праворуч.
+              {go?.rounds || 3} раунди по {Math.round(playMs / 1000)} секунд. Карта на весь телефон, тож тримай його боком: так вона найбільша.
             </span>
             <span>
               Тягни пальцем по карті, щоб пересунути маркер на місто, і натисни «Зафіксувати». Ближче {go?.fullKm || 15} км — {go?.maxPoints || 1000} балів, далі{" "}
@@ -565,7 +617,7 @@ export default function MapUkraineMinigame({
         <div className={`mu-phone-mapbox ${locked ? "locked" : ""}`}>
           <UkraineMap
             map={map}
-            turned
+            turned={!landscape}
             pins={pins}
             lines={lines}
             truth={res ? { x: res.truth.x, y: res.truth.y } : null}
@@ -573,7 +625,7 @@ export default function MapUkraineMinigame({
             onDrag={move}
             pinR={11}
           />
-          <span className="mu-north">Пн →</span>
+          <span className="mu-north">{landscape ? "Пн ↑" : "Пн →"}</span>
           {phase === "announce" && (
             <div className="mu-countdown phone" key={countdown} style={{ position: "absolute" }}>
               {countdown}
