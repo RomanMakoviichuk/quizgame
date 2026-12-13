@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import "./DrawShapeMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
@@ -45,6 +45,7 @@ const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? sl
 const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
+const GALLERY_MS = 12000; // the TV first shows every drawing of every round, then the final board
 const CANVAS = 1000;
 const MIN_STEP = 6; // a finger moving less than this (in pad units) adds no point
 const TIER = ["Проста фігура", "Складніша фігура", "Найскладніша фігура"];
@@ -257,6 +258,8 @@ export default function DrawShapeMinigame({
   const [sent, setSent] = useState(null); // index sent, waiting for the ack
   const [strokes, setStrokes] = useState([]);
   const [result, setResult] = useState(null);
+  const [history, setHistory] = useState({}); // TV: round index -> { shape, players } for the gallery at the end
+  const finalAtRef = useRef(0);
   const [, setTick] = useState(0);
   const offsetRef = useRef(0);
   const strokesRef = useRef(strokes);
@@ -295,6 +298,7 @@ export default function DrawShapeMinigame({
       "draw:result": (d) => {
         sync(d);
         setResult(d);
+        if (Number.isInteger(d?.index) && d.shape) setHistory((h) => ({ ...h, [d.index]: { index: d.index, shape: d.shape, players: d.players || [] } }));
       },
     };
     Object.entries(handlers).forEach(([ev, fn]) => socket.on(ev, fn));
@@ -401,11 +405,21 @@ export default function DrawShapeMinigame({
   }, [isDisplay, isFinal, results, myPlayerId]);
 
   useEffect(() => {
+    if (isActive) setHistory({});
+  }, [isActive]);
+  const historyRows = useMemo(() => Object.values(history).sort((a, b) => a.index - b.index), [history]);
+  if (isFinal && !finalAtRef.current) finalAtRef.current = gameClock.now();
+  if (!isFinal && finalAtRef.current) finalAtRef.current = 0;
+  const galleryMs = historyRows.length ? GALLERY_MS : 0;
+  const galleryRef = useRef(galleryMs);
+  galleryRef.current = galleryMs;
+
+  useEffect(() => {
     if (!isFinal || !isDisplay || sceneDoneRef.current) return undefined;
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, FINAL_SCENE_MS + galleryRef.current);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 
@@ -460,6 +474,47 @@ export default function DrawShapeMinigame({
               <Lives n={Number(results.livesById?.[myPlayerId] ?? livesById[myPlayerId]) - 1} />
             </>
           )}
+        </section>
+      );
+    }
+    if (galleryMs && gameClock.now() - finalAtRef.current < galleryMs) {
+      const cols = t.ranked.filter((id) => historyRows.some((r) => r.players.some((p) => p.id === id)));
+      return (
+        <section className={`${cls} ds-final ds-allart-wrap`}>
+          <Stage />
+          <Title small />
+          <p className="ds-final-sub">Усі малюнки</p>
+          <div className="ds-allart" style={{ "--cols": cols.length + 1 }}>
+            <span className="ds-allart-corner" />
+            {cols.map((id, k) => (
+              <span key={id} className="ds-allart-head" style={{ "--k": k }}>
+                <img src={SPRITE(slotsById[id])} alt="" />
+                <span className="nm">{nm(id)}</span>
+              </span>
+            ))}
+            {historyRows.map((r, ri) => (
+              <Fragment key={r.index}>
+                <figure className="ds-allart-cell ref" style={{ "--k": ri * (cols.length + 1) }}>
+                  <div className="ds-art-pic">
+                    <ShapeView lines={r.shape.lines} />
+                  </div>
+                  <figcaption>{r.shape.name}</figcaption>
+                </figure>
+                {cols.map((id, k) => {
+                  const p = r.players.find((x) => x.id === id);
+                  const pct = p?.strokes?.length ? p.pct : 0;
+                  return (
+                    <figure key={id} className={`ds-allart-cell ${pctClass(pct)} ${p?.rank === 1 && pct > 0 ? "top" : ""}`} style={{ "--k": ri * (cols.length + 1) + k + 1 }}>
+                      <div className="ds-art-pic">{p?.strokes?.length ? <ShapeView lines={r.shape.lines} strokes={p.strokes} /> : <span className="ds-empty">нічого</span>}</div>
+                      <figcaption>
+                        <b>{pct}%</b>
+                      </figcaption>
+                    </figure>
+                  );
+                })}
+              </Fragment>
+            ))}
+          </div>
         </section>
       );
     }
@@ -678,9 +733,17 @@ export default function DrawShapeMinigame({
         <span className="ds-ring-spacer" />
       </div>
       <p className="ds-big-name">{res.shape.name}: хто намалював найточніше?</p>
-      <div className={`ds-gallery n${Math.min(8, res.players.length)}`}>
+      <div className={`ds-gallery n${Math.min(9, res.players.length + 1)}`}>
+        <figure className="ds-art ref" style={{ "--k": 0 }}>
+          <div className="ds-art-pic">
+            <ShapeView lines={res.shape.lines} />
+          </div>
+          <figcaption>
+            <span className="nm">✨ Ось яка вона</span>
+          </figcaption>
+        </figure>
         {res.players.map((p, k) => (
-          <figure key={p.id} className={`ds-art ${pctClass(p.pct)} ${p.rank === 1 && p.pct > 0 ? "top" : ""}`} style={{ "--k": k }}>
+          <figure key={p.id} className={`ds-art ${pctClass(p.pct)} ${p.rank === 1 && p.pct > 0 ? "top" : ""}`} style={{ "--k": k + 1 }}>
             <div className="ds-art-pic">{p.strokes?.length ? <ShapeView lines={res.shape.lines} strokes={p.strokes} /> : <span className="ds-empty">нічого</span>}</div>
             <figcaption>
               <img src={SPRITE(slotsById[p.id])} alt="" />

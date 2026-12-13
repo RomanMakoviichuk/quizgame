@@ -41,7 +41,7 @@ const CONFIG = {
   DRAW_MS: Number(process.env.DRAW_DRAW_MS) || 15000,
   DRAW_3D_MS: Number(process.env.DRAW_DRAW_3D_MS) || 20000, // round 3 (the hard shapes) gets more time
   GRACE_MS: 1500, // the last drawings still accepted after the end
-  RESULT_MS: Number(process.env.DRAW_RESULT_MS) || 9000,
+  RESULT_MS: Number(process.env.DRAW_RESULT_MS) || 11000, // time to look at every drawing on the TV
   // the per cent (calibrated: a neat hand ~85–90%, a shaky one ~70–80%, random lines ~10%, a wrong shape ≤ ~20%)
   TAU: 0.12, // the curve over the distance error: 0.02 -> ~85%, 0.05 -> ~66%
   P90_WEIGHT: 0.3, // how much the worst tenth of the points adds to the mean

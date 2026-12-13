@@ -378,3 +378,37 @@
 .ds-phone-draw .ds-tools { margin-bottom: 6svh; }
 /* the phone's 3-2-1: a long name («Нескінченність», «Скрипковий ключ») stays on the screen */
 .ds-phone-show .ds-big-name { font-size: min(clamp(1.8rem, 6.4svh, 4.4rem), 11vw); text-align: center; max-width: 92vw; overflow-wrap: anywhere; }
+
+/* TV: the real shape beside the drawings */
+.ds-art.ref { border-color: #c9a227; background: rgba(92, 72, 16, 0.35); }
+.ds-art.ref .ds-shape .sample { stroke-width: 18; }
+.ds-art.ref figcaption .nm { color: var(--ds-gold); text-align: center; }
+.ds-gallery.n9 { grid-template-columns: repeat(5, 1fr); }
+.ds-gallery.n9 .ds-art-pic { max-height: 20vh; max-height: 20svh; }
+
+/* TV, end of the game: every drawing of every round (rows: shapes, columns: players) */
+.ds-allart-wrap { gap: 1.2vh; gap: 1.2svh; }
+.ds-allart {
+  --cell: min(17svh, calc((94vw - (var(--cols) - 1) * 0.8vw) / var(--cols)));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  gap: 0.8vh 0.8vw; gap: 0.8svh 0.8vw;
+  justify-content: center;
+  align-content: center;
+  flex: 1;
+  min-height: 0;
+}
+.ds-allart-head { display: flex; flex-direction: column; align-items: center; gap: 0.3vh; gap: 0.3svh; font-weight: 700; font-size: clamp(0.7rem, 1.8svh, 1.1rem); min-width: 0; animation: ds-pop 0.4s ease-out both; animation-delay: calc(var(--k) * 0.08s); }
+.ds-allart-head img { width: 5svh; height: 5svh; object-fit: contain; }
+.ds-allart-head .nm { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-allart-cell { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 0.3svh; padding: 0.5svh; border-radius: 1svh; background: var(--ds-panel); border: 2px solid rgba(138, 90, 50, 0.6); animation: ds-pop 0.4s ease-out both; animation-delay: calc(0.4s + var(--k) * 0.06s); }
+.ds-allart-cell .ds-art-pic { max-height: none; }
+.ds-allart-cell figcaption { text-align: center; font-weight: 700; font-size: clamp(0.7rem, 1.8svh, 1.1rem); line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-allart-cell figcaption b { font-family: var(--ds-title); font-weight: 400; font-size: 1.4em; }
+.ds-allart-cell.ref { border-color: #c9a227; background: rgba(92, 72, 16, 0.35); }
+.ds-allart-cell.ref figcaption { color: var(--ds-gold); }
+.ds-allart-cell.top { border-color: #c9a227; box-shadow: 0 0 1.6svh rgba(255, 217, 138, 0.4); }
+.ds-allart-cell.great figcaption b { color: var(--ds-gold); }
+.ds-allart-cell.good figcaption b { color: var(--ds-good-text); }
+.ds-allart-cell.meh figcaption b { color: #e8c48a; }
+.ds-allart-cell.bad figcaption b { color: var(--ds-bad-text); }
