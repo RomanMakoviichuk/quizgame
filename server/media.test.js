@@ -135,3 +135,16 @@ test("questionVideo: random from question/, no repeats in a game until all playe
   assert.equal(media.questionVideo(room, 2, dir), firstThree[1]); // same round asked again -> same clip
   assert.notEqual(media.questionVideo(room, 4, dir), firstThree[2]); // a new bag never repeats the last one
 });
+
+test("preloadManifest leaves out the secret pictures/songs and the spare music shelf", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "qg-preload-"));
+  const put = (rel) => {
+    fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    fs.writeFileSync(path.join(dir, rel), "x");
+  };
+  ["minigames/blur-picture/images/kiwi.jpg", "minigames/blur-picture/background.mp3", "minigames/name-that-tune/songs/a.mp3", "minigames/backgrounds/spare.mp3", "minigames/globe/background.mp3"].forEach(put);
+  const urls = media.preloadManifest(dir).files.map((f) => f.url || f.path);
+  assert.ok(urls.some((u) => u.endsWith("blur-picture/background.mp3")));
+  assert.ok(urls.some((u) => u.endsWith("globe/background.mp3")));
+  assert.ok(!urls.some((u) => /images\/kiwi|songs\/a|backgrounds\/spare/.test(u)), urls.join(" "));
+});

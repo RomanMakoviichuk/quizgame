@@ -210,7 +210,10 @@ function questionVideo(room, roundIndex, dir = ROUNDS_DIR) {
  */
 const ASSETS_DIR = path.join(__dirname, "..", "client", "public", "assets");
 const PRELOAD_EXT = /\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a|png|jpe?g|webp|gif|svg)$/i;
-const PRELOAD_SKIP = /^minigames\/name-that-tune\/songs(\/|$)/i;
+// the «Вгадай мелодію» songs and the «Розмита картинка» pictures: secret (the file name is the
+// answer), served only through one-time /tune/<token> and /blur/<token> urls, so not preloadable
+// minigames/backgrounds/ is a shelf of spare music beds the game doesn't use as is
+const PRELOAD_SKIP = /^minigames\/(name-that-tune\/songs|blur-picture\/images|backgrounds)(\/|$)/i;
 
 // light copies of the videos for weak TVs (server/tools/make-lite-videos.py): VP8/Opus
 // WebM files media-lite/assets/<path>.mp4.webm, served at /lite/assets/<path>.mp4
