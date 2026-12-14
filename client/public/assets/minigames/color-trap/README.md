@@ -14,3 +14,7 @@
 | `final.mp3` | фінальна таблиця | звичайна переможна музика гри |
 
 Формат — mp3. Гучність вирівнюється командою `python server/tools/normalize-media.py`.
+
+## Музика
+
+`background.mp3` — `skilsel-energetic-hip-hop-8303.mp3` з папки `minigames/backgrounds` (Pixabay), гучність вирівняна до -21 LUFS.
