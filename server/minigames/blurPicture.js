@@ -59,8 +59,10 @@ const CONFIG = {
   ANNOUNCE_MS: Number(process.env.BLUR_ANNOUNCE_MS) || 3000,
   PLAY_MS: Number(process.env.BLUR_PLAY_MS) || 20000,
   RESULT_MS: Number(process.env.BLUR_RESULT_MS) || 5000,
-  // blur in px (on a 1920-wide TV), one value per equal slice of PLAY_MS; 0 = sharp (only at the result)
+  // blur in px (on a 1920-wide TV): the picture clears smoothly through these values
+  // (evenly spread), reaching 0 = sharp when SHARP_LEFT_MS of the round are left
   BLUR_STEPS: [48, 36, 26, 18, 12, 7],
+  SHARP_LEFT_MS: 5000,
   MAX_POINTS: 1000,
   MIN_POINTS: 100,
   SHOW_ON_PHONES: false, // true -> phones get the picture too (smaller screen, same blur)
@@ -77,11 +79,18 @@ function pointsAt(ms, playMs = CONFIG.PLAY_MS) {
   const p = CONFIG.MAX_POINTS - (CONFIG.MAX_POINTS - CONFIG.MIN_POINTS) * f;
   return Math.max(CONFIG.MIN_POINTS, Math.round(p / 10) * 10);
 }
-/** Blur (px) `ms` after the round started — the TV computes the same thing. */
-function blurAt(ms, steps = CONFIG.BLUR_STEPS, playMs = CONFIG.PLAY_MS) {
-  if (ms < 0) return steps[0];
-  if (ms >= playMs) return 0;
-  return steps[Math.min(steps.length - 1, Math.floor((ms / playMs) * steps.length))];
+/**
+ * Blur (px) `ms` after the round started — the TV computes the same thing: a smooth
+ * slide through BLUR_STEPS down to 0, sharp for the last SHARP_LEFT_MS of the round.
+ */
+function blurAt(ms, steps = CONFIG.BLUR_STEPS, playMs = CONFIG.PLAY_MS, sharpLeftMs = CONFIG.SHARP_LEFT_MS) {
+  if (ms <= 0) return steps[0];
+  const clearMs = Math.max(1, playMs - sharpLeftMs);
+  if (ms >= clearMs) return 0;
+  const pts = [...steps, 0];
+  const x = (ms / clearMs) * (pts.length - 1);
+  const i = Math.floor(x);
+  return pts[i] + (pts[i + 1] - pts[i]) * (x - i);
 }
 /** How many players lose a life for `n` players. */
 const losersFor = (n) => (n >= 4 ? 3 : n >= 2 ? 1 : 0);
@@ -250,7 +259,7 @@ const publicRound = (mg, i) => {
 };
 const showPayload = (mg, i, now) => {
   const r = mg.blur.rounds[i];
-  return { index: i, url: r.url, startAt: r.startAt, endAt: r.endAt, steps: [...CONFIG.BLUR_STEPS], serverNow: now };
+  return { index: i, url: r.url, startAt: r.startAt, endAt: r.endAt, steps: [...CONFIG.BLUR_STEPS], sharpLeftMs: CONFIG.SHARP_LEFT_MS, serverNow: now };
 };
 const progressPayload = (mg, i) => ({ index: i, answered: Object.keys(mg.blur.rounds[i]?.answers || {}).length, total: mg.contestantIds.length });
 

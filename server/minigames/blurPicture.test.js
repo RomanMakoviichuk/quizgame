@@ -73,8 +73,11 @@ test("points fall from 1000 to 100 with time; blur steps down and is sharp only 
   const steps = blur.CONFIG.BLUR_STEPS;
   assert.equal(blur.blurAt(-100), steps[0]);
   assert.equal(blur.blurAt(0), steps[0]);
-  assert.equal(blur.blurAt(P - 1), steps.at(-1));
+  const clear = P - blur.CONFIG.SHARP_LEFT_MS;
+  assert.equal(blur.blurAt(clear), 0, "sharp once SHARP_LEFT_MS are left");
   assert.equal(blur.blurAt(P), 0);
+  for (let ms = 100; ms <= clear; ms += 100) assert.ok(blur.blurAt(ms) < blur.blurAt(ms - 100), "smooth: a little less blur every moment");
+  assert.ok(blur.blurAt(clear / 2) > 0 && blur.blurAt(clear - 1) < 1, "no jump at the end");
   for (let k = 1; k < steps.length; k++) assert.ok(steps[k] < steps[k - 1], "always less blur");
 });
 

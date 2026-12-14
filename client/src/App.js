@@ -40,7 +40,7 @@ import gameClock from "./game/gameClock";
 import PauseOverlay from "./components/PauseOverlay";
 import { playKillAndDeath, preloadDeathSounds } from "./game/deathSounds";
 import PhoneScreenGuard from "./components/PhoneScreenGuard";
-import { ReactionBar, ReactionFloat, ReactionLayer } from "./components/Reactions";
+import { ReactionBar, ReactionLayer } from "./components/Reactions";
 import MyCards from "./components/MyCards";
 import { enterFullscreen as enterPhoneFullscreen } from "./game/phoneScreen";
 
@@ -1738,6 +1738,7 @@ function App() {
         !!roomCode &&
         !!playerId &&
         (screen === "lobby" ||
+          screen === "mobileWait" ||
           (screen === "game" &&
             gameState !== GAME_PHASE.FINAL_BATTLE &&
             gameState !== GAME_PHASE.FINISHED &&
@@ -2161,7 +2162,6 @@ function App() {
         <div className="mobile-wait-subtitle">
           Гра запускається на телевізорі / основному екрані
         </div>
-        {!isDisplay && !!playerId && <ReactionFloat socket={socket} hint="Поки чекаєш — тисни на емодзі, вони полетять на екран" />}
         {isAdmin && introActiveMobile && !rulesActiveMobile && (
           <button
             type="button"
@@ -2559,7 +2559,6 @@ function App() {
               <p className="m-answer-locked">
                 {answerLate ? "⏱ Не встигли — час на відповідь вийшов" : "✅ Відповідь прийнято — чекаємо інших"}
               </p>
-              {!isDisplay && <ReactionFloat socket={socket} />}
             </div>
           )}
           {answerResult && !isMobile() && (

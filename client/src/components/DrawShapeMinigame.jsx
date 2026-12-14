@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import "./DrawShapeMinigame.css";
 import gameClock from "../game/gameClock";
+import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { ChalkHero, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 
@@ -62,7 +63,8 @@ function sfx(src, volume = 0.6) {
     /* audio unavailable */
   }
 }
-const sound = (key) => sfx(SOUNDS[key], VOLUME[key] ?? 0.6);
+// a `<key>.mp3` dropped into SOUND_DIR wins over the default (game/mgSounds.js)
+const sound = (key) => sfx(pickSound(`${SOUND_DIR}/${key}.mp3`, SOUNDS[key]), VOLUME[key] ?? 0.6);
 function plural(n, one, few, many) {
   const a = Math.abs(n) % 100;
   const b = a % 10;
@@ -113,8 +115,21 @@ const pointsAttr = (l) => l.map(([x, y]) => `${Math.round(x)},${Math.round(y)}`)
 /** A drawing (canvas units) with the shape faintly over it; or the shape alone, big. */
 export function ShapeView({ lines = null, strokes = null, className = "" }) {
   const ghost = lines ? fitTo(lines, strokes) : null;
+  // the view hugs what is drawn (a stroke off the canvas edge or a big ghost too),
+  // square, with room for the line width: nothing pokes out of its tile on the TV
+  const all = [...(ghost || []), ...(strokes || [])].filter((l) => l && l.length);
+  let view = `-40 -40 ${CANVAS + 80} ${CANVAS + 80}`;
+  if (all.length) {
+    const b = bbox(all);
+    if (Number.isFinite(b.w) && Number.isFinite(b.h)) {
+      const side = Math.max(b.w, b.h, 200) + 120;
+      const cx = (b.x0 + b.x1) / 2;
+      const cy = (b.y0 + b.y1) / 2;
+      view = `${Math.round(cx - side / 2)} ${Math.round(cy - side / 2)} ${Math.round(side)} ${Math.round(side)}`;
+    }
+  }
   return (
-    <svg className={`ds-shape ${className}`} viewBox={`-40 -40 ${CANVAS + 80} ${CANVAS + 80}`} preserveAspectRatio="xMidYMid meet">
+    <svg className={`ds-shape ${className}`} viewBox={view} preserveAspectRatio="xMidYMid meet">
       {ghost && ghost.map((l, k) => <polyline key={`g${k}`} className={strokes ? "ghost" : "sample"} points={pointsAttr(l)} />)}
       {strokes && strokes.map((l, k) => (l.length === 1 ? <circle key={`s${k}`} className="ink-dot" cx={l[0][0]} cy={l[0][1]} r="8" /> : <polyline key={`s${k}`} className="ink" points={pointsAttr(l)} />))}
     </svg>
@@ -251,6 +266,9 @@ export default function DrawShapeMinigame({
   onVideoStartedAt,
 }) {
   const isDisplay = uiMode === "display";
+  useEffect(() => {
+    if (isDisplay) probeSounds(ownSoundUrls(SOUND_DIR, SOUNDS));
+  }, [isDisplay]);
   const [go, setGo] = useState(null);
   const [round, setRound] = useState(null);
   const [progress, setProgress] = useState({ index: -1, done: 0, total: 0 });
@@ -383,7 +401,7 @@ export default function DrawShapeMinigame({
     else if (sKey.startsWith("d")) sound("drawStart");
     else if (sKey.startsWith("r")) sound("reveal");
     else {
-      if (SOUNDS.final) sound("final");
+      if (pickSound(`${SOUND_DIR}/final.mp3`, SOUNDS.final)) sound("final");
       else playVictory(0.5);
       if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
     }

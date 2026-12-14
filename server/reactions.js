@@ -4,7 +4,7 @@
  * through (no free text), and each player is rate limited so nobody can flood
  * the screen: at least MIN_GAP_MS between two, and at most BURST in WINDOW_MS.
  */
-const EMOJI = ["😂", "🔥", "😱", "👏", "🤯", "😈", "🤡", "❤️"];
+const EMOJI = ["😂", "❤️", "🤣", "👍", "😭", "🙏", "🔥", "😍"]; // the emoji people send most on their phones
 
 const CONFIG = {
   MIN_GAP_MS: 700,

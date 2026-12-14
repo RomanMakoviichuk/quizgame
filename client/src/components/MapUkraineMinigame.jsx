@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./MapUkraineMinigame.css";
 import gameClock from "../game/gameClock";
+import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { FancyTitle, HowTo, Particles, StartPill, Vyshyvanka } from "./mgFancy";
 
@@ -56,7 +57,8 @@ function sfx(src, volume = 0.6) {
     /* audio unavailable */
   }
 }
-const sound = (key) => sfx(SOUNDS[key], VOLUME[key] ?? 0.6);
+// a `<key>.mp3` dropped into SOUND_DIR wins over the default (game/mgSounds.js)
+const sound = (key) => sfx(pickSound(`${SOUND_DIR}/${key}.mp3`, SOUNDS[key]), VOLUME[key] ?? 0.6);
 const kmText = (km) => (km == null ? "—" : `${km} км`);
 
 // ---------------------------------------------------------------- the map data
@@ -374,6 +376,9 @@ export default function MapUkraineMinigame({
   onVideoStartedAt,
 }) {
   const isDisplay = uiMode === "display";
+  useEffect(() => {
+    if (isDisplay) probeSounds(ownSoundUrls(SOUND_DIR, SOUNDS));
+  }, [isDisplay]);
   const map = useUkraineMap();
   const [go, setGo] = useState(null);
   const [round, setRound] = useState(null);
@@ -474,7 +479,7 @@ export default function MapUkraineMinigame({
     else if (sKey.startsWith("s")) sound("roundStart");
     else if (sKey.startsWith("r")) sound("reveal");
     else {
-      if (SOUNDS.final) sound("final");
+      if (pickSound(`${SOUND_DIR}/final.mp3`, SOUNDS.final)) sound("final");
       else playVictory(0.5);
       if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
     }

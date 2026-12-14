@@ -259,7 +259,7 @@
 
 /* ============================================================ drawing */
 .ds-root .ds-intro-demo { background: radial-gradient(circle, #2a1010, #0c0404); filter: none; animation: none; padding: 2vh; padding: 2svh; box-sizing: border-box; }
-.ds-shape { width: 100%; height: 100%; display: block; overflow: visible; }
+.ds-shape { width: 100%; height: 100%; display: block; overflow: hidden; }
 .ds-shape polyline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ds-shape .sample { stroke: var(--ds-paper); stroke-width: 16; filter: drop-shadow(0 0 14px rgba(255, 217, 138, 0.45)); }
 .ds-intro-demo .ds-shape .sample { stroke-dasharray: 3400; stroke-dashoffset: 3400; animation: ds-trace 5s ease-in-out infinite; }
@@ -309,8 +309,8 @@
   animation-delay: calc(var(--k) * 0.18s);
 }
 .ds-art.top { border-color: #c9a227; box-shadow: 0 0 2.4vh rgba(255, 217, 138, 0.4); box-shadow: 0 0 2.4svh rgba(255, 217, 138, 0.4); }
-.ds-art-pic { aspect-ratio: 1; max-height: 26vh; max-height: 26svh; width: 100%; margin: 0 auto; border-radius: 0.8vh; border-radius: 0.8svh; background: #0b0404; display: grid; place-items: center; }
-.ds-gallery.n5 .ds-art-pic, .ds-gallery.n6 .ds-art-pic, .ds-gallery.n7 .ds-art-pic, .ds-gallery.n8 .ds-art-pic { max-height: 22vh; max-height: 22svh; }
+.ds-art-pic { aspect-ratio: 1; max-height: 26vh; max-height: 26svh; width: 100%; max-width: 26vh; max-width: 26svh; overflow: hidden; margin: 0 auto; border-radius: 0.8vh; border-radius: 0.8svh; background: #0b0404; display: grid; place-items: center; }
+.ds-gallery.n5 .ds-art-pic, .ds-gallery.n6 .ds-art-pic, .ds-gallery.n7 .ds-art-pic, .ds-gallery.n8 .ds-art-pic { max-height: 22vh; max-height: 22svh; max-width: 22vh; max-width: 22svh; }
 .ds-empty { opacity: 0.5; font-weight: 700; }
 .ds-art figcaption { display: flex; align-items: center; gap: 0.5vw; font-size: clamp(0.8rem, 2vh, 1.2rem); font-size: clamp(0.8rem, 2svh, 1.2rem); font-weight: 700; }
 .ds-art figcaption img { width: 3.6vh; width: 3.6svh; height: 3.6vh; height: 3.6svh; object-fit: contain; }
@@ -384,7 +384,7 @@
 .ds-art.ref .ds-shape .sample { stroke-width: 18; }
 .ds-art.ref figcaption .nm { color: var(--ds-gold); text-align: center; }
 .ds-gallery.n9 { grid-template-columns: repeat(5, 1fr); }
-.ds-gallery.n9 .ds-art-pic { max-height: 20vh; max-height: 20svh; }
+.ds-gallery.n9 .ds-art-pic { max-height: 20vh; max-height: 20svh; max-width: 20vh; max-width: 20svh; }
 
 /* TV, end of the game: every drawing of every round (rows: shapes, columns: players) */
 .ds-allart-wrap { gap: 1.2vh; gap: 1.2svh; }
@@ -402,7 +402,7 @@
 .ds-allart-head img { width: 5svh; height: 5svh; object-fit: contain; }
 .ds-allart-head .nm { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-allart-cell { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 0.3svh; padding: 0.5svh; border-radius: 1svh; background: var(--ds-panel); border: 2px solid rgba(138, 90, 50, 0.6); animation: ds-pop 0.4s ease-out both; animation-delay: calc(0.4s + var(--k) * 0.06s); }
-.ds-allart-cell .ds-art-pic { max-height: none; }
+.ds-allart-cell .ds-art-pic { max-height: none; max-width: none; }
 .ds-allart-cell figcaption { text-align: center; font-weight: 700; font-size: clamp(0.7rem, 1.8svh, 1.1rem); line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-allart-cell figcaption b { font-family: var(--ds-title); font-weight: 400; font-size: 1.4em; }
 .ds-allart-cell.ref { border-color: #c9a227; background: rgba(92, 72, 16, 0.35); }

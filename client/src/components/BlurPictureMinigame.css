@@ -117,7 +117,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: filter 0.9s ease, transform 0.9s ease;
+  transition: filter 0.25s linear, transform 0.9s ease; /* the blur is recomputed every 100 ms: a smooth slide */
 }
 .bp-frame.sharp { border-color: #c9a227; box-shadow: 0 0 5vh rgba(255, 217, 138, 0.45); box-shadow: 0 0 5svh rgba(255, 217, 138, 0.45); }
 .bp-frame.sharp img { transition: filter 1.4s ease, transform 1.4s ease; }

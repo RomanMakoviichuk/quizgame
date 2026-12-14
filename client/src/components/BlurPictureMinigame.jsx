@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./BlurPictureMinigame.css";
 import gameClock from "../game/gameClock";
+import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { FancyTitle, FilmFrame, HowTo, LensHero, Particles } from "./mgFancy";
 
@@ -10,7 +11,7 @@ import { FancyTitle, FilmFrame, HowTo, LensHero, Particles } from "./mgFancy";
  * the points are decided on the server.
  *
  * The TV shows the photo (from an opaque /blur/<token> url) very blurred at the
- * round's server start time; the blur steps down (CONFIG.BLUR_STEPS) for
+ * round's server start time; the blur clears smoothly (CONFIG.BLUR_STEPS, sharp 5 s before the end) for
  * everybody at the same moments, sharp only at the result. The TV tells the
  * server "blur:ready" (pictures loaded) / "blur:imageFail" (can't show one).
  * Phones show 6 options (2 x 3) and send one answer per round.
@@ -62,7 +63,8 @@ function sfx(src, volume = 0.6) {
     /* audio unavailable */
   }
 }
-const sound = (key) => sfx(SOUNDS[key], VOLUME[key] ?? 0.6);
+// a `<key>.mp3` dropped into SOUND_DIR wins over the default (game/mgSounds.js)
+const sound = (key) => sfx(pickSound(`${SOUND_DIR}/${key}.mp3`, SOUNDS[key]), VOLUME[key] ?? 0.6);
 /** Ukrainian plural: plural(3, "раунд", "раунди", "раундів"). */
 function plural(n, one, few, many) {
   const a = Math.abs(n) % 100;
@@ -81,6 +83,16 @@ function stepIndex(msIn, playMs, steps) {
   if (msIn < 0) return 0;
   if (msIn >= playMs) return steps.length;
   return Math.min(steps.length - 1, Math.floor((msIn / playMs) * steps.length));
+}
+/** Blur (px) right now: the same smooth slide as server/minigames/blurPicture.js blurAt(). */
+function blurNow(msIn, playMs, steps, sharpLeftMs = 5000) {
+  if (msIn <= 0) return steps[0];
+  const clearMs = Math.max(1, playMs - sharpLeftMs);
+  if (msIn >= clearMs) return 0;
+  const pts = [...steps, 0];
+  const x = (msIn / clearMs) * (pts.length - 1);
+  const i = Math.floor(x);
+  return pts[i] + (pts[i + 1] - pts[i]) * (x - i);
 }
 
 function Title({ small }) {
@@ -229,6 +241,9 @@ export default function BlurPictureMinigame({
   onVideoStartedAt,
 }) {
   const isDisplay = uiMode === "display";
+  useEffect(() => {
+    if (isDisplay) probeSounds(ownSoundUrls(SOUND_DIR, SOUNDS));
+  }, [isDisplay]);
   const [go, setGo] = useState(null);
   const [round, setRound] = useState(null);
   const [show, setShow] = useState(null); // { index, url, startAt, endAt, steps } (TV, or phones with SHOW_ON_PHONES)
@@ -315,8 +330,8 @@ export default function BlurPictureMinigame({
   const msIn = round ? now - round.startAt : 0;
   const showNow = show && round && show.index === round.index ? show : null;
   const steps = showNow?.steps || DEFAULT_STEPS;
-  const step = stepIndex(msIn, playMs, steps);
-  const blurPx = steps[Math.min(step, steps.length - 1)];
+  const step = stepIndex(msIn, Math.max(1, playMs - (showNow?.sharpLeftMs ?? 5000)), steps);
+  const blurPx = blurNow(msIn, playMs, steps, showNow?.sharpLeftMs ?? 5000);
   const worth = pointsNow(msIn, playMs, go?.maxPoints, go?.minPoints);
 
   // sounds (TV): every hook fires once per moment
@@ -344,7 +359,7 @@ export default function BlurPictureMinigame({
     else if (sKey.startsWith("s")) sound(sKey.endsWith("-0") ? "roundStart" : "blurStep");
     else if (sKey.startsWith("r")) sound("reveal");
     else {
-      if (SOUNDS.final) sound("final");
+      if (pickSound(`${SOUND_DIR}/final.mp3`, SOUNDS.final)) sound("final");
       else playVictory(0.5);
       if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
     }

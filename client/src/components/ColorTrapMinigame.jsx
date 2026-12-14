@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./ColorTrapMinigame.css";
 import gameClock from "../game/gameClock";
+import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { Drips, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 
@@ -106,7 +107,8 @@ function sfx(src, volume = 0.6) {
     /* audio unavailable */
   }
 }
-const sound = (key) => sfx(SOUNDS[key], VOLUME[key] ?? 0.6);
+// a `<key>.mp3` dropped into SOUND_DIR wins over the default (game/mgSounds.js)
+const sound = (key) => sfx(pickSound(`${SOUND_DIR}/${key}.mp3`, SOUNDS[key]), VOLUME[key] ?? 0.6);
 function plural(n, one, few, many) {
   const a = Math.abs(n) % 100;
   const b = a % 10;
@@ -284,6 +286,9 @@ export default function ColorTrapMinigame({
   onVideoStartedAt,
 }) {
   const isDisplay = uiMode === "display";
+  useEffect(() => {
+    if (isDisplay) probeSounds(ownSoundUrls(SOUND_DIR, SOUNDS));
+  }, [isDisplay]);
   const [go, setGo] = useState(null);
   const [round, setRound] = useState(null);
   const [mine, setMine] = useState(null); // the latest ct:card
@@ -402,7 +407,7 @@ export default function ColorTrapMinigame({
     else if (sKey.startsWith("s")) sound("roundStart");
     else if (sKey.startsWith("r")) sound("reveal");
     else {
-      if (SOUNDS.final) sound("final");
+      if (pickSound(`${SOUND_DIR}/final.mp3`, SOUNDS.final)) sound("final");
       else playVictory(0.5);
       if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
     }

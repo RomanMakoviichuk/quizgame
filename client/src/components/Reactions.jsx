@@ -10,7 +10,7 @@ import "./Reactions.css";
  *   phone -> server: "reaction" { emoji }  (ack { ok, retryInMs })
  *   server -> room:  "reaction" { id, playerId, name, slot, emoji }
  */
-export const REACTION_EMOJI = ["😂", "🔥", "😱", "👏", "🤯", "😈", "🤡", "❤️"]; // the same set as the server's
+export const REACTION_EMOJI = ["😂", "❤️", "🤣", "👍", "😭", "🙏", "🔥", "😍"]; // the same set as the server's
 const SLOT_COLORS = ["#ff5a5a", "#4f9dff", "#ffd23f", "#4ade80", "#c084fc", "#ff8a3d", "#22d3ee", "#f472b6"];
 export const slotColor = (slot) => SLOT_COLORS[(((Number(slot) || 1) - 1) % 8 + 8) % 8];
 const MIN_GAP_MS = 700; // the server's gap, kept here too so a fast double tap is not even sent
