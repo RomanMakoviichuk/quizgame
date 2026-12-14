@@ -26,7 +26,7 @@ import { FancyTitle, HowTo, Particles, StartPill, Vyshyvanka } from "./mgFancy";
 // client/public/assets/minigames/ukraine-map/ and write its path here; null = silent.
 const SOUND_DIR = "/assets/minigames/ukraine-map";
 const SOUNDS = {
-  music: null, // `${SOUND_DIR}/background.mp3` — loops under the whole minigame
+  music: `${SOUND_DIR}/background.mp3`, // loops under the whole minigame (no file yet = silent)
   intro: null, // the title appears
   countdown: "/assets/sounds/beep.mp3", // each 3-2-1 tick (the game's usual beep)
   roundStart: null, // the map opens for pins

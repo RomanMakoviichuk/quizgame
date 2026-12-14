@@ -31,7 +31,7 @@ import { FancyTitle, FilmFrame, HowTo, LensHero, Particles } from "./mgFancy";
 // null = silent (or the game's usual sound where noted).
 const SOUND_DIR = "/assets/minigames/blur-picture";
 const SOUNDS = {
-  music: null, // `${SOUND_DIR}/background.mp3` — loops under the whole minigame
+  music: `${SOUND_DIR}/background.mp3`, // loops under the whole minigame (no file yet = silent)
   intro: null, // the title appears
   countdown: "/assets/sounds/beep.mp3", // each 3-2-1 tick (the game's usual beep)
   roundStart: null, // the picture appears

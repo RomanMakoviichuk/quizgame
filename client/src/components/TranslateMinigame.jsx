@@ -23,10 +23,10 @@ import { FancyTitle, HowTo, Particles, Scanlines, StartPill } from "./mgFancy";
 
 // ---------------------------------------------------------------- sound hooks
 // Everything plays on the TV only. Put a file in
-// client/public/assets/minigames/translate/ and write its path here; null = silent.
-const SOUND_DIR = "/assets/minigames/translate";
+// client/public/assets/minigames/translate-or-die/ and write its path here; null = silent.
+const SOUND_DIR = "/assets/minigames/translate-or-die";
 const SOUNDS = {
-  music: null, // `${SOUND_DIR}/background.mp3` — loops under the whole minigame
+  music: `${SOUND_DIR}/background.mp3`, // loops under the whole minigame (no file yet = silent)
   intro: null,
   countdown: "/assets/sounds/beep.mp3",
   start: null,

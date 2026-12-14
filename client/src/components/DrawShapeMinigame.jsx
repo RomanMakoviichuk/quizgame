@@ -28,7 +28,7 @@ import { ChalkHero, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 // client/public/assets/minigames/draw-shape/ and write its path here; null = silent.
 const SOUND_DIR = "/assets/minigames/draw-shape";
 const SOUNDS = {
-  music: null, // `${SOUND_DIR}/background.mp3` — loops under the whole minigame
+  music: `${SOUND_DIR}/background.mp3`, // loops under the whole minigame (no file yet = silent)
   intro: null,
   countdown: "/assets/sounds/beep.mp3",
   show: null, // the name appears (3-2-1)
