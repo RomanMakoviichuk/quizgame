@@ -49,16 +49,21 @@ const stripHtml = (s) =>
     .replace(/\s+/g, " ")
     .trim();
 
-async function getJson(url, tries = 4) {
+/** Wikimedia says how long to wait (Retry-After) when we ask too often: do as told, at least `min` ms. */
+function retryWait(r, min) {
+  const s = Number(r.headers.get("retry-after"));
+  return Math.min(180000, Math.max(min, Number.isFinite(s) ? s * 1000 + 500 : 0));
+}
+
+async function getJson(url, tries = 5) {
   for (let k = 1; ; k++) {
     try {
       const r = await fetch(url, { headers: { "User-Agent": UA, "Api-User-Agent": UA } });
-      if (r.status === 429 || r.status >= 500) throw new Error(`HTTP ${r.status}`);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { wait: r.status === 429 ? retryWait(r, 15000 * k) : 0 });
       return await r.json();
     } catch (e) {
       if (k >= tries) throw e;
-      await sleep(1500 * k);
+      await sleep(e.wait || 1500 * k);
     }
   }
 }
@@ -120,14 +125,14 @@ async function download(url, file) {
   for (let k = 1; ; k++) {
     try {
       const r = await fetch(url, { headers: { "User-Agent": UA } });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { wait: r.status === 429 ? retryWait(r, 15000 * k) : 0 });
       const buf = Buffer.from(await r.arrayBuffer());
       if (buf.length < 2000) throw new Error("too small");
       fs.writeFileSync(file, buf);
       return buf.length;
     } catch (e) {
-      if (k >= 4) throw e;
-      await sleep(2000 * k);
+      if (k >= 5) throw e;
+      await sleep(e.wait || 2000 * k);
     }
   }
 }
@@ -145,9 +150,9 @@ function writeCredits(items) {
   const md = [
     "# «Чия це пика?» — автори фото і ліцензії",
     "",
-    "Усі фото взято з Wikimedia Commons (головне фото статті у Вікіпедії) скриптом `server/tools/fetchFaces.js`.",
+    "Усі фото взято з Wikimedia Commons (головне фото статті у Вікіпедії або файл, вибраний вручну: `commonsFile`) скриптом `server/tools/fetchFaces.js`.",
     "Скрипт бере лише фото з ліцензією public domain, CC0, CC BY або CC BY-SA і записує ліцензію зі сторінки файлу.",
-    `Фото зменшено до ширини ${WIDTH} px, інших змін немає.`,
+    `Фото зменшено до ширини ${WIDTH} px; самі файли більше ніяк не змінено (гра лише показує їх у рамці 3:4).`,
     "CC BY і CC BY-SA вимагають вказувати автора — гра показує його на телевізорі разом з відповіддю.",
     "Фото людей можуть мати ще й особисті права (personality rights): тут вони лише впізнаються в грі, не рекламують нічого.",
     "",
@@ -212,7 +217,7 @@ async function main() {
     } catch (e) {
       skipped.push(`${it.name} (${it.wiki}): не завантажилось — ${e.message}`);
     }
-    await sleep(400);
+    await sleep(1000);
   }
   if (!CHECK) console.log(`\nЗавантажено: ${got}. CREDITS.md: ${writeCredits(items)} фото.`);
   if (skipped.length) {

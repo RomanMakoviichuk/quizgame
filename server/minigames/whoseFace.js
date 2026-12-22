@@ -114,7 +114,7 @@ function readItems(catalogFile = PATHS.catalog) {
 }
 
 /**
- * Every person with a photo: [{ id, file, path, answer, group, sex, born, ua, wrong[], credit, focus }].
+ * Every person with a photo: [{ id, file, path, answer, group, sex, born, ua, wrong[], credit, focus, zoom }].
  * `pool` (everybody with a name, photo or not) is where wrong options come from.
  */
 function loadCatalog(dir = PATHS.dir, catalogFile = PATHS.catalog) {
@@ -160,6 +160,7 @@ function loadCatalog(dir = PATHS.dir, catalogFile = PATHS.catalog) {
         born: Number(it.born) || 0,
         ua: !!it.ua,
         wrong,
+        zoom: Math.min(3, Math.max(1, Number(it.zoom) || 1)), // a closer crop around `focus` (small face, a name tag in the photo)
         focus: /^\d{1,3}% \d{1,3}%$/.test(clean(it.focus)) ? clean(it.focus) : null,
         credit: { author: clean(c.author), license: clean(c.license) },
       };
@@ -272,8 +273,8 @@ function pickVaried(list, n) {
 function onStart(mg) {
   const catalog = loadCatalog();
   const pool = catalog.pool || [];
-  // people not shown before first (content/usage.js); spares are recorded only if they are shown
-  const fresh = usage.draw("faces", catalog, CONFIG.ROUNDS * 3, { idOf: (p) => p.file, record: false });
+  // people not shown before first (content/usage.js), enough of them to find a different group for every round; spares are recorded only if they are shown
+  const fresh = usage.draw("faces", catalog, CONFIG.ROUNDS * 12, { idOf: (p) => p.file, record: false });
   const rounds = pickVaried(fresh, CONFIG.ROUNDS);
   usage.mark("faces", rounds.map((p) => p.file), catalog.map((p) => p.file));
   const spares = usage.draw("faces", catalog.filter((p) => !rounds.includes(p)), CONFIG.SPARE_PICTURES, { idOf: (p) => p.file, record: false });
@@ -319,6 +320,7 @@ const showPayload = (mg, i, now) => {
     startAt: r.startAt,
     endAt: r.endAt,
     focus: r.pic.focus,
+    zoom: r.pic.zoom,
     reveal: { mode: CONFIG.REVEAL, cols: CONFIG.COLS, rows: CONFIG.ROWS, openAtStart: CONFIG.OPEN_AT_START, sharpLeftMs: CONFIG.SHARP_LEFT_MS, seed: r.seed },
     serverNow: now,
   };
@@ -336,6 +338,7 @@ function roundResult(mg, i) {
     answer: r.pic.answer,
     url: isVoid ? null : r.url,
     focus: r.pic.focus,
+    zoom: r.pic.zoom,
     credit: { ...r.pic.credit },
     players: mg.contestantIds.map((id) => {
       const a = r.answers[id];

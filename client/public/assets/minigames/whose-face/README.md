@@ -18,3 +18,7 @@
 | `hurry.mp3` | останні 5 секунд | тиша |
 | `reveal.mp3` | відкритий портрет та ім'я | `sounds/notification.mp3` |
 | `final.mp3` | фінальна таблиця | звичайна переможна музика гри |
+
+## Музика
+
+`background.mp3` — `audiocoffee-upbeat-country-blues-113997.mp3` з папки `minigames/backgrounds` (Pixabay), гучність вирівняна до -21 LUFS.

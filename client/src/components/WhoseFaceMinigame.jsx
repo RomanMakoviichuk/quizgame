@@ -27,7 +27,8 @@ import { FancyTitle, FilmFrame, HowTo, Particles } from "./mgFancy";
  */
 
 // The game's title: change it here (and in server/minigames/whoseFace.js header) if you like another one.
-const TITLE = [{ t: "Чия це " }, { t: "пика?", cls: "acc" }];
+// one part per word: FancyTitle puts the gap between parts (a space inside a part gets lost)
+const TITLE = [{ t: "Чия" }, { t: "це" }, { t: "пика?", cls: "acc" }];
 const TITLE_TEXT = "Чия це пика?";
 
 // ---------------------------------------------------------------- sound hooks
@@ -188,7 +189,7 @@ function Lives({ n }) {
 }
 
 /** The portrait under its tiles. `open` tiles are off; `sharp` = every tile off, gold frame. */
-function Portrait({ url, focus, reveal, open, sharp, onError }) {
+function Portrait({ url, focus, zoom = 1, reveal, open, sharp, onError }) {
   const rv = reveal || DEFAULT_REVEAL;
   const n = rv.cols * rv.rows;
   const rank = useMemo(() => tileOrder(n, rv.seed), [n, rv.seed]);
@@ -196,7 +197,7 @@ function Portrait({ url, focus, reveal, open, sharp, onError }) {
   return (
     <div className={`wf-frame ${sharp ? "sharp" : ""}`}>
       {url ? (
-        <img src={url} alt="" draggable={false} onError={onError} style={focus ? { objectPosition: focus } : undefined} />
+        <img src={url} alt="" draggable={false} onError={onError} style={{ ...(focus ? { objectPosition: focus } : null), ...(zoom > 1 ? { scale: String(zoom), transformOrigin: focus || "50% 22%" } : null) }} />
       ) : (
         <div className="wf-frame-empty">?</div>
       )}
@@ -594,7 +595,7 @@ export default function WhoseFaceMinigame({
           {!res && myChoice == null && <span className="wf-worth">{worth}</span>}
           {!res && <Ring msLeft={msLeft} totalMs={playMs} />}
         </div>
-        {showNow && !res && <Portrait url={showNow.url} focus={showNow.focus} reveal={reveal} open={open} />}
+        {showNow && !res && <Portrait url={showNow.url} focus={showNow.focus} zoom={showNow.zoom} reveal={reveal} open={open} />}
         {res ? (
           <div className={`wf-phone-result ${res.void ? "" : me?.correct ? "good" : "bad"}`}>
             <b>{res.void ? "Раунд скасовано" : me?.correct ? `Впізнав! +${me.points}` : me?.choice == null ? "Не встиг — 0 балів" : "Не впізнав — 0 балів"}</b>
@@ -603,7 +604,7 @@ export default function WhoseFaceMinigame({
             <em>Усього: {res.totals?.[myPlayerId] || 0} балів</em>
           </div>
         ) : (
-          <p className="wf-phone-hint">{myChoice != null ? "✓ Відповідь прийнята — чекаємо інших" : "Хто це на телевізорі?"}</p>
+          <p className="wf-phone-hint">{myChoice != null ? "✓ Прийнято — чекаємо інших" : "Хто це на телевізорі?"}</p>
         )}
         <div className="wf-answers">
           {round.options.map((o, i) => {
@@ -691,6 +692,7 @@ export default function WhoseFaceMinigame({
             <Portrait
               url={res ? res.url || showNow?.url : showNow?.url}
               focus={res?.focus || showNow?.focus}
+              zoom={res?.zoom || showNow?.zoom}
               reveal={reveal}
               open={open}
               sharp={!!res}

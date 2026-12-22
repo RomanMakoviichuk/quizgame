@@ -53,7 +53,8 @@ test("the real catalogue: 100+ people, every field there, unique ids and names",
 
 test("with photos: everybody is usable (3+ believable wrong names each)", () => {
   const cat = faces.loadCatalog();
-  assert.equal(cat.length, REAL.length);
+  assert.equal(cat.length, REAL.filter((p) => !p.skip).length);
+  assert.ok(cat.length >= 100);
   assert.equal(faces.catalogProblem(cat), null);
 });
 

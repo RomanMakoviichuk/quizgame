@@ -10,158 +10,2212 @@
     "public": "Політики й публічні люди"
   },
   "items": [
-    { "id": "leonardo-dicaprio", "name": "Леонардо Ді Капріо", "wiki": "Leonardo DiCaprio", "group": "actor", "sex": "m", "born": 1974 },
-    { "id": "brad-pitt", "name": "Бред Пітт", "wiki": "Brad Pitt", "group": "actor", "sex": "m", "born": 1963 },
-    { "id": "johnny-depp", "name": "Джонні Депп", "wiki": "Johnny Depp", "group": "actor", "sex": "m", "born": 1963 },
-    { "id": "tom-cruise", "name": "Том Круз", "wiki": "Tom Cruise", "group": "actor", "sex": "m", "born": 1962 },
-    { "id": "will-smith", "name": "Вілл Сміт", "wiki": "Will Smith", "group": "actor", "sex": "m", "born": 1968 },
-    { "id": "keanu-reeves", "name": "Кіану Рівз", "wiki": "Keanu Reeves", "group": "actor", "sex": "m", "born": 1964 },
-    { "id": "arnold-schwarzenegger", "name": "Арнольд Шварценеґґер", "wiki": "Arnold Schwarzenegger", "group": "actor", "sex": "m", "born": 1947 },
-    { "id": "sylvester-stallone", "name": "Сильвестр Сталлоне", "wiki": "Sylvester Stallone", "group": "actor", "sex": "m", "born": 1946 },
-    { "id": "jackie-chan", "name": "Джекі Чан", "wiki": "Jackie Chan", "group": "actor", "sex": "m", "born": 1954 },
-    { "id": "morgan-freeman", "name": "Морган Фрімен", "wiki": "Morgan Freeman", "group": "actor", "sex": "m", "born": 1937 },
-    { "id": "robert-downey-jr", "name": "Роберт Дауні-молодший", "wiki": "Robert Downey Jr.", "group": "actor", "sex": "m", "born": 1965 },
-    { "id": "tom-hanks", "name": "Том Генкс", "wiki": "Tom Hanks", "group": "actor", "sex": "m", "born": 1956 },
-    { "id": "jim-carrey", "name": "Джим Керрі", "wiki": "Jim Carrey", "group": "actor", "sex": "m", "born": 1962 },
-    { "id": "charlie-chaplin", "name": "Чарлі Чаплін", "wiki": "Charlie Chaplin", "group": "actor", "sex": "m", "born": 1889 },
-    { "id": "ryan-gosling", "name": "Райан Гослінг", "wiki": "Ryan Gosling", "group": "actor", "sex": "m", "born": 1980 },
-    { "id": "dwayne-johnson", "name": "Дуейн «Скеля» Джонсон", "wiki": "Dwayne Johnson", "group": "actor", "sex": "m", "born": 1972 },
-    { "id": "jason-statham", "name": "Джейсон Стейтем", "wiki": "Jason Statham", "group": "actor", "sex": "m", "born": 1967 },
-    { "id": "benedict-cumberbatch", "name": "Бенедикт Камбербетч", "wiki": "Benedict Cumberbatch", "group": "actor", "sex": "m", "born": 1976 },
-    { "id": "daniel-radcliffe", "name": "Деніел Редкліфф", "wiki": "Daniel Radcliffe", "group": "actor", "sex": "m", "born": 1989 },
-    { "id": "rowan-atkinson", "name": "Роуен Аткінсон", "wiki": "Rowan Atkinson", "group": "actor", "sex": "m", "born": 1955 },
-    { "id": "nicolas-cage", "name": "Ніколас Кейдж", "wiki": "Nicolas Cage", "group": "actor", "sex": "m", "born": 1964 },
-    { "id": "mel-gibson", "name": "Мел Гібсон", "wiki": "Mel Gibson", "group": "actor", "sex": "m", "born": 1956 },
-    { "id": "angelina-jolie", "name": "Анджеліна Джолі", "wiki": "Angelina Jolie", "group": "actor", "sex": "f", "born": 1975 },
-    { "id": "marilyn-monroe", "name": "Мерилін Монро", "wiki": "Marilyn Monroe", "group": "actor", "sex": "f", "born": 1926 },
-    { "id": "audrey-hepburn", "name": "Одрі Гепберн", "wiki": "Audrey Hepburn", "group": "actor", "sex": "f", "born": 1929 },
-    { "id": "scarlett-johansson", "name": "Скарлетт Йоганссон", "wiki": "Scarlett Johansson", "group": "actor", "sex": "f", "born": 1984 },
-    { "id": "jennifer-lawrence", "name": "Дженніфер Лоуренс", "wiki": "Jennifer Lawrence", "group": "actor", "sex": "f", "born": 1990 },
-    { "id": "julia-roberts", "name": "Джулія Робертс", "wiki": "Julia Roberts", "group": "actor", "sex": "f", "born": 1967 },
-    { "id": "nicole-kidman", "name": "Ніколь Кідман", "wiki": "Nicole Kidman", "group": "actor", "sex": "f", "born": 1967 },
-    { "id": "emma-watson", "name": "Емма Вотсон", "wiki": "Emma Watson", "group": "actor", "sex": "f", "born": 1990 },
-    { "id": "meryl-streep", "name": "Меріл Стріп", "wiki": "Meryl Streep", "group": "actor", "sex": "f", "born": 1949 },
-    { "id": "margot-robbie", "name": "Марго Роббі", "wiki": "Margot Robbie", "group": "actor", "sex": "f", "born": 1990 },
-    { "id": "gal-gadot", "name": "Галь Гадот", "wiki": "Gal Gadot", "group": "actor", "sex": "f", "born": 1985 },
-    { "id": "mila-kunis", "name": "Міла Куніс", "wiki": "Mila Kunis", "group": "actor", "sex": "f", "born": 1983, "ua": true },
-    { "id": "milla-jovovich", "name": "Мілла Йовович", "wiki": "Milla Jovovich", "group": "actor", "sex": "f", "born": 1975, "ua": true },
-    { "id": "olga-kurylenko", "name": "Ольга Куриленко", "wiki": "Olga Kurylenko", "group": "actor", "sex": "f", "born": 1979, "ua": true },
-    { "id": "elvis-presley", "name": "Елвіс Преслі", "wiki": "Elvis Presley", "group": "musician", "sex": "m", "born": 1935 },
-    { "id": "michael-jackson", "name": "Майкл Джексон", "wiki": "Michael Jackson", "group": "musician", "sex": "m", "born": 1958 },
-    { "id": "freddie-mercury", "name": "Фредді Мерк'юрі", "wiki": "Freddie Mercury", "group": "musician", "sex": "m", "born": 1946 },
-    { "id": "john-lennon", "name": "Джон Леннон", "wiki": "John Lennon", "group": "musician", "sex": "m", "born": 1940 },
-    { "id": "paul-mccartney", "name": "Пол Маккартні", "wiki": "Paul McCartney", "group": "musician", "sex": "m", "born": 1942 },
-    { "id": "mick-jagger", "name": "Мік Джаггер", "wiki": "Mick Jagger", "group": "musician", "sex": "m", "born": 1943 },
-    { "id": "elton-john", "name": "Елтон Джон", "wiki": "Elton John", "group": "musician", "sex": "m", "born": 1947 },
-    { "id": "ed-sheeran", "name": "Ед Ширан", "wiki": "Ed Sheeran", "group": "musician", "sex": "m", "born": 1991 },
-    { "id": "bob-marley", "name": "Боб Марлі", "wiki": "Bob Marley", "group": "musician", "sex": "m", "born": 1945 },
-    { "id": "david-bowie", "name": "Девід Бові", "wiki": "David Bowie", "group": "musician", "sex": "m", "born": 1947 },
-    { "id": "sting", "name": "Стінг", "wiki": "Sting (musician)", "group": "musician", "sex": "m", "born": 1951 },
-    { "id": "ozzy-osbourne", "name": "Оззі Осборн", "wiki": "Ozzy Osbourne", "group": "musician", "sex": "m", "born": 1948 },
-    { "id": "kurt-cobain", "name": "Курт Кобейн", "wiki": "Kurt Cobain", "group": "musician", "sex": "m", "born": 1967 },
-    { "id": "eric-clapton", "name": "Ерік Клептон", "wiki": "Eric Clapton", "group": "musician", "sex": "m", "born": 1945 },
-    { "id": "madonna", "name": "Мадонна", "wiki": "Madonna", "group": "musician", "sex": "f", "born": 1958 },
-    { "id": "beyonce", "name": "Бейонсе", "wiki": "Beyoncé", "group": "musician", "sex": "f", "born": 1981 },
-    { "id": "taylor-swift", "name": "Тейлор Свіфт", "wiki": "Taylor Swift", "group": "musician", "sex": "f", "born": 1989 },
-    { "id": "rihanna", "name": "Ріанна", "wiki": "Rihanna", "group": "musician", "sex": "f", "born": 1988 },
-    { "id": "lady-gaga", "name": "Леді Гага", "wiki": "Lady Gaga", "group": "musician", "sex": "f", "born": 1986 },
-    { "id": "shakira", "name": "Шакіра", "wiki": "Shakira", "group": "musician", "sex": "f", "born": 1977 },
-    { "id": "adele", "name": "Адель", "wiki": "Adele", "group": "musician", "sex": "f", "born": 1988 },
-    { "id": "britney-spears", "name": "Брітні Спірс", "wiki": "Britney Spears", "group": "musician", "sex": "f", "born": 1981 },
-    { "id": "billie-eilish", "name": "Біллі Айліш", "wiki": "Billie Eilish", "group": "musician", "sex": "f", "born": 2001 },
-    { "id": "celine-dion", "name": "Селін Діон", "wiki": "Celine Dion", "group": "musician", "sex": "f", "born": 1968 },
-    { "id": "svyatoslav-vakarchuk", "name": "Святослав Вакарчук", "wiki": "Svyatoslav Vakarchuk", "group": "uamusic", "sex": "m", "born": 1975, "ua": true },
-    { "id": "oleh-skrypka", "name": "Олег Скрипка", "wiki": "Oleh Skrypka", "group": "uamusic", "sex": "m", "born": 1964, "ua": true },
-    { "id": "andriy-danylko", "name": "Андрій Данилко (Верка Сердючка)", "wiki": "Andriy Danylko", "group": "uamusic", "sex": "m", "born": 1973, "ua": true },
-    { "id": "oleh-psiuk", "name": "Олег Псюк (Kalush)", "wiki": "Oleh Psiuk", "group": "uamusic", "sex": "m", "born": 1994, "ua": true },
-    { "id": "monatik", "name": "Монатік", "wiki": "Monatik", "group": "uamusic", "sex": "m", "born": 1986, "ua": true },
-    { "id": "oleksandr-ponomaryov", "name": "Олександр Пономарьов", "wiki": "Oleksandr Ponomaryov", "group": "uamusic", "sex": "m", "born": 1973, "ua": true },
-    { "id": "ivo-bobul", "name": "Іво Бобул", "wiki": "Ivo Bobul", "group": "uamusic", "sex": "m", "born": 1953, "ua": true },
-    { "id": "ruslana", "name": "Руслана", "wiki": "Ruslana", "group": "uamusic", "sex": "f", "born": 1973, "ua": true },
-    { "id": "jamala", "name": "Джамала", "wiki": "Jamala", "group": "uamusic", "sex": "f", "born": 1983, "ua": true },
-    { "id": "tina-karol", "name": "Тіна Кароль", "wiki": "Tina Karol", "group": "uamusic", "sex": "f", "born": 1985, "ua": true },
-    { "id": "alyona-alyona", "name": "alyona alyona", "wiki": "Alyona Alyona", "group": "uamusic", "sex": "f", "born": 1991, "ua": true },
-    { "id": "jerry-heil", "name": "Jerry Heil", "wiki": "Jerry Heil", "group": "uamusic", "sex": "f", "born": 1995, "ua": true },
-    { "id": "khrystyna-soloviy", "name": "Христина Соловій", "wiki": "Khrystyna Soloviy", "group": "uamusic", "sex": "f", "born": 1993, "ua": true },
-    { "id": "albert-einstein", "name": "Альберт Ейнштейн", "wiki": "Albert Einstein", "group": "science", "sex": "m", "born": 1879 },
-    { "id": "isaac-newton", "name": "Ісаак Ньютон", "wiki": "Isaac Newton", "group": "science", "sex": "m", "born": 1643 },
-    { "id": "charles-darwin", "name": "Чарлз Дарвін", "wiki": "Charles Darwin", "group": "science", "sex": "m", "born": 1809 },
-    { "id": "nikola-tesla", "name": "Нікола Тесла", "wiki": "Nikola Tesla", "group": "science", "sex": "m", "born": 1856 },
-    { "id": "stephen-hawking", "name": "Стівен Гокінг", "wiki": "Stephen Hawking", "group": "science", "sex": "m", "born": 1942 },
-    { "id": "galileo-galilei", "name": "Галілео Галілей", "wiki": "Galileo Galilei", "group": "science", "sex": "m", "born": 1564 },
-    { "id": "thomas-edison", "name": "Томас Едісон", "wiki": "Thomas Edison", "group": "science", "sex": "m", "born": 1847 },
-    { "id": "sigmund-freud", "name": "Зигмунд Фрейд", "wiki": "Sigmund Freud", "group": "science", "sex": "m", "born": 1856 },
-    { "id": "louis-pasteur", "name": "Луї Пастер", "wiki": "Louis Pasteur", "group": "science", "sex": "m", "born": 1822 },
-    { "id": "sergei-korolev", "name": "Сергій Корольов", "wiki": "Sergei Korolev", "group": "science", "sex": "m", "born": 1907, "ua": true },
-    { "id": "igor-sikorsky", "name": "Ігор Сікорський", "wiki": "Igor Sikorsky", "group": "science", "sex": "m", "born": 1889, "ua": true },
-    { "id": "ivan-puluj", "name": "Іван Пулюй", "wiki": "Ivan Puluj", "group": "science", "sex": "m", "born": 1845, "ua": true },
-    { "id": "borys-paton", "name": "Борис Патон", "wiki": "Borys Paton", "group": "science", "sex": "m", "born": 1918, "ua": true },
-    { "id": "nikolai-amosov", "name": "Микола Амосов", "wiki": "Nikolai Amosov", "group": "science", "sex": "m", "born": 1913, "ua": true },
-    { "id": "marie-curie", "name": "Марія Склодовська-Кюрі", "wiki": "Marie Curie", "group": "science", "sex": "f", "born": 1867 },
-    { "id": "ada-lovelace", "name": "Ада Лавлейс", "wiki": "Ada Lovelace", "group": "science", "sex": "f", "born": 1815 },
-    { "id": "rosalind-franklin", "name": "Розалінд Франклін", "wiki": "Rosalind Franklin", "group": "science", "sex": "f", "born": 1920 },
-    { "id": "jane-goodall", "name": "Джейн Ґудолл", "wiki": "Jane Goodall", "group": "science", "sex": "f", "born": 1934 },
-    { "id": "lise-meitner", "name": "Ліза Мейтнер", "wiki": "Lise Meitner", "group": "science", "sex": "f", "born": 1878 },
-    { "id": "taras-shevchenko", "name": "Тарас Шевченко", "wiki": "Taras Shevchenko", "group": "arts", "sex": "m", "born": 1814, "ua": true },
-    { "id": "ivan-franko", "name": "Іван Франко", "wiki": "Ivan Franko", "group": "arts", "sex": "m", "born": 1856, "ua": true },
-    { "id": "hryhorii-skovoroda", "name": "Григорій Сковорода", "wiki": "Hryhorii Skovoroda", "group": "arts", "sex": "m", "born": 1722, "ua": true },
-    { "id": "nikolai-gogol", "name": "Микола Гоголь", "wiki": "Nikolai Gogol", "group": "arts", "sex": "m", "born": 1809, "ua": true },
-    { "id": "william-shakespeare", "name": "Вільям Шекспір", "wiki": "William Shakespeare", "group": "arts", "sex": "m", "born": 1564 },
-    { "id": "ernest-hemingway", "name": "Ернест Гемінгвей", "wiki": "Ernest Hemingway", "group": "arts", "sex": "m", "born": 1899 },
-    { "id": "mark-twain", "name": "Марк Твен", "wiki": "Mark Twain", "group": "arts", "sex": "m", "born": 1835 },
-    { "id": "leonardo-da-vinci", "name": "Леонардо да Вінчі", "wiki": "Leonardo da Vinci", "group": "arts", "sex": "m", "born": 1452 },
-    { "id": "pablo-picasso", "name": "Пабло Пікассо", "wiki": "Pablo Picasso", "group": "arts", "sex": "m", "born": 1881 },
-    { "id": "salvador-dali", "name": "Сальвадор Далі", "wiki": "Salvador Dalí", "group": "arts", "sex": "m", "born": 1904 },
-    { "id": "vincent-van-gogh", "name": "Вінсент ван Гог", "wiki": "Vincent van Gogh", "group": "arts", "sex": "m", "born": 1853 },
-    { "id": "wolfgang-amadeus-mozart", "name": "Вольфганг Амадей Моцарт", "wiki": "Wolfgang Amadeus Mozart", "group": "arts", "sex": "m", "born": 1756 },
-    { "id": "ludwig-van-beethoven", "name": "Людвіг ван Бетховен", "wiki": "Ludwig van Beethoven", "group": "arts", "sex": "m", "born": 1770 },
-    { "id": "lesya-ukrainka", "name": "Леся Українка", "wiki": "Lesya Ukrainka", "group": "arts", "sex": "f", "born": 1871, "ua": true },
-    { "id": "lina-kostenko", "name": "Ліна Костенко", "wiki": "Lina Kostenko", "group": "arts", "sex": "f", "born": 1930, "ua": true },
-    { "id": "maria-prymachenko", "name": "Марія Приймаченко", "wiki": "Maria Prymachenko", "group": "arts", "sex": "f", "born": 1909, "ua": true },
-    { "id": "j-k-rowling", "name": "Джоан Роулінг", "wiki": "J. K. Rowling", "group": "arts", "sex": "f", "born": 1965 },
-    { "id": "agatha-christie", "name": "Агата Крісті", "wiki": "Agatha Christie", "group": "arts", "sex": "f", "born": 1890 },
-    { "id": "frida-kahlo", "name": "Фріда Кало", "wiki": "Frida Kahlo", "group": "arts", "sex": "f", "born": 1907 },
-    { "id": "andriy-shevchenko", "name": "Андрій Шевченко", "wiki": "Andriy Shevchenko", "group": "sport", "sex": "m", "born": 1976, "ua": true },
-    { "id": "vitali-klitschko", "name": "Віталій Кличко", "wiki": "Vitali Klitschko", "group": "sport", "sex": "m", "born": 1971, "ua": true },
-    { "id": "wladimir-klitschko", "name": "Володимир Кличко", "wiki": "Wladimir Klitschko", "group": "sport", "sex": "m", "born": 1976, "ua": true },
-    { "id": "oleksandr-usyk", "name": "Олександр Усик", "wiki": "Oleksandr Usyk", "group": "sport", "sex": "m", "born": 1987, "ua": true },
-    { "id": "sergey-bubka", "name": "Сергій Бубка", "wiki": "Sergey Bubka", "group": "sport", "sex": "m", "born": 1963, "ua": true },
-    { "id": "vasyl-lomachenko", "name": "Василь Ломаченко", "wiki": "Vasyl Lomachenko", "group": "sport", "sex": "m", "born": 1988, "ua": true },
-    { "id": "oleksandr-zinchenko", "name": "Олександр Зінченко", "wiki": "Oleksandr Zinchenko", "group": "sport", "sex": "m", "born": 1996, "ua": true },
-    { "id": "lionel-messi", "name": "Ліонель Мессі", "wiki": "Lionel Messi", "group": "sport", "sex": "m", "born": 1987 },
-    { "id": "cristiano-ronaldo", "name": "Кріштіану Роналду", "wiki": "Cristiano Ronaldo", "group": "sport", "sex": "m", "born": 1985 },
-    { "id": "michael-jordan", "name": "Майкл Джордан", "wiki": "Michael Jordan", "group": "sport", "sex": "m", "born": 1963 },
-    { "id": "usain-bolt", "name": "Усейн Болт", "wiki": "Usain Bolt", "group": "sport", "sex": "m", "born": 1986 },
-    { "id": "muhammad-ali", "name": "Мохаммед Алі", "wiki": "Muhammad Ali", "group": "sport", "sex": "m", "born": 1942 },
-    { "id": "roger-federer", "name": "Роджер Федерер", "wiki": "Roger Federer", "group": "sport", "sex": "m", "born": 1981 },
-    { "id": "elina-svitolina", "name": "Еліна Світоліна", "wiki": "Elina Svitolina", "group": "sport", "sex": "f", "born": 1994, "ua": true },
-    { "id": "yaroslava-mahuchikh", "name": "Ярослава Магучіх", "wiki": "Yaroslava Mahuchikh", "group": "sport", "sex": "f", "born": 2001, "ua": true },
-    { "id": "yana-klochkova", "name": "Яна Клочкова", "wiki": "Yana Klochkova", "group": "sport", "sex": "f", "born": 1982, "ua": true },
-    { "id": "olga-kharlan", "name": "Ольга Харлан", "wiki": "Olga Kharlan", "group": "sport", "sex": "f", "born": 1990, "ua": true },
-    { "id": "serena-williams", "name": "Серена Вільямс", "wiki": "Serena Williams", "group": "sport", "sex": "f", "born": 1981 },
-    { "id": "simone-biles", "name": "Симона Байлз", "wiki": "Simone Biles", "group": "sport", "sex": "f", "born": 1997 },
-    { "id": "volodymyr-zelenskyy", "name": "Володимир Зеленський", "wiki": "Volodymyr Zelenskyy", "group": "public", "sex": "m", "born": 1978, "ua": true },
-    { "id": "valerii-zaluzhnyi", "name": "Валерій Залужний", "wiki": "Valerii Zaluzhnyi", "group": "public", "sex": "m", "born": 1973, "ua": true },
-    { "id": "barack-obama", "name": "Барак Обама", "wiki": "Barack Obama", "group": "public", "sex": "m", "born": 1961 },
-    { "id": "winston-churchill", "name": "Вінстон Черчилль", "wiki": "Winston Churchill", "group": "public", "sex": "m", "born": 1874 },
-    { "id": "john-f-kennedy", "name": "Джон Кеннеді", "wiki": "John F. Kennedy", "group": "public", "sex": "m", "born": 1917 },
-    { "id": "abraham-lincoln", "name": "Авраам Лінкольн", "wiki": "Abraham Lincoln", "group": "public", "sex": "m", "born": 1809 },
-    { "id": "elon-musk", "name": "Ілон Маск", "wiki": "Elon Musk", "group": "public", "sex": "m", "born": 1971 },
-    { "id": "steve-jobs", "name": "Стів Джобс", "wiki": "Steve Jobs", "group": "public", "sex": "m", "born": 1955 },
-    { "id": "bill-gates", "name": "Білл Гейтс", "wiki": "Bill Gates", "group": "public", "sex": "m", "born": 1955 },
-    { "id": "mark-zuckerberg", "name": "Марк Цукерберг", "wiki": "Mark Zuckerberg", "group": "public", "sex": "m", "born": 1984 },
-    { "id": "martin-luther-king-jr", "name": "Мартін Лютер Кінг", "wiki": "Martin Luther King Jr.", "group": "public", "sex": "m", "born": 1929 },
-    { "id": "nelson-mandela", "name": "Нельсон Мандела", "wiki": "Nelson Mandela", "group": "public", "sex": "m", "born": 1918 },
-    { "id": "mahatma-gandhi", "name": "Махатма Ганді", "wiki": "Mahatma Gandhi", "group": "public", "sex": "m", "born": 1869 },
-    { "id": "neil-armstrong", "name": "Ніл Армстронг", "wiki": "Neil Armstrong", "group": "public", "sex": "m", "born": 1930 },
-    { "id": "pope-francis", "name": "Папа Франциск", "wiki": "Pope Francis", "group": "public", "sex": "m", "born": 1936 },
-    { "id": "14th-dalai-lama", "name": "Далай-лама XIV", "wiki": "14th Dalai Lama", "group": "public", "sex": "m", "born": 1935 },
-    { "id": "elizabeth-ii", "name": "Королева Єлизавета II", "wiki": "Elizabeth II", "group": "public", "sex": "f", "born": 1926 },
-    { "id": "mother-teresa", "name": "Мати Тереза", "wiki": "Mother Teresa", "group": "public", "sex": "f", "born": 1910 },
-    { "id": "angela-merkel", "name": "Ангела Меркель", "wiki": "Angela Merkel", "group": "public", "sex": "f", "born": 1954 },
-    { "id": "diana-princess-of-wales", "name": "Принцеса Діана", "wiki": "Diana, Princess of Wales", "group": "public", "sex": "f", "born": 1961 },
-    { "id": "michelle-obama", "name": "Мішель Обама", "wiki": "Michelle Obama", "group": "public", "sex": "f", "born": 1964 },
-    { "id": "oprah-winfrey", "name": "Опра Вінфрі", "wiki": "Oprah Winfrey", "group": "public", "sex": "f", "born": 1954 },
-    { "id": "olena-zelenska", "name": "Олена Зеленська", "wiki": "Olena Zelenska", "group": "public", "sex": "f", "born": 1978, "ua": true }
+    {
+      "id": "leonardo-dicaprio",
+      "name": "Леонардо Ді Капріо",
+      "wiki": "Leonardo DiCaprio",
+      "group": "actor",
+      "sex": "m",
+      "born": 1974,
+      "file": "leonardo-dicaprio.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:LeoPTABFI191125-28_(cropped).jpg"
+      }
+    },
+    {
+      "id": "brad-pitt",
+      "name": "Бред Пітт",
+      "wiki": "Brad Pitt",
+      "group": "actor",
+      "sex": "m",
+      "born": 1963,
+      "file": "brad-pitt.jpg",
+      "credit": {
+        "author": "Harald Krichel",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Brad_Pitt-69858.jpg"
+      }
+    },
+    {
+      "id": "johnny-depp",
+      "name": "Джонні Депп",
+      "wiki": "Johnny Depp",
+      "group": "actor",
+      "sex": "m",
+      "born": 1963,
+      "file": "johnny-depp.jpg",
+      "credit": {
+        "author": "Harald Krichel",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Johnny_Depp_2020.jpg"
+      }
+    },
+    {
+      "id": "tom-cruise",
+      "name": "Том Круз",
+      "wiki": "Tom Cruise",
+      "group": "actor",
+      "sex": "m",
+      "born": 1962,
+      "file": "tom-cruise.jpg",
+      "credit": {
+        "author": "Kevin Paul",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg"
+      }
+    },
+    {
+      "id": "will-smith",
+      "name": "Вілл Сміт",
+      "wiki": "Will Smith",
+      "group": "actor",
+      "sex": "m",
+      "born": 1968,
+      "file": "will-smith.jpg",
+      "credit": {
+        "author": "TechCrunch",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_San_Francisco_2019_-_Day_1_(48834070763)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "keanu-reeves",
+      "name": "Кіану Рівз",
+      "wiki": "Keanu Reeves",
+      "group": "actor",
+      "sex": "m",
+      "born": 1964,
+      "file": "keanu-reeves.jpg",
+      "credit": {
+        "author": "Gabriel Hutchinson",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Keanu_Reeves_at_TIFF_2025_02_(Cropped).jpg"
+      }
+    },
+    {
+      "id": "arnold-schwarzenegger",
+      "name": "Арнольд Шварценеґґер",
+      "wiki": "Arnold Schwarzenegger",
+      "group": "actor",
+      "sex": "m",
+      "born": 1947,
+      "file": "arnold-schwarzenegger.jpg",
+      "credit": {
+        "author": "Bernhard Holub",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Arnold_Schwarzenegger_-_Austrian_World_Summit_2026_BHO-2906.jpg"
+      }
+    },
+    {
+      "id": "sylvester-stallone",
+      "name": "Сильвестр Сталлоне",
+      "wiki": "Sylvester Stallone",
+      "group": "actor",
+      "sex": "m",
+      "born": 1946,
+      "file": "sylvester-stallone.jpg",
+      "credit": {
+        "author": "The White House",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:P20251206DT-0472_(3x4_cropped_on_Stallone_with_moderate_headroom).jpg"
+      }
+    },
+    {
+      "id": "jackie-chan",
+      "name": "Джекі Чан",
+      "wiki": "Jackie Chan",
+      "group": "actor",
+      "sex": "m",
+      "born": 1954,
+      "file": "jackie-chan.jpg",
+      "credit": {
+        "author": "Segolene Liger",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jackie_Chan_(3x4_cropped).jpg"
+      }
+    },
+    {
+      "id": "morgan-freeman",
+      "name": "Морган Фрімен",
+      "wiki": "Morgan Freeman",
+      "group": "actor",
+      "sex": "m",
+      "born": 1937,
+      "file": "morgan-freeman.jpg",
+      "credit": {
+        "author": "U.S. Secretary of Defense",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Morgan_Freeman_at_The_Pentagon_on_2_August_2023_-_230802-D-PM193-3363_(cropped).jpg"
+      }
+    },
+    {
+      "id": "robert-downey-jr",
+      "name": "Роберт Дауні-молодший",
+      "wiki": "Robert Downey Jr.",
+      "group": "actor",
+      "sex": "m",
+      "born": 1965,
+      "file": "robert-downey-jr.jpg",
+      "credit": {
+        "author": "PhilipRomano",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:RobertDowneyJr-byPhilipRomano7_(cropped).jpg"
+      }
+    },
+    {
+      "id": "tom-hanks",
+      "name": "Том Генкс",
+      "wiki": "Tom Hanks",
+      "group": "actor",
+      "sex": "m",
+      "born": 1956,
+      "file": "tom-hanks.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:TomHanksPrincEdw031223_(11_of_41)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "jim-carrey",
+      "name": "Джим Керрі",
+      "wiki": "Jim Carrey",
+      "group": "actor",
+      "sex": "m",
+      "born": 1962,
+      "file": "jim-carrey.jpg",
+      "credit": {
+        "author": "SHOWTIME",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jim_Carrey_2020_cropped.jpg"
+      }
+    },
+    {
+      "id": "charlie-chaplin",
+      "name": "Чарлі Чаплін",
+      "wiki": "Charlie Chaplin",
+      "group": "actor",
+      "sex": "m",
+      "born": 1889,
+      "file": "charlie-chaplin.jpg",
+      "credit": {
+        "author": "Strauss-Peyton Studio",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait_Getty_1739411952.jpg"
+      }
+    },
+    {
+      "id": "ryan-gosling",
+      "name": "Райан Гослінг",
+      "wiki": "Ryan Gosling",
+      "group": "actor",
+      "sex": "m",
+      "born": 1980,
+      "file": "ryan-gosling.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:GoslingBFI081223_(22_of_30)_(53388157347)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "dwayne-johnson",
+      "name": "Дуейн «Скеля» Джонсон",
+      "wiki": "Dwayne Johnson",
+      "group": "actor",
+      "sex": "m",
+      "born": 1972,
+      "file": "dwayne-johnson.jpg",
+      "credit": {
+        "author": "Harald Krichel",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Dwayne_Johnson-1764_(4x5_cropped_with_moderate_headroom).jpg"
+      }
+    },
+    {
+      "id": "jason-statham",
+      "name": "Джейсон Стейтем",
+      "wiki": "Jason Statham",
+      "group": "actor",
+      "sex": "m",
+      "born": 1967,
+      "file": "jason-statham.jpg",
+      "credit": {
+        "author": "MTV International",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jason_Statham_2018.jpg"
+      }
+    },
+    {
+      "id": "benedict-cumberbatch",
+      "name": "Бенедикт Камбербетч",
+      "wiki": "Benedict Cumberbatch",
+      "group": "actor",
+      "sex": "m",
+      "born": 1976,
+      "file": "benedict-cumberbatch.jpg",
+      "credit": {
+        "author": "Harald Krichel",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Benedict_Cumberbatch-67555.jpg"
+      }
+    },
+    {
+      "id": "daniel-radcliffe",
+      "name": "Деніел Редкліфф",
+      "wiki": "Daniel Radcliffe",
+      "group": "actor",
+      "sex": "m",
+      "born": 1989,
+      "file": "daniel-radcliffe.jpg",
+      "credit": {
+        "author": "PhilipRomano",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:DanielRadcliffe-byPhilipRomano.jpg"
+      }
+    },
+    {
+      "id": "rowan-atkinson",
+      "name": "Роуен Аткінсон",
+      "wiki": "Rowan Atkinson",
+      "group": "actor",
+      "sex": "m",
+      "born": 1955,
+      "file": "rowan-atkinson.jpg",
+      "credit": {
+        "author": "Eva Rinaldi",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rowan_Atkinson,_2011.jpg"
+      }
+    },
+    {
+      "id": "nicolas-cage",
+      "name": "Ніколас Кейдж",
+      "wiki": "Nicolas Cage",
+      "group": "actor",
+      "sex": "m",
+      "born": 1964,
+      "file": "nicolas-cage.jpg",
+      "credit": {
+        "author": "Kevin Paul",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nicolas_Cage_at_Los_Angeles_Comic_Con_2026-2.jpg"
+      }
+    },
+    {
+      "id": "mel-gibson",
+      "name": "Мел Гібсон",
+      "wiki": "Mel Gibson",
+      "group": "actor",
+      "sex": "m",
+      "born": 1956,
+      "file": "mel-gibson.jpg",
+      "credit": {
+        "author": "Georges Biard",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mel_Gibson_Cannes_2016_2.jpg"
+      }
+    },
+    {
+      "id": "angelina-jolie",
+      "name": "Анджеліна Джолі",
+      "wiki": "Angelina Jolie",
+      "group": "actor",
+      "sex": "f",
+      "born": 1975,
+      "file": "angelina-jolie.jpg",
+      "credit": {
+        "author": "Harald Krichel",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Angelina_Jolie-643531_(cropped).jpg"
+      }
+    },
+    {
+      "id": "marilyn-monroe",
+      "name": "Мерилін Монро",
+      "wiki": "Marilyn Monroe",
+      "group": "actor",
+      "sex": "f",
+      "born": 1926,
+      "file": "marilyn-monroe.jpg",
+      "credit": {
+        "author": "Bert Parry",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Monroecirca1953.jpg"
+      }
+    },
+    {
+      "id": "audrey-hepburn",
+      "name": "Одрі Гепберн",
+      "wiki": "Audrey Hepburn",
+      "group": "actor",
+      "sex": "f",
+      "born": 1929,
+      "file": "audrey-hepburn.jpg",
+      "credit": {
+        "author": "Bud Fraker (1916-2002) [1]",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:AudreyKHepburn.jpg"
+      }
+    },
+    {
+      "id": "scarlett-johansson",
+      "name": "Скарлетт Йоганссон",
+      "wiki": "Scarlett Johansson",
+      "group": "actor",
+      "sex": "f",
+      "born": 1984,
+      "file": "scarlett-johansson.jpg",
+      "credit": {
+        "author": "Harald Krichel",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Scarlett_Johansson-8588.jpg"
+      }
+    },
+    {
+      "id": "jennifer-lawrence",
+      "name": "Дженніфер Лоуренс",
+      "wiki": "Jennifer Lawrence",
+      "group": "actor",
+      "sex": "f",
+      "born": 1990,
+      "commonsFile": "File:Jennifer Lawrence in 2016.jpg",
+      "file": "jennifer-lawrence.jpg",
+      "credit": {
+        "author": "Joel Kowsky",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Jennifer_Lawrence_in_2016.jpg"
+      }
+    },
+    {
+      "id": "julia-roberts",
+      "name": "Джулія Робертс",
+      "wiki": "Julia Roberts",
+      "group": "actor",
+      "sex": "f",
+      "born": 1967,
+      "file": "julia-roberts.jpg",
+      "credit": {
+        "author": "Colleen Sturtevant",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Julia_Roberts_2025.jpg"
+      }
+    },
+    {
+      "id": "nicole-kidman",
+      "name": "Ніколь Кідман",
+      "wiki": "Nicole Kidman",
+      "group": "actor",
+      "sex": "f",
+      "born": 1967,
+      "file": "nicole-kidman.jpg",
+      "credit": {
+        "author": "Martin Kraft",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MKr384262_Nicole_Kidman_(Women_In_Motion,_Cannes_2025).jpg"
+      }
+    },
+    {
+      "id": "emma-watson",
+      "name": "Емма Вотсон",
+      "wiki": "Emma Watson",
+      "group": "actor",
+      "sex": "f",
+      "born": 1990,
+      "file": "emma-watson.jpg",
+      "credit": {
+        "author": "Georges Biard",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Emma_Watson_2013.jpg"
+      }
+    },
+    {
+      "id": "meryl-streep",
+      "name": "Меріл Стріп",
+      "wiki": "Meryl Streep",
+      "group": "actor",
+      "sex": "f",
+      "born": 1949,
+      "file": "meryl-streep.jpg",
+      "credit": {
+        "author": "Ministry of culture, sports and Tourism- Lee Jeong-woo",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Meryl_Streep-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194765350_(cropped1).jpg"
+      }
+    },
+    {
+      "id": "margot-robbie",
+      "name": "Марго Роббі",
+      "wiki": "Margot Robbie",
+      "group": "actor",
+      "sex": "f",
+      "born": 1990,
+      "file": "margot-robbie.jpg",
+      "credit": {
+        "author": "Ondine Goat",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Margot_Robbie_Wuthering_Heights_premiere_(cropped).jpg"
+      }
+    },
+    {
+      "id": "gal-gadot",
+      "name": "Галь Гадот",
+      "wiki": "Gal Gadot",
+      "group": "actor",
+      "sex": "f",
+      "born": 1985,
+      "file": "gal-gadot.jpg",
+      "credit": {
+        "author": "Gage Skidmore",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Gal_Gadot_by_Gage_Skidmore_3.jpg"
+      }
+    },
+    {
+      "id": "mila-kunis",
+      "name": "Міла Куніс",
+      "wiki": "Mila Kunis",
+      "group": "actor",
+      "sex": "f",
+      "born": 1983,
+      "ua": true,
+      "file": "mila-kunis.jpg",
+      "credit": {
+        "author": "Max Surprenant",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mila_Kunis_TIFF_2025_(cropped).jpg"
+      }
+    },
+    {
+      "id": "milla-jovovich",
+      "name": "Мілла Йовович",
+      "wiki": "Milla Jovovich",
+      "group": "actor",
+      "sex": "f",
+      "born": 1975,
+      "ua": true,
+      "file": "milla-jovovich.jpg",
+      "credit": {
+        "author": "Kevin Paul",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Milla_Jovovich_-_Protector.jpg"
+      }
+    },
+    {
+      "id": "olga-kurylenko",
+      "name": "Ольга Куриленко",
+      "wiki": "Olga Kurylenko",
+      "group": "actor",
+      "sex": "f",
+      "born": 1979,
+      "ua": true,
+      "file": "olga-kurylenko.jpg",
+      "credit": {
+        "author": "Gilzetbase",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Olga-Kurylenko.jpg"
+      }
+    },
+    {
+      "id": "elvis-presley",
+      "name": "Елвіс Преслі",
+      "wiki": "Elvis Presley",
+      "group": "musician",
+      "sex": "m",
+      "born": 1935,
+      "commonsFile": "File:Elvis Presley 1955 promotional portrait.png",
+      "file": "elvis-presley.png",
+      "credit": {
+        "author": "Unknown, possibly Sun Records credited as 160 Union Ave",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Elvis_Presley_1955_promotional_portrait.png"
+      }
+    },
+    {
+      "id": "michael-jackson",
+      "name": "Майкл Джексон",
+      "wiki": "Michael Jackson",
+      "group": "musician",
+      "sex": "m",
+      "born": 1958,
+      "file": "michael-jackson.jpg",
+      "credit": {
+        "author": "Matthew Rolston; Distributed by Epic Records",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Jackson_1983_(3x4_cropped)_(contrast).jpg"
+      }
+    },
+    {
+      "id": "freddie-mercury",
+      "name": "Фредді Мерк'юрі",
+      "wiki": "Freddie Mercury",
+      "group": "musician",
+      "sex": "m",
+      "born": 1946,
+      "commonsFile": "File:Freddie Mercury performing in New Haven, CT, November 1977 cropped.jpg",
+      "file": "freddie-mercury.jpg",
+      "credit": {
+        "author": "Freddie_Mercury_performing_in_New_Haven,_CT,_November_1978.jpg : * FreddieMercurySinging21978.jpg : Carl Lender derivati",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Freddie_Mercury_performing_in_New_Haven,_CT,_November_1977_cropped.jpg"
+      }
+    },
+    {
+      "id": "john-lennon",
+      "name": "Джон Леннон",
+      "wiki": "John Lennon",
+      "group": "musician",
+      "sex": "m",
+      "born": 1940,
+      "file": "john-lennon.jpg",
+      "credit": {
+        "author": "Bob Gruen; Distributed by Capitol Records",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:John_Lennon_%22Walls_and_Bridges%22_1974_press_photo_2_(color)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "paul-mccartney",
+      "name": "Пол Маккартні",
+      "wiki": "Paul McCartney",
+      "group": "musician",
+      "sex": "m",
+      "born": 1942,
+      "file": "paul-mccartney.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MaccaLyricsRFH051121_(15_of_18)_(updated)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "mick-jagger",
+      "name": "Мік Джаггер",
+      "wiki": "Mick Jagger",
+      "group": "musician",
+      "sex": "m",
+      "born": 1943,
+      "file": "mick-jagger.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:RStonesHydePark030722_(49_of_125)_(52193656268)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "elton-john",
+      "name": "Елтон Джон",
+      "wiki": "Elton John",
+      "group": "musician",
+      "sex": "m",
+      "born": 1947,
+      "file": "elton-john.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:EltonDocBFILFF101024_(4_of_17)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "ed-sheeran",
+      "name": "Ед Ширан",
+      "wiki": "Ed Sheeran",
+      "group": "musician",
+      "sex": "m",
+      "born": 1991,
+      "file": "ed-sheeran.jpg",
+      "credit": {
+        "author": "Number 10",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ed_Sheeran_2022_(3x4_crop).jpg"
+      }
+    },
+    {
+      "id": "bob-marley",
+      "name": "Боб Марлі",
+      "wiki": "Bob Marley",
+      "group": "musician",
+      "sex": "m",
+      "born": 1945,
+      "file": "bob-marley.jpg",
+      "credit": {
+        "author": "Not credited",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Bob_Marley_circa_1976_(cropped).jpg"
+      }
+    },
+    {
+      "id": "david-bowie",
+      "name": "Девід Бові",
+      "wiki": "David Bowie",
+      "group": "musician",
+      "sex": "m",
+      "born": 1947,
+      "file": "david-bowie.jpg",
+      "credit": {
+        "author": "Adam Bielawski",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:David-Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg"
+      }
+    },
+    {
+      "id": "sting",
+      "name": "Стінг",
+      "wiki": "Sting (musician)",
+      "group": "musician",
+      "sex": "m",
+      "born": 1951,
+      "commonsFile": "File:Sting by Yancho Sabev cropped.jpg",
+      "file": "sting.jpg",
+      "credit": {
+        "author": "Sting_by_Yancho_Sabev.jpg : Yancho Sabev derivative work: Fiorellino ( talk )",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sting_by_Yancho_Sabev_cropped.jpg"
+      },
+      "focus": "50% 4%",
+      "zoom": 1.8
+    },
+    {
+      "id": "ozzy-osbourne",
+      "name": "Оззі Осборн",
+      "wiki": "Ozzy Osbourne",
+      "group": "musician",
+      "sex": "m",
+      "born": 1948,
+      "commonsFile": "File:Ozzy on tour in Japan.jpg",
+      "file": "ozzy-osbourne.jpg",
+      "credit": {
+        "author": "Jennifer",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ozzy_on_tour_in_Japan.jpg"
+      },
+      "focus": "65% 22%",
+      "zoom": 1.4
+    },
+    {
+      "id": "kurt-cobain",
+      "name": "Курт Кобейн",
+      "wiki": "Kurt Cobain",
+      "group": "musician",
+      "sex": "m",
+      "born": 1967,
+      "commonsFile": "File:Photo of Kurt Cobain from US Embassy in Bern.jpg",
+      "file": "kurt-cobain.jpg",
+      "credit": {
+        "author": "Embassy of the United States, Bern",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Photo_of_Kurt_Cobain_from_US_Embassy_in_Bern.jpg"
+      }
+    },
+    {
+      "id": "eric-clapton",
+      "name": "Ерік Клептон",
+      "wiki": "Eric Clapton",
+      "group": "musician",
+      "sex": "m",
+      "born": 1945,
+      "file": "eric-clapton.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:ClaptonGingerEventim170220-38_(cropped).jpg"
+      }
+    },
+    {
+      "id": "madonna",
+      "name": "Мадонна",
+      "wiki": "Madonna",
+      "group": "musician",
+      "sex": "f",
+      "born": 1958,
+      "file": "madonna.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:MadonnaO2171023_(97_of_133)_(53269593787)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "beyonce",
+      "name": "Бейонсе",
+      "wiki": "Beyoncé",
+      "group": "musician",
+      "sex": "f",
+      "born": 1981,
+      "file": "beyonce.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_(10_of_118)_(52946364598)_(best_crop).jpg"
+      }
+    },
+    {
+      "id": "taylor-swift",
+      "name": "Тейлор Свіфт",
+      "wiki": "Taylor Swift",
+      "group": "musician",
+      "sex": "f",
+      "born": 1989,
+      "file": "taylor-swift.png",
+      "credit": {
+        "author": "iHeartRadioCA",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_(3).png"
+      }
+    },
+    {
+      "id": "rihanna",
+      "name": "Ріанна",
+      "wiki": "Rihanna",
+      "group": "musician",
+      "sex": "f",
+      "born": 1988,
+      "file": "rihanna.png",
+      "credit": {
+        "author": "SIGMA",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rihanna_Fenty_2018.png"
+      }
+    },
+    {
+      "id": "lady-gaga",
+      "name": "Леді Гага",
+      "wiki": "Lady Gaga",
+      "group": "musician",
+      "sex": "f",
+      "born": 1986,
+      "file": "lady-gaga.jpg",
+      "credit": {
+        "author": "Carlos M. Vazquez II",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lady_Gaga_at_Joe_Biden%27s_inauguration_(cropped_5).jpg"
+      }
+    },
+    {
+      "id": "shakira",
+      "name": "Шакіра",
+      "wiki": "Shakira",
+      "group": "musician",
+      "sex": "f",
+      "born": 1977,
+      "file": "shakira.jpg",
+      "credit": {
+        "author": "Junta de Andalucía",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2023-11-16_Gala_de_los_Latin_Grammy,_03_(cropped)02.jpg"
+      }
+    },
+    {
+      "id": "adele",
+      "name": "Адель",
+      "wiki": "Adele",
+      "group": "musician",
+      "sex": "f",
+      "born": 1988,
+      "file": "adele.jpg",
+      "credit": {
+        "author": "Marc E.",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Adele_2016.jpg"
+      }
+    },
+    {
+      "id": "britney-spears",
+      "name": "Брітні Спірс",
+      "wiki": "Britney Spears",
+      "group": "musician",
+      "sex": "f",
+      "born": 1981,
+      "file": "britney-spears.jpg",
+      "credit": {
+        "author": "Glenn Francis",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Britney_Spears_2013_(Straighten_Crop).jpg"
+      }
+    },
+    {
+      "id": "billie-eilish",
+      "name": "Біллі Айліш",
+      "wiki": "Billie Eilish",
+      "group": "musician",
+      "sex": "f",
+      "born": 2001,
+      "file": "billie-eilish.jpg",
+      "credit": {
+        "author": "Raph_PH",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:BillieEilishO2140725-39_-_54665577407_(cropped).jpg"
+      }
+    },
+    {
+      "id": "celine-dion",
+      "name": "Селін Діон",
+      "wiki": "Celine Dion",
+      "group": "musician",
+      "sex": "f",
+      "born": 1968,
+      "file": "celine-dion.jpg",
+      "credit": {
+        "author": "Dionheart",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:C%C3%A9line_Dion._La_Plenitude_Arena,_Par%C3%ADs._2026._06_(cropped).jpg"
+      }
+    },
+    {
+      "id": "svyatoslav-vakarchuk",
+      "name": "Святослав Вакарчук",
+      "wiki": "Svyatoslav Vakarchuk",
+      "group": "uamusic",
+      "sex": "m",
+      "born": 1975,
+      "ua": true,
+      "file": "svyatoslav-vakarchuk.jpg",
+      "credit": {
+        "author": "24th King Daniel Mechanized Brigade",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Vakarchuk_24th_brigade_concert_Oct_2022_06.jpg"
+      }
+    },
+    {
+      "id": "oleh-skrypka",
+      "name": "Олег Скрипка",
+      "wiki": "Oleh Skrypka",
+      "group": "uamusic",
+      "sex": "m",
+      "born": 1964,
+      "ua": true,
+      "file": "oleh-skrypka.jpg",
+      "credit": {
+        "author": "Управління зв’язків з громадськістю Збройних Сил України",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BB%D0%B5%D0%B3_%D0%A1%D0%BA%D1%80%D0%B8%D0%BF%D0%BA%D0%B0_2.jpg"
+      }
+    },
+    {
+      "id": "andriy-danylko",
+      "name": "Андрій Данилко (Верка Сердючка)",
+      "wiki": "Andriy Danylko",
+      "group": "uamusic",
+      "sex": "m",
+      "born": 1973,
+      "ua": true,
+      "commonsFile": "File:Вєрка Сердючка.jpg",
+      "file": "andriy-danylko.jpg",
+      "credit": {
+        "author": "Катерина Васильєва",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%94%D1%80%D0%BA%D0%B0_%D0%A1%D0%B5%D1%80%D0%B4%D1%8E%D1%87%D0%BA%D0%B0.jpg"
+      }
+    },
+    {
+      "id": "oleh-psiuk",
+      "name": "Олег Псюк (Kalush)",
+      "wiki": "Oleh Psiuk",
+      "group": "uamusic",
+      "sex": "m",
+      "born": 1994,
+      "ua": true,
+      "file": "oleh-psiuk.png",
+      "credit": {
+        "author": "Ukraine Media",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Oleh_Psiuk,_Ukraine_Media,_May_2022.png"
+      }
+    },
+    {
+      "id": "monatik",
+      "name": "Монатік",
+      "wiki": "Monatik",
+      "group": "uamusic",
+      "sex": "m",
+      "born": 1986,
+      "ua": true,
+      "file": "monatik.jpg",
+      "credit": {
+        "author": "President Of Ukraine from Україна",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:President_took_part_in_the_festive_Parade_of_Troops_on_the_occasion_of_the_30th_anniversary_of_Ukraine%27s_independence._(51716328653)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "oleksandr-ponomaryov",
+      "name": "Олександр Пономарьов",
+      "wiki": "Oleksandr Ponomaryov",
+      "group": "uamusic",
+      "sex": "m",
+      "born": 1973,
+      "ua": true,
+      "commonsFile": "File:Ponomarev oleksandr 2017 nazipov.jpg",
+      "file": "oleksandr-ponomaryov.jpg",
+      "credit": {
+        "author": "Reactor691",
+        "license": "CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ponomarev_oleksandr_2017_nazipov.jpg"
+      }
+    },
+    {
+      "id": "ivo-bobul",
+      "name": "Іво Бобул",
+      "wiki": "Ivo Bobul",
+      "group": "uamusic",
+      "sex": "m",
+      "born": 1953,
+      "ua": true,
+      "file": "ivo-bobul.jpg",
+      "credit": {
+        "author": "Altanir",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ivo_Bobul_2020.jpg"
+      }
+    },
+    {
+      "id": "ruslana",
+      "name": "Руслана",
+      "wiki": "Ruslana",
+      "group": "uamusic",
+      "sex": "f",
+      "born": 1973,
+      "ua": true,
+      "file": "ruslana.jpg",
+      "credit": {
+        "author": "WildEnergy",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ruslana_in_Cologne,_Germany_05.JPG"
+      }
+    },
+    {
+      "id": "jamala",
+      "name": "Джамала",
+      "wiki": "Jamala",
+      "group": "uamusic",
+      "sex": "f",
+      "born": 1983,
+      "ua": true,
+      "commonsFile": "File:Jamala Volia Space 2024 (cropped).png",
+      "file": "jamala.png",
+      "credit": {
+        "author": "Міністерство молоді та спорту України",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jamala_Volia_Space_2024_(cropped).png"
+      }
+    },
+    {
+      "id": "tina-karol",
+      "name": "Тіна Кароль",
+      "wiki": "Tina Karol",
+      "group": "uamusic",
+      "sex": "f",
+      "born": 1985,
+      "ua": true,
+      "file": "tina-karol.jpg",
+      "credit": {
+        "author": "内閣官房内閣広報室",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fumio_Kishida_and_Tina_Karol_at_the_Japanese_Kantei_in_2022_(3)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "alyona-alyona",
+      "name": "alyona alyona",
+      "wiki": "Alyona Alyona",
+      "group": "uamusic",
+      "sex": "f",
+      "born": 1991,
+      "ua": true,
+      "commonsFile": "File:M1 Music Awards 2019 147 alyona alyona.jpg",
+      "file": "alyona-alyona.jpg",
+      "credit": {
+        "author": "JTs",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:M1_Music_Awards_2019_147_alyona_alyona.jpg"
+      }
+    },
+    {
+      "id": "jerry-heil",
+      "name": "Jerry Heil",
+      "wiki": "Jerry Heil",
+      "group": "uamusic",
+      "sex": "f",
+      "born": 1995,
+      "ua": true,
+      "file": "jerry-heil.jpg",
+      "credit": {
+        "author": "Міністерство культури та стратегічних комунікацій України",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Jerry_Heil,_Eurovision_2024_Send-off_07_(cropped).jpeg"
+      }
+    },
+    {
+      "id": "khrystyna-soloviy",
+      "name": "Христина Соловій",
+      "wiki": "Khrystyna Soloviy",
+      "group": "uamusic",
+      "sex": "f",
+      "born": 1993,
+      "ua": true,
+      "commonsFile": "File:Христина Соловій - Atlas Weekend 2016 - 230359.jpg",
+      "file": "khrystyna-soloviy.jpg",
+      "credit": {
+        "author": "Andriy Makukha ( Amakuha )",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D1%80%D0%B8%D1%81%D1%82%D0%B8%D0%BD%D0%B0_%D0%A1%D0%BE%D0%BB%D0%BE%D0%B2%D1%96%D0%B9_-_Atlas_Weekend_2016_-_230359.jpg"
+      },
+      "focus": "35% 8%",
+      "zoom": 1.6
+    },
+    {
+      "id": "albert-einstein",
+      "name": "Альберт Ейнштейн",
+      "wiki": "Albert Einstein",
+      "group": "science",
+      "sex": "m",
+      "born": 1879,
+      "file": "albert-einstein.jpg",
+      "credit": {
+        "author": "Oren Jack Turner",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg"
+      }
+    },
+    {
+      "id": "isaac-newton",
+      "name": "Ісаак Ньютон",
+      "wiki": "Isaac Newton",
+      "group": "science",
+      "sex": "m",
+      "born": 1643,
+      "file": "isaac-newton.jpg",
+      "credit": {
+        "author": "Godfrey Kneller",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689_(brightened).jpg"
+      }
+    },
+    {
+      "id": "charles-darwin",
+      "name": "Чарлз Дарвін",
+      "wiki": "Charles Darwin",
+      "group": "science",
+      "sex": "m",
+      "born": 1809,
+      "file": "charles-darwin.jpg",
+      "credit": {
+        "author": "Charles_Darwin_seated.jpg : Henry Maull (1829–1914) and John Fox (1832–1907) (Maull & Fox) [ 3 ] derivative work: Bea o",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg"
+      }
+    },
+    {
+      "id": "nikola-tesla",
+      "name": "Нікола Тесла",
+      "wiki": "Nikola Tesla",
+      "group": "science",
+      "sex": "m",
+      "born": 1856,
+      "file": "nikola-tesla.jpg",
+      "credit": {
+        "author": "Napoleon Sarony",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg"
+      }
+    },
+    {
+      "id": "stephen-hawking",
+      "name": "Стівен Гокінг",
+      "wiki": "Stephen Hawking",
+      "group": "science",
+      "sex": "m",
+      "born": 1942,
+      "commonsFile": "File:Stephen Hawking 050506.jpg",
+      "focus": "70% 4%",
+      "zoom": 1.7,
+      "file": "stephen-hawking.jpg",
+      "credit": {
+        "author": "²°¹°°",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Stephen_Hawking_050506.jpg"
+      }
+    },
+    {
+      "id": "galileo-galilei",
+      "name": "Галілео Галілей",
+      "wiki": "Galileo Galilei",
+      "group": "science",
+      "sex": "m",
+      "born": 1564,
+      "file": "galileo-galilei.jpg",
+      "credit": {
+        "author": "Justus Sustermans",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Galileo_Galilei_(1564-1642)_RMG_BHC2700.tiff"
+      }
+    },
+    {
+      "id": "thomas-edison",
+      "name": "Томас Едісон",
+      "wiki": "Thomas Edison",
+      "group": "science",
+      "sex": "m",
+      "born": 1847,
+      "file": "thomas-edison.jpg",
+      "credit": {
+        "author": "Louis Bachrach, Bachrach Studios , restored by Michel Vuijlsteke",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Thomas_Edison2.jpg"
+      }
+    },
+    {
+      "id": "sigmund-freud",
+      "name": "Зигмунд Фрейд",
+      "wiki": "Sigmund Freud",
+      "group": "science",
+      "sex": "m",
+      "born": 1856,
+      "file": "sigmund-freud.jpg",
+      "credit": {
+        "author": "Max Halberstadt",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg"
+      }
+    },
+    {
+      "id": "louis-pasteur",
+      "name": "Луї Пастер",
+      "wiki": "Louis Pasteur",
+      "group": "science",
+      "sex": "m",
+      "born": 1822,
+      "file": "louis-pasteur.jpg",
+      "credit": {
+        "author": "Paul Nadar",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Louis_Pasteur,_foto_av_Paul_Nadar,_Crisco_edit.jpg"
+      }
+    },
+    {
+      "id": "sergei-korolev",
+      "name": "Сергій Корольов",
+      "wiki": "Sergei Korolev",
+      "group": "science",
+      "sex": "m",
+      "born": 1907,
+      "ua": true,
+      "file": "sergei-korolev.jpg",
+      "credit": {
+        "author": "Unknown author Unknown author",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B8%D0%BD%D0%B0_%D0%B8_%D0%A1%D0%B5%D1%80%D0%B3%D0%B5%D0%B9_%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D1%8B_(cropped).jpg"
+      }
+    },
+    {
+      "id": "igor-sikorsky",
+      "name": "Ігор Сікорський",
+      "wiki": "Igor Sikorsky",
+      "group": "science",
+      "sex": "m",
+      "born": 1889,
+      "ua": true,
+      "file": "igor-sikorsky.jpg",
+      "credit": {
+        "author": "SDASM Archives",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Sikorsky,_Igor.jpg"
+      }
+    },
+    {
+      "id": "ivan-puluj",
+      "name": "Іван Пулюй",
+      "wiki": "Ivan Puluj",
+      "group": "science",
+      "sex": "m",
+      "born": 1845,
+      "ua": true,
+      "file": "ivan-puluj.png",
+      "credit": {
+        "author": "Unknown author Unknown author",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%86%D0%B2%D0%B0%D0%BD_%D0%9F%D1%83%D0%BB%D1%8E%D0%B9.png"
+      }
+    },
+    {
+      "id": "borys-paton",
+      "name": "Борис Патон",
+      "wiki": "Borys Paton",
+      "group": "science",
+      "sex": "m",
+      "born": 1918,
+      "ua": true,
+      "file": "borys-paton.jpg",
+      "credit": {
+        "author": "Russian Presidential Press and Information Office",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Boris_Paton.jpg"
+      }
+    },
+    {
+      "id": "nikolai-amosov",
+      "name": "Микола Амосов",
+      "wiki": "Nikolai Amosov",
+      "group": "science",
+      "sex": "m",
+      "born": 1913,
+      "ua": true,
+      "file": "nikolai-amosov.jpg",
+      "credit": {
+        "author": "Published by the Embassy of the Union of Soviet Socialist Republics to the United States of America - photographer uncre",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Nikolai_Amosov_-_Soviet_Life,_October_1984.jpg"
+      }
+    },
+    {
+      "id": "marie-curie",
+      "name": "Марія Склодовська-Кюрі",
+      "wiki": "Marie Curie",
+      "group": "science",
+      "sex": "f",
+      "born": 1867,
+      "file": "marie-curie.jpg",
+      "credit": {
+        "author": "Henri Manuel",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg"
+      }
+    },
+    {
+      "id": "ada-lovelace",
+      "name": "Ада Лавлейс",
+      "wiki": "Ada Lovelace",
+      "group": "science",
+      "sex": "f",
+      "born": 1815,
+      "file": "ada-lovelace.png",
+      "credit": {
+        "author": "Antoine Claudet",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png"
+      }
+    },
+    {
+      "id": "rosalind-franklin",
+      "name": "Розалінд Франклін",
+      "wiki": "Rosalind Franklin",
+      "group": "science",
+      "sex": "f",
+      "born": 1920,
+      "commonsFile": "File:Rosalind-franklin-in-paris crop.jpg",
+      "file": "rosalind-franklin.jpg",
+      "credit": {
+        "author": "CSHL, derivative work Lämpel",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Rosalind-franklin-in-paris_crop.jpg"
+      },
+      "focus": "45% 15%",
+      "zoom": 1.4
+    },
+    {
+      "id": "jane-goodall",
+      "name": "Джейн Ґудолл",
+      "wiki": "Jane Goodall",
+      "group": "science",
+      "sex": "f",
+      "born": 1934,
+      "file": "jane-goodall.jpg",
+      "credit": {
+        "author": "U.S. Department of State from United States",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Deputy_Secretary_Higginbottom_Poses_for_a_Photo_With_Dr._Jane_Goodall_and_the_State_Department%27s_Global_Health_Diplomacy_Director_Jordan_in_Washington_(22365513310)_(2)_(cropped_2).jpg"
+      }
+    },
+    {
+      "id": "lise-meitner",
+      "name": "Ліза Мейтнер",
+      "wiki": "Lise Meitner",
+      "group": "science",
+      "sex": "f",
+      "born": 1878,
+      "file": "lise-meitner.jpg",
+      "credit": {
+        "author": "Harris & Ewing",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Lise_Meitner_NatGeo.jpg"
+      }
+    },
+    {
+      "id": "taras-shevchenko",
+      "name": "Тарас Шевченко",
+      "wiki": "Taras Shevchenko",
+      "group": "arts",
+      "sex": "m",
+      "born": 1814,
+      "ua": true,
+      "file": "taras-shevchenko.jpg",
+      "credit": {
+        "author": "Andrey Denyer",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%A2._%D0%93._%D0%A8%D0%B5%D0%B2%D1%87%D0%B5%D0%BD%D0%BA%D0%BE._%D0%9A%D0%B2%D1%96%D1%82%D0%B5%D0%BD%D1%8C_1859.jpg"
+      }
+    },
+    {
+      "id": "ivan-franko",
+      "name": "Іван Франко",
+      "wiki": "Ivan Franko",
+      "group": "arts",
+      "sex": "m",
+      "born": 1856,
+      "ua": true,
+      "file": "ivan-franko.jpg",
+      "credit": {
+        "author": "Edward Trzemeski",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:%D0%86%D0%B2%D0%B0%D0%BD_%D0%A4%D1%80%D0%B0%D0%BD%D0%BA%D0%BE.jpg"
+      }
+    },
+    {
+      "id": "hryhorii-skovoroda",
+      "name": "Григорій Сковорода",
+      "wiki": "Hryhorii Skovoroda",
+      "group": "arts",
+      "sex": "m",
+      "born": 1722,
+      "ua": true,
+      "file": "hryhorii-skovoroda.jpg",
+      "credit": {
+        "author": "portrait by unknown author",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Hryhoriy_Skovoroda.jpg"
+      }
+    },
+    {
+      "id": "nikolai-gogol",
+      "name": "Микола Гоголь",
+      "wiki": "Nikolai Gogol",
+      "group": "arts",
+      "sex": "m",
+      "born": 1809,
+      "ua": true,
+      "commonsFile": "File:N.Gogol by F.Moller (1840, Tretyakov gallery).jpg",
+      "file": "nikolai-gogol.jpg",
+      "credit": {
+        "author": "Otto Friedrich Theodor von Möller",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:N.Gogol_by_F.Moller_(1840,_Tretyakov_gallery).jpg"
+      }
+    },
+    {
+      "id": "william-shakespeare",
+      "name": "Вільям Шекспір",
+      "wiki": "William Shakespeare",
+      "group": "arts",
+      "sex": "m",
+      "born": 1564,
+      "file": "william-shakespeare.jpg",
+      "credit": {
+        "author": "Attributed to John Taylor",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:William_Shakespeare_by_John_Taylor,_edited.jpg"
+      }
+    },
+    {
+      "id": "ernest-hemingway",
+      "name": "Ернест Гемінгвей",
+      "wiki": "Ernest Hemingway",
+      "group": "arts",
+      "sex": "m",
+      "born": 1899,
+      "file": "ernest-hemingway.jpg",
+      "credit": {
+        "author": "Lloyd Arnold",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:ErnestHemingway.jpg"
+      }
+    },
+    {
+      "id": "mark-twain",
+      "name": "Марк Твен",
+      "wiki": "Mark Twain",
+      "group": "arts",
+      "sex": "m",
+      "born": 1835,
+      "file": "mark-twain.jpg",
+      "credit": {
+        "author": "A.F. Bradley, New York",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Mark_Twain_by_AF_Bradley_(cropped_2).jpg"
+      }
+    },
+    {
+      "id": "leonardo-da-vinci",
+      "name": "Леонардо да Вінчі",
+      "wiki": "Leonardo da Vinci",
+      "group": "arts",
+      "sex": "m",
+      "born": 1452,
+      "commonsFile": "File:Leonardo da Vinci (colorized).jpg",
+      "file": "leonardo-da-vinci.jpg",
+      "credit": {
+        "author": "Posted by Maksim and colorized by me using DeepAI colorizer .",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_(colorized).jpg"
+      }
+    },
+    {
+      "id": "pablo-picasso",
+      "name": "Пабло Пікассо",
+      "wiki": "Pablo Picasso",
+      "group": "arts",
+      "sex": "m",
+      "born": 1881,
+      "commonsFile": "File:Vincenzo Carrerese Paolo Monti - Servizio fotografico (Milano, 1953) - BEIC 6356204.jpg",
+      "file": "pablo-picasso.jpg",
+      "credit": {
+        "author": "Paolo Monti",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Vincenzo_Carrerese_Paolo_Monti_-_Servizio_fotografico_(Milano,_1953)_-_BEIC_6356204.jpg"
+      }
+    },
+    {
+      "id": "salvador-dali",
+      "name": "Сальвадор Далі",
+      "wiki": "Salvador Dalí",
+      "group": "arts",
+      "sex": "m",
+      "born": 1904,
+      "file": "salvador-dali.jpg",
+      "credit": {
+        "author": "Van Vechten, Carl, 1880-1964.",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Salvador_Dal%C3%AD_1939.jpg"
+      }
+    },
+    {
+      "id": "vincent-van-gogh",
+      "name": "Вінсент ван Гог",
+      "wiki": "Vincent van Gogh",
+      "group": "arts",
+      "sex": "m",
+      "born": 1853,
+      "file": "vincent-van-gogh.jpg",
+      "credit": {
+        "author": "Vincent van Gogh",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg"
+      }
+    },
+    {
+      "id": "wolfgang-amadeus-mozart",
+      "name": "Вольфганг Амадей Моцарт",
+      "wiki": "Wolfgang Amadeus Mozart",
+      "group": "arts",
+      "sex": "m",
+      "born": 1756,
+      "file": "wolfgang-amadeus-mozart.jpg",
+      "credit": {
+        "author": "Johann Nepomuk della Croce",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg"
+      }
+    },
+    {
+      "id": "ludwig-van-beethoven",
+      "name": "Людвіг ван Бетховен",
+      "wiki": "Ludwig van Beethoven",
+      "group": "arts",
+      "sex": "m",
+      "born": 1770,
+      "file": "ludwig-van-beethoven.jpg",
+      "credit": {
+        "author": "Joseph Karl Stieler",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg"
+      }
+    },
+    {
+      "id": "lesya-ukrainka",
+      "name": "Леся Українка",
+      "wiki": "Lesya Ukrainka",
+      "group": "arts",
+      "sex": "f",
+      "born": 1871,
+      "ua": true,
+      "file": "lesya-ukrainka.jpg",
+      "credit": {
+        "author": "н.",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Lesya_Ukrainka_portrait.jpg"
+      }
+    },
+    {
+      "id": "lina-kostenko",
+      "name": "Ліна Костенко",
+      "wiki": "Lina Kostenko",
+      "group": "arts",
+      "sex": "f",
+      "born": 1930,
+      "ua": true,
+      "commonsFile": "File:Lina Kostenko 2003 (cropped).jpg",
+      "file": "lina-kostenko.jpg",
+      "credit": {
+        "author": "Bartalomeo3",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lina_Kostenko_2003_(cropped).jpg"
+      }
+    },
+    {
+      "id": "maria-prymachenko",
+      "name": "Марія Приймаченко",
+      "wiki": "Maria Prymachenko",
+      "group": "arts",
+      "sex": "f",
+      "born": 1909,
+      "ua": true,
+      "skip": true
+    },
+    {
+      "id": "j-k-rowling",
+      "name": "Джоан Роулінг",
+      "wiki": "J. K. Rowling",
+      "group": "arts",
+      "sex": "f",
+      "born": 1965,
+      "file": "j-k-rowling.jpg",
+      "credit": {
+        "author": "Daniel Ogren",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:J._K._Rowling_2010.jpg"
+      }
+    },
+    {
+      "id": "agatha-christie",
+      "name": "Агата Крісті",
+      "wiki": "Agatha Christie",
+      "group": "arts",
+      "sex": "f",
+      "born": 1890,
+      "file": "agatha-christie.jpg",
+      "credit": {
+        "author": "Joop van Bilsen for Anefo",
+        "license": "CC0",
+        "source": "https://commons.wikimedia.org/wiki/File:Agatha_Christie_in_Nederland_(detectiveschrijfster),_bij_aankomst_op_Schiphol_me,_Bestanddeelnr_916-8898_(cropped).jpg"
+      }
+    },
+    {
+      "id": "frida-kahlo",
+      "name": "Фріда Кало",
+      "wiki": "Frida Kahlo",
+      "group": "arts",
+      "sex": "f",
+      "born": 1907,
+      "file": "frida-kahlo.jpg",
+      "credit": {
+        "author": "Guillermo Kahlo",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Frida_Kahlo,_by_Guillermo_Kahlo.jpg"
+      }
+    },
+    {
+      "id": "andriy-shevchenko",
+      "name": "Андрій Шевченко",
+      "wiki": "Andriy Shevchenko",
+      "group": "sport",
+      "sex": "m",
+      "born": 1976,
+      "ua": true,
+      "file": "andriy-shevchenko.png",
+      "credit": {
+        "author": "Міністерство молоді та спорту України",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Andriy_Shevchenko_Volia_Space_03_(cropped).png"
+      }
+    },
+    {
+      "id": "vitali-klitschko",
+      "name": "Віталій Кличко",
+      "wiki": "Vitali Klitschko",
+      "group": "sport",
+      "sex": "m",
+      "born": 1971,
+      "ua": true,
+      "file": "vitali-klitschko.jpg",
+      "credit": {
+        "author": "European People's Party",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:EPP_Congress_2025_Valencia_Day_1_(54483888272)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "wladimir-klitschko",
+      "name": "Володимир Кличко",
+      "wiki": "Wladimir Klitschko",
+      "group": "sport",
+      "sex": "m",
+      "born": 1976,
+      "ua": true,
+      "file": "wladimir-klitschko.jpg",
+      "credit": {
+        "author": "MSC/Kuhlmann",
+        "license": "CC BY 3.0 de",
+        "source": "https://commons.wikimedia.org/wiki/File:Volodymyr_Klychko_(Vladimir_Klitschko)_of_Ukraine_at_the_59th_Munich_Security_Conference_in_Munich_on_17_February_2023_-_(cropped).jpg"
+      }
+    },
+    {
+      "id": "oleksandr-usyk",
+      "name": "Олександр Усик",
+      "wiki": "Oleksandr Usyk",
+      "group": "sport",
+      "sex": "m",
+      "born": 1987,
+      "ua": true,
+      "file": "oleksandr-usyk.jpg",
+      "credit": {
+        "author": "Web Summit",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:2022_-_Centre_Stage_EN1_4500_(52471602047)_(cropped).jpg"
+      }
+    },
+    {
+      "id": "sergey-bubka",
+      "name": "Сергій Бубка",
+      "wiki": "Sergey Bubka",
+      "group": "sport",
+      "sex": "m",
+      "born": 1963,
+      "ua": true,
+      "file": "sergey-bubka.jpg",
+      "credit": {
+        "author": "Vinod Divakaran / Doha Stadium Plus Qatar",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sergey_Bubka_2013.jpg"
+      }
+    },
+    {
+      "id": "vasyl-lomachenko",
+      "name": "Василь Ломаченко",
+      "wiki": "Vasyl Lomachenko",
+      "group": "sport",
+      "sex": "m",
+      "born": 1988,
+      "ua": true,
+      "file": "vasyl-lomachenko.jpg",
+      "credit": {
+        "author": "Українські_боксери_олімпійці_-_Шелестюк,_Усик,_Берінчик_(позаду),_Ломаченко,_Гвоздик.JPG : KuRaG derivative work: Ahonc",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Vasyl_Lomachenko_portrait_3%C3%974.jpg"
+      }
+    },
+    {
+      "id": "oleksandr-zinchenko",
+      "name": "Олександр Зінченко",
+      "wiki": "Oleksandr Zinchenko",
+      "group": "sport",
+      "sex": "m",
+      "born": 1996,
+      "ua": true,
+      "skip": true
+    },
+    {
+      "id": "lionel-messi",
+      "name": "Ліонель Мессі",
+      "wiki": "Lionel Messi",
+      "group": "sport",
+      "sex": "m",
+      "born": 1987,
+      "file": "lionel-messi.jpg",
+      "credit": {
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg"
+      }
+    },
+    {
+      "id": "cristiano-ronaldo",
+      "name": "Кріштіану Роналду",
+      "wiki": "Cristiano Ronaldo",
+      "group": "sport",
+      "sex": "m",
+      "born": 1985,
+      "file": "cristiano-ronaldo.jpg",
+      "credit": {
+        "author": "Bryan Berlin",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg"
+      }
+    },
+    {
+      "id": "michael-jordan",
+      "name": "Майкл Джордан",
+      "wiki": "Michael Jordan",
+      "group": "sport",
+      "sex": "m",
+      "born": 1963,
+      "file": "michael-jordan.jpg",
+      "credit": {
+        "author": "DOD photo by D. Myles Cullen",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Michael_Jordan_in_2014.jpg"
+      }
+    },
+    {
+      "id": "usain-bolt",
+      "name": "Усейн Болт",
+      "wiki": "Usain Bolt",
+      "group": "sport",
+      "sex": "m",
+      "born": 1986,
+      "file": "usain-bolt.jpg",
+      "credit": {
+        "author": "Barcex",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_(cropped).jpg"
+      }
+    },
+    {
+      "id": "muhammad-ali",
+      "name": "Мохаммед Алі",
+      "wiki": "Muhammad Ali",
+      "group": "sport",
+      "sex": "m",
+      "born": 1942,
+      "file": "muhammad-ali.jpg",
+      "credit": {
+        "author": "Ira Rosenberg",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Muhammad_Ali_NYWTS.jpg"
+      }
+    },
+    {
+      "id": "roger-federer",
+      "name": "Роджер Федерер",
+      "wiki": "Roger Federer",
+      "group": "sport",
+      "sex": "m",
+      "born": 1981,
+      "file": "roger-federer.jpg",
+      "credit": {
+        "author": "Tatiana from Moscow, Russia",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Roger_Federer_2015_(cropped).jpg"
+      }
+    },
+    {
+      "id": "elina-svitolina",
+      "name": "Еліна Світоліна",
+      "wiki": "Elina Svitolina",
+      "group": "sport",
+      "sex": "f",
+      "born": 1994,
+      "ua": true,
+      "file": "elina-svitolina.jpg",
+      "credit": {
+        "author": "Nuță Lucian",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Elina_Svitolina_at_Sports_Festival_2026.jpg"
+      }
+    },
+    {
+      "id": "yaroslava-mahuchikh",
+      "name": "Ярослава Магучіх",
+      "wiki": "Yaroslava Mahuchikh",
+      "group": "sport",
+      "sex": "f",
+      "born": 2001,
+      "ua": true,
+      "commonsFile": "File:DOH40249 Mahuchikh (cropped).jpg",
+      "file": "yaroslava-mahuchikh.jpg",
+      "credit": {
+        "author": "Filip Bossuyt, flickr",
+        "license": "CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:DOH40249_Mahuchikh_(cropped).jpg"
+      },
+      "focus": "50% 17%",
+      "zoom": 2
+    },
+    {
+      "id": "yana-klochkova",
+      "name": "Яна Клочкова",
+      "wiki": "Yana Klochkova",
+      "group": "sport",
+      "sex": "f",
+      "born": 1982,
+      "ua": true,
+      "file": "yana-klochkova.jpg",
+      "credit": {
+        "author": "Russianname",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Yana_Klochkova_2010_001.jpg"
+      }
+    },
+    {
+      "id": "olga-kharlan",
+      "name": "Ольга Харлан",
+      "wiki": "Olga Kharlan",
+      "group": "sport",
+      "sex": "f",
+      "born": 1990,
+      "ua": true,
+      "commonsFile": "File:Olha Kharlan - 2016-10-05 - 2.jpg",
+      "file": "olga-kharlan.jpg",
+      "credit": {
+        "author": "Andriy Makukha",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Olha_Kharlan_-_2016-10-05_-_2.jpg"
+      }
+    },
+    {
+      "id": "serena-williams",
+      "name": "Серена Вільямс",
+      "wiki": "Serena Williams",
+      "group": "sport",
+      "sex": "f",
+      "born": 1981,
+      "file": "serena-williams.png",
+      "credit": {
+        "author": "AndrewHenkelman",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Serena-Smiling-2020.png"
+      }
+    },
+    {
+      "id": "simone-biles",
+      "name": "Симона Байлз",
+      "wiki": "Simone Biles",
+      "group": "sport",
+      "sex": "f",
+      "born": 1997,
+      "file": "simone-biles.jpg",
+      "credit": {
+        "author": "Ocoudis",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Simone_Biles_National_Team_2024.jpg"
+      }
+    },
+    {
+      "id": "volodymyr-zelenskyy",
+      "name": "Володимир Зеленський",
+      "wiki": "Volodymyr Zelenskyy",
+      "group": "public",
+      "sex": "m",
+      "born": 1978,
+      "ua": true,
+      "file": "volodymyr-zelenskyy.jpg",
+      "credit": {
+        "author": "Press Service of the President of Ukraine",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Volodymyr_Zelensky_2022_official_portrait_(cropped).jpg"
+      }
+    },
+    {
+      "id": "valerii-zaluzhnyi",
+      "name": "Валерій Залужний",
+      "wiki": "Valerii Zaluzhnyi",
+      "group": "public",
+      "sex": "m",
+      "born": 1973,
+      "ua": true,
+      "file": "valerii-zaluzhnyi.jpg",
+      "credit": {
+        "author": "Збройні сили України",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Lieutenant_General_Valerii_Zaluzhnyi_(3x4_cropped).jpg"
+      },
+      "focus": "55% 8%",
+      "zoom": 1.6
+    },
+    {
+      "id": "barack-obama",
+      "name": "Барак Обама",
+      "wiki": "Barack Obama",
+      "group": "public",
+      "sex": "m",
+      "born": 1961,
+      "file": "barack-obama.jpg",
+      "credit": {
+        "author": "Official White House Photo by Pete Souza",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg"
+      }
+    },
+    {
+      "id": "winston-churchill",
+      "name": "Вінстон Черчилль",
+      "wiki": "Winston Churchill",
+      "group": "public",
+      "sex": "m",
+      "born": 1874,
+      "file": "winston-churchill.jpg",
+      "credit": {
+        "author": "Flickr : Sir Winston Churchill",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg"
+      }
+    },
+    {
+      "id": "john-f-kennedy",
+      "name": "Джон Кеннеді",
+      "wiki": "John F. Kennedy",
+      "group": "public",
+      "sex": "m",
+      "born": 1917,
+      "file": "john-f-kennedy.jpg",
+      "credit": {
+        "author": "Cecil W. Stoughton",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg"
+      }
+    },
+    {
+      "id": "abraham-lincoln",
+      "name": "Авраам Лінкольн",
+      "wiki": "Abraham Lincoln",
+      "group": "public",
+      "sex": "m",
+      "born": 1809,
+      "file": "abraham-lincoln.jpg",
+      "credit": {
+        "author": "Alexander Gardner",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg"
+      }
+    },
+    {
+      "id": "elon-musk",
+      "name": "Ілон Маск",
+      "wiki": "Elon Musk",
+      "group": "public",
+      "sex": "m",
+      "born": 1971,
+      "file": "elon-musk.jpg",
+      "credit": {
+        "author": "Gage Skidmore",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg"
+      }
+    },
+    {
+      "id": "steve-jobs",
+      "name": "Стів Джобс",
+      "wiki": "Steve Jobs",
+      "group": "public",
+      "sex": "m",
+      "born": 1955,
+      "file": "steve-jobs.jpg",
+      "credit": {
+        "author": "Matthew Yohe",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_(cropped_6).jpg"
+      }
+    },
+    {
+      "id": "bill-gates",
+      "name": "Білл Гейтс",
+      "wiki": "Bill Gates",
+      "group": "public",
+      "sex": "m",
+      "born": 1955,
+      "file": "bill-gates.jpg",
+      "credit": {
+        "author": "Bogdan Hoyaux / European Union",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_P067383-987995_(cropped)_5.jpg"
+      }
+    },
+    {
+      "id": "mark-zuckerberg",
+      "name": "Марк Цукерберг",
+      "wiki": "Mark Zuckerberg",
+      "group": "public",
+      "sex": "m",
+      "born": 1984,
+      "file": "mark-zuckerberg.jpg",
+      "credit": {
+        "author": "The White House",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg"
+      }
+    },
+    {
+      "id": "martin-luther-king-jr",
+      "name": "Мартін Лютер Кінг",
+      "wiki": "Martin Luther King Jr.",
+      "group": "public",
+      "sex": "m",
+      "born": 1929,
+      "file": "martin-luther-king-jr.jpg",
+      "credit": {
+        "author": "Yoichi Okamoto",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Martin_Luther_King,_Jr._and_Lyndon_Johnson_(cropped).jpg"
+      }
+    },
+    {
+      "id": "nelson-mandela",
+      "name": "Нельсон Мандела",
+      "wiki": "Nelson Mandela",
+      "group": "public",
+      "sex": "m",
+      "born": 1918,
+      "file": "nelson-mandela.jpg",
+      "credit": {
+        "author": "Kingkongphoto & www.celebrity-photos.com from Laurel",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg"
+      }
+    },
+    {
+      "id": "mahatma-gandhi",
+      "name": "Махатма Ганді",
+      "wiki": "Mahatma Gandhi",
+      "group": "public",
+      "sex": "m",
+      "born": 1869,
+      "file": "mahatma-gandhi.jpg",
+      "credit": {
+        "author": "Elliott & Fry",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg"
+      }
+    },
+    {
+      "id": "neil-armstrong",
+      "name": "Ніл Армстронг",
+      "wiki": "Neil Armstrong",
+      "group": "public",
+      "sex": "m",
+      "born": 1930,
+      "file": "neil-armstrong.jpg",
+      "credit": {
+        "author": "Unknown author Unknown author",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg"
+      }
+    },
+    {
+      "id": "pope-francis",
+      "name": "Папа Франциск",
+      "wiki": "Pope Francis",
+      "group": "public",
+      "sex": "m",
+      "born": 1936,
+      "file": "pope-francis.jpg",
+      "credit": {
+        "author": "Korea.net / Korean Culture and Information Service (Jeon Han)",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pope_Francis_Korea_Haemi_Castle_19_(4x5_cropped).jpg"
+      }
+    },
+    {
+      "id": "14th-dalai-lama",
+      "name": "Далай-лама XIV",
+      "wiki": "14th Dalai Lama",
+      "group": "public",
+      "sex": "m",
+      "born": 1935,
+      "file": "14th-dalai-lama.jpg",
+      "credit": {
+        "author": "Niccolò Caranti",
+        "license": "CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tenzin_Gyatso_-_Trento_2013_01.JPG"
+      }
+    },
+    {
+      "id": "elizabeth-ii",
+      "name": "Королева Єлизавета II",
+      "wiki": "Elizabeth II",
+      "group": "public",
+      "sex": "f",
+      "born": 1926,
+      "file": "elizabeth-ii.jpg",
+      "credit": {
+        "author": "Donald McKague",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_II_official_portrait_for_1959_tour_(retouched)_(cropped)_(3-to-4_aspect_ratio).jpg"
+      }
+    },
+    {
+      "id": "mother-teresa",
+      "name": "Мати Тереза",
+      "wiki": "Mother Teresa",
+      "group": "public",
+      "sex": "f",
+      "born": 1910,
+      "file": "mother-teresa.jpg",
+      "credit": {
+        "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Mother_Teresa_1.jpg"
+      }
+    },
+    {
+      "id": "angela-merkel",
+      "name": "Ангела Меркель",
+      "wiki": "Angela Merkel",
+      "group": "public",
+      "sex": "f",
+      "born": 1954,
+      "file": "angela-merkel.jpg",
+      "credit": {
+        "author": "Raimond Spekking",
+        "license": "CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Angela_Merkel_2019_cropped.jpg"
+      }
+    },
+    {
+      "id": "diana-princess-of-wales",
+      "name": "Принцеса Діана",
+      "wiki": "Diana, Princess of Wales",
+      "group": "public",
+      "sex": "f",
+      "born": 1961,
+      "file": "diana-princess-of-wales.jpg",
+      "credit": {
+        "author": "John Mathew Smith & www.celebrity-photos.com from Laurel Maryland, USA ( Archived link)",
+        "license": "CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Diana,_Princess_of_Wales_1997_(2).jpg"
+      }
+    },
+    {
+      "id": "michelle-obama",
+      "name": "Мішель Обама",
+      "wiki": "Michelle Obama",
+      "group": "public",
+      "sex": "f",
+      "born": 1964,
+      "file": "michelle-obama.jpg",
+      "credit": {
+        "author": "Official White House Photo by Chuck Kennedy",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Michelle_Obama_2013_official_portrait.jpg"
+      }
+    },
+    {
+      "id": "oprah-winfrey",
+      "name": "Опра Вінфрі",
+      "wiki": "Oprah Winfrey",
+      "group": "public",
+      "sex": "f",
+      "born": 1954,
+      "file": "oprah-winfrey.jpg",
+      "credit": {
+        "author": "US Embassy South Africa",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Oprah_Winfrey_2016.jpg"
+      }
+    },
+    {
+      "id": "olena-zelenska",
+      "name": "Олена Зеленська",
+      "wiki": "Olena Zelenska",
+      "group": "public",
+      "sex": "f",
+      "born": 1978,
+      "ua": true,
+      "file": "olena-zelenska.jpg",
+      "credit": {
+        "author": "Office of the President of Ukraine",
+        "license": "CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Olena_Zelenska_2021.jpg"
+      }
+    }
   ]
 }
