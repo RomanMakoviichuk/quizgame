@@ -352,6 +352,16 @@ function wire(bot) {
       mg("mem:answer", { ...data, final: true });
     });
   });
+  // Чия це пика?: knows some stars — right about half the time, quicker when sure; now and then silent
+  s.on("faces:round", (d) => {
+    if (!bot.inMg || bot.mgId !== "faces" || Math.random() < 0.1) return;
+    const knows = Math.random() < 0.55;
+    const right = getRoom(bot.roomCode)?.minigame?.faces?.rounds?.[d.index]?.correctIndex;
+    const n = (d.options || []).length || 4;
+    const choice = knows && Number.isInteger(right) ? right : Math.floor(Math.random() * n);
+    const wait = Number(d.startAt) - Number(d.serverNow) + (knows ? rnd(1500, 7000) : rnd(5000, 12500));
+    later(wait, () => mg("faces:answer", { index: d.index, choice }));
+  });
   // Вгадай мелодію: the bot can't hear — it guesses at a random moment
   s.on("tune:round", (d) => {
     if (Math.random() < 0.12) return;

@@ -25,6 +25,7 @@
  *   draw      — 1+ player wrong, every living player plays (draw a shape from memory, 3 rounds, scored in %)
  *   translate — 1+ player wrong, every living player plays («Translate or Die»: 30 s of English -> Ukrainian, level by difficulty)
  *   rhythm    — 1+ player wrong, every living player plays (repeat the snare rhythm from the TV, 3 rounds, scored in %)
+ *   faces     — 1+ player wrong, every living player plays («Чия це пика?»: 5 famous faces under falling tiles, 4 names, speed)
  *
  * Candidates — a minigame NEVER repeats within a game: only the ones not played
  * yet, in random order. From RARE_FROM_ROUND on, a RARE minigame still unplayed
@@ -53,8 +54,9 @@ const colorTrap = require("./colorTrap");
 const drawShape = require("./drawShape");
 const translate = require("./translate");
 const rhythm = require("./rhythm");
+const whoseFace = require("./whoseFace");
 
-const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine, globe, colorTrap, drawShape, translate, rhythm];
+const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine, globe, colorTrap, drawShape, translate, rhythm, whoseFace];
 
 const REGISTRY = Object.fromEntries(MINIGAMES.map((def) => [def.ID, def]));
 

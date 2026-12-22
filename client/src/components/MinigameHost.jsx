@@ -16,6 +16,7 @@ import ColorTrapMinigame from "./ColorTrapMinigame";
 import DrawShapeMinigame from "./DrawShapeMinigame";
 import TranslateMinigame from "./TranslateMinigame";
 import RhythmMinigame from "./RhythmMinigame";
+import WhoseFaceMinigame from "./WhoseFaceMinigame";
 
 /**
  * Renders the active minigame by id — the single switch point for every minigame.
@@ -45,6 +46,7 @@ const MINIGAME_COMPONENTS = {
   draw: DrawShapeMinigame,
   translate: TranslateMinigame,
   rhythm: RhythmMinigame,
+  faces: WhoseFaceMinigame,
 };
 
 export default function MinigameHost({ minigameId = "trueFalse", ...props }) {

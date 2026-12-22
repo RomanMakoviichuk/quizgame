@@ -2255,7 +2255,7 @@ function App() {
           autoPlay
           loop
           playsInline
-          muted={gameState === GAME_PHASE.FINAL_BATTLE || gameState === GAME_PHASE.FINISHED || (["rps", "hotBomb", "tugOfWar", "mathRush", "rat", "memory", "tune", "perfectSecond", "tapeMeasure", "shellShock", "blur", "map", "globe", "colorTrap", "draw", "translate", "rhythm"].includes(minigameId) && !!(trueFalseStart || trueFalseResultsPayload))}
+          muted={gameState === GAME_PHASE.FINAL_BATTLE || gameState === GAME_PHASE.FINISHED || (["rps", "hotBomb", "tugOfWar", "mathRush", "rat", "memory", "tune", "perfectSecond", "tapeMeasure", "shellShock", "blur", "map", "globe", "colorTrap", "draw", "translate", "rhythm", "faces"].includes(minigameId) && !!(trueFalseStart || trueFalseResultsPayload))}
           onLoadedMetadata={(e) => {
             const isQuestionPhase =
               isDisplay &&
