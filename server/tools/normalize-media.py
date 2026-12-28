@@ -38,7 +38,7 @@ def measure(p):
     d = int(dur[1]) * 3600 + int(dur[2]) * 60 + float(dur[3]) if dur else None
     return p, {"I": float(I[1]) if I and I[1] != "-inf" else None, "TP": float(tp[1]) if tp and tp[1] != "-inf" else None, "LRA": float(lra[1]) if lra else None, "dur": d}
 def is_music(rel):
-    return bool(re.search(r"(^|/)background\.mp3$|^menu/music\.mp3$|^intro/music\.mp3$|^final/(end-)?music\.mp3$|/songs/", rel))
+    return bool(re.search(r"(^|/)background\.mp3$|^menu/music\.mp3$|^intro/music\.mp3$|^final/((end-)?music|finalbattle)\.mp3$|/songs/", rel))
 
 def bitrate(p):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=bit_rate,sample_rate", "-of", "json", p], capture_output=True, text=True, encoding="utf-8")
