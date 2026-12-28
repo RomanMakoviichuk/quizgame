@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта гри «Хто є хто!»</title>
+<style>
+:root{--bg:#14171c;--card:#1d2129;--line:#343b47;--text:#eceff4;--mute:#a3adbd;--tv:#ffc94d;--srv:#7cc4ff;--ph:#7fe0a3;--bad:#ff8d7e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+a{color:var(--srv)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--tv);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:#14171cf2;border-bottom:1px solid var(--line);display:flex;gap:4px 18px;flex-wrap:wrap;padding:12px 24px}
+nav a{color:var(--text);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--tv)}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 80px}
+header{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+header img{height:104px}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px}
+h2{font-size:25px;margin:60px 0 6px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:78ch}
+.mute{color:var(--mute)}
+code,.f{font:13.5px/1.5 Consolas,monospace}
+code{background:#2a303b;padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.f{color:var(--srv);text-decoration:none;overflow-wrap:anywhere}
+.f:hover{text-decoration:underline}
+.scroll{overflow-x:auto}
+svg text{font-family:"Segoe UI",system-ui,sans-serif}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0 16px;color:var(--mute);font-size:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.flow{list-style:none;margin:16px 0 0;padding:0;position:relative}
+.flow>li{display:grid;grid-template-columns:44px minmax(190px,250px) 1fr;gap:4px 16px;padding:0 0 22px;position:relative}
+.flow>li:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--line)}
+.flow .n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#14171c;background:var(--c)}
+.flow b{display:block;padding-top:5px}
+.flow .d{padding-top:5px}
+.flow .d div+div{margin-top:3px}
+.loop{border:2px dashed #596377;border-radius:14px;padding:18px 18px 0;margin:0 0 22px}
+.loop>p{color:var(--tv);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card p{margin:0;font-size:15px}
+.card .life{color:var(--bad)}
+.card .files{margin-top:auto;padding-top:8px;display:flex;flex-direction:column}
+.tag{font-size:13px;color:var(--tv)}
+.off{opacity:.7}
+#q{width:100%;max-width:440px;background:var(--card);border:1px solid #596377;color:var(--text);border-radius:8px;padding:10px 14px;font:inherit}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:8px 40px}
+.check{list-style:none;padding:0;margin:14px 0}
+.check li{padding:10px 0;border-bottom:1px solid var(--line)}
+.check label{display:flex;gap:12px;cursor:pointer}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ph)}
+.check input:checked+span{color:var(--mute);text-decoration:line-through}
+@media(max-width:700px){.flow>li{grid-template-columns:44px 1fr}.flow .d{grid-column:2}main{padding:20px 16px 60px}nav{position:static;padding:12px 16px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#system">Як влаштовано</a><a href="#flow">Хід гри</a><a href="#games">Міні-ігри</a><a href="#lives">Бали й життя</a><a href="#final">Фінал</a><a href="#content">Куди що класти</a><a href="#code">Код</a><a href="#run">Запуск і тест</a><a href="#todo">Не забути</a>
+</nav>
+<main>
+<header>
+<img src="client/public/assets/ui/logo-fun.png" alt="Логотип «Хто є хто!»">
+<div><h1>Карта гри «Хто є хто!»</h1>
+<p class="mute">Складено з коду 27.12.2026. Сині назви файлів відкриваються кліком. Щоб оновити, напишіть Claude: «онови карту».</p></div>
+</header>
+
+<h2 id="system">Як влаштовано</h2>
+<p>Телевізор показує й озвучує гру, телефони слугують пультами без звуку, а сервер зберігає весь стан і вирішує, хто правий.</p>
+<div class="scroll">
+<svg viewBox="0 50 1180 336" width="1180" role="img" aria-label="Телевізор і телефони з'єднані із сервером, сервер читає питання, ролики та дані міні-ігор">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#a3adbd"/></marker></defs>
+<g fill="#1d2129" stroke-width="2">
+<rect x="10" y="60" width="270" height="120" rx="12" stroke="#ffc94d"/>
+<rect x="455" y="60" width="270" height="120" rx="12" stroke="#7cc4ff"/>
+<rect x="900" y="60" width="270" height="120" rx="12" stroke="#7fe0a3"/>
+</g>
+<g fill="#1d2129" stroke="#343b47" stroke-width="2">
+<rect x="10" y="280" width="270" height="100" rx="12"/><rect x="307" y="280" width="270" height="100" rx="12"/><rect x="603" y="280" width="270" height="100" rx="12"/><rect x="900" y="280" width="270" height="100" rx="12"/>
+</g>
+<g stroke="#a3adbd" stroke-width="2" fill="none" marker-end="url(#a)" marker-start="url(#a)"><path d="M288 120H447"/><path d="M733 120H892"/></g>
+<g stroke="#a3adbd" stroke-width="2" fill="none"><path d="M590 180V230M145 272V230H1035V272M442 230V272M738 230V272"/></g>
+<g fill="#eceff4" font-size="19" font-weight="700"><text x="30" y="95">Телевізор</text><text x="475" y="95">Сервер, порт 3001</text><text x="920" y="95">Телефони (до 8)</text>
+<g font-size="17"><text x="30" y="312">База питань</text><text x="327" y="312">Ролики раундів</text><text x="623" y="312">Дані міні-ігор</text><text x="920" y="312">Окремі сторінки</text></g></g>
+<g fill="#a3adbd" font-size="15">
+<text x="30" y="123">увесь звук і відео</text><text x="30" y="146">створює кімнату, код із 4 цифр</text><text x="30" y="168">адреса /tv</text>
+<text x="475" y="123">кімнати лише в пам'яті</text><text x="475" y="146">бали, життя, таймери</text><text x="475" y="168">перевіряє всі відповіді</text>
+<text x="920" y="123">відповіді й пульт міні-ігор</text><text x="920" y="146">перший гравець — адмін</text><text x="920" y="168">адреса /phone</text>
+<text x="30" y="339">server/content/content.json</text><text x="30" y="362">редагується в /admin</text>
+<text x="327" y="339">client/public/assets/rounds</text><text x="327" y="362">нові видно без перезапуску</text>
+<text x="623" y="339">server/data/*.json</text><text x="623" y="362">твердження, міста, слова…</text>
+<text x="920" y="339">/admin — питання</text><text x="920" y="362">/teacher і /test — контрольна</text>
+<text x="367" y="106" text-anchor="middle">Socket.IO</text><text x="812" y="106" text-anchor="middle">Socket.IO</text></g>
+</svg></div>
+
+<h2 id="flow">Хід гри</h2>
+<div class="legend"><span><i style="background:var(--tv)"></i>головне на телевізорі</span><span><i style="background:var(--ph)"></i>головне на телефонах</span><span><i style="background:var(--srv)"></i>вирішує сервер</span></div>
+<div id="flowBox"></div>
+
+<h2 id="games">Міні-ігри</h2>
+<p>18 ігор, увімкнено 17. Міні-гра йде після раунду, у якому хтось помилився, якщо живих щонайменше двоє. За одну гру вони не повторюються, порядок випадковий.</p>
+<p>Зараз у міні-грі беруть участь усі живі, але втратити життя може лише той, хто помилився в питанні раунду. Це задає <code>SMALL_GAME_MAX_PLAYERS = 8</code> у <a class="f" href="server/config.js">server/config.js</a>.</p>
+<input id="q" type="search" placeholder="Знайти міні-гру або файл" aria-label="Знайти міні-гру або файл">
+<div class="grid" id="mg"></div>
+
+<h2 id="lives">Бали й життя</h2>
+<div class="two">
+<table><tr><th>За що</th><th>Скільки</th></tr>
+<tr><td>Правильна відповідь у раунді</td><td class="num">+10</td></tr>
+<tr><td>Переможець міні-гри</td><td class="num">+10</td></tr><tr><td>Картка-пастка за місце в міні-грі</td><td class="num">8 гравців: 1–3 місце · 4–7: 1–2 · менше 4: 1</td></tr>
+<tr><td>Учасник міні-гри, який її не програв</td><td class="num">+5</td></tr>
+<tr><td>Привид: будь-які бали</td><td class="num">половина</td></tr></table>
+<div><p style="margin-top:20px">На старті в кожного 3 життя. Знімають їх лише міні-ігри, не більше одного за раз.</p>
+<p>Гравець без життів стає привидом: відповідає на питання й біжить у фіналі, але в міні-іграх участі не бере.</p>
+<p>Якщо привидами стали всі, гра закінчується нічиєю без фіналу.</p></div></div>
+
+<h2 id="final">Фінальна гонка</h2>
+<p>Після 9 раундів усі, разом із привидами, тікають від темряви до виходу. Хто перший дійде до клітинки 30, той переміг.</p>
+<div class="scroll"><svg viewBox="0 0 1180 130" width="1180" role="img" aria-label="Доріжка фіналу: темрява з клітинки 2, старт гравців від 6 до 15, вихід на 30">
+<rect x="20" y="40" width="1140" height="40" rx="8" fill="#1d2129" stroke="#343b47" stroke-width="2"/>
+<rect x="20" y="40" width="76" height="40" rx="8" fill="#59308a"/><rect x="248" y="40" width="342" height="40" fill="#7fe0a3" opacity=".45"/><rect x="1110" y="40" width="50" height="40" rx="8" fill="#ffc94d"/>
+<g fill="#eceff4" font-size="16"><text x="20" y="28">Темрява: з клітинки 2</text><text x="248" y="28">Старт гравців: клітинки 6–15 за рейтингом</text><text x="1160" y="28" text-anchor="end">Вихід: 30</text></g>
+<g fill="#a3adbd" font-size="15"><text x="20" y="108">2 питання стоїть, далі +2 за питання, з сьомого +3</text><text x="1160" y="108" text-anchor="end">кроки за швидкістю правильної відповіді: +4, +3, +2, решта +1</text></g></svg></div>
+<h3 style="margin-top:22px">Картки-пастки</h3>
+<p>Карток можна назбирати скільки завгодно. Перед кожним питанням є 7 секунд, щоб вибрати одну картку й ціль; кинута картка згорає, навіть якщо не спрацювала. Хто за всю гру не здобув жодної, отримує одну випадкову на старті фіналу.</p>
+<div class="scroll"><table id="traps"></table></div>
+<p style="margin-top:14px">Файли: <a class="f" href="server/finalBattle.js">server/finalBattle.js</a>, <a class="f" href="server/finalTraps.js">server/finalTraps.js</a>, <a class="f" href="client/src/components/FinalBattle.jsx">FinalBattle.jsx</a>, <a class="f" href="client/src/components/FinalTraps.jsx">FinalTraps.jsx</a>. Числа — у <a class="f" href="server/config.js">config.js</a>, розділ <code>FINAL</code>.</p>
+
+<h2 id="content">Куди що класти</h2>
+<div class="scroll"><table id="ct"></table></div>
+<p style="margin-top:14px">Відео: MP4 (H.264), 1920×1080, гучність −18 LUFS. Після додавання: <a class="f" href="server/tools/normalize-media.py">normalize-media.py</a> вирівнює звук, <a class="f" href="server/tools/make-lite-videos.py">make-lite-videos.py</a> робить легкі копії для слабких телевізорів.</p>
+
+<h2 id="code">Код</h2>
+<p>Детальний граф зв'язків між файлами й функціями: <a class="f" href="graphify-out/graph.html">graphify-out/graph.html</a> (2081 вузол, для показу потрібен інтернет).</p>
+<div class="two" id="codeBox"></div>
+
+<h2 id="run">Запуск і тест</h2>
+<div class="scroll"><table id="rt"></table></div>
+
+<h2 id="todo">Не забути</h2>
+<p>Знайдено в коді під час складання карти. Галочки зберігаються в цьому браузері.</p>
+<ul class="check" id="ck"></ul>
+</main>
+<script>
+const f=(p,t)=>`<a class="f" href="${p}">${t||p}</a>`, S='server/', M='server/minigames/', C='client/src/components/', A='client/public/assets/';
+const step=(n,c,t,d,files)=>`<li style="--c:var(--${c})"><span class="n">${n}</span><b>${t}</b><div class="d">${d.map(x=>`<div>${x}</div>`).join('')}<div>${files.map(p=>f(p,p.split('/').pop())).join(', ')}</div></div></li>`;
+document.getElementById('flowBox').innerHTML=
+`<ol class="flow">`+
+step(1,'tv','Завантаження і меню',['Телевізор наперед завантажує всі медіафайли. Ведучий обирає категорію і складність: легка, середня, складна або наростаюча.'],[C+'MediaPreloader.jsx','client/src/App.js'])+
+step(2,'ph','Лобі',['Гравці вводять код, ім\'я і вибирають персонажа з 8. Адмін може додати ботів і починає гру. Категорія має містити щонайменше 9 активних питань.'],[S+'handlers.js',S+'rooms.js',S+'bots.js'])+
+step(3,'tv','Інтро і правила',['Заставка з кожним персонажем, далі відео правил і привітання гравців.'],[C+'IntroScene.jsx',C+'WelcomePlayers.jsx'])+
+`</ol><div class="loop"><p>Повторюється 9 раундів</p><ol class="flow">`+
+step(4,'tv','Оголошення раунду',['Ролик «РАУНД N», наступний по черзі з папки. Якщо папка порожня, показується напис.','Стан: <code>QUESTION_ANNOUNCE</code>'],[S+'media.js',C+'CinemaClip.jsx',C+'RoundIntro.jsx'])+
+step(5,'tv','Питання',['Випадковий відеофон і текст питання.','Стан: <code>QUESTION_PLAY</code>'],[S+'questions.js',C+'TypewriterSubtitles.jsx'])+
+step(6,'ph','Відповідь',['30 секунд, 4 варіанти. Коли відповіли всі, раунд закінчується раніше. Гравці можуть кидати реакції на екран.','Стан: <code>ANSWER_PHASE</code>'],[S+'phases.js',C+'HorrorTimer.jsx',C+'Reactions.jsx'])+
+step(7,'tv','Результати',['Ролик після раунду, правильна відповідь і рейтинг, потім ролик-реакція: усі вгадали, частина або ніхто.','Стан: <code>SCORES</code>'],[C+'RoundResults.jsx',S+'media.js'])+
+step(8,'srv','Міні-гра, якщо хтось помилився',['Сервер вибирає ще не зіграну. Після неї нараховуються бали, знімаються життя, а перші місця отримують картки-пастки.'],[M+'index.js',C+'MinigameHost.jsx'])+
+`</ol></div><ol class="flow">`+
+step(9,'srv','Фінальна гонка',['Питання по 10 секунд, картки-пастки, темрява наздоганяє.','Стан: <code>FINAL_BATTLE</code>'],[S+'finalBattle.js',C+'FinalBattle.jsx'])+
+step(10,'tv','Переможець і титри',['Сцена переможця, підсумкова таблиця, титри.','Стан: <code>FINISHED</code>'],[C+'FinalBattle.jsx'])+
+`</ol><p>На будь-якому етапі адмін може поставити паузу (${f(S+'clock.js','clock.js')}, ${f(C+'PauseOverlay.jsx','PauseOverlay.jsx')}). Телефон, який відпав, має 3 хвилини, щоб повернутися на своє місце.</p>`;
+
+const low='Життя: у 4+ гравців втрачають троє найгірших, у 2–3 — один. За нічиєї на межі — усі з цим рахунком.';
+const games=[
+['trueFalse','Правда / Брехня','30 секунд: правда чи брехня. Єдина гра, де бали рахує телефон.','Життя: усі з найнижчим рахунком.','trueFalse','TrueFalseMinigame'],
+['mathRush','Тупоматика','Приклади на швидкість: +1 за правильну відповідь, −1 за помилку.','Життя: один, з найнижчим рахунком.','mathRush','MathRushMinigame'],
+['rps','Камінь, ножиці, папір, паяльник, Янукович','П\'ять варіантів, кожен б\'є двох і програє двом. Гра на вибування.','Життя: один, хто вилетів останнім.','rps','RockPaperScissorsMinigame'],
+['hotBomb','Гаряча бомба','Ланцюжок слів на останню літеру: тварини, міста або імена. 2 хвилини, 15 секунд на хід.','Життя: кожен, у кого вибухнула бомба.','hotBomb','HotBombMinigame'],
+['tugOfWar','Перетягни канат','Дві команди тиснуть на швидкість до 2 перемог.','Життя: уся команда, що програла. Дві нічиї поспіль — усі.','tugOfWar','TugOfWarMinigame','Лише за парної кількості. З 5-го раунду йде першою.'],
+['rat','Серед нас: КРИСА','Таємне голосування: підмутити зарядку чи не чіпати. 30 секунд.','Життя: одна криса — усі, крім неї. Кілька крис — лише вони. Усі криси — усі.','rat','RatMinigame'],
+['memory','Меморі: кольоровий хаос','Запам\'ятати ряд предметів, потім відновити порядок або кольори.','Життя: з найменшим балом.','memory','MemoryMinigame'],
+['tune','Вгадай мелодію','5 уривків по 15 секунд, що швидше, то більше балів.',low,'nameThatTune','NameThatTuneMinigame'],
+['perfectSecond','Ідеальна секунда','Зупинити годинник рівно на 10,00. Таймер зникає. 3 раунди.','Життя: один, з найнижчим рахунком.','perfectSecond','PerfectSecondMinigame'],
+['tapeMeasure','До міліметра!','Витягнути рулетку на задану кількість сантиметрів на око. 3 раунди.','Життя: один, з найнижчим рахунком.','tapeMeasure','TapeMeasureMinigame'],
+['shellShock','Не кліпай!','Три стаканчики міняються місцями, вгадати потрібний. 3 раунди.','Життя: усі з найнижчою сумою балів.','shellShock','ShellShockMinigame'],
+['blur','Розмита картинка','Фото поступово стає чітким, вгадати швидше за інших. 3 раунди.',low,'blurPicture','BlurPictureMinigame'],
+['map','Карта України','Поставити позначку на місто. 3 раунди по 15 секунд.',low,'mapUkraine','MapUkraineMinigame','Лише в категорії «Захист України».'],
+['globe','Глобус','Знайти країну на глобусі. 3 раунди по 20 секунд.',low,'globe','GlobeMinigame','У всіх категоріях, крім «Захист України».'],
+['colorTrap','Пастка кольору','Колір букв чи слово? Є пастки, комбо і бомби з фарбою. 3 раунди по 25 секунд.',low,'colorTrap','ColorTrapMinigame'],
+['draw','Намалюй фігуру','Намалювати фігуру за назвою, схожість у відсотках. 3 раунди.',low,'drawShape','DrawShapeMinigame'],
+['translate','Translate or Die','Переклад з англійської: слова, хибні друзі, ідіоми. 3 раунди.',low,'translate','TranslateMinigame'],
+['rhythm','Повтори ритм','Повторити ритм барабана з телевізора. 3 раунди.',low,'rhythm','RhythmMinigame','Вимкнена: список DISABLED у server/minigames/index.js.']];
+document.getElementById('mg').innerHTML=games.map(g=>`<article class="card${g[0]=='rhythm'?' off':''}"><h3>${g[1]}</h3>${g[6]?`<span class="tag">${g[6]}</span>`:''}<p>${g[2]}</p><p class="life">${g[3]}</p><div class="files"><span class="mute">id: <code>${g[0]}</code></span>${f(M+g[4]+'.js',g[4]+'.js')}${f(C+g[5]+'.jsx',g[5]+'.jsx')}</div></article>`).join('');
+document.getElementById('q').oninput=e=>{const v=e.target.value.toLowerCase();for(const c of document.querySelectorAll('#mg .card'))c.style.display=c.textContent.toLowerCase().includes(v)?'':'none'};
+
+const rows=(id,head,list)=>document.getElementById(id).innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+list.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+rows('traps',['Картка','Що робить'],[['Підніжка','Якщо відповів першим: +4 собі або −3 цілі'],['Пастка','Вгадай, на скільки зрушить ціль: якщо так, вона відкочується на 2'],['Лід','Крок цілі зменшується вдвічі'],['Клякса','Чорнило на відповідях цілі, треба стерти пальцем'],['Догори ногами','Відповіді цілі перевернуті'],['Без літер','У відповідях цілі бракує літер'],['Оберіг','Скасовує одну картку, кинуту в тебе']]);
+const R=A+'rounds/';
+rows('ct',['Що','Куди','Зараз є','Щоб запрацювало'],[
+['Питання','Адмінка <code>/admin</code> або імпорт CSV / JSON','385 у 3 категоріях','одразу'],
+['Ролики «РАУНД N»',f(R+'announce/','assets/rounds/announce/round-1 … round-9'),'по 2 на раунд','одразу'],
+['Фон під питанням',f(R+'question/','assets/rounds/question'),'2','одразу'],
+['Ролики після раунду',f(R+'after-round/','assets/rounds/after-round'),'9','одразу'],
+['Реакції на результат',f(R+'results/','assets/rounds/results'),'усі вгадали 7, частина 6, ніхто 1','одразу'],
+['Пісні',f(A+'minigames/name-that-tune/songs/','assets/minigames/name-that-tune/songs')+' і '+f(S+'data/tunes.json','tunes.json'),'39 файлів','з наступної міні-гри'],
+['Правда / Брехня',f(S+'data/trueFalse.json'),'459 тверджень','з наступної гри'],
+['Розмиті картинки',f(A+'minigames/blur-picture/','assets/minigames/blur-picture/images')+' і '+f(S+'data/blurPictures.json','blurPictures.json'),'71','з наступної міні-гри'],
+['Слова для перекладу',f(S+'data/translateWords.json'),'144','з наступної гри'],
+['Слова для бомби',f(S+'data/ukrainianAnimals.json','ukrainianAnimals.json')+', '+f(S+'data/bombPlaces.json','bombPlaces.json')+', '+f(S+'data/bombNames.json','bombNames.json'),'676 / 1150 / 270','перезапустити сервер'],
+['Міста і країни',f(S+'data/mapCities.json','mapCities.json')+', '+f(S+'data/globeCountries.json','globeCountries.json'),'30 / 60','з наступної міні-гри'],
+['Меню, інтро, правила, фінал',f(A,'client/public/assets')+' — замінити файл з тією ж назвою','','перезібрати клієнт']]);
+
+const code=[['Сервер',[[S+'server.js','запуск, адреси, роздача файлів'],[S+'config.js','усі числа гри: таймери, бали, життя, фінал'],[S+'phases.js','хід гри від раунду до фіналу'],[S+'handlers.js','події від телевізора й телефонів'],[S+'rooms.js','кімнати й гравці'],[S+'questions.js','вибір 9 питань за складністю'],[S+'media.js','який ролик показати'],[S+'clock.js','час і пауза'],[S+'finalBattle.js','правила фіналу'],[S+'finalTraps.js','картки-пастки'],[S+'reactions.js','емодзі на екран'],[S+'bots.js','тестові боти'],[S+'exam.js','режим «Перевірка знань»']]],
+['Питання й адмінка',[[S+'content/store.js','база питань'],[S+'content/usage.js','що вже грали, щоб не повторювалось'],[S+'content/csv.js','імпорт та експорт CSV'],[S+'admin/routes.js','API адмінки'],[S+'admin/auth.js','вхід за паролем'],[S+'admin/public/admin.js','сторінка адмінки']]],
+['Клієнт',[['client/src/index.js','вибір: гра, контрольна чи вчитель'],['client/src/App.js','усі екрани гри й події (2684 рядки)'],['client/src/game/deviceMode.js','телевізор чи телефон, якість відео'],['client/src/game/gameClock.js','час гри на екрані, пауза'],['client/src/game/mediaGuard.js','захист від збоїв відео на телевізорі'],['client/src/game/liteMode.js','легкий режим для слабких телевізорів'],[C+'MediaPreloader.jsx','попереднє завантаження'],[C+'PhoneScreenGuard.jsx','екран телефона під час гри'],[C+'MyCards.jsx','картки гравця на телефоні'],['client/src/exam/ExamTeacher.jsx','сторінка вчителя'],['client/src/exam/ExamStudent.jsx','сторінка учня']]],
+['Додати нову міні-гру',[[M+'index.js','1. створити файл поруч і вписати його в MINIGAMES'],[C+'MinigameHost.jsx','2. створити компонент і вписати його в MINIGAME_COMPONENTS'],[S+'bots.js','3. навчити ботів, якщо потрібні для тесту']]]];
+document.getElementById('codeBox').innerHTML=code.map(([t,l])=>`<section><h3 style="margin-top:18px">${t}</h3><table>${l.map(([p,d])=>`<tr><td>${f(p,p.split('/').pop())}</td><td>${d}</td></tr>`).join('')}</table></section>`).join('');
+
+rows('rt',['Що','Як'],[
+['Сервер','<code>cd server; npm start</code> → <code>http://localhost:3001</code>'],
+['Клієнт для розробки','<code>cd client; npm start</code> → <code>http://localhost:3000</code>. Якщо порт 3000 зайнятий Docker, потрібен інший порт і <code>REACT_APP_SERVER_URL=http://IP-комп\'ютера:3001</code>'],
+['Збірка для показу','<code>cd client; npm run build</code>, далі все віддає сервер на 3001'],
+['Тести сервера','<code>cd server; npm test</code>'],
+['Одна міні-гра після кожного раунду','PowerShell: <code>$env:MINIGAME_DEMO="rps"; npm start</code>. Підходить будь-який id з карток вище'],
+['Одразу фінал','<code>$env:FINAL_DEMO="1"; npm start</code> або сторінка <code>?finalPreview=display</code> / <code>=mobile</code>'],
+['Екран результатів','<code>?scoresDebug=1</code>, вимкнути: <code>?scoresDebug=0</code>'],
+['Примусово телевізор чи телефон','<code>/tv</code> або <code>/phone</code>, пристрій запам\'ятає вибір'],
+['Легке відео','<code>?video=lite</code>']]);
+
+const todo=['Встановити <code>ADMIN_PASSWORD</code>: без нього пароль адмінки — «admin».','Перезібрати клієнт: <code>client/build</code> від 14.12.2026 старіший за код, а саме його віддає порт 3001.','Вимкнути тестових ботів перед показом: <code>TEST_BOTS=0</code>. Разом з ними вимкнеться і стрибок одразу у фінал.','Не перезапускати сервер під час гри: усі кімнати зникнуть.','Категорія «Матюки» активна, але в ній 0 питань, тож гра з нею не почнеться.','Папка <code>results/all-wrong</code> має лише 1 ролик, тож він повторюватиметься щоразу.','«Повтори ритм» вимкнена: доробити або прибрати.','<code>ARCHITECTURE.md</code> і <code>README.md</code> застаріли: там 8 міні-ігор, 15 секунд на відповідь і 6-значний код.'];
+document.getElementById('ck').innerHTML=todo.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}"><span>${t}</span></label></li>`).join('');
+for(const c of document.querySelectorAll('#ck input')){const k='karta-'+c.dataset.i;try{c.checked=localStorage[k]==='1'}catch{}c.onchange=()=>{try{localStorage[k]=c.checked?'1':'0'}catch{}}}
+</script>
+</body>
+</html>

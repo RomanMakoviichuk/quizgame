@@ -41,3 +41,6 @@ yarn-error.log*
 /server/content/*.backup-*.json
 /server/logs/
 /media-lite/
+
+# graphify working cache (rebuilt by `graphify update .`)
+/graphify-out/cache/

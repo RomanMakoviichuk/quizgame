@@ -1,0 +1,4252 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1798369107.1053612,
+    "seen": 1798369152.369192,
+    "ast_hash": "d5fd75cef25ec8e05872233147d5a8fa",
+    "semantic_hash": "d5fd75cef25ec8e05872233147d5a8fa",
+    "ast_empty": true
+  },
+  ".mcp.json": {
+    "mtime": 1788438063.1906888,
+    "seen": 1798369152.369192,
+    "ast_hash": "69d7d19cd89c8584cf4ccdd4a5ec335a",
+    "semantic_hash": "69d7d19cd89c8584cf4ccdd4a5ec335a"
+  },
+  "client/.eslintrc.js": {
+    "mtime": 1777917650.3716614,
+    "seen": 1798369152.369192,
+    "ast_hash": "43d55d551bdfd1b1becefbf2b6a46c5f",
+    "semantic_hash": "43d55d551bdfd1b1becefbf2b6a46c5f"
+  },
+  "client/package.json": {
+    "mtime": 1777917650.3716614,
+    "seen": 1798369152.369192,
+    "ast_hash": "7ab49f0f39f2a5c655df3c62e78e7ee9",
+    "semantic_hash": "7ab49f0f39f2a5c655df3c62e78e7ee9"
+  },
+  "client/public/assets/minigames/globe/world.json": {
+    "mtime": 1797074871.0576384,
+    "seen": 1798369152.369192,
+    "ast_hash": "1c769ebc18086f2f8ca2e11971ad64e2",
+    "semantic_hash": "1c769ebc18086f2f8ca2e11971ad64e2",
+    "ast_empty": true
+  },
+  "client/public/assets/minigames/ukraine-map/ukraine-map.json": {
+    "mtime": 1797074871.0586395,
+    "seen": 1798369152.369192,
+    "ast_hash": "0de6bcc821a739da5eccce487ca7496d",
+    "semantic_hash": "0de6bcc821a739da5eccce487ca7496d",
+    "ast_empty": true
+  },
+  "client/public/manifest.json": {
+    "mtime": 1797253640.1666746,
+    "seen": 1798369152.369192,
+    "ast_hash": "cadd5976f171b65fe7b3f411aca3a92f",
+    "semantic_hash": "cadd5976f171b65fe7b3f411aca3a92f"
+  },
+  "client/public/media-sw.js": {
+    "mtime": 1796570251.6608348,
+    "seen": 1798369152.369192,
+    "ast_hash": "32b477ca274623d29164cc5f625888d7",
+    "semantic_hash": "32b477ca274623d29164cc5f625888d7"
+  },
+  "client/src/App.css": {
+    "mtime": 1798370669.7260778,
+    "seen": 1798373199.9561503,
+    "ast_hash": "f0d767353c79f6892bf05234389d1ab4",
+    "semantic_hash": ""
+  },
+  "client/src/App.js": {
+    "mtime": 1798369663.8850436,
+    "seen": 1798373199.9561503,
+    "ast_hash": "e8d25dd693f2602b84b9f944b1205b2a",
+    "semantic_hash": ""
+  },
+  "client/src/components/BlurPictureMinigame.css": {
+    "mtime": 1798370669.6746092,
+    "seen": 1798373199.9561503,
+    "ast_hash": "8ed1e6e717fa01c2ef882e8f76031cf9",
+    "semantic_hash": ""
+  },
+  "client/src/components/BlurPictureMinigame.jsx": {
+    "mtime": 1797253640.3229322,
+    "seen": 1798369152.3701985,
+    "ast_hash": "2a9447631b8d954c7687e0197ef5b186",
+    "semantic_hash": "2a9447631b8d954c7687e0197ef5b186"
+  },
+  "client/src/components/CinemaClip.css": {
+    "mtime": 1792352417.54626,
+    "seen": 1798369152.3701985,
+    "ast_hash": "e200bdec5fdd8deeec823bedb59bcc3e",
+    "semantic_hash": "e200bdec5fdd8deeec823bedb59bcc3e",
+    "ast_empty": true
+  },
+  "client/src/components/CinemaClip.jsx": {
+    "mtime": 1792571662.055343,
+    "seen": 1798369152.3701985,
+    "ast_hash": "a44f4a666c12e469ff1099e53692c6c5",
+    "semantic_hash": "a44f4a666c12e469ff1099e53692c6c5"
+  },
+  "client/src/components/ColorTrapMinigame.css": {
+    "mtime": 1798372986.433667,
+    "seen": 1798373199.9561503,
+    "ast_hash": "b607aa79c8c8cf87d39b278e4adb8b0f",
+    "semantic_hash": ""
+  },
+  "client/src/components/ColorTrapMinigame.jsx": {
+    "mtime": 1797253640.359997,
+    "seen": 1798369152.3701985,
+    "ast_hash": "8489915e83eebdb7dfc652d5fd3969ea",
+    "semantic_hash": "8489915e83eebdb7dfc652d5fd3969ea"
+  },
+  "client/src/components/DarkPause.css": {
+    "mtime": 1792411904.00598,
+    "seen": 1798369152.3701985,
+    "ast_hash": "5d2a9522122f95457f8ac37840524365",
+    "semantic_hash": "5d2a9522122f95457f8ac37840524365",
+    "ast_empty": true
+  },
+  "client/src/components/DarkPause.jsx": {
+    "mtime": 1792411904.00598,
+    "seen": 1798369152.3701985,
+    "ast_hash": "1d9a43f9c87fe75536b2f0c54d2dffb4",
+    "semantic_hash": "1d9a43f9c87fe75536b2f0c54d2dffb4"
+  },
+  "client/src/components/DrawShapeMinigame.css": {
+    "mtime": 1797253640.3712592,
+    "seen": 1798369152.3701985,
+    "ast_hash": "ea5925b12c2a8a2ee6bf63af1ac81c3a",
+    "semantic_hash": "ea5925b12c2a8a2ee6bf63af1ac81c3a",
+    "ast_empty": true
+  },
+  "client/src/components/DrawShapeMinigame.jsx": {
+    "mtime": 1797253640.3889737,
+    "seen": 1798369152.3701985,
+    "ast_hash": "63927d430363f261ca1320cb3f5f33e8",
+    "semantic_hash": "63927d430363f261ca1320cb3f5f33e8"
+  },
+  "client/src/components/FadeVideo.css": {
+    "mtime": 1792514412.530022,
+    "seen": 1798369152.3701985,
+    "ast_hash": "59b883369cdf5b01876faf982300931b",
+    "semantic_hash": "59b883369cdf5b01876faf982300931b",
+    "ast_empty": true
+  },
+  "client/src/components/FadeVideo.jsx": {
+    "mtime": 1796409050.499182,
+    "seen": 1798369152.3701985,
+    "ast_hash": "6064e85528bc5149d8b36aa545415d70",
+    "semantic_hash": "6064e85528bc5149d8b36aa545415d70"
+  },
+  "client/src/components/FinalBattle.css": {
+    "mtime": 1798464160.572696,
+    "seen": 1798464363.4945529,
+    "ast_hash": "b3325b8f3b998df02c23655f41d08641",
+    "semantic_hash": ""
+  },
+  "client/src/components/FinalBattle.jsx": {
+    "mtime": 1798466605.5027978,
+    "seen": 1798466678.2705138,
+    "ast_hash": "c59c1617fe9be98e0cb02b3796584dce",
+    "semantic_hash": ""
+  },
+  "client/src/components/FinalTraps.css": {
+    "mtime": 1798466179.0193996,
+    "seen": 1798466334.9223373,
+    "ast_hash": "eacf439b95bb3823c36d11a0d03b7e74",
+    "semantic_hash": ""
+  },
+  "client/src/components/FinalTraps.jsx": {
+    "mtime": 1798466605.5017974,
+    "seen": 1798466678.2705138,
+    "ast_hash": "f1940aede0bd45f92bdc782510a2cdc6",
+    "semantic_hash": ""
+  },
+  "client/src/components/FireTitle.css": {
+    "mtime": 1792572258.476125,
+    "seen": 1798369152.3701985,
+    "ast_hash": "7cd225ea959b7ee6bbf5fa24b73a37c6",
+    "semantic_hash": "7cd225ea959b7ee6bbf5fa24b73a37c6",
+    "ast_empty": true
+  },
+  "client/src/components/FireTitle.jsx": {
+    "mtime": 1792572258.5022357,
+    "seen": 1798369152.3701985,
+    "ast_hash": "ca14e5bd5734ab7bd4c5b1c3e9c10e32",
+    "semantic_hash": "ca14e5bd5734ab7bd4c5b1c3e9c10e32"
+  },
+  "client/src/components/FunBackdrop.css": {
+    "mtime": 1792480296.1930635,
+    "seen": 1798369152.3701985,
+    "ast_hash": "8b009118fda34ad857357994380e4fdc",
+    "semantic_hash": "8b009118fda34ad857357994380e4fdc",
+    "ast_empty": true
+  },
+  "client/src/components/FunBackdrop.jsx": {
+    "mtime": 1792480296.1920612,
+    "seen": 1798369152.3701985,
+    "ast_hash": "60cd3345946caf12ec8bdae5e5ebf301",
+    "semantic_hash": "60cd3345946caf12ec8bdae5e5ebf301"
+  },
+  "client/src/components/GlobeMinigame.css": {
+    "mtime": 1797253640.4607463,
+    "seen": 1798369152.3717039,
+    "ast_hash": "b91f8f9e79c1ede5d86eb9571103105a",
+    "semantic_hash": "b91f8f9e79c1ede5d86eb9571103105a",
+    "ast_empty": true
+  },
+  "client/src/components/GlobeMinigame.jsx": {
+    "mtime": 1797253640.472291,
+    "seen": 1798369152.3717039,
+    "ast_hash": "1fcd433d00d4e95324aa94ae044e4a9f",
+    "semantic_hash": "1fcd433d00d4e95324aa94ae044e4a9f"
+  },
+  "client/src/components/HorrorTimer.css": {
+    "mtime": 1773562767.1061592,
+    "seen": 1798369152.3717039,
+    "ast_hash": "d389f205068d0e225fd52fbbb605bd6c",
+    "semantic_hash": "d389f205068d0e225fd52fbbb605bd6c",
+    "ast_empty": true
+  },
+  "client/src/components/HorrorTimer.jsx": {
+    "mtime": 1792604557.2974386,
+    "seen": 1798369152.3717039,
+    "ast_hash": "9aa4ff6a5a73bdf74fdf17cc2dce5674",
+    "semantic_hash": "9aa4ff6a5a73bdf74fdf17cc2dce5674"
+  },
+  "client/src/components/HotBombMinigame.css": {
+    "mtime": 1798372466.746291,
+    "seen": 1798373199.9561503,
+    "ast_hash": "dc7f9b368b17b3174d76230b5ab6fa81",
+    "semantic_hash": ""
+  },
+  "client/src/components/HotBombMinigame.jsx": {
+    "mtime": 1797253640.546877,
+    "seen": 1798369152.3717039,
+    "ast_hash": "7f114820b80fc9f49591c1b4545bd46a",
+    "semantic_hash": "7f114820b80fc9f49591c1b4545bd46a"
+  },
+  "client/src/components/IntroScene.jsx": {
+    "mtime": 1796575186.572527,
+    "seen": 1798369152.3717039,
+    "ast_hash": "10501b7c6d395250619c95ff5ada4801",
+    "semantic_hash": "10501b7c6d395250619c95ff5ada4801"
+  },
+  "client/src/components/MapUkraineMinigame.css": {
+    "mtime": 1798372530.301792,
+    "seen": 1798373199.9561503,
+    "ast_hash": "bbcea2702f39b637ee741581780a8c17",
+    "semantic_hash": ""
+  },
+  "client/src/components/MapUkraineMinigame.jsx": {
+    "mtime": 1797253640.5677526,
+    "seen": 1798369152.3717039,
+    "ast_hash": "a64299d304145f3b3deb424da17d4666",
+    "semantic_hash": "a64299d304145f3b3deb424da17d4666"
+  },
+  "client/src/components/MathRushMinigame.css": {
+    "mtime": 1797253640.6118062,
+    "seen": 1798369152.3717039,
+    "ast_hash": "4b862eb6a0fdf9b7befc2c148581d4f7",
+    "semantic_hash": "4b862eb6a0fdf9b7befc2c148581d4f7",
+    "ast_empty": true
+  },
+  "client/src/components/MathRushMinigame.jsx": {
+    "mtime": 1797253640.6219735,
+    "seen": 1798369152.3717039,
+    "ast_hash": "6674826f836392e0e9fc66887e8008c4",
+    "semantic_hash": "6674826f836392e0e9fc66887e8008c4"
+  },
+  "client/src/components/MediaPreloader.css": {
+    "mtime": 1792569836.6992478,
+    "seen": 1798369152.3717039,
+    "ast_hash": "aeaf764e4675efd8ec11a7272ee222e9",
+    "semantic_hash": "aeaf764e4675efd8ec11a7272ee222e9",
+    "ast_empty": true
+  },
+  "client/src/components/MediaPreloader.jsx": {
+    "mtime": 1796407288.3555698,
+    "seen": 1798369152.3717039,
+    "ast_hash": "8d4d2f04f5d4904efae083727e0f0777",
+    "semantic_hash": "8d4d2f04f5d4904efae083727e0f0777"
+  },
+  "client/src/components/MemoryMinigame.css": {
+    "mtime": 1797253640.6231732,
+    "seen": 1798369152.37271,
+    "ast_hash": "4ffa728d213822e324bd1a980506d334",
+    "semantic_hash": "4ffa728d213822e324bd1a980506d334",
+    "ast_empty": true
+  },
+  "client/src/components/MemoryMinigame.jsx": {
+    "mtime": 1797253640.6711075,
+    "seen": 1798369152.37271,
+    "ast_hash": "f962d116ed153357de6d8463f4f6b72a",
+    "semantic_hash": "f962d116ed153357de6d8463f4f6b72a"
+  },
+  "client/src/components/MinigameHost.jsx": {
+    "mtime": 1797253640.840282,
+    "seen": 1798369152.37271,
+    "ast_hash": "d56d524fa8e2b723986923108c1ad4f4",
+    "semantic_hash": "d56d524fa8e2b723986923108c1ad4f4"
+  },
+  "client/src/components/MyCards.css": {
+    "mtime": 1797253640.8970163,
+    "seen": 1798369152.37271,
+    "ast_hash": "8899fcf00ec08d2f51a6e038adb1290d",
+    "semantic_hash": "8899fcf00ec08d2f51a6e038adb1290d",
+    "ast_empty": true
+  },
+  "client/src/components/MyCards.jsx": {
+    "mtime": 1798369564.9821923,
+    "seen": 1798373199.9561503,
+    "ast_hash": "18c588dc9e0165383c249b06180e2a20",
+    "semantic_hash": ""
+  },
+  "client/src/components/NameThatTuneMinigame.css": {
+    "mtime": 1797253641.0029685,
+    "seen": 1798369152.37271,
+    "ast_hash": "f80d2b202916ff3a648b3101f1ba550b",
+    "semantic_hash": "f80d2b202916ff3a648b3101f1ba550b",
+    "ast_empty": true
+  },
+  "client/src/components/NameThatTuneMinigame.jsx": {
+    "mtime": 1797253641.0332513,
+    "seen": 1798369152.37271,
+    "ast_hash": "609a387d990e2020c20148cced534347",
+    "semantic_hash": "609a387d990e2020c20148cced534347"
+  },
+  "client/src/components/PauseOverlay.css": {
+    "mtime": 1798370244.465617,
+    "seen": 1798373199.9561503,
+    "ast_hash": "97701ff23647f2cbc7e05de25d129de7",
+    "semantic_hash": ""
+  },
+  "client/src/components/PauseOverlay.jsx": {
+    "mtime": 1792489130.8567054,
+    "seen": 1798369152.37271,
+    "ast_hash": "f196616568095a0ff2faeebfb50e1617",
+    "semantic_hash": "f196616568095a0ff2faeebfb50e1617"
+  },
+  "client/src/components/PerfectSecondMinigame.css": {
+    "mtime": 1798370381.323322,
+    "seen": 1798373199.9561503,
+    "ast_hash": "a09fa78a86865ccb2f073dbfa1d6767f",
+    "semantic_hash": ""
+  },
+  "client/src/components/PerfectSecondMinigame.jsx": {
+    "mtime": 1797253641.117634,
+    "seen": 1798369152.37271,
+    "ast_hash": "539937b09ec4ff3db4eed4a3725aedd5",
+    "semantic_hash": "539937b09ec4ff3db4eed4a3725aedd5"
+  },
+  "client/src/components/PhoneScreenGuard.css": {
+    "mtime": 1798371638.1402228,
+    "seen": 1798373199.9561503,
+    "ast_hash": "d3ab377c26a49b89b7339437875b30d3",
+    "semantic_hash": ""
+  },
+  "client/src/components/PhoneScreenGuard.jsx": {
+    "mtime": 1798370244.492721,
+    "seen": 1798373199.9561503,
+    "ast_hash": "4eafc5e13bdde34bce9ce466f4af73ea",
+    "semantic_hash": ""
+  },
+  "client/src/components/RatMinigame.css": {
+    "mtime": 1797253641.1967816,
+    "seen": 1798369152.37271,
+    "ast_hash": "fe8aec54dcde82f841cef5613341f05c",
+    "semantic_hash": "fe8aec54dcde82f841cef5613341f05c",
+    "ast_empty": true
+  },
+  "client/src/components/RatMinigame.jsx": {
+    "mtime": 1797253641.2367868,
+    "seen": 1798369152.37271,
+    "ast_hash": "1304783f4d7727d8d62075354da0c1ef",
+    "semantic_hash": "1304783f4d7727d8d62075354da0c1ef"
+  },
+  "client/src/components/Reactions.css": {
+    "mtime": 1797253641.25402,
+    "seen": 1798369152.37271,
+    "ast_hash": "f2679ce75841ae09feb73929d1723320",
+    "semantic_hash": "f2679ce75841ae09feb73929d1723320",
+    "ast_empty": true
+  },
+  "client/src/components/Reactions.jsx": {
+    "mtime": 1797253641.275038,
+    "seen": 1798369152.37271,
+    "ast_hash": "2e3011cb169c9db393913748ad26027d",
+    "semantic_hash": "2e3011cb169c9db393913748ad26027d"
+  },
+  "client/src/components/RhythmMinigame.css": {
+    "mtime": 1797253641.2993782,
+    "seen": 1798369152.37271,
+    "ast_hash": "f39af94ac83ba0407c32982f1213fb73",
+    "semantic_hash": "f39af94ac83ba0407c32982f1213fb73",
+    "ast_empty": true
+  },
+  "client/src/components/RhythmMinigame.jsx": {
+    "mtime": 1797253641.3210344,
+    "seen": 1798369152.37271,
+    "ast_hash": "d7c7180e9f62865c6da82b31589f0760",
+    "semantic_hash": "d7c7180e9f62865c6da82b31589f0760"
+  },
+  "client/src/components/RockPaperScissorsMinigame.css": {
+    "mtime": 1798373019.9239545,
+    "seen": 1798373199.9561503,
+    "ast_hash": "ad6d03b763cd4d60d20b1362a4974ffe",
+    "semantic_hash": ""
+  },
+  "client/src/components/RockPaperScissorsMinigame.jsx": {
+    "mtime": 1797253641.379465,
+    "seen": 1798369152.37271,
+    "ast_hash": "940774a96eff361955d147f33d46a740",
+    "semantic_hash": "940774a96eff361955d147f33d46a740"
+  },
+  "client/src/components/RoundIntro.css": {
+    "mtime": 1788442322.920292,
+    "seen": 1798369152.37271,
+    "ast_hash": "060b59574b4d90d65fbec74bc47d39ea",
+    "semantic_hash": "060b59574b4d90d65fbec74bc47d39ea",
+    "ast_empty": true
+  },
+  "client/src/components/RoundIntro.jsx": {
+    "mtime": 1788442318.9242516,
+    "seen": 1798369152.37271,
+    "ast_hash": "859cd1a2c9c3087b37b2ca852a08641e",
+    "semantic_hash": "859cd1a2c9c3087b37b2ca852a08641e"
+  },
+  "client/src/components/RoundResults.css": {
+    "mtime": 1792571956.4777255,
+    "seen": 1798369152.374215,
+    "ast_hash": "0d0c6f709b7f9b030e9aa58c3f0192cd",
+    "semantic_hash": "0d0c6f709b7f9b030e9aa58c3f0192cd",
+    "ast_empty": true
+  },
+  "client/src/components/RoundResults.jsx": {
+    "mtime": 1792571973.1855412,
+    "seen": 1798369152.374215,
+    "ast_hash": "9039d5a58e429f00238f3d0f417ae13b",
+    "semantic_hash": "9039d5a58e429f00238f3d0f417ae13b"
+  },
+  "client/src/components/SceneGuard.jsx": {
+    "mtime": 1792692061.7642205,
+    "seen": 1798369152.374215,
+    "ast_hash": "68f8b11aea3a7ab2a881968fd413ed80",
+    "semantic_hash": "68f8b11aea3a7ab2a881968fd413ed80"
+  },
+  "client/src/components/ShellShockMinigame.css": {
+    "mtime": 1797253641.4111087,
+    "seen": 1798369152.374215,
+    "ast_hash": "0b1738c3449b96ec2a63bb9057aaa82f",
+    "semantic_hash": "0b1738c3449b96ec2a63bb9057aaa82f",
+    "ast_empty": true
+  },
+  "client/src/components/ShellShockMinigame.jsx": {
+    "mtime": 1797253641.4266942,
+    "seen": 1798369152.374215,
+    "ast_hash": "adef3a9ca588d32f7bb507c701cfc805",
+    "semantic_hash": "adef3a9ca588d32f7bb507c701cfc805"
+  },
+  "client/src/components/SoundUnlock.jsx": {
+    "mtime": 1792571673.3154964,
+    "seen": 1798369152.374215,
+    "ast_hash": "a80114ba8dffea2def2f6be9d7df99d6",
+    "semantic_hash": "a80114ba8dffea2def2f6be9d7df99d6"
+  },
+  "client/src/components/TapeMeasureMinigame.css": {
+    "mtime": 1798370381.323322,
+    "seen": 1798373199.9566727,
+    "ast_hash": "1a11d5a388fbee763adf6d16c0d53a7e",
+    "semantic_hash": ""
+  },
+  "client/src/components/TapeMeasureMinigame.jsx": {
+    "mtime": 1797253641.4617474,
+    "seen": 1798369152.374215,
+    "ast_hash": "6c1825ee3ff8a70e2fd60a9b8ab7398e",
+    "semantic_hash": "6c1825ee3ff8a70e2fd60a9b8ab7398e"
+  },
+  "client/src/components/TranslateMinigame.css": {
+    "mtime": 1797253641.496292,
+    "seen": 1798369152.374215,
+    "ast_hash": "0973889b88e24cc24978635cb613c823",
+    "semantic_hash": "0973889b88e24cc24978635cb613c823",
+    "ast_empty": true
+  },
+  "client/src/components/TranslateMinigame.jsx": {
+    "mtime": 1797253641.5250287,
+    "seen": 1798369152.374215,
+    "ast_hash": "77e4ecb07099348d447a419d21ef9660",
+    "semantic_hash": "77e4ecb07099348d447a419d21ef9660"
+  },
+  "client/src/components/TrueFalseAftermath.css": {
+    "mtime": 1792518659.1834257,
+    "seen": 1798369152.374215,
+    "ast_hash": "66906818debb73e7e786d184700a610f",
+    "semantic_hash": "66906818debb73e7e786d184700a610f",
+    "ast_empty": true
+  },
+  "client/src/components/TrueFalseAftermath.jsx": {
+    "mtime": 1792518659.174911,
+    "seen": 1798369152.374215,
+    "ast_hash": "f305f4b60b3d85d749f5a593cf397f86",
+    "semantic_hash": "f305f4b60b3d85d749f5a593cf397f86"
+  },
+  "client/src/components/TrueFalseMinigame.css": {
+    "mtime": 1798372840.8001525,
+    "seen": 1798373199.9566727,
+    "ast_hash": "661069b350137ff88d8e40910c61d8d6",
+    "semantic_hash": ""
+  },
+  "client/src/components/TrueFalseMinigame.jsx": {
+    "mtime": 1798370244.464613,
+    "seen": 1798373199.9566727,
+    "ast_hash": "08318a72c971b1a51edaf60437fa4c0f",
+    "semantic_hash": ""
+  },
+  "client/src/components/TugOfWarMinigame.css": {
+    "mtime": 1798371814.8868904,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9f7fe183ba3e548da05dfc84e7ea0e72",
+    "semantic_hash": ""
+  },
+  "client/src/components/TugOfWarMinigame.jsx": {
+    "mtime": 1797253641.694026,
+    "seen": 1798369152.375221,
+    "ast_hash": "9077dca53b15a19986db16de3df07d59",
+    "semantic_hash": "9077dca53b15a19986db16de3df07d59"
+  },
+  "client/src/components/TypewriterSubtitles.css": {
+    "mtime": 1773562767.1071537,
+    "seen": 1798369152.375221,
+    "ast_hash": "cc176924b4f5c017717f2239d76b8334",
+    "semantic_hash": "cc176924b4f5c017717f2239d76b8334",
+    "ast_empty": true
+  },
+  "client/src/components/TypewriterSubtitles.jsx": {
+    "mtime": 1792576170.1012955,
+    "seen": 1798369152.375221,
+    "ast_hash": "664f3725f81b217c2dbf1dd7fad72a13",
+    "semantic_hash": "664f3725f81b217c2dbf1dd7fad72a13"
+  },
+  "client/src/components/WelcomePlayers.css": {
+    "mtime": 1792411904.00598,
+    "seen": 1798369152.375221,
+    "ast_hash": "92053e39830073ad38a5dbf0d0eaed80",
+    "semantic_hash": "92053e39830073ad38a5dbf0d0eaed80",
+    "ast_empty": true
+  },
+  "client/src/components/WelcomePlayers.jsx": {
+    "mtime": 1792518647.945123,
+    "seen": 1798369152.375221,
+    "ast_hash": "cb2e334940fb3f961657c0f2784b136b",
+    "semantic_hash": "cb2e334940fb3f961657c0f2784b136b"
+  },
+  "client/src/components/finalBattlePreview.js": {
+    "mtime": 1798466605.5027978,
+    "seen": 1798466678.2705138,
+    "ast_hash": "d4f8e86fc08c41b7382debfe5b93a7b5",
+    "semantic_hash": ""
+  },
+  "client/src/components/mgFancy.css": {
+    "mtime": 1798372466.7238498,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f86ab32a58498a077357438715f03bba",
+    "semantic_hash": ""
+  },
+  "client/src/components/mgFancy.jsx": {
+    "mtime": 1797253642.2815812,
+    "seen": 1798369152.375221,
+    "ast_hash": "cc71a63b40ba506c275377b624d5f56f",
+    "semantic_hash": "cc71a63b40ba506c275377b624d5f56f"
+  },
+  "client/src/components/rhythmAudio.js": {
+    "mtime": 1797253642.2959702,
+    "seen": 1798369152.375221,
+    "ast_hash": "8900d4ad58d7eec9883d0518a073420c",
+    "semantic_hash": "8900d4ad58d7eec9883d0518a073420c"
+  },
+  "client/src/exam/ExamStudent.jsx": {
+    "mtime": 1795588413.6386533,
+    "seen": 1798369152.375221,
+    "ast_hash": "02f51b9938e1474083041b83b9c0d5e3",
+    "semantic_hash": "02f51b9938e1474083041b83b9c0d5e3"
+  },
+  "client/src/exam/ExamTeacher.jsx": {
+    "mtime": 1795597985.3190653,
+    "seen": 1798369152.3762207,
+    "ast_hash": "9e72e7626f94359313d424f0e97a150a",
+    "semantic_hash": "9e72e7626f94359313d424f0e97a150a"
+  },
+  "client/src/exam/exam.css": {
+    "mtime": 1795598691.7597907,
+    "seen": 1798369152.3762207,
+    "ast_hash": "b3e133328f6d360217033271a5067cd0",
+    "semantic_hash": "b3e133328f6d360217033271a5067cd0",
+    "ast_empty": true
+  },
+  "client/src/exam/examApi.js": {
+    "mtime": 1795597985.31756,
+    "seen": 1798369152.3762207,
+    "ast_hash": "493dd2b63c9fb27ca6e28416f8bae513",
+    "semantic_hash": "493dd2b63c9fb27ca6e28416f8bae513"
+  },
+  "client/src/game/audioLeveler.js": {
+    "mtime": 1794934368.3675315,
+    "seen": 1798369152.3762207,
+    "ast_hash": "dcd3dd151db8ac63647b57d10430e704",
+    "semantic_hash": "dcd3dd151db8ac63647b57d10430e704"
+  },
+  "client/src/game/constants.js": {
+    "mtime": 1788442238.1234336,
+    "seen": 1798369152.3762207,
+    "ast_hash": "ecbc7fb2b436c3ba7fbf35e67ce2cdea",
+    "semantic_hash": "ecbc7fb2b436c3ba7fbf35e67ce2cdea"
+  },
+  "client/src/game/deathSounds.js": {
+    "mtime": 1792518648.0715394,
+    "seen": 1798369152.3762207,
+    "ast_hash": "df64ba78f4a5bf1d58ad077b902086c3",
+    "semantic_hash": "df64ba78f4a5bf1d58ad077b902086c3"
+  },
+  "client/src/game/deviceMode.js": {
+    "mtime": 1796568141.4745815,
+    "seen": 1798369152.3762207,
+    "ast_hash": "c96b846cc49d356c7e63ffd0a02fa6d6",
+    "semantic_hash": "c96b846cc49d356c7e63ffd0a02fa6d6"
+  },
+  "client/src/game/gameClock.js": {
+    "mtime": 1792172145.9267082,
+    "seen": 1798369152.377221,
+    "ast_hash": "5e6824c72e11f5199771e0c8b2f506de",
+    "semantic_hash": "5e6824c72e11f5199771e0c8b2f506de"
+  },
+  "client/src/game/hotBombFx.js": {
+    "mtime": 1792235234.8123016,
+    "seen": 1798369152.377221,
+    "ast_hash": "4e005bfad5f707cb7feee8726e7bf816",
+    "semantic_hash": "4e005bfad5f707cb7feee8726e7bf816"
+  },
+  "client/src/game/liteMode.js": {
+    "mtime": 1792572301.5406225,
+    "seen": 1798369152.377221,
+    "ast_hash": "29f7b46afa7280eea57dcce42af6cbe1",
+    "semantic_hash": "29f7b46afa7280eea57dcce42af6cbe1"
+  },
+  "client/src/game/loudness.js": {
+    "mtime": 1798369698.832808,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a41f15d36770a66b565bc113df3a993e",
+    "semantic_hash": ""
+  },
+  "client/src/game/mediaGuard.js": {
+    "mtime": 1796568144.676245,
+    "seen": 1798369152.3777263,
+    "ast_hash": "ffc44cc56fe6664412ddc4f1b82712ea",
+    "semantic_hash": "ffc44cc56fe6664412ddc4f1b82712ea"
+  },
+  "client/src/game/mgSounds.js": {
+    "mtime": 1797253642.3244276,
+    "seen": 1798369152.3777263,
+    "ast_hash": "69441649fe8ff59607631f1b66efc5d9",
+    "semantic_hash": "69441649fe8ff59607631f1b66efc5d9"
+  },
+  "client/src/game/phoneScreen.js": {
+    "mtime": 1797253642.3366115,
+    "seen": 1798369152.3777263,
+    "ast_hash": "1a5025b30d2ea540d97b8e80b76b0748",
+    "semantic_hash": "1a5025b30d2ea540d97b8e80b76b0748"
+  },
+  "client/src/game/tintItem.js": {
+    "mtime": 1796555557.69316,
+    "seen": 1798369152.3777263,
+    "ast_hash": "4db00497ea688de058c821aeebdf57ae",
+    "semantic_hash": "4db00497ea688de058c821aeebdf57ae"
+  },
+  "client/src/game/tugFx.js": {
+    "mtime": 1792241515.7303271,
+    "seen": 1798369152.3777263,
+    "ast_hash": "24463977f27bb1af332e4190f2ef3bc1",
+    "semantic_hash": "24463977f27bb1af332e4190f2ef3bc1"
+  },
+  "client/src/game/victory.js": {
+    "mtime": 1792610596.787035,
+    "seen": 1798369152.3777263,
+    "ast_hash": "b79da977590de9fc9d9e06141aa9e4a0",
+    "semantic_hash": "b79da977590de9fc9d9e06141aa9e4a0"
+  },
+  "client/src/index.css": {
+    "mtime": 1773562767.1061592,
+    "seen": 1798369152.3777263,
+    "ast_hash": "570aa9827181d4822bd22e5d53758b37",
+    "semantic_hash": "570aa9827181d4822bd22e5d53758b37",
+    "ast_empty": true
+  },
+  "client/src/index.js": {
+    "mtime": 1796406578.0273395,
+    "seen": 1798369152.3777263,
+    "ast_hash": "08831356f4d65bd31292b45a0caf3e54",
+    "semantic_hash": "08831356f4d65bd31292b45a0caf3e54"
+  },
+  "client/src/reportWebVitals.js": {
+    "mtime": 1773397862.7261963,
+    "seen": 1798369152.3777263,
+    "ast_hash": "240e2381f826a9bb84d178b29b7b9abe",
+    "semantic_hash": "240e2381f826a9bb84d178b29b7b9abe"
+  },
+  "client/src/setupTests.js": {
+    "mtime": 1773397866.1010687,
+    "seen": 1798369152.3787322,
+    "ast_hash": "1a77571e1a8cf36018a41bcedf60db75",
+    "semantic_hash": "1a77571e1a8cf36018a41bcedf60db75"
+  },
+  "design/unused/burning-words.min.js": {
+    "mtime": 1773859239.7781503,
+    "seen": 1798369152.3787322,
+    "ast_hash": "5adec1fe60be3e66e51343a7bdef4297",
+    "semantic_hash": "5adec1fe60be3e66e51343a7bdef4297"
+  },
+  "server/admin/auth.js": {
+    "mtime": 1788451393.0628219,
+    "seen": 1798369152.3787322,
+    "ast_hash": "73a97136ab16b06b308c00698b190fc2",
+    "semantic_hash": "73a97136ab16b06b308c00698b190fc2"
+  },
+  "server/admin/auth.test.js": {
+    "mtime": 1788451786.6741157,
+    "seen": 1798369152.3787322,
+    "ast_hash": "b63320bc097a5967a8da12617345ca65",
+    "semantic_hash": "b63320bc097a5967a8da12617345ca65"
+  },
+  "server/admin/public/admin.css": {
+    "mtime": 1792561341.2946498,
+    "seen": 1798369152.3787322,
+    "ast_hash": "17f5efcadf31a5d2d33915bc708a7304",
+    "semantic_hash": "17f5efcadf31a5d2d33915bc708a7304",
+    "ast_empty": true
+  },
+  "server/admin/public/admin.js": {
+    "mtime": 1795712364.671196,
+    "seen": 1798369152.3787322,
+    "ast_hash": "d53a1d0d740a016e7958a6c09f2efad5",
+    "semantic_hash": "d53a1d0d740a016e7958a6c09f2efad5"
+  },
+  "server/admin/routes.js": {
+    "mtime": 1794935059.8037567,
+    "seen": 1798369152.3787322,
+    "ast_hash": "f2cfb9a6c6be7ec5cc3689a0d1c48989",
+    "semantic_hash": "f2cfb9a6c6be7ec5cc3689a0d1c48989"
+  },
+  "server/bots.js": {
+    "mtime": 1798465918.8408415,
+    "seen": 1798466334.9223373,
+    "ast_hash": "8e5c6747eeb3383c5fe15b85f0389aa9",
+    "semantic_hash": ""
+  },
+  "server/clock.js": {
+    "mtime": 1792172115.5757236,
+    "seen": 1798369152.3797321,
+    "ast_hash": "b333fdfeaafd8c4a878cf23bc7f3cb3f",
+    "semantic_hash": "b333fdfeaafd8c4a878cf23bc7f3cb3f"
+  },
+  "server/clock.test.js": {
+    "mtime": 1792172096.3267443,
+    "seen": 1798369152.3797321,
+    "ast_hash": "50c24a5a37ef6f1012d10f0452d46d58",
+    "semantic_hash": "50c24a5a37ef6f1012d10f0452d46d58"
+  },
+  "server/config.js": {
+    "mtime": 1798466605.4997704,
+    "seen": 1798466678.2705138,
+    "ast_hash": "6d294e52012f9e21c77517f1a0e2412e",
+    "semantic_hash": ""
+  },
+  "server/content/csv.js": {
+    "mtime": 1788451218.5321474,
+    "seen": 1798369152.3797321,
+    "ast_hash": "224a89294cf447a838c25e9e4781e800",
+    "semantic_hash": "224a89294cf447a838c25e9e4781e800"
+  },
+  "server/content/game.test.js": {
+    "mtime": 1792491823.944936,
+    "seen": 1798369152.380237,
+    "ast_hash": "2c31ddd7487923b5e414c639a2ca3c08",
+    "semantic_hash": "2c31ddd7487923b5e414c639a2ca3c08"
+  },
+  "server/content/seed.js": {
+    "mtime": 1792518648.0740516,
+    "seen": 1798369152.380237,
+    "ast_hash": "3246bc505ae829f4daa6f1e7f64c8ed8",
+    "semantic_hash": "3246bc505ae829f4daa6f1e7f64c8ed8"
+  },
+  "server/content/store.js": {
+    "mtime": 1795712364.6659894,
+    "seen": 1798369152.380237,
+    "ast_hash": "116fb9eb737cb6e8d25cf63ec0095bad",
+    "semantic_hash": "116fb9eb737cb6e8d25cf63ec0095bad"
+  },
+  "server/content/store.test.js": {
+    "mtime": 1795712385.343214,
+    "seen": 1798369152.380237,
+    "ast_hash": "6b4716680f970c9d7127c0c5de828168",
+    "semantic_hash": "6b4716680f970c9d7127c0c5de828168"
+  },
+  "server/content/usage.js": {
+    "mtime": 1795712876.767321,
+    "seen": 1798369152.380237,
+    "ast_hash": "f56d5f023e8c6a665d30dc1a2fc84051",
+    "semantic_hash": "f56d5f023e8c6a665d30dc1a2fc84051"
+  },
+  "server/content/usage.test.js": {
+    "mtime": 1792575243.0930526,
+    "seen": 1798369152.380237,
+    "ast_hash": "da4d38838be4e7fd78015fff9c2b24b3",
+    "semantic_hash": "da4d38838be4e7fd78015fff9c2b24b3"
+  },
+  "server/content/util.js": {
+    "mtime": 1788451247.3290937,
+    "seen": 1798369152.380237,
+    "ast_hash": "aeaa6cd7b6367ed5c8dde9918005c4f5",
+    "semantic_hash": "aeaa6cd7b6367ed5c8dde9918005c4f5"
+  },
+  "server/data/blurPictures.json": {
+    "mtime": 1798022231.0128665,
+    "seen": 1798369152.380237,
+    "ast_hash": "c6228412d5837747df516ad61d8ed663",
+    "semantic_hash": "c6228412d5837747df516ad61d8ed663",
+    "ast_empty": true
+  },
+  "server/data/bombNames.json": {
+    "mtime": 1796556156.8663301,
+    "seen": 1798369152.380237,
+    "ast_hash": "6e8ef5e6cd730790a7d9c1a7dbba9d17",
+    "semantic_hash": "6e8ef5e6cd730790a7d9c1a7dbba9d17",
+    "ast_empty": true
+  },
+  "server/data/bombPlaces.json": {
+    "mtime": 1796556156.8643205,
+    "seen": 1798369152.380237,
+    "ast_hash": "8fee81ccfae98a17914074cc12c3c359",
+    "semantic_hash": "8fee81ccfae98a17914074cc12c3c359",
+    "ast_empty": true
+  },
+  "server/data/globeCountries.json": {
+    "mtime": 1797074871.265316,
+    "seen": 1798369152.380237,
+    "ast_hash": "2e6a85d596bd603889a10c6ab37fba25",
+    "semantic_hash": "2e6a85d596bd603889a10c6ab37fba25",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round1.json": {
+    "mtime": 1773936275.9375975,
+    "seen": 1798369152.380237,
+    "ast_hash": "61e5f8ab31550455de1fea3f40f9259a",
+    "semantic_hash": "61e5f8ab31550455de1fea3f40f9259a",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round10.json": {
+    "mtime": 1773587010.1745064,
+    "seen": 1798369152.380237,
+    "ast_hash": "f8a1225397b466463127e1a77b80e350",
+    "semantic_hash": "f8a1225397b466463127e1a77b80e350",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round2.json": {
+    "mtime": 1774774396.1469743,
+    "seen": 1798369152.380237,
+    "ast_hash": "4dd5d5da580435606dc291b9b9c2a18a",
+    "semantic_hash": "4dd5d5da580435606dc291b9b9c2a18a",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round3.json": {
+    "mtime": 1773586887.423303,
+    "seen": 1798369152.380237,
+    "ast_hash": "e4c2df8f8f68c2c6123f04ac7c55084a",
+    "semantic_hash": "e4c2df8f8f68c2c6123f04ac7c55084a",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round4.json": {
+    "mtime": 1773586906.438622,
+    "seen": 1798369152.380237,
+    "ast_hash": "320db37ee937a0644536f9bd91b323a4",
+    "semantic_hash": "320db37ee937a0644536f9bd91b323a4",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round5.json": {
+    "mtime": 1773586923.847083,
+    "seen": 1798369152.380237,
+    "ast_hash": "9c79aa96c3def0fbf43e7960ef2da63e",
+    "semantic_hash": "9c79aa96c3def0fbf43e7960ef2da63e",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round6.json": {
+    "mtime": 1773586941.0670133,
+    "seen": 1798369152.380237,
+    "ast_hash": "fe9a2f09a810f4c33e617470e5bb8332",
+    "semantic_hash": "fe9a2f09a810f4c33e617470e5bb8332",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round7.json": {
+    "mtime": 1773586958.7844937,
+    "seen": 1798369152.380237,
+    "ast_hash": "69c3c7ad7e9cfd845c72ee83676b9f57",
+    "semantic_hash": "69c3c7ad7e9cfd845c72ee83676b9f57",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round8.json": {
+    "mtime": 1773586976.3339763,
+    "seen": 1798369152.380237,
+    "ast_hash": "a839e6b8a03607a8d432ba1189f813ff",
+    "semantic_hash": "a839e6b8a03607a8d432ba1189f813ff",
+    "ast_empty": true
+  },
+  "server/data/legacy-questions/round9.json": {
+    "mtime": 1773586992.232741,
+    "seen": 1798369152.380237,
+    "ast_hash": "95f7e2b252ac1d18ca84a6be793e5ce8",
+    "semantic_hash": "95f7e2b252ac1d18ca84a6be793e5ce8",
+    "ast_empty": true
+  },
+  "server/data/mapCities.json": {
+    "mtime": 1797074871.265316,
+    "seen": 1798369152.380237,
+    "ast_hash": "121fbd1387446ae1f923d9a0ea6e2724",
+    "semantic_hash": "121fbd1387446ae1f923d9a0ea6e2724",
+    "ast_empty": true
+  },
+  "server/data/memoryItems.json": {
+    "mtime": 1792255972.686565,
+    "seen": 1798369152.380237,
+    "ast_hash": "437df61a475f3c9e03b882cbaeb459c9",
+    "semantic_hash": "437df61a475f3c9e03b882cbaeb459c9",
+    "ast_empty": true
+  },
+  "server/data/sources/build_animals.py": {
+    "mtime": 1792227915.8472712,
+    "seen": 1798369152.380237,
+    "ast_hash": "c8813c4cc71542d199fea4e931640cab",
+    "semantic_hash": "c8813c4cc71542d199fea4e931640cab"
+  },
+  "server/data/translateWords.json": {
+    "mtime": 1797253642.4090881,
+    "seen": 1798369152.381243,
+    "ast_hash": "4efc5278c005572cf116d5e5114fca1f",
+    "semantic_hash": "4efc5278c005572cf116d5e5114fca1f",
+    "ast_empty": true
+  },
+  "server/data/trueFalse.json": {
+    "mtime": 1792491774.5351336,
+    "seen": 1798369152.381243,
+    "ast_hash": "ad9fc8a33c20ca30244b90154253908f",
+    "semantic_hash": "ad9fc8a33c20ca30244b90154253908f",
+    "ast_empty": true
+  },
+  "server/data/tunes.json": {
+    "mtime": 1792518647.9976754,
+    "seen": 1798369152.381243,
+    "ast_hash": "77d7512ea055375ef65d01fdf7521826",
+    "semantic_hash": "77d7512ea055375ef65d01fdf7521826",
+    "ast_empty": true
+  },
+  "server/data/ukrainianAnimals.custom.json": {
+    "mtime": 1792227915.898613,
+    "seen": 1798369152.381243,
+    "ast_hash": "58e0494c51d30eb3494f7c9198986bb9",
+    "semantic_hash": "58e0494c51d30eb3494f7c9198986bb9",
+    "ast_empty": true
+  },
+  "server/data/ukrainianAnimals.json": {
+    "mtime": 1792227915.6772268,
+    "seen": 1798369152.381243,
+    "ast_hash": "b41b08772ad3b188a776d0362b5511ef",
+    "semantic_hash": "b41b08772ad3b188a776d0362b5511ef",
+    "ast_empty": true
+  },
+  "server/exam.js": {
+    "mtime": 1795712349.8579125,
+    "seen": 1798369152.381243,
+    "ast_hash": "6988fe40fab99cbab2f40fc983310298",
+    "semantic_hash": "6988fe40fab99cbab2f40fc983310298"
+  },
+  "server/exam.test.js": {
+    "mtime": 1795597968.4216235,
+    "seen": 1798369152.381243,
+    "ast_hash": "fde344b4f56303190c8c418edd5a1971",
+    "semantic_hash": "fde344b4f56303190c8c418edd5a1971"
+  },
+  "server/finalBattle.js": {
+    "mtime": 1798466605.5007992,
+    "seen": 1798466678.2715125,
+    "ast_hash": "1decce490463d2ed5e5522a01427e44f",
+    "semantic_hash": ""
+  },
+  "server/finalBattle.test.js": {
+    "mtime": 1798465989.291647,
+    "seen": 1798466334.9223373,
+    "ast_hash": "04e97992c4015d66565ed849ece4865c",
+    "semantic_hash": ""
+  },
+  "server/finalTraps.js": {
+    "mtime": 1798466605.5007992,
+    "seen": 1798466678.2715125,
+    "ast_hash": "4cc6edef8450fbf2f58b554c11f91b44",
+    "semantic_hash": ""
+  },
+  "server/finalTraps.test.js": {
+    "mtime": 1798466605.504386,
+    "seen": 1798466678.2715125,
+    "ast_hash": "52be691f617fcd1028da6322419f3d9a",
+    "semantic_hash": ""
+  },
+  "server/handlers.js": {
+    "mtime": 1798369663.883743,
+    "seen": 1798373199.9566727,
+    "ast_hash": "da01b84836e766138ba618ecded987dc",
+    "semantic_hash": ""
+  },
+  "server/media.js": {
+    "mtime": 1797254244.1463299,
+    "seen": 1798369152.381243,
+    "ast_hash": "a35089b388eab69f514988cd4695763d",
+    "semantic_hash": "a35089b388eab69f514988cd4695763d"
+  },
+  "server/media.test.js": {
+    "mtime": 1797254244.1463299,
+    "seen": 1798369152.382243,
+    "ast_hash": "e5d49fbeaf1b2204d70e2d63c3a0e608",
+    "semantic_hash": "e5d49fbeaf1b2204d70e2d63c3a0e608"
+  },
+  "server/minigames/blurPicture.js": {
+    "mtime": 1797253642.494176,
+    "seen": 1798369152.382243,
+    "ast_hash": "0c99b6b931a9020daa3bc28f28470cd6",
+    "semantic_hash": "0c99b6b931a9020daa3bc28f28470cd6"
+  },
+  "server/minigames/blurPicture.test.js": {
+    "mtime": 1797253642.4952247,
+    "seen": 1798369152.382243,
+    "ast_hash": "df6ea1d082f35cee41ea876920b060fb",
+    "semantic_hash": "df6ea1d082f35cee41ea876920b060fb"
+  },
+  "server/minigames/categories.js": {
+    "mtime": 1797074871.2841969,
+    "seen": 1798369152.3827486,
+    "ast_hash": "2be27529bb627450aebd0bf496654531",
+    "semantic_hash": "2be27529bb627450aebd0bf496654531"
+  },
+  "server/minigames/colorTrap.js": {
+    "mtime": 1797253642.5167508,
+    "seen": 1798369152.3827486,
+    "ast_hash": "07ca53faffe33982a96f0e36569c98e7",
+    "semantic_hash": "07ca53faffe33982a96f0e36569c98e7"
+  },
+  "server/minigames/colorTrap.test.js": {
+    "mtime": 1797074871.2851956,
+    "seen": 1798369152.3827486,
+    "ast_hash": "af94f63d806343980f2c9cf90c1f3346",
+    "semantic_hash": "af94f63d806343980f2c9cf90c1f3346"
+  },
+  "server/minigames/drawShape.js": {
+    "mtime": 1797253642.5177853,
+    "seen": 1798369152.3827486,
+    "ast_hash": "f4316969b4934c07fbbe4c893b68cf78",
+    "semantic_hash": "f4316969b4934c07fbbe4c893b68cf78"
+  },
+  "server/minigames/drawShape.test.js": {
+    "mtime": 1797253642.5243802,
+    "seen": 1798369152.3827486,
+    "ast_hash": "132dc0bef9217c5c40ebff5e6b3a6b91",
+    "semantic_hash": "132dc0bef9217c5c40ebff5e6b3a6b91"
+  },
+  "server/minigames/globe.js": {
+    "mtime": 1797074871.2861953,
+    "seen": 1798369152.3827486,
+    "ast_hash": "336a0995df168491851252fd40993d86",
+    "semantic_hash": "336a0995df168491851252fd40993d86"
+  },
+  "server/minigames/globe.test.js": {
+    "mtime": 1797074871.2861953,
+    "seen": 1798369152.3827486,
+    "ast_hash": "14cd5940b86ad6e68455dc97f612968f",
+    "semantic_hash": "14cd5940b86ad6e68455dc97f612968f"
+  },
+  "server/minigames/hotBomb.js": {
+    "mtime": 1796556218.6119308,
+    "seen": 1798369152.3827486,
+    "ast_hash": "24c939b5090450b844606e1d07a0db3e",
+    "semantic_hash": "24c939b5090450b844606e1d07a0db3e"
+  },
+  "server/minigames/hotBomb.test.js": {
+    "mtime": 1796556235.9303093,
+    "seen": 1798369152.3837545,
+    "ast_hash": "c1174d84ce26697392600b113f118fda",
+    "semantic_hash": "c1174d84ce26697392600b113f118fda"
+  },
+  "server/minigames/hotBombWords.js": {
+    "mtime": 1796556184.101991,
+    "seen": 1798369152.3837545,
+    "ast_hash": "3dc48578349ef3ba20c1193454d4f934",
+    "semantic_hash": "3dc48578349ef3ba20c1193454d4f934"
+  },
+  "server/minigames/index.js": {
+    "mtime": 1797931295.3229783,
+    "seen": 1798369152.3837545,
+    "ast_hash": "ddc26a5b0f1fc8176d08e163c537d6d4",
+    "semantic_hash": "ddc26a5b0f1fc8176d08e163c537d6d4"
+  },
+  "server/minigames/index.test.js": {
+    "mtime": 1797931295.3286002,
+    "seen": 1798369152.3837545,
+    "ast_hash": "bfd911261ee96abc77e673c25398322d",
+    "semantic_hash": "bfd911261ee96abc77e673c25398322d"
+  },
+  "server/minigames/mapUkraine.js": {
+    "mtime": 1797074871.287198,
+    "seen": 1798369152.3837545,
+    "ast_hash": "2060511c16d877b110a908f270b2c106",
+    "semantic_hash": "2060511c16d877b110a908f270b2c106"
+  },
+  "server/minigames/mapUkraine.test.js": {
+    "mtime": 1797074871.287198,
+    "seen": 1798369152.3837545,
+    "ast_hash": "ab11f746bdd3060a277650598d7c6f1f",
+    "semantic_hash": "ab11f746bdd3060a277650598d7c6f1f"
+  },
+  "server/minigames/mathRush.js": {
+    "mtime": 1795020259.3354836,
+    "seen": 1798369152.3837545,
+    "ast_hash": "273951ff1b01643fcaa04ad253d62d46",
+    "semantic_hash": "273951ff1b01643fcaa04ad253d62d46"
+  },
+  "server/minigames/mathRush.test.js": {
+    "mtime": 1792481448.8683088,
+    "seen": 1798369152.3837545,
+    "ast_hash": "cbaaa6cbe808a9968da1617c985faa5c",
+    "semantic_hash": "cbaaa6cbe808a9968da1617c985faa5c"
+  },
+  "server/minigames/memory.js": {
+    "mtime": 1796555576.247084,
+    "seen": 1798369152.3837545,
+    "ast_hash": "aea37e0dfd53306c4171dcf43ef5d06a",
+    "semantic_hash": "aea37e0dfd53306c4171dcf43ef5d06a"
+  },
+  "server/minigames/memory.test.js": {
+    "mtime": 1796555576.247084,
+    "seen": 1798369152.3837545,
+    "ast_hash": "8299b9a40b202fdc2073c98bfee39178",
+    "semantic_hash": "8299b9a40b202fdc2073c98bfee39178"
+  },
+  "server/minigames/nameThatTune.js": {
+    "mtime": 1798371485.2122264,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a6841db9826ceb8f3c0c028ac99cc342",
+    "semantic_hash": ""
+  },
+  "server/minigames/nameThatTune.test.js": {
+    "mtime": 1798371485.2192962,
+    "seen": 1798373199.9566727,
+    "ast_hash": "32d9acbfb2dbf2fb260b8b905351ec56",
+    "semantic_hash": ""
+  },
+  "server/minigames/perfectSecond.js": {
+    "mtime": 1795020269.6766813,
+    "seen": 1798369152.3852596,
+    "ast_hash": "414fa6f35a4d8421cbe0258a921af25d",
+    "semantic_hash": "414fa6f35a4d8421cbe0258a921af25d"
+  },
+  "server/minigames/perfectSecond.test.js": {
+    "mtime": 1792607336.6489348,
+    "seen": 1798369152.3852596,
+    "ast_hash": "4cd2b67b3c73ef220fee9ada77b56b4a",
+    "semantic_hash": "4cd2b67b3c73ef220fee9ada77b56b4a"
+  },
+  "server/minigames/placing.js": {
+    "mtime": 1792609291.029873,
+    "seen": 1798369152.3852596,
+    "ast_hash": "486524b5b9afd779f4b08c2e6d0e2980",
+    "semantic_hash": "486524b5b9afd779f4b08c2e6d0e2980"
+  },
+  "server/minigames/rat.js": {
+    "mtime": 1795021308.0938964,
+    "seen": 1798369152.3852596,
+    "ast_hash": "5954424e22311754791ccd8d9817a265",
+    "semantic_hash": "5954424e22311754791ccd8d9817a265"
+  },
+  "server/minigames/rat.test.js": {
+    "mtime": 1792571541.9426737,
+    "seen": 1798369152.3852596,
+    "ast_hash": "4b091acaffca5743ec421f0753adfe39",
+    "semantic_hash": "4b091acaffca5743ec421f0753adfe39"
+  },
+  "server/minigames/rhythm.js": {
+    "mtime": 1797253642.5383818,
+    "seen": 1798369152.3852596,
+    "ast_hash": "e32aca7d4f2d1df4c263eaaa2a7dbe2f",
+    "semantic_hash": "e32aca7d4f2d1df4c263eaaa2a7dbe2f"
+  },
+  "server/minigames/rhythm.test.js": {
+    "mtime": 1797253642.5394995,
+    "seen": 1798369152.3852596,
+    "ast_hash": "214fe78e033f9d66bf4ed904719ea2ab",
+    "semantic_hash": "214fe78e033f9d66bf4ed904719ea2ab"
+  },
+  "server/minigames/rps.js": {
+    "mtime": 1795020259.3435268,
+    "seen": 1798369152.3852596,
+    "ast_hash": "7b20569ed104790d5da9883d168d5705",
+    "semantic_hash": "7b20569ed104790d5da9883d168d5705"
+  },
+  "server/minigames/rps.test.js": {
+    "mtime": 1792222260.7035365,
+    "seen": 1798369152.3862655,
+    "ast_hash": "37d29fddf8a9b5ce6ffe1dc92cf340a1",
+    "semantic_hash": "37d29fddf8a9b5ce6ffe1dc92cf340a1"
+  },
+  "server/minigames/shellShock.js": {
+    "mtime": 1795020269.8524406,
+    "seen": 1798369152.3862655,
+    "ast_hash": "00d7d852061e73f5e376e3cc5b0caf86",
+    "semantic_hash": "00d7d852061e73f5e376e3cc5b0caf86"
+  },
+  "server/minigames/shellShock.test.js": {
+    "mtime": 1792696531.436876,
+    "seen": 1798369152.3862655,
+    "ast_hash": "33b700a108369e093504713e5bc55b70",
+    "semantic_hash": "33b700a108369e093504713e5bc55b70"
+  },
+  "server/minigames/tapeMeasure.js": {
+    "mtime": 1796555641.9095166,
+    "seen": 1798369152.3862655,
+    "ast_hash": "327e518073793a18a4600c547e55ee4b",
+    "semantic_hash": "327e518073793a18a4600c547e55ee4b"
+  },
+  "server/minigames/tapeMeasure.test.js": {
+    "mtime": 1796555641.9095166,
+    "seen": 1798369152.3862655,
+    "ast_hash": "5bfb1eda7a5027e8b7f03252c4d82d89",
+    "semantic_hash": "5bfb1eda7a5027e8b7f03252c4d82d89"
+  },
+  "server/minigames/translate.js": {
+    "mtime": 1797253642.5521038,
+    "seen": 1798369152.3862655,
+    "ast_hash": "b792e9c2ca97b5cd6c4e3c54e4278c95",
+    "semantic_hash": "b792e9c2ca97b5cd6c4e3c54e4278c95"
+  },
+  "server/minigames/translate.test.js": {
+    "mtime": 1797253642.5531094,
+    "seen": 1798369152.3862655,
+    "ast_hash": "b59398b591a4caad76b83b3a6431e58c",
+    "semantic_hash": "b59398b591a4caad76b83b3a6431e58c"
+  },
+  "server/minigames/trueFalse.js": {
+    "mtime": 1792527303.252255,
+    "seen": 1798369152.3862655,
+    "ast_hash": "18592b4617210186b36bc694a637c860",
+    "semantic_hash": "18592b4617210186b36bc694a637c860"
+  },
+  "server/minigames/trueFalse.test.js": {
+    "mtime": 1792491823.9201307,
+    "seen": 1798369152.3862655,
+    "ast_hash": "76fc32b9887cc668d960bb16dbc10dd6",
+    "semantic_hash": "76fc32b9887cc668d960bb16dbc10dd6"
+  },
+  "server/minigames/tugOfWar.js": {
+    "mtime": 1795020259.3445356,
+    "seen": 1798369152.3862655,
+    "ast_hash": "63b643cce7e087b8c8fa1a4ff6574708",
+    "semantic_hash": "63b643cce7e087b8c8fa1a4ff6574708"
+  },
+  "server/minigames/tugOfWar.test.js": {
+    "mtime": 1792406323.676314,
+    "seen": 1798369152.3862655,
+    "ast_hash": "f41cc34e4a1adbad82f108bc8f22643b",
+    "semantic_hash": "f41cc34e4a1adbad82f108bc8f22643b"
+  },
+  "server/package.json": {
+    "mtime": 1792484638.5773792,
+    "seen": 1798369152.3862655,
+    "ast_hash": "16b66a7d43ff0f09c6a8a76e5663e87a",
+    "semantic_hash": "16b66a7d43ff0f09c6a8a76e5663e87a"
+  },
+  "server/phases.js": {
+    "mtime": 1798465918.8408415,
+    "seen": 1798466334.9223373,
+    "ast_hash": "bd4e9c431c32749855943383258c7d86",
+    "semantic_hash": ""
+  },
+  "server/phases.test.js": {
+    "mtime": 1798466605.504386,
+    "seen": 1798466678.2715125,
+    "ast_hash": "28d32de925a33802ff3ed3c0f1d64487",
+    "semantic_hash": ""
+  },
+  "server/questions.js": {
+    "mtime": 1795712876.767321,
+    "seen": 1798369152.3877707,
+    "ast_hash": "f245e5fc42aeee457b1dec18f91f4c5c",
+    "semantic_hash": "f245e5fc42aeee457b1dec18f91f4c5c"
+  },
+  "server/reactions.js": {
+    "mtime": 1797253642.591298,
+    "seen": 1798369152.3877707,
+    "ast_hash": "ef2c4f91e491b2686d753985f55632c9",
+    "semantic_hash": "ef2c4f91e491b2686d753985f55632c9"
+  },
+  "server/reactions.test.js": {
+    "mtime": 1797253642.6069021,
+    "seen": 1798369152.3877707,
+    "ast_hash": "1fbe254cbfe4bfbf597d602fcdeee573",
+    "semantic_hash": "1fbe254cbfe4bfbf597d602fcdeee573"
+  },
+  "server/rooms.js": {
+    "mtime": 1796555503.948202,
+    "seen": 1798369152.3877707,
+    "ast_hash": "e12fb2e41decdeac28b30e55ee6a21a6",
+    "semantic_hash": "e12fb2e41decdeac28b30e55ee6a21a6"
+  },
+  "server/server.js": {
+    "mtime": 1798369663.883743,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4fb2b997684020c3d868421f6c422ad3",
+    "semantic_hash": ""
+  },
+  "server/tools/build_memory_items.py": {
+    "mtime": 1792518648.0818648,
+    "seen": 1798369152.3877707,
+    "ast_hash": "443033e79769fef40b2a24e20fbfe919",
+    "semantic_hash": "443033e79769fef40b2a24e20fbfe919"
+  },
+  "server/tools/make-lite-videos.py": {
+    "mtime": 1796409928.018813,
+    "seen": 1798369152.3887768,
+    "ast_hash": "7cc44fe5c225700a51f567579d866f81",
+    "semantic_hash": "7cc44fe5c225700a51f567579d866f81"
+  },
+  "server/tools/normalize-media.py": {
+    "mtime": 1798369698.7352378,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0623eeb1ebb714cce8f506eed04ec3e3",
+    "semantic_hash": ""
+  },
+  "client/public/assets/final/end-music.mp3": {
+    "mtime": 1795712604.2864003,
+    "seen": 1798369152.3887768,
+    "ast_hash": "83d2a6534f09f27fec9eece5094ae101",
+    "semantic_hash": "83d2a6534f09f27fec9eece5094ae101"
+  },
+  "client/public/assets/final/monster.mp4": {
+    "mtime": 1795712603.4300156,
+    "seen": 1798369152.3887768,
+    "ast_hash": "00efd076ba2a0ea6415d34154541af66",
+    "semantic_hash": "00efd076ba2a0ea6415d34154541af66"
+  },
+  "client/public/assets/final/music.mp3": {
+    "mtime": 1795712604.0376706,
+    "seen": 1798369152.3887768,
+    "ast_hash": "a487fd435523a1b2973585a84c5d570c",
+    "semantic_hash": "a487fd435523a1b2973585a84c5d570c"
+  },
+  "client/public/assets/game/background.mp4": {
+    "mtime": 1792514935.0764387,
+    "seen": 1798369152.3887768,
+    "ast_hash": "80add7070ccff563517be42c56375646",
+    "semantic_hash": "80add7070ccff563517be42c56375646"
+  },
+  "client/public/assets/intro/end.mp4": {
+    "mtime": 1795712603.3707879,
+    "seen": 1798369152.3887768,
+    "ast_hash": "5593d0950e2b4edc6e2b0bb6b5505abd",
+    "semantic_hash": "5593d0950e2b4edc6e2b0bb6b5505abd"
+  },
+  "client/public/assets/intro/intro.mp4": {
+    "mtime": 1795712603.4310133,
+    "seen": 1798369152.3887768,
+    "ast_hash": "6ba1b5193c6d718caa900fd0c704987c",
+    "semantic_hash": "6ba1b5193c6d718caa900fd0c704987c"
+  },
+  "client/public/assets/intro/music.mp3": {
+    "mtime": 1795712604.5543568,
+    "seen": 1798369152.3887768,
+    "ast_hash": "f03df7272d2e033515d76848ad38500a",
+    "semantic_hash": "f03df7272d2e033515d76848ad38500a"
+  },
+  "client/public/assets/intro/players/1.mp4": {
+    "mtime": 1795712603.8977287,
+    "seen": 1798369152.3887768,
+    "ast_hash": "3fad645772ed29a427a072f82e4f5a45",
+    "semantic_hash": "3fad645772ed29a427a072f82e4f5a45"
+  },
+  "client/public/assets/intro/players/2.mp4": {
+    "mtime": 1795712603.8050332,
+    "seen": 1798369152.3887768,
+    "ast_hash": "090454ce83b1e3a0582f512e236fa0c7",
+    "semantic_hash": "090454ce83b1e3a0582f512e236fa0c7"
+  },
+  "client/public/assets/intro/players/3.mp4": {
+    "mtime": 1795712603.7720995,
+    "seen": 1798369152.3887768,
+    "ast_hash": "caff0e606f369b4fc4b4ea37a1f13fb3",
+    "semantic_hash": "caff0e606f369b4fc4b4ea37a1f13fb3"
+  },
+  "client/public/assets/intro/players/4.mp4": {
+    "mtime": 1792514906.4294324,
+    "seen": 1798369152.390282,
+    "ast_hash": "736af52bda60177dc0bd7d071585f7d7",
+    "semantic_hash": "736af52bda60177dc0bd7d071585f7d7"
+  },
+  "client/public/assets/intro/players/5.mp4": {
+    "mtime": 1795712604.0054028,
+    "seen": 1798369152.390282,
+    "ast_hash": "c25dc3834071450a7b8eab66d43cc30b",
+    "semantic_hash": "c25dc3834071450a7b8eab66d43cc30b"
+  },
+  "client/public/assets/intro/players/6.mp4": {
+    "mtime": 1795712604.0755918,
+    "seen": 1798369152.390282,
+    "ast_hash": "905ffad076a4d8782f905cf58c00316b",
+    "semantic_hash": "905ffad076a4d8782f905cf58c00316b"
+  },
+  "client/public/assets/intro/players/7.mp4": {
+    "mtime": 1792514920.034129,
+    "seen": 1798369152.390282,
+    "ast_hash": "3c0892749aa2693003dff1d1cbd0bb78",
+    "semantic_hash": "3c0892749aa2693003dff1d1cbd0bb78"
+  },
+  "client/public/assets/intro/players/8.mp4": {
+    "mtime": 1795712604.0861616,
+    "seen": 1798369152.390282,
+    "ast_hash": "7ccb5d109dd60b83f663c2372cffe939",
+    "semantic_hash": "7ccb5d109dd60b83f663c2372cffe939"
+  },
+  "client/public/assets/intro/scenes/21.mp4": {
+    "mtime": 1792514927.3703723,
+    "seen": 1798369152.390282,
+    "ast_hash": "002b9195864083b08f5f6f400b5682eb",
+    "semantic_hash": "002b9195864083b08f5f6f400b5682eb"
+  },
+  "client/public/assets/intro/scenes/3.mp4": {
+    "mtime": 1773825386.9430358,
+    "seen": 1798369152.390282,
+    "ast_hash": "c89e41658de8959b915fc3bb73a0c7f8",
+    "semantic_hash": "c89e41658de8959b915fc3bb73a0c7f8"
+  },
+  "client/public/assets/intro/scenes/5.mp4": {
+    "mtime": 1795712604.3225913,
+    "seen": 1798369152.391288,
+    "ast_hash": "f908025a84da48d89dbbc2aaf13765ca",
+    "semantic_hash": "f908025a84da48d89dbbc2aaf13765ca"
+  },
+  "client/public/assets/menu/background.mp4": {
+    "mtime": 1792515054.0876503,
+    "seen": 1798369152.391288,
+    "ast_hash": "6aed2104c7fa4f49b3c5342391b5ad2d",
+    "semantic_hash": "6aed2104c7fa4f49b3c5342391b5ad2d"
+  },
+  "client/public/assets/menu/music.mp3": {
+    "mtime": 1795712606.3792171,
+    "seen": 1798369152.391288,
+    "ast_hash": "a2e7dcfded3e699956543360414181cc",
+    "semantic_hash": "a2e7dcfded3e699956543360414181cc"
+  },
+  "client/public/assets/minigames/backgrounds/alexgrohl-hard-rock-fireman-15041.mp3": {
+    "mtime": 1797244395.2960815,
+    "seen": 1798369152.391288,
+    "ast_hash": "39415d61b95a78e6fc11d8cdeb7635d7",
+    "semantic_hash": "39415d61b95a78e6fc11d8cdeb7635d7"
+  },
+  "client/public/assets/minigames/backgrounds/audiocoffee-upbeat-country-blues-113997.mp3": {
+    "mtime": 1797244380.1851838,
+    "seen": 1798369152.3917935,
+    "ast_hash": "c795cd3e8e61838a8cd932b61f999b09",
+    "semantic_hash": "c795cd3e8e61838a8cd932b61f999b09"
+  },
+  "client/public/assets/minigames/backgrounds/danyvin-chill-hop-641065.mp3": {
+    "mtime": 1797244334.0473053,
+    "seen": 1798369152.3917935,
+    "ast_hash": "4a50fc08b1304afa2f9a3fc6c08f5663",
+    "semantic_hash": "4a50fc08b1304afa2f9a3fc6c08f5663"
+  },
+  "client/public/assets/minigames/backgrounds/lightstockmusic-strong-character-powerful-fuzz-action-sport-rock-513742.mp3": {
+    "mtime": 1797244514.4803743,
+    "seen": 1798369152.3923426,
+    "ast_hash": "9fddf91a9536273b77f25aa5f0d40819",
+    "semantic_hash": "9fddf91a9536273b77f25aa5f0d40819"
+  },
+  "client/public/assets/minigames/backgrounds/magpiemusic-action-trailer-promo-rock-513687.mp3": {
+    "mtime": 1797244499.8956606,
+    "seen": 1798369152.3923426,
+    "ast_hash": "406326d589f81774b2272de843322b2a",
+    "semantic_hash": "406326d589f81774b2272de843322b2a"
+  },
+  "client/public/assets/minigames/backgrounds/skilsel-energetic-hip-hop-8303.mp3": {
+    "mtime": 1797244356.632954,
+    "seen": 1798369152.3923426,
+    "ast_hash": "2696dc2f8277830335aa9fe82e5482cf",
+    "semantic_hash": "2696dc2f8277830335aa9fe82e5482cf"
+  },
+  "client/public/assets/minigames/blur-picture/background.mp3": {
+    "mtime": 1797253639.7174275,
+    "seen": 1798369152.3923426,
+    "ast_hash": "f52e4a41d72e98a18f314859ad58bd63",
+    "semantic_hash": "f52e4a41d72e98a18f314859ad58bd63"
+  },
+  "client/public/assets/minigames/color-trap/background.mp3": {
+    "mtime": 1797253639.7979543,
+    "seen": 1798369152.3923426,
+    "ast_hash": "8f60d9f3f36eeea0bd01655c7d60b17b",
+    "semantic_hash": "8f60d9f3f36eeea0bd01655c7d60b17b"
+  },
+  "client/public/assets/minigames/draw-shape/background.mp3": {
+    "mtime": 1797253639.8617644,
+    "seen": 1798369152.3923426,
+    "ast_hash": "0881dd92881bec954e5d926430f621e5",
+    "semantic_hash": "0881dd92881bec954e5d926430f621e5"
+  },
+  "client/public/assets/minigames/globe/background.mp3": {
+    "mtime": 1797253639.9197118,
+    "seen": 1798369152.3923426,
+    "ast_hash": "d457a1b529822277b47fefd8de88cee6",
+    "semantic_hash": "d457a1b529822277b47fefd8de88cee6"
+  },
+  "client/public/assets/minigames/hot-bomb/background.mp3": {
+    "mtime": 1795712605.1199741,
+    "seen": 1798369152.393348,
+    "ast_hash": "74de4501a303f3667c47103679125c5a",
+    "semantic_hash": "74de4501a303f3667c47103679125c5a"
+  },
+  "client/public/assets/minigames/hot-bomb/bomb boom.mp3": {
+    "mtime": 1795712604.21225,
+    "seen": 1798369152.393348,
+    "ast_hash": "ada1bc8a48c53872af4da90ffbd8950b",
+    "semantic_hash": "ada1bc8a48c53872af4da90ffbd8950b"
+  },
+  "client/public/assets/minigames/hot-bomb/change player.mp3": {
+    "mtime": 1792515055.146778,
+    "seen": 1798369152.393348,
+    "ast_hash": "72f4543afb4f4d9d39e8b815b72f47cf",
+    "semantic_hash": "72f4543afb4f4d9d39e8b815b72f47cf"
+  },
+  "client/public/assets/minigames/hot-bomb/timer.mp3": {
+    "mtime": 1792515055.3280914,
+    "seen": 1798369152.393855,
+    "ast_hash": "73b0e3c7e6a4fb55c12939c10c4a10b7",
+    "semantic_hash": "73b0e3c7e6a4fb55c12939c10c4a10b7"
+  },
+  "client/public/assets/minigames/math-rush/background.mp3": {
+    "mtime": 1795712605.9937017,
+    "seen": 1798369152.393855,
+    "ast_hash": "f6ca4440de00fa5fcfeb31570af9e82b",
+    "semantic_hash": "f6ca4440de00fa5fcfeb31570af9e82b"
+  },
+  "client/public/assets/minigames/math-rush/click.mp3": {
+    "mtime": 1792247338.9587467,
+    "seen": 1798369152.393855,
+    "ast_hash": "cdce121a618078c6affe204033bb3605",
+    "semantic_hash": "cdce121a618078c6affe204033bb3605"
+  },
+  "client/public/assets/minigames/memory/background.mp3": {
+    "mtime": 1795712605.2873929,
+    "seen": 1798369152.393855,
+    "ast_hash": "2c59412c4125f5bc6fd1d7868c64ee2a",
+    "semantic_hash": "2c59412c4125f5bc6fd1d7868c64ee2a"
+  },
+  "client/public/assets/minigames/name-that-tune/background.mp3": {
+    "mtime": 1795712606.6442502,
+    "seen": 1798369152.393855,
+    "ast_hash": "1a7f521883e2a3c70bba0f9f00ec74a2",
+    "semantic_hash": "1a7f521883e2a3c70bba0f9f00ec74a2"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Adele - Rolling in the Deep.mp3": {
+    "mtime": 1795712604.826585,
+    "seen": 1798369152.393855,
+    "ast_hash": "4ecd5e4750a042e5d57beb18e723951b",
+    "semantic_hash": "4ecd5e4750a042e5d57beb18e723951b"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Alena Omargalieva - \u041c\u0443\u0436\u0447\u0438\u043d\u0430.mp3": {
+    "mtime": 1795712605.1089106,
+    "seen": 1798369152.394857,
+    "ast_hash": "f02b6de7c480ad42ad7302913a42ae38",
+    "semantic_hash": "f02b6de7c480ad42ad7302913a42ae38"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/BRYKULETS - \u041b\u0456\u0437\u0430.mp3": {
+    "mtime": 1795712605.678685,
+    "seen": 1798369152.394857,
+    "ast_hash": "94a6446d08c063f0d9cc1fc22aad6080",
+    "semantic_hash": "94a6446d08c063f0d9cc1fc22aad6080"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Bee Gees - Stayin' Alive.mp3": {
+    "mtime": 1795712605.3975537,
+    "seen": 1798369152.394857,
+    "ast_hash": "37c983f84fae3bacf9420763728c2a18",
+    "semantic_hash": "37c983f84fae3bacf9420763728c2a18"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Bomfunk MC's - Freestyler.mp3": {
+    "mtime": 1795712605.4121895,
+    "seen": 1798369152.394857,
+    "ast_hash": "1c5c348e695478e5c1679922316d7848",
+    "semantic_hash": "1c5c348e695478e5c1679922316d7848"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Britney Spears - Baby One More Time.mp3": {
+    "mtime": 1795712605.5600822,
+    "seen": 1798369152.394857,
+    "ast_hash": "ea72852dab0e165c19b5e7261afe7e59",
+    "semantic_hash": "ea72852dab0e165c19b5e7261afe7e59"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Coolio - Gangsta's Paradise.mp3": {
+    "mtime": 1795712605.6887586,
+    "seen": 1798369152.394857,
+    "ast_hash": "68842b2995b15d05d76d4a088a8a9f22",
+    "semantic_hash": "68842b2995b15d05d76d4a088a8a9f22"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/DOROFEEVA - 747.mp3": {
+    "mtime": 1795712605.8254588,
+    "seen": 1798369152.394857,
+    "ast_hash": "5c73fb7b0892fbda768f6a266bd03dce",
+    "semantic_hash": "5c73fb7b0892fbda768f6a266bd03dce"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Eminem - please stand up.mp3": {
+    "mtime": 1795712605.955769,
+    "seen": 1798369152.3958576,
+    "ast_hash": "6b4ec708c9d5c97d9deecb792cc0dcae",
+    "semantic_hash": "6b4ec708c9d5c97d9deecb792cc0dcae"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Evanescence - Bring Me To Life.mp3": {
+    "mtime": 1795712605.9836445,
+    "seen": 1798369152.3958576,
+    "ast_hash": "e64f65f68b3aed325a29004d23747bad",
+    "semantic_hash": "e64f65f68b3aed325a29004d23747bad"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Gnarls Barkley Official - Crazy.mp3": {
+    "mtime": 1795712606.1323557,
+    "seen": 1798369152.3958576,
+    "ast_hash": "3582fc86c1ca0c0bac20b830f67c5b87",
+    "semantic_hash": "3582fc86c1ca0c0bac20b830f67c5b87"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Gorillaz - Feel Good Inc..mp3": {
+    "mtime": 1795712606.23107,
+    "seen": 1798369152.3963625,
+    "ast_hash": "b27a725d9e34fd81dc94741d965ad9df",
+    "semantic_hash": "b27a725d9e34fd81dc94741d965ad9df"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Imagine Dragons - Believer.mp3": {
+    "mtime": 1795712606.2764642,
+    "seen": 1798369152.3963625,
+    "ast_hash": "7bef0364ac474ed7a254db71a716e162",
+    "semantic_hash": "7bef0364ac474ed7a254db71a716e162"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/KALEO - Way Down We Go.mp3": {
+    "mtime": 1795712606.4588134,
+    "seen": 1798369152.3963625,
+    "ast_hash": "7ec740f630cd802ff6525f2957ebfe57",
+    "semantic_hash": "7ec740f630cd802ff6525f2957ebfe57"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/KAZKA \u2014 \u041f\u041b\u0410\u041a\u0410\u041b\u0410.mp3": {
+    "mtime": 1795712606.5178928,
+    "seen": 1798369152.3963625,
+    "ast_hash": "9630834747f010bce5b044674aee823c",
+    "semantic_hash": "9630834747f010bce5b044674aee823c"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Linkin Park - Numb.mp3": {
+    "mtime": 1795712606.5506358,
+    "seen": 1798369152.3963625,
+    "ast_hash": "b27f050fe44d632bb7fb615da8c2fee8",
+    "semantic_hash": "b27f050fe44d632bb7fb615da8c2fee8"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/MONATIK - Spinning.mp3": {
+    "mtime": 1795712606.8345973,
+    "seen": 1798369152.3963625,
+    "ast_hash": "e866202febb34c2207994fa70fd2aafa",
+    "semantic_hash": "e866202febb34c2207994fa70fd2aafa"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Madonna - Hung Up.mp3": {
+    "mtime": 1795712606.581772,
+    "seen": 1798369152.3963625,
+    "ast_hash": "3da1a001d186ebf8a73b3fd8d9da46e3",
+    "semantic_hash": "3da1a001d186ebf8a73b3fd8d9da46e3"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars.mp3": {
+    "mtime": 1795712606.6741078,
+    "seen": 1798369152.3963625,
+    "ast_hash": "7e63492a2292e41f7040056df29800e4",
+    "semantic_hash": "7e63492a2292e41f7040056df29800e4"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Michael Jackson - Beat It.mp3": {
+    "mtime": 1795712606.7479374,
+    "seen": 1798369152.3963625,
+    "ast_hash": "7e5bf6de0a3799366439da41a42ac6de",
+    "semantic_hash": "7e5bf6de0a3799366439da41a42ac6de"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Miley Cyrus - Flowers.mp3": {
+    "mtime": 1795712606.7806199,
+    "seen": 1798369152.3963625,
+    "ast_hash": "21d1ebe00de119e9cd1884f6d396076c",
+    "semantic_hash": "21d1ebe00de119e9cd1884f6d396076c"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Nirvana - Smells Like Teen Spirit.mp3": {
+    "mtime": 1795712606.853372,
+    "seen": 1798369152.3978672,
+    "ast_hash": "cb936753ed28609d2071cad54e856efe",
+    "semantic_hash": "cb936753ed28609d2071cad54e856efe"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Queen - Bohemian Raphsody.mp3": {
+    "mtime": 1795712606.9563732,
+    "seen": 1798369152.3978672,
+    "ast_hash": "1136b9a695c2edb501ecd84ff091ab66",
+    "semantic_hash": "1136b9a695c2edb501ecd84ff091ab66"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Scorpions - Wind Of Change.mp3": {
+    "mtime": 1792342192.0743651,
+    "seen": 1798369152.3978672,
+    "ast_hash": "d601c1094ebdb3522009762c9f466e45",
+    "semantic_hash": "d601c1094ebdb3522009762c9f466e45"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Sugar - Nimesil.mp3": {
+    "mtime": 1795712606.9524517,
+    "seen": 1798369152.3978672,
+    "ast_hash": "1e2fb5ffe5ad001a61fa1c11155a4173",
+    "semantic_hash": "1e2fb5ffe5ad001a61fa1c11155a4173"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/System Of A Down - Toxicity.mp3": {
+    "mtime": 1795712607.0515351,
+    "seen": 1798369152.3983839,
+    "ast_hash": "7cef6648a1e4f821897bb47479761b31",
+    "semantic_hash": "7cef6648a1e4f821897bb47479761b31"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Teddy Swims - The Door.mp3": {
+    "mtime": 1795712607.0762663,
+    "seen": 1798369152.3983839,
+    "ast_hash": "038ae8c75d42ede8f05426b0debc399e",
+    "semantic_hash": "038ae8c75d42ede8f05426b0debc399e"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/The Chemical Brothers - Hey Boy Hey Girl.mp3": {
+    "mtime": 1792342387.1668482,
+    "seen": 1798369152.3983839,
+    "ast_hash": "824106d3b2ebdb807584a99cd3913be9",
+    "semantic_hash": "824106d3b2ebdb807584a99cd3913be9"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/The Cranberries - Zombie.mp3": {
+    "mtime": 1795712607.129554,
+    "seen": 1798369152.3983839,
+    "ast_hash": "e84a2fa711e55b432f4b66dc0e53868a",
+    "semantic_hash": "e84a2fa711e55b432f4b66dc0e53868a"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/The Prodigy - Breathe.mp3": {
+    "mtime": 1795712607.1545177,
+    "seen": 1798369152.3983839,
+    "ast_hash": "e4a0d6e3fa9b6033a6ea451602c141c2",
+    "semantic_hash": "e4a0d6e3fa9b6033a6ea451602c141c2"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Timbaland - Apologize.mp3": {
+    "mtime": 1795712607.2464545,
+    "seen": 1798369152.3983839,
+    "ast_hash": "03f872227407a8e6e34b381c0c35c456",
+    "semantic_hash": "03f872227407a8e6e34b381c0c35c456"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Wellboy - \u0412\u0438\u0448\u043d\u0456.mp3": {
+    "mtime": 1795712607.23672,
+    "seen": 1798369152.3983839,
+    "ast_hash": "8145f44c124493ae35e2f58bf4ede463",
+    "semantic_hash": "8145f44c124493ae35e2f58bf4ede463"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/YAKTAK feat. SOBOL.mp3": {
+    "mtime": 1795712607.344365,
+    "seen": 1798369152.39939,
+    "ast_hash": "c2ca1c4d85202b2f82b3db48f4d9b9b3",
+    "semantic_hash": "c2ca1c4d85202b2f82b3db48f4d9b9b3"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Yumos - \u0413\u043b\u0430\u0434\u0456\u0430\u0442\u043e\u0440.mp3": {
+    "mtime": 1795712607.3549685,
+    "seen": 1798369152.39939,
+    "ast_hash": "6e0435ff9650fc1371ca755f6c4a7c36",
+    "semantic_hash": "6e0435ff9650fc1371ca755f6c4a7c36"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/\u0410\u041d\u0422\u0418\u0422\u0406\u041b\u0410 - \u0412\u0414\u041e\u041c\u0410.mp3": {
+    "mtime": 1795712607.4089391,
+    "seen": 1798369152.39939,
+    "ast_hash": "1ea304b50ecb5780af39669bb5de4392",
+    "semantic_hash": "1ea304b50ecb5780af39669bb5de4392"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/\u041e\u043a\u0435\u0430\u043d \u0415\u043b\u044c\u0437\u0438 - \u042f\u043a \u043d\u0456\u043a\u043e\u043b\u0438.mp3": {
+    "mtime": 1795712607.4386592,
+    "seen": 1798369152.39939,
+    "ast_hash": "e1f255976f27c5a540102ed86a0607c9",
+    "semantic_hash": "e1f255976f27c5a540102ed86a0607c9"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/\u0421\u043a\u0440\u044f\u0431\u0456\u043d \u2014 \u041c\u0430\u0440\u0448\u0440\u0443\u0442\u043a\u0430.mp3": {
+    "mtime": 1795712607.514797,
+    "seen": 1798369152.39939,
+    "ast_hash": "793fa0ffa8cd2a413dcd6c7add40d1f5",
+    "semantic_hash": "793fa0ffa8cd2a413dcd6c7add40d1f5"
+  },
+  "client/public/assets/minigames/name-that-tune/songs/\u0421\u043a\u0440\u044f\u0431\u0456\u043d \u2014 \u0421\u0442\u0430\u0440\u0456 \u0444\u043e\u0442\u043e\u0433\u0440\u0430\u0444\u0456\u0457.mp3": {
+    "mtime": 1795712607.5188408,
+    "seen": 1798369152.39939,
+    "ast_hash": "09a4c9e4adaf4b1f37d0ed82a7b3a678",
+    "semantic_hash": "09a4c9e4adaf4b1f37d0ed82a7b3a678"
+  },
+  "client/public/assets/minigames/perfect-second/background.mp3": {
+    "mtime": 1795712609.1911213,
+    "seen": 1798369152.39939,
+    "ast_hash": "1cb1e9cbe98e4de4d46a2ae2ca0b2cf2",
+    "semantic_hash": "1cb1e9cbe98e4de4d46a2ae2ca0b2cf2"
+  },
+  "client/public/assets/minigames/perfect-second/hide.mp3": {
+    "mtime": 1795712607.4778714,
+    "seen": 1798369152.39939,
+    "ast_hash": "41d24bfc2fd3531c0cef4ca49e933d04",
+    "semantic_hash": "41d24bfc2fd3531c0cef4ca49e933d04"
+  },
+  "client/public/assets/minigames/perfect-second/perfect.mp3": {
+    "mtime": 1795712607.5547745,
+    "seen": 1798369152.39939,
+    "ast_hash": "00171b2ed60bbef4a4d6cd47b364d748",
+    "semantic_hash": "00171b2ed60bbef4a4d6cd47b364d748"
+  },
+  "client/public/assets/minigames/perfect-second/start.mp3": {
+    "mtime": 1795712607.5781934,
+    "seen": 1798369152.39939,
+    "ast_hash": "0a3c4f169e72fb658e6c06e0b91f30fd",
+    "semantic_hash": "0a3c4f169e72fb658e6c06e0b91f30fd"
+  },
+  "client/public/assets/minigames/perfect-second/sweep.mp3": {
+    "mtime": 1795712607.714705,
+    "seen": 1798369152.39939,
+    "ast_hash": "5b3d3accab8104edd071a921be1bbbbb",
+    "semantic_hash": "5b3d3accab8104edd071a921be1bbbbb"
+  },
+  "client/public/assets/minigames/perfect-second/tension.mp3": {
+    "mtime": 1795712607.731333,
+    "seen": 1798369152.4008949,
+    "ast_hash": "37ac7bdbc4d1e9fd37e3713884f783d1",
+    "semantic_hash": "37ac7bdbc4d1e9fd37e3713884f783d1"
+  },
+  "client/public/assets/minigames/rat/1.mp3": {
+    "mtime": 1795712607.6710353,
+    "seen": 1798369152.4008949,
+    "ast_hash": "97f81d7a46679d7ade0a65c3997a077d",
+    "semantic_hash": "97f81d7a46679d7ade0a65c3997a077d"
+  },
+  "client/public/assets/minigames/rat/2.mp3": {
+    "mtime": 1795712607.6807382,
+    "seen": 1798369152.4008949,
+    "ast_hash": "640f12d8be2c2ba5044ee853ffe9df44",
+    "semantic_hash": "640f12d8be2c2ba5044ee853ffe9df44"
+  },
+  "client/public/assets/minigames/rat/3.mp3": {
+    "mtime": 1795712607.6979043,
+    "seen": 1798369152.4008949,
+    "ast_hash": "0cc223a827eae88fe18cd339789eb3d7",
+    "semantic_hash": "0cc223a827eae88fe18cd339789eb3d7"
+  },
+  "client/public/assets/minigames/rat/4.mp3": {
+    "mtime": 1792250186.9190936,
+    "seen": 1798369152.4008949,
+    "ast_hash": "6b7f43c479184dda2827b4c050245e29",
+    "semantic_hash": "6b7f43c479184dda2827b4c050245e29"
+  },
+  "client/public/assets/minigames/rat/5.mp3": {
+    "mtime": 1795712607.7904449,
+    "seen": 1798369152.4008949,
+    "ast_hash": "ec2de6bb7c6404a7160170d55526acd7",
+    "semantic_hash": "ec2de6bb7c6404a7160170d55526acd7"
+  },
+  "client/public/assets/minigames/rat/6.mp3": {
+    "mtime": 1792250208.9406812,
+    "seen": 1798369152.4008949,
+    "ast_hash": "f5ed256b63c68900d6d13a8bc534a277",
+    "semantic_hash": "f5ed256b63c68900d6d13a8bc534a277"
+  },
+  "client/public/assets/minigames/rat/7.mp3": {
+    "mtime": 1795712607.7985263,
+    "seen": 1798369152.4008949,
+    "ast_hash": "4096952314ebb8e3e07541f50c3c5dd2",
+    "semantic_hash": "4096952314ebb8e3e07541f50c3c5dd2"
+  },
+  "client/public/assets/minigames/rat/8.mp3": {
+    "mtime": 1795712607.8246748,
+    "seen": 1798369152.4019008,
+    "ast_hash": "3d582e3c73e3b1a3045fcade44a93de6",
+    "semantic_hash": "3d582e3c73e3b1a3045fcade44a93de6"
+  },
+  "client/public/assets/minigames/rat/background.mp3": {
+    "mtime": 1795712608.9234006,
+    "seen": 1798369152.4019008,
+    "ast_hash": "83d2a6534f09f27fec9eece5094ae101",
+    "semantic_hash": "83d2a6534f09f27fec9eece5094ae101"
+  },
+  "client/public/assets/minigames/rps/background.mp3": {
+    "mtime": 1797253639.9826612,
+    "seen": 1798369152.4019008,
+    "ast_hash": "0e6443dc5d1e4e0c95ce0c0a00e0879c",
+    "semantic_hash": "0e6443dc5d1e4e0c95ce0c0a00e0879c"
+  },
+  "client/public/assets/minigames/shell-shock/background.mp3": {
+    "mtime": 1796555679.3118522,
+    "seen": 1798369152.4019008,
+    "ast_hash": "eccbd1099340207a42d4b1facbe14722",
+    "semantic_hash": "eccbd1099340207a42d4b1facbe14722"
+  },
+  "client/public/assets/minigames/tape-measure/background.mp3": {
+    "mtime": 1795712608.7120302,
+    "seen": 1798369152.4019008,
+    "ast_hash": "6bf4aa478e4f608d2d178b389221a376",
+    "semantic_hash": "6bf4aa478e4f608d2d178b389221a376"
+  },
+  "client/public/assets/minigames/translate-or-die/background.mp3": {
+    "mtime": 1797253640.051282,
+    "seen": 1798369152.4019008,
+    "ast_hash": "56d9ab4e84b96108622c5c5bed43c8f2",
+    "semantic_hash": "56d9ab4e84b96108622c5c5bed43c8f2"
+  },
+  "client/public/assets/minigames/true-false/aftermath.mp4": {
+    "mtime": 1795712608.2665977,
+    "seen": 1798369152.4019008,
+    "ast_hash": "5a2429d6f35452b91f884084926b4df0",
+    "semantic_hash": "5a2429d6f35452b91f884084926b4df0"
+  },
+  "client/public/assets/minigames/true-false/game.mp4": {
+    "mtime": 1792514768.318396,
+    "seen": 1798369152.4029062,
+    "ast_hash": "7d95edba06936d9bb7fde179e9fb141c",
+    "semantic_hash": "7d95edba06936d9bb7fde179e9fb141c"
+  },
+  "client/public/assets/minigames/tug-of-war/background.mp3": {
+    "mtime": 1795712609.8376005,
+    "seen": 1798369152.4029062,
+    "ast_hash": "e1513687ed3cc08bd058a0d11214d190",
+    "semantic_hash": "e1513687ed3cc08bd058a0d11214d190"
+  },
+  "client/public/assets/minigames/tug-of-war/happy.mp3": {
+    "mtime": 1795712608.4255586,
+    "seen": 1798369152.4029062,
+    "ast_hash": "a02103ae90a9e9fe4827f7803c9a4332",
+    "semantic_hash": "a02103ae90a9e9fe4827f7803c9a4332"
+  },
+  "client/public/assets/minigames/ukraine-map/background.mp3": {
+    "mtime": 1797253640.0737226,
+    "seen": 1798369152.4029062,
+    "ast_hash": "48737e65a9d8d9e5cffce848658c0436",
+    "semantic_hash": "48737e65a9d8d9e5cffce848658c0436"
+  },
+  "client/public/assets/rounds/after-round/1.mp4": {
+    "mtime": 1795712609.376374,
+    "seen": 1798369152.4029062,
+    "ast_hash": "b476f19b856883f5290975f1fd25e148",
+    "semantic_hash": "b476f19b856883f5290975f1fd25e148"
+  },
+  "client/public/assets/rounds/after-round/2.1.mp4": {
+    "mtime": 1795712609.3359325,
+    "seen": 1798369152.4029062,
+    "ast_hash": "a29e549cef814c63e070ef8069ca594b",
+    "semantic_hash": "a29e549cef814c63e070ef8069ca594b"
+  },
+  "client/public/assets/rounds/after-round/3.1.mp4": {
+    "mtime": 1795712609.296165,
+    "seen": 1798369152.4029062,
+    "ast_hash": "77d9b417d1271d937c5094f25e7a4f99",
+    "semantic_hash": "77d9b417d1271d937c5094f25e7a4f99"
+  },
+  "client/public/assets/rounds/after-round/4.1.mp4": {
+    "mtime": 1795712609.4173677,
+    "seen": 1798369152.4029062,
+    "ast_hash": "bb99b1d19a6c70bb789db234e4a239ca",
+    "semantic_hash": "bb99b1d19a6c70bb789db234e4a239ca"
+  },
+  "client/public/assets/rounds/after-round/5.1.mp4": {
+    "mtime": 1795712610.0949097,
+    "seen": 1798369152.403906,
+    "ast_hash": "bc4dfe19382041aa2084d3c1fc5b3d60",
+    "semantic_hash": "bc4dfe19382041aa2084d3c1fc5b3d60"
+  },
+  "client/public/assets/rounds/after-round/6.1.mp4": {
+    "mtime": 1795712610.160628,
+    "seen": 1798369152.403906,
+    "ast_hash": "52caa3e6f71b7742adca3b9450da9f5e",
+    "semantic_hash": "52caa3e6f71b7742adca3b9450da9f5e"
+  },
+  "client/public/assets/rounds/after-round/7.1.mp4": {
+    "mtime": 1795712610.058703,
+    "seen": 1798369152.403906,
+    "ast_hash": "edf38959d9dc6f81c82b482a1ec3bd82",
+    "semantic_hash": "edf38959d9dc6f81c82b482a1ec3bd82"
+  },
+  "client/public/assets/rounds/after-round/8.1.mp4": {
+    "mtime": 1795712610.1621802,
+    "seen": 1798369152.4044113,
+    "ast_hash": "4713507f6a97253073dda2df94db38a0",
+    "semantic_hash": "4713507f6a97253073dda2df94db38a0"
+  },
+  "client/public/assets/rounds/after-round/9.1.mp4": {
+    "mtime": 1795712610.096422,
+    "seen": 1798369152.4044113,
+    "ast_hash": "cf88d45b2d5f8dbe3274c37de8463fcc",
+    "semantic_hash": "cf88d45b2d5f8dbe3274c37de8463fcc"
+  },
+  "client/public/assets/rounds/announce/round-1/2.mp4": {
+    "mtime": 1792514818.287817,
+    "seen": 1798369152.4044113,
+    "ast_hash": "53883ff52595f96c2f1e3b3a4101ba33",
+    "semantic_hash": "53883ff52595f96c2f1e3b3a4101ba33"
+  },
+  "client/public/assets/rounds/announce/round-1/3.mp4": {
+    "mtime": 1795712610.7199452,
+    "seen": 1798369152.4044113,
+    "ast_hash": "e862cce9cbe8c75f341b091ec7c2565e",
+    "semantic_hash": "e862cce9cbe8c75f341b091ec7c2565e"
+  },
+  "client/public/assets/rounds/announce/round-2/1.mp4": {
+    "mtime": 1795712610.465515,
+    "seen": 1798369152.4044113,
+    "ast_hash": "9712c7b61149b782e38015651e096f20",
+    "semantic_hash": "9712c7b61149b782e38015651e096f20"
+  },
+  "client/public/assets/rounds/announce/round-2/2.1.mp4": {
+    "mtime": 1794762312.723686,
+    "seen": 1798369152.4044113,
+    "ast_hash": "67a81b5f5007f95d8e08b22dad57ef05",
+    "semantic_hash": "67a81b5f5007f95d8e08b22dad57ef05"
+  },
+  "client/public/assets/rounds/announce/round-3/1.mp4": {
+    "mtime": 1795712610.5324042,
+    "seen": 1798369152.4044113,
+    "ast_hash": "8d595fe7fb2396834374ad44b0fa9a96",
+    "semantic_hash": "8d595fe7fb2396834374ad44b0fa9a96"
+  },
+  "client/public/assets/rounds/announce/round-3/2.mp4": {
+    "mtime": 1795712610.5736918,
+    "seen": 1798369152.4044113,
+    "ast_hash": "b3d3505e4989ee64e596bb860e92791f",
+    "semantic_hash": "b3d3505e4989ee64e596bb860e92791f"
+  },
+  "client/public/assets/rounds/announce/round-4/1.mp4": {
+    "mtime": 1795712610.5681694,
+    "seen": 1798369152.405417,
+    "ast_hash": "c4b03eb92bae4a330de45b4bd3be0684",
+    "semantic_hash": "c4b03eb92bae4a330de45b4bd3be0684"
+  },
+  "client/public/assets/rounds/announce/round-4/2.mp4": {
+    "mtime": 1795712610.5651343,
+    "seen": 1798369152.405417,
+    "ast_hash": "86ee387992acec48338817f796e111b4",
+    "semantic_hash": "86ee387992acec48338817f796e111b4"
+  },
+  "client/public/assets/rounds/announce/round-5/1.mp4": {
+    "mtime": 1795712611.2820182,
+    "seen": 1798369152.405417,
+    "ast_hash": "af1797f680800fe10d863d32d2f6e6ed",
+    "semantic_hash": "af1797f680800fe10d863d32d2f6e6ed"
+  },
+  "client/public/assets/rounds/announce/round-5/2.mp4": {
+    "mtime": 1798364748.183352,
+    "seen": 1798369152.405417,
+    "ast_hash": "02c9e1e7b08a4cd910f14d91c45a79d1",
+    "semantic_hash": "02c9e1e7b08a4cd910f14d91c45a79d1"
+  },
+  "client/public/assets/rounds/announce/round-6/1.mp4": {
+    "mtime": 1795712611.2820182,
+    "seen": 1798369152.405417,
+    "ast_hash": "9ce63158aa2c764bcf3d39f5bc94deed",
+    "semantic_hash": "9ce63158aa2c764bcf3d39f5bc94deed"
+  },
+  "client/public/assets/rounds/announce/round-6/2.mp4": {
+    "mtime": 1795712611.581756,
+    "seen": 1798369152.405417,
+    "ast_hash": "dc842353ac455ee4db98c33c89895fab",
+    "semantic_hash": "dc842353ac455ee4db98c33c89895fab"
+  },
+  "client/public/assets/rounds/announce/round-7/1.mp4": {
+    "mtime": 1795712611.3990998,
+    "seen": 1798369152.405417,
+    "ast_hash": "1a9ec2fda55af35de1d154dda212c74d",
+    "semantic_hash": "1a9ec2fda55af35de1d154dda212c74d"
+  },
+  "client/public/assets/rounds/announce/round-7/2.mp4": {
+    "mtime": 1795712611.2820182,
+    "seen": 1798369152.405417,
+    "ast_hash": "bbcb1c7611d579f50cd58cfcbf09ca64",
+    "semantic_hash": "bbcb1c7611d579f50cd58cfcbf09ca64"
+  },
+  "client/public/assets/rounds/announce/round-8/1.mp4": {
+    "mtime": 1795712611.409668,
+    "seen": 1798369152.406417,
+    "ast_hash": "4a9fde09653ce9a4ff1e3b41f1118e28",
+    "semantic_hash": "4a9fde09653ce9a4ff1e3b41f1118e28"
+  },
+  "client/public/assets/rounds/announce/round-8/2.mp4": {
+    "mtime": 1795712612.2788892,
+    "seen": 1798369152.406417,
+    "ast_hash": "82b9ae003036bcec15b732a64beb8972",
+    "semantic_hash": "82b9ae003036bcec15b732a64beb8972"
+  },
+  "client/public/assets/rounds/announce/round-9/1.mp4": {
+    "mtime": 1792514865.980354,
+    "seen": 1798369152.406417,
+    "ast_hash": "9945f712bf6324eccade8adb49ced632",
+    "semantic_hash": "9945f712bf6324eccade8adb49ced632"
+  },
+  "client/public/assets/rounds/announce/round-9/2.mp4": {
+    "mtime": 1795712611.8943923,
+    "seen": 1798369152.406417,
+    "ast_hash": "1ccc7a0b7fc19b5cd72046a9dec40fb1",
+    "semantic_hash": "1ccc7a0b7fc19b5cd72046a9dec40fb1"
+  },
+  "client/public/assets/rounds/question/3.mp4": {
+    "mtime": 1795712612.5455408,
+    "seen": 1798369152.406417,
+    "ast_hash": "77c1b70029afaa7b46c2720de35553d7",
+    "semantic_hash": "77c1b70029afaa7b46c2720de35553d7"
+  },
+  "client/public/assets/rounds/question/4.1.mp4": {
+    "mtime": 1795712612.8153877,
+    "seen": 1798369152.406417,
+    "ast_hash": "085d97bcbcbceecfaa1f2e870ffcfd11",
+    "semantic_hash": "085d97bcbcbceecfaa1f2e870ffcfd11"
+  },
+  "client/public/assets/rounds/results/all-correct/1.1.mp4": {
+    "mtime": 1795712612.5208912,
+    "seen": 1798369152.406417,
+    "ast_hash": "39238b2e559a5970050056e3e0e1ebd2",
+    "semantic_hash": "39238b2e559a5970050056e3e0e1ebd2"
+  },
+  "client/public/assets/rounds/results/all-correct/2.1.mp4": {
+    "mtime": 1795712612.557616,
+    "seen": 1798369152.406417,
+    "ast_hash": "b234cda8a10b6717300dc1f2b888aa5f",
+    "semantic_hash": "b234cda8a10b6717300dc1f2b888aa5f"
+  },
+  "client/public/assets/rounds/results/all-correct/3.1.mp4": {
+    "mtime": 1795712612.7032638,
+    "seen": 1798369152.406417,
+    "ast_hash": "198f8e980a084795b915264b469ce5a8",
+    "semantic_hash": "198f8e980a084795b915264b469ce5a8"
+  },
+  "client/public/assets/rounds/results/all-correct/4.1.mp4": {
+    "mtime": 1795712612.8941765,
+    "seen": 1798369152.406417,
+    "ast_hash": "7bf6f0a97861ecf4b33b5bee37103c3c",
+    "semantic_hash": "7bf6f0a97861ecf4b33b5bee37103c3c"
+  },
+  "client/public/assets/rounds/results/all-correct/5.1.mp4": {
+    "mtime": 1795712613.0878954,
+    "seen": 1798369152.4081955,
+    "ast_hash": "5b18e444485d248b7e5b0646472ecdb8",
+    "semantic_hash": "5b18e444485d248b7e5b0646472ecdb8"
+  },
+  "client/public/assets/rounds/results/all-correct/6.1.mp4": {
+    "mtime": 1795712613.1159961,
+    "seen": 1798369152.4081955,
+    "ast_hash": "04077a95111d17b3d8c38726517aa7f8",
+    "semantic_hash": "04077a95111d17b3d8c38726517aa7f8"
+  },
+  "client/public/assets/rounds/results/all-correct/7.1.mp4": {
+    "mtime": 1795712613.0878954,
+    "seen": 1798369152.4081955,
+    "ast_hash": "5f7425ead4640c60a1fb22599aed5857",
+    "semantic_hash": "5f7425ead4640c60a1fb22599aed5857"
+  },
+  "client/public/assets/rounds/results/all-wrong/1.1.mp4": {
+    "mtime": 1795712613.2923129,
+    "seen": 1798369152.4081955,
+    "ast_hash": "5aff71cfecc66af0bc13dd3a5ae4b2f6",
+    "semantic_hash": "5aff71cfecc66af0bc13dd3a5ae4b2f6"
+  },
+  "client/public/assets/rounds/results/fallback/score-all-correct.1.mp4": {
+    "mtime": 1794762323.7744596,
+    "seen": 1798369152.4081955,
+    "ast_hash": "6edc7b800f455d4702aa2ca2c911bef2",
+    "semantic_hash": "6edc7b800f455d4702aa2ca2c911bef2"
+  },
+  "client/public/assets/rounds/results/fallback/score.1.mp4": {
+    "mtime": 1795712613.7439919,
+    "seen": 1798369152.4081955,
+    "ast_hash": "ff19ba366e618c942f0e476239fa153c",
+    "semantic_hash": "ff19ba366e618c942f0e476239fa153c"
+  },
+  "client/public/assets/rounds/results/partial/1.mp4": {
+    "mtime": 1795712613.7278092,
+    "seen": 1798369152.4092045,
+    "ast_hash": "4bf56de3493248e6b916300f38fd00db",
+    "semantic_hash": "4bf56de3493248e6b916300f38fd00db"
+  },
+  "client/public/assets/rounds/results/partial/2.mp4": {
+    "mtime": 1795712613.7520523,
+    "seen": 1798369152.4092045,
+    "ast_hash": "518b0d90bdb245749d935d057c4c3e85",
+    "semantic_hash": "518b0d90bdb245749d935d057c4c3e85"
+  },
+  "client/public/assets/rounds/results/partial/3.mp4": {
+    "mtime": 1795712613.7252834,
+    "seen": 1798369152.4092045,
+    "ast_hash": "07c856041a96fe1076dddfb0f7ca3707",
+    "semantic_hash": "07c856041a96fe1076dddfb0f7ca3707"
+  },
+  "client/public/assets/rounds/results/partial/4.mp4": {
+    "mtime": 1795712613.6834638,
+    "seen": 1798369152.4092045,
+    "ast_hash": "033580f3da83a8b2b90b17a7e59e838e",
+    "semantic_hash": "033580f3da83a8b2b90b17a7e59e838e"
+  },
+  "client/public/assets/rounds/results/partial/5.mp4": {
+    "mtime": 1795712613.8422377,
+    "seen": 1798369152.4092045,
+    "ast_hash": "92891e2ff2fda4faf47b0a7383d207b1",
+    "semantic_hash": "92891e2ff2fda4faf47b0a7383d207b1"
+  },
+  "client/public/assets/rounds/results/partial/7.mp4": {
+    "mtime": 1794759714.7736275,
+    "seen": 1798369152.4092045,
+    "ast_hash": "01c1d9bfc7844a8f7035b851d81af18f",
+    "semantic_hash": "01c1d9bfc7844a8f7035b851d81af18f"
+  },
+  "client/public/assets/rules/rules.mp4": {
+    "mtime": 1795712615.4745884,
+    "seen": 1798369152.4102728,
+    "ast_hash": "3d15e0bcb46ec77c15f6e529eb9c9212",
+    "semantic_hash": "3d15e0bcb46ec77c15f6e529eb9c9212"
+  },
+  "client/public/assets/sounds/beep.mp3": {
+    "mtime": 1795712613.8477893,
+    "seen": 1798369152.4102728,
+    "ast_hash": "a3002e3c9dc353bab3fe7b630205336f",
+    "semantic_hash": "a3002e3c9dc353bab3fe7b630205336f"
+  },
+  "client/public/assets/sounds/bell.mp3": {
+    "mtime": 1795712613.8644392,
+    "seen": 1798369152.4102728,
+    "ast_hash": "d5cd7a6f0ab517989c7a70d4150063eb",
+    "semantic_hash": "d5cd7a6f0ab517989c7a70d4150063eb"
+  },
+  "client/public/assets/sounds/chain.mp3": {
+    "mtime": 1795712613.8835666,
+    "seen": 1798369152.4102728,
+    "ast_hash": "eb549d4f395e2b64a694f7fbaebdf633",
+    "semantic_hash": "eb549d4f395e2b64a694f7fbaebdf633"
+  },
+  "client/public/assets/sounds/click.mp3": {
+    "mtime": 1773911641.0770378,
+    "seen": 1798369152.4102728,
+    "ast_hash": "6dd4818ce5e2498baf3cc2be43b6d57b",
+    "semantic_hash": "6dd4818ce5e2498baf3cc2be43b6d57b"
+  },
+  "client/public/assets/sounds/death/1.mp3": {
+    "mtime": 1795712614.0365596,
+    "seen": 1798369152.4102728,
+    "ast_hash": "6dd6fcc03794348338126914a1ccfa12",
+    "semantic_hash": "6dd6fcc03794348338126914a1ccfa12"
+  },
+  "client/public/assets/sounds/death/2.mp3": {
+    "mtime": 1795712614.1269498,
+    "seen": 1798369152.4102728,
+    "ast_hash": "687a8735863833a0addc54fae3fbc006",
+    "semantic_hash": "687a8735863833a0addc54fae3fbc006"
+  },
+  "client/public/assets/sounds/death/3.mp3": {
+    "mtime": 1795712614.125941,
+    "seen": 1798369152.4102728,
+    "ast_hash": "8225fa66877c20bb7ccef7e60482448a",
+    "semantic_hash": "8225fa66877c20bb7ccef7e60482448a"
+  },
+  "client/public/assets/sounds/death/4.mp3": {
+    "mtime": 1792411568.010881,
+    "seen": 1798369152.4102728,
+    "ast_hash": "ba20d7fe940e9db2dfbc46cf1754ef42",
+    "semantic_hash": "ba20d7fe940e9db2dfbc46cf1754ef42"
+  },
+  "client/public/assets/sounds/kill/1.mp3": {
+    "mtime": 1795712614.189459,
+    "seen": 1798369152.4102728,
+    "ast_hash": "6dd6fcc03794348338126914a1ccfa12",
+    "semantic_hash": "6dd6fcc03794348338126914a1ccfa12"
+  },
+  "client/public/assets/sounds/kill/2.mp3": {
+    "mtime": 1795712614.2458713,
+    "seen": 1798369152.4102728,
+    "ast_hash": "687a8735863833a0addc54fae3fbc006",
+    "semantic_hash": "687a8735863833a0addc54fae3fbc006"
+  },
+  "client/public/assets/sounds/kill/3.mp3": {
+    "mtime": 1795712614.244365,
+    "seen": 1798369152.411779,
+    "ast_hash": "8225fa66877c20bb7ccef7e60482448a",
+    "semantic_hash": "8225fa66877c20bb7ccef7e60482448a"
+  },
+  "client/public/assets/sounds/kill/4.mp3": {
+    "mtime": 1792411568.010881,
+    "seen": 1798369152.411779,
+    "ast_hash": "ba20d7fe940e9db2dfbc46cf1754ef42",
+    "semantic_hash": "ba20d7fe940e9db2dfbc46cf1754ef42"
+  },
+  "client/public/assets/sounds/knife-slice.mp3": {
+    "mtime": 1795712613.8719003,
+    "seen": 1798369152.411779,
+    "ast_hash": "852b36471d2840591cd7f4bc8491383a",
+    "semantic_hash": "852b36471d2840591cd7f4bc8491383a"
+  },
+  "client/public/assets/sounds/lose/1.mp3": {
+    "mtime": 1795712614.2428577,
+    "seen": 1798369152.411779,
+    "ast_hash": "7597a1ba26566dd472ad50ecf116699f",
+    "semantic_hash": "7597a1ba26566dd472ad50ecf116699f"
+  },
+  "client/public/assets/sounds/lose/2.mp3": {
+    "mtime": 1795712614.316995,
+    "seen": 1798369152.411779,
+    "ast_hash": "32fd6a96a2cc754be0f7492815441aa8",
+    "semantic_hash": "32fd6a96a2cc754be0f7492815441aa8"
+  },
+  "client/public/assets/sounds/lose/3.mp3": {
+    "mtime": 1795712614.3719032,
+    "seen": 1798369152.411779,
+    "ast_hash": "f904d82fb45da8f026fc6aba266210ff",
+    "semantic_hash": "f904d82fb45da8f026fc6aba266210ff"
+  },
+  "client/public/assets/sounds/lose/4.mp3": {
+    "mtime": 1795712614.3658748,
+    "seen": 1798369152.411779,
+    "ast_hash": "4408af84b36498a706958dd10ce0d5af",
+    "semantic_hash": "4408af84b36498a706958dd10ce0d5af"
+  },
+  "client/public/assets/sounds/notification.mp3": {
+    "mtime": 1795712613.9909375,
+    "seen": 1798369152.411779,
+    "ast_hash": "b10ff918b0f4570a98c31ede5c058a70",
+    "semantic_hash": "b10ff918b0f4570a98c31ede5c058a70"
+  },
+  "client/public/assets/sounds/result.mp3": {
+    "mtime": 1795712614.002089,
+    "seen": 1798369152.4127843,
+    "ast_hash": "7790b6b0d094801cac0fb91fbc7da318",
+    "semantic_hash": "7790b6b0d094801cac0fb91fbc7da318"
+  },
+  "client/public/assets/sounds/typewriter.mp3": {
+    "mtime": 1795712614.4411762,
+    "seen": 1798369152.4127843,
+    "ast_hash": "4ba39e37227ab9061b632ee5ecda8d80",
+    "semantic_hash": "4ba39e37227ab9061b632ee5ecda8d80"
+  },
+  "client/public/assets/sounds/victory/1.mp3": {
+    "mtime": 1795712614.495761,
+    "seen": 1798369152.4127843,
+    "ast_hash": "2f0703734f4227ba9a376de96fd071b6",
+    "semantic_hash": "2f0703734f4227ba9a376de96fd071b6"
+  },
+  "client/public/assets/sounds/victory/2.mp3": {
+    "mtime": 1795712614.452231,
+    "seen": 1798369152.4127843,
+    "ast_hash": "dd9dff61877630bcad8cfde3c24e02e6",
+    "semantic_hash": "dd9dff61877630bcad8cfde3c24e02e6"
+  },
+  "client/public/assets/sounds/victory/3.mp3": {
+    "mtime": 1795712614.5269191,
+    "seen": 1798369152.4127843,
+    "ast_hash": "ba2df7966a01ae4a0a3577252741c46a",
+    "semantic_hash": "ba2df7966a01ae4a0a3577252741c46a"
+  },
+  "client/public/assets/sounds/victory/4.mp3": {
+    "mtime": 1792610391.606625,
+    "seen": 1798369152.4127843,
+    "ast_hash": "7c97438e68b5872ce7f2ce790716419b",
+    "semantic_hash": "7c97438e68b5872ce7f2ce790716419b"
+  },
+  "client/public/assets/sounds/victory/5.mp3": {
+    "mtime": 1795712614.503932,
+    "seen": 1798369152.4127843,
+    "ast_hash": "43090e320c5dbd560e94a7d15b85bd94",
+    "semantic_hash": "43090e320c5dbd560e94a7d15b85bd94"
+  },
+  "client/public/assets/sounds/victory/6.mp3": {
+    "mtime": 1795712614.5657732,
+    "seen": 1798369152.4127843,
+    "ast_hash": "b483b6c59fb781da6235dc36ad635377",
+    "semantic_hash": "b483b6c59fb781da6235dc36ad635377"
+  },
+  "client/public/assets/sounds/victory/7.mp3": {
+    "mtime": 1792610464.1797304,
+    "seen": 1798369152.4127843,
+    "ast_hash": "de5dce2bf535a5175c8af60784e18b78",
+    "semantic_hash": "de5dce2bf535a5175c8af60784e18b78"
+  },
+  "client/public/assets/sounds/win.mp3": {
+    "mtime": 1795712614.1027167,
+    "seen": 1798369152.4127843,
+    "ast_hash": "37350b833e5e51c5c63832d9839618dc",
+    "semantic_hash": "37350b833e5e51c5c63832d9839618dc"
+  },
+  "design/unused/game-scene-background-sound-material.mp3": {
+    "mtime": 1792515067.491866,
+    "seen": 1798369152.4127843,
+    "ast_hash": "3cff06138cbffb61c4d24f5641c83039",
+    "semantic_hash": "3cff06138cbffb61c4d24f5641c83039"
+  },
+  "design/unused/question-voice/round1/easy_1.mp3": {
+    "mtime": 1792515063.4627404,
+    "seen": 1798369152.414291,
+    "ast_hash": "e69086a7d47ad418029d48805a8ed700",
+    "semantic_hash": "e69086a7d47ad418029d48805a8ed700"
+  },
+  "design/unused/question-voice/round1/easy_10.mp3": {
+    "mtime": 1792515063.6217165,
+    "seen": 1798369152.414291,
+    "ast_hash": "b8583560da30fec19357c8f58f643e38",
+    "semantic_hash": "b8583560da30fec19357c8f58f643e38"
+  },
+  "design/unused/question-voice/round1/easy_2.mp3": {
+    "mtime": 1792515063.7985635,
+    "seen": 1798369152.414291,
+    "ast_hash": "db5cb72bdb9fb6b8cbddd40bedeab62b",
+    "semantic_hash": "db5cb72bdb9fb6b8cbddd40bedeab62b"
+  },
+  "design/unused/question-voice/round1/easy_3.mp3": {
+    "mtime": 1792515063.9829953,
+    "seen": 1798369152.414291,
+    "ast_hash": "ceb438073ea36ce81b035cf0334e2089",
+    "semantic_hash": "ceb438073ea36ce81b035cf0334e2089"
+  },
+  "design/unused/question-voice/round1/easy_4.mp3": {
+    "mtime": 1792515064.1651373,
+    "seen": 1798369152.414291,
+    "ast_hash": "c0ab9352c2aabb7168f36bbc41e1f6bd",
+    "semantic_hash": "c0ab9352c2aabb7168f36bbc41e1f6bd"
+  },
+  "design/unused/question-voice/round1/easy_5.mp3": {
+    "mtime": 1792515064.3447833,
+    "seen": 1798369152.414291,
+    "ast_hash": "3407cca3f45bf55a9cad21fcbfc123c6",
+    "semantic_hash": "3407cca3f45bf55a9cad21fcbfc123c6"
+  },
+  "design/unused/question-voice/round1/easy_6.mp3": {
+    "mtime": 1792515064.520437,
+    "seen": 1798369152.4152966,
+    "ast_hash": "7e5507c9c3788c5f69ccdc7f3a62d1db",
+    "semantic_hash": "7e5507c9c3788c5f69ccdc7f3a62d1db"
+  },
+  "design/unused/question-voice/round1/easy_7.mp3": {
+    "mtime": 1792515064.6810627,
+    "seen": 1798369152.4152966,
+    "ast_hash": "f5645a74686499f550661a6f79f4517e",
+    "semantic_hash": "f5645a74686499f550661a6f79f4517e"
+  },
+  "design/unused/question-voice/round1/easy_8.mp3": {
+    "mtime": 1792515064.8402703,
+    "seen": 1798369152.4152966,
+    "ast_hash": "6545c5435bc0dc83b814557a25bf5caf",
+    "semantic_hash": "6545c5435bc0dc83b814557a25bf5caf"
+  },
+  "design/unused/question-voice/round1/easy_9.mp3": {
+    "mtime": 1792515064.9981847,
+    "seen": 1798369152.4152966,
+    "ast_hash": "fea4fe86545327346079f92bd0e21c65",
+    "semantic_hash": "fea4fe86545327346079f92bd0e21c65"
+  },
+  "design/unused/words/YTDown.com_YouTube_Media_Oz8dT8W1eMs_001_1080p (1).mp4": {
+    "mtime": 1774083407.8555415,
+    "seen": 1798369152.4152966,
+    "ast_hash": "320abb24aec38147ffdfd854232baced",
+    "semantic_hash": "320abb24aec38147ffdfd854232baced"
+  },
+  "design/unused/words/YTDown.com_YouTube_Media_Oz8dT8W1eMs_001_1080p.mp4": {
+    "mtime": 1774083332.1548362,
+    "seen": 1798369152.4152966,
+    "ast_hash": "320abb24aec38147ffdfd854232baced",
+    "semantic_hash": "320abb24aec38147ffdfd854232baced"
+  },
+  "design/video-tests/round-5-user-edit-original.mp4": {
+    "mtime": 1798364551.865227,
+    "seen": 1798369152.4162974,
+    "ast_hash": "6c6f25082026961d6899a7f45492ee15",
+    "semantic_hash": "6c6f25082026961d6899a7f45492ee15"
+  },
+  "design/video-tests/round-5-wednesday-v2.mp4": {
+    "mtime": 1798363592.9286034,
+    "seen": 1798369152.4162974,
+    "ast_hash": "09a947efb5f57d590128184dea95844f",
+    "semantic_hash": "09a947efb5f57d590128184dea95844f"
+  },
+  "design/video-tests/round-5-wednesday.mp4": {
+    "mtime": 1798363273.8785121,
+    "seen": 1798369152.4162974,
+    "ast_hash": "7032fdddf554f81ac584e7eae931ce82",
+    "semantic_hash": "7032fdddf554f81ac584e7eae931ce82"
+  },
+  "design/video-tests/round-6-six-seven.mp4": {
+    "mtime": 1798363274.2178023,
+    "seen": 1798369152.4162974,
+    "ast_hash": "e980454c52bc8b83764a9eea74ad1240",
+    "semantic_hash": "e980454c52bc8b83764a9eea74ad1240"
+  },
+  "server/minigames/cardWinners.js": {
+    "mtime": 1798369544.193614,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b51f10f68257c347cec5c4f4b47a154c",
+    "semantic_hash": ""
+  },
+  "server/minigames/cardWinners.test.js": {
+    "mtime": 1798369595.190923,
+    "seen": 1798373199.9566727,
+    "ast_hash": "1b17c86f3e8a2cde9055c5b3f19b4c52",
+    "semantic_hash": ""
+  },
+  ".claude/CLAUDE.md": {
+    "mtime": 1798369107.1836865,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9b31786b637be3c13978bec4c2330752",
+    "semantic_hash": ""
+  },
+  "ARCHITECTURE.md": {
+    "mtime": 1798466605.503797,
+    "seen": 1798466678.2715125,
+    "ast_hash": "9471a2aa71440a8c30b5cb62234f433b",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1798369107.099844,
+    "seen": 1798373199.9566727,
+    "ast_hash": "83002ea5db332b40a385c8bc35c52169",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1792305520.059126,
+    "seen": 1798373199.9566727,
+    "ast_hash": "80527f4cb52d7cb56d683d64ce432dbf",
+    "semantic_hash": ""
+  },
+  "client/README.md": {
+    "mtime": 1773397872.562035,
+    "seen": 1798373199.9566727,
+    "ast_hash": "33822368bfb3ad3de6fceb9cd76aa0dd",
+    "semantic_hash": ""
+  },
+  "client/public/assets/README.md": {
+    "mtime": 1792518694.0827827,
+    "seen": 1798373199.9566727,
+    "ast_hash": "48e37ae579ee6f428754f875b91fe24d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/CREDITS.md": {
+    "mtime": 1798022231.0128665,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d012fc52c99ab6df5931718d705bde5c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/README.md": {
+    "mtime": 1797253639.6404424,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ad96d041412f2667b9eda11680c7848e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/color-trap/README.md": {
+    "mtime": 1797253639.731527,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ca19fa0100b4511d00008dd91a5af4b7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/draw-shape/README.md": {
+    "mtime": 1797253639.8144438,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e1315635bb08f8db385f7b8a03b6e985",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/globe/CREDITS.md": {
+    "mtime": 1797074871.0566425,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0accacb12c58c6cf9698a391ceb9083c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/globe/README.md": {
+    "mtime": 1797253639.8617644,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e02127016001ab0eacfd265f523619a1",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/hot-bomb/README.md": {
+    "mtime": 1792236984.3572867,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4fdac1b151d2722a4ddbae961923e2ad",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/README.md": {
+    "mtime": 1792256435.2460608,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ff81a6c5114b46efaabf3925fbd6eaad",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/README.md": {
+    "mtime": 1792518678.7058642,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4f957fa6eed7be01854750357f7ea54c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/perfect-second/README.md": {
+    "mtime": 1792606803.1554034,
+    "seen": 1798373199.9566727,
+    "ast_hash": "cf33c4e23d305d49cf611d958470b004",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/rhythm/README.md": {
+    "mtime": 1797253639.9348598,
+    "seen": 1798373199.9566727,
+    "ast_hash": "2e12f18e9c47e420ab89ce6b9bef72a4",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/shell-shock/README.md": {
+    "mtime": 1796555685.6480134,
+    "seen": 1798373199.9566727,
+    "ast_hash": "282102158333a4d1fb70bd3d6d52bd5d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/shell-shock/items/README.md": {
+    "mtime": 1792696602.0177484,
+    "seen": 1798373199.9566727,
+    "ast_hash": "071251d9f955f39e856e8b8d4a6fa56c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tape-measure/README.md": {
+    "mtime": 1792609886.0838053,
+    "seen": 1798373199.9566727,
+    "ast_hash": "31d6e511eb2aba7d17e6c97840fb9650",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/translate-or-die/README.md": {
+    "mtime": 1797253639.9880335,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6c8a0a6b59a0d91319dafffbcd23872f",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/ukraine-map/CREDITS.md": {
+    "mtime": 1797074871.0586395,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e04f862e569a039957fda63d6e3b1266",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/ukraine-map/README.md": {
+    "mtime": 1797253640.0522873,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fec2aabe2335fa3b840dd9718bf9dec4",
+    "semantic_hash": ""
+  },
+  "client/public/index.html": {
+    "mtime": 1797253640.1284378,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7f5806b3f02412adf575d13c919dd52a",
+    "semantic_hash": ""
+  },
+  "client/public/reset.html": {
+    "mtime": 1796570251.7207782,
+    "seen": 1798373199.9566727,
+    "ast_hash": "76542cec4c701d86473276ec6dc80119",
+    "semantic_hash": ""
+  },
+  "client/public/robots.txt": {
+    "mtime": 1773397892.5642228,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fa1ded1ed7c11438a9b0385b1e112850",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round10/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587043.753214,
+    "seen": 1798373199.9566727,
+    "ast_hash": "1d655c2b5ab4faa36cb29470a19dc1df",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round2/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587026.7137444,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4cd421e7c285dbbfc70d42d10e34a187",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round3/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587028.561283,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b700bb719e16057427fe44511f9727b2",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round4/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587030.7686777,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9f6d9494c9b76df8dcb769221b9f2050",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round5/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587032.5635374,
+    "seen": 1798373199.9566727,
+    "ast_hash": "1d32a1ec75727013bb401501b45cf471",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round6/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587034.627505,
+    "seen": 1798373199.9566727,
+    "ast_hash": "073d4833981ddcd9509709cb5a39d0f8",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round7/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587036.79949,
+    "seen": 1798373199.9566727,
+    "ast_hash": "dc9955dbde7da28702e736aa3d5c2703",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round8/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587039.1996913,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fc6a1db22ed91b2cb28def8e7bac1038",
+    "semantic_hash": ""
+  },
+  "design/unused/question-voice/round9/\u0414\u0415_\u0417\u0410\u041a\u0418\u041d\u0423\u0422\u0418_\u041e\u0417\u0412\u0423\u0427\u041a\u0423.txt": {
+    "mtime": 1773587041.475471,
+    "seen": 1798373199.9566727,
+    "ast_hash": "41ea0608754e7d1b09d509342ae76fa7",
+    "semantic_hash": ""
+  },
+  "server/admin/public/index.html": {
+    "mtime": 1792561333.6543088,
+    "seen": 1798373199.9566727,
+    "ast_hash": "55dda683518e059760d3875dbb54ee49",
+    "semantic_hash": ""
+  },
+  "server/data/README.md": {
+    "mtime": 1792227927.053991,
+    "seen": 1798373199.9566727,
+    "ast_hash": "720f13879c6ccf5d579508344cd79de6",
+    "semantic_hash": ""
+  },
+  "server/data/name-suggestions.txt": {
+    "mtime": 1798361974.3091943,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d772c8b42f596b52f626bd1cb7fa1072",
+    "semantic_hash": ""
+  },
+  "server/data/place-suggestions.txt": {
+    "mtime": 1796903623.285481,
+    "seen": 1798373199.9566727,
+    "ast_hash": "53fd9962219d387e41459ab6f6f75163",
+    "semantic_hash": ""
+  },
+  "server/data/sources/curated_animals.txt": {
+    "mtime": 1792227915.7846613,
+    "seen": 1798373199.9566727,
+    "ast_hash": "842047497868fb196e6678a6603ae58f",
+    "semantic_hash": ""
+  },
+  "server/data/sources/review.txt": {
+    "mtime": 1792227915.8327293,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ae9476be3ec71b6044a1bbb3bd75e1dd",
+    "semantic_hash": ""
+  },
+  "server/data/sources/ua-cities.txt": {
+    "mtime": 1796556082.227239,
+    "seen": 1798373199.9566727,
+    "ast_hash": "bd315450021f45cb3d0efb9fe9eab21d",
+    "semantic_hash": ""
+  },
+  "server/data/sources/ua-names.txt": {
+    "mtime": 1796556151.4082787,
+    "seen": 1798373199.9566727,
+    "ast_hash": "8616c33a8c64cffae8e2d8d7b8734257",
+    "semantic_hash": ""
+  },
+  "server/data/sources/ua-towns.txt": {
+    "mtime": 1796556151.2410195,
+    "seen": 1798373199.9566727,
+    "ast_hash": "54d36701947bd284133a0c7182c56404",
+    "semantic_hash": ""
+  },
+  "\u041a\u0410\u0420\u0422\u0410.html": {
+    "mtime": 1798370609.6211772,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4bdd4d259bf181412a7fef190c1d57d1",
+    "semantic_hash": ""
+  },
+  "\u0422\u0415\u0421\u0422\u0423\u0412\u0410\u041d\u041d\u042f.md": {
+    "mtime": 1773562767.1061592,
+    "seen": 1798373199.9566727,
+    "ast_hash": "321c3bcd2224d7e118cf344af0f614b2",
+    "semantic_hash": ""
+  },
+  "client/public/apple-touch-icon.png": {
+    "mtime": 1792478237.3169653,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c0ae38888a237164721a1d7425fa30a3",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/alive/1.png": {
+    "mtime": 1773565112.9668708,
+    "seen": 1798373199.9566727,
+    "ast_hash": "83cd9da9a6232c573b7c44ccf2f1987e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/alive/2.png": {
+    "mtime": 1773565310.521855,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a36ae1fd23a8436ab0ced1f969e3fd73",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/alive/3.png": {
+    "mtime": 1773565643.0691996,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c3baea362e88fd55fc16064a9b022a6a",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/alive/4.png": {
+    "mtime": 1773564613.620885,
+    "seen": 1798373199.9566727,
+    "ast_hash": "8a4e6dde2c9265ff62b0565440daf7c0",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/alive/5.png": {
+    "mtime": 1773566406.7246869,
+    "seen": 1798373199.9566727,
+    "ast_hash": "347647dd23ad07aeb7f0bbc79680ca1b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/alive/6.png": {
+    "mtime": 1773571405.504249,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c5341ea5e90f1a10ac76d1aefced3fa6",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/alive/7.png": {
+    "mtime": 1773570852.0580306,
+    "seen": 1798373199.9566727,
+    "ast_hash": "dcac6e0c82b476cd4b90de1086439075",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/alive/8.png": {
+    "mtime": 1773570470.9308953,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f2fc77d97bef90a9873da0cc001d88d1",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/dead/1.png": {
+    "mtime": 1773565184.7045288,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9c534b73f51ca72b38e711bd05fe657b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/dead/2.png": {
+    "mtime": 1773565454.6376748,
+    "seen": 1798373199.9566727,
+    "ast_hash": "21f8332eab820109a61608ef1dbf58c4",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/dead/3.png": {
+    "mtime": 1773565767.5768623,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f464115a58de4a93d11f2abcf8e8dce1",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/dead/4.png": {
+    "mtime": 1773564818.1959717,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f95be7c7b080a96b3501be9c7314f976",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/dead/5.png": {
+    "mtime": 1773566692.7727034,
+    "seen": 1798373199.9566727,
+    "ast_hash": "dbb3c62ead897dc0754ac27c6e7f16f1",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/dead/6.png": {
+    "mtime": 1773571474.4594674,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6effb9ead5bdd39f2de0c1ce0da0e716",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/dead/7.png": {
+    "mtime": 1773571147.4734674,
+    "seen": 1798373199.9566727,
+    "ast_hash": "915c2c5f5e4d205fc1c206b238c37341",
+    "semantic_hash": ""
+  },
+  "client/public/assets/characters/dead/8.png": {
+    "mtime": 1773570543.395661,
+    "seen": 1798373199.9566727,
+    "ast_hash": "773e0abfbae679aa240b866bd4564099",
+    "semantic_hash": ""
+  },
+  "client/public/assets/final/background.webp": {
+    "mtime": 1792169404.6465797,
+    "seen": 1798373199.9566727,
+    "ast_hash": "5e2ffa988cadea3e797ddc669239f1bc",
+    "semantic_hash": ""
+  },
+  "client/public/assets/game/background-still.jpg": {
+    "mtime": 1796409038.7276297,
+    "seen": 1798373199.9566727,
+    "ast_hash": "8b4df0f258994ae59bac2c4c698422c9",
+    "semantic_hash": ""
+  },
+  "client/public/assets/menu/lobby.webp": {
+    "mtime": 1792514791.9484706,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e12b3640dbbe42801968b1cf848f3472",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/apple.jpg": {
+    "mtime": 1798022230.9484706,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f76a06ca349aea1f7e57622e84d4f085",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/bee.jpg": {
+    "mtime": 1798022229.8650994,
+    "seen": 1798373199.9566727,
+    "ast_hash": "89774eefcb403e094009aed3f770e564",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/breadclip.jpg": {
+    "mtime": 1797074871.0452223,
+    "seen": 1798373199.9566727,
+    "ast_hash": "73a787f565485af11f75bd2492238e68",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/brushes.jpg": {
+    "mtime": 1798022230.0916197,
+    "seen": 1798373199.9566727,
+    "ast_hash": "cbd7894f7023e8f83ff2f4da3c3bbfb2",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/bulb.jpg": {
+    "mtime": 1798022231.0112202,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c3a6186b10d3e285717709ca4f8e747a",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/bull.jpg": {
+    "mtime": 1798022229.931159,
+    "seen": 1798373199.9566727,
+    "ast_hash": "120c020ec71a411272493d346292222e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/butterfly.jpg": {
+    "mtime": 1798022230.9524832,
+    "seen": 1798373199.9566727,
+    "ast_hash": "33a5aea2832fde08363f8cb0427d3115",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/buttons.jpg": {
+    "mtime": 1798022230.9540045,
+    "seen": 1798373199.9566727,
+    "ast_hash": "12b0d141dfc3a91e100d242820fdedac",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/cactus.jpg": {
+    "mtime": 1798022230.9883077,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c29c57765420b32ba2515a2749aff531",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/cat.jpg": {
+    "mtime": 1798022230.1468053,
+    "seen": 1798373199.9566727,
+    "ast_hash": "293557f45ac818202cf524356f44d0ed",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/chameleon.jpg": {
+    "mtime": 1798022230.9565234,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c28159f3cb34eec8cb402388f6cd9879",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/clothespin.jpg": {
+    "mtime": 1798022230.9620886,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a61a482d5d416423a6b0290a7af643ad",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/coffee.jpg": {
+    "mtime": 1798022230.9776256,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e7e8e70bc753bdb1572a9dce148a7b0f",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/coins.jpg": {
+    "mtime": 1797074871.0462255,
+    "seen": 1798373199.9566727,
+    "ast_hash": "08821eca86b662a529a92d307bc20cd3",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/corn.jpg": {
+    "mtime": 1798022230.9643304,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0d4d23cb4ec80a7e202fa8cee613e68b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/daisy.jpg": {
+    "mtime": 1798022230.6938553,
+    "seen": 1798373199.9566727,
+    "ast_hash": "36a99266e1da772f68f7d0f09958615e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/dandelion.jpg": {
+    "mtime": 1798022230.26044,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7a9c9ee29a7621ed16ebd27501581b5c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/dragonfly.jpg": {
+    "mtime": 1798022230.9658368,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d104083e52bca88ecf71a9f79c4d08c7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/elephant.jpg": {
+    "mtime": 1798022230.9683466,
+    "seen": 1798373199.9566727,
+    "ast_hash": "29690f85d52173b7f868e6bb1d4733c8",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/feather.jpg": {
+    "mtime": 1797074871.0462255,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b0f35fb5ecbae3d9374b234c667f2b6c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/film.jpg": {
+    "mtime": 1798022230.646884,
+    "seen": 1798373199.9566727,
+    "ast_hash": "bb7a817961f6a6309f93ee5975e12aad",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/fly.jpg": {
+    "mtime": 1798022229.7710793,
+    "seen": 1798373199.9566727,
+    "ast_hash": "20ac926db259b6da21e49ec68fe4c874",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/flyagaric.jpg": {
+    "mtime": 1798022230.4415941,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6059085a3d0c775512b117e735b735b9",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/foal.jpg": {
+    "mtime": 1798022230.37769,
+    "seen": 1798373199.9566727,
+    "ast_hash": "26580532d1214d64200f311afd52a262",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/fox.jpg": {
+    "mtime": 1798022230.308752,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f6b548ce4255043237c880abcb67b2e8",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/frog.jpg": {
+    "mtime": 1798022230.9693525,
+    "seen": 1798373199.9566727,
+    "ast_hash": "cd35021c1c257c5a2bac69fb46845551",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/garlic.jpg": {
+    "mtime": 1798022230.9098487,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d16021719eca80d977b3d873a8cb36d8",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/giraffe.jpg": {
+    "mtime": 1798022230.9693525,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b6be09694e7f4c54a6809587087012b2",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/grater.jpg": {
+    "mtime": 1797074871.0472221,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e27329bb8f1fc5130b6a5765df573a97",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/guitar.jpg": {
+    "mtime": 1798022230.990825,
+    "seen": 1798373199.9566727,
+    "ast_hash": "08d12f2115ac20e7a946195f060c7c1c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/hedgehog.jpg": {
+    "mtime": 1798022230.979133,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b2b6d86357adb715223129b1d701beea",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/honeycomb.jpg": {
+    "mtime": 1798022230.9729946,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9877faf1884eaa96f0b829cd0dc85a72",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/hummingbird.jpg": {
+    "mtime": 1798022230.2065823,
+    "seen": 1798373199.9566727,
+    "ast_hash": "37aa852e9aab61a9f06b4cc02acc7cef",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/jellyfish.jpg": {
+    "mtime": 1798022230.979133,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4181fb78432bfbd2ddde6d949e314308",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/kiwi.jpg": {
+    "mtime": 1797074871.0482218,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b4e8b8c2ab186444f1ff4423452e1ab0",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/ladybug.jpg": {
+    "mtime": 1798022230.980141,
+    "seen": 1798373199.9566727,
+    "ast_hash": "260db4a34bb1756bd816ef72e6180936",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/lemon.jpg": {
+    "mtime": 1797074871.0482218,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b277d275ca9b2293719292b714085292",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/match.jpg": {
+    "mtime": 1797074871.049222,
+    "seen": 1798373199.9566727,
+    "ast_hash": "cf5d020cf6a04ac21ea260003a8ebdff",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/ostrich.jpg": {
+    "mtime": 1798022230.7878492,
+    "seen": 1798373199.9566727,
+    "ast_hash": "466dc174716b0b2f8ea35ffa627cbf5e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/owl.jpg": {
+    "mtime": 1798022230.7389455,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f25c6e4a8450c7d6c9dcbad807fae771",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/parrot.jpg": {
+    "mtime": 1798022230.5976093,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6de099cf3ca1f1ec3fd9fc8d4004b63d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/peacock.jpg": {
+    "mtime": 1798022230.9745216,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4b8c29a25be73744111a9c4d356a18bd",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/pear.jpg": {
+    "mtime": 1798022230.0360322,
+    "seen": 1798373199.9566727,
+    "ast_hash": "94e3b0165a934ff3f8d4d0c1e29d60c8",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/pencil.jpg": {
+    "mtime": 1797074871.0502224,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b66ed0510cefd1e21fb34614385410c5",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/penguin.jpg": {
+    "mtime": 1798022230.980141,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6e41c696b1b97a75a5ee6fa849297b8d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/piano.jpg": {
+    "mtime": 1798022230.990825,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d9300bedea816c1c99c966c412c2fd6b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/pineapple.jpg": {
+    "mtime": 1797074871.0502224,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f94b32a4089e87a806b23b4eb3d76ab1",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/popcorn.jpg": {
+    "mtime": 1798022230.981647,
+    "seen": 1798373199.9566727,
+    "ast_hash": "dd2dd1b0c86a58b377a43073fec73b4c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/puzzle.jpg": {
+    "mtime": 1798022230.5388691,
+    "seen": 1798373199.9566727,
+    "ast_hash": "958d942f984efe59277598740405a34d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/romanesco.jpg": {
+    "mtime": 1797074871.0513923,
+    "seen": 1798373199.9566727,
+    "ast_hash": "603f56514a358f83163c83776769aa4f",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/rose.jpg": {
+    "mtime": 1798022230.8361788,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f33fd13e18fbbaa0695b15d3d3b21231",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/seagull.jpg": {
+    "mtime": 1798022230.9883077,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7057eb448f80ca96de932cbb54e19beb",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/snail.jpg": {
+    "mtime": 1798022230.981647,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ffcc6153bbef36f5c5bd0ba5a615f436",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/spiderweb.jpg": {
+    "mtime": 1798022230.9832046,
+    "seen": 1798373199.9566727,
+    "ast_hash": "84759b6245e7f311757e0bc3df78a698",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/sponge.jpg": {
+    "mtime": 1797074871.0523973,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ef027a6730f918191c70c5d5892dbfeb",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/squirrel.jpg": {
+    "mtime": 1798022230.9765232,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c05ecdc3d3409baabfcd8ccc20bcca12",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/starfish.jpg": {
+    "mtime": 1798022230.9842124,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4710955c476624a61301fff3db458889",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/strawberry.jpg": {
+    "mtime": 1797074871.0523973,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9c562c101d6c809fe0afd69e369abcaa",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/sugar.jpg": {
+    "mtime": 1797074871.0533986,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c6dde2ed0f832d17f98cc4f72c141f5b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/sunflower.jpg": {
+    "mtime": 1798022230.9776256,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9f4f38c2e0b7d154cf672e64f44dd690",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/thread.jpg": {
+    "mtime": 1798022230.497031,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fb36f9ec6326a62bb2e65957cf30ba85",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/tiger.jpg": {
+    "mtime": 1798022230.9842124,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a168bc2f4a3c76c0990ff94ce27b8725",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/toothbrush.jpg": {
+    "mtime": 1797074871.0533986,
+    "seen": 1798373199.9566727,
+    "ast_hash": "3816fbeaa9dc335abd532e5e285316ea",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/tulip.jpg": {
+    "mtime": 1798022230.9859085,
+    "seen": 1798373199.9566727,
+    "ast_hash": "522e9f0d6f01900011e9fd96ab694ffb",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/tyre.jpg": {
+    "mtime": 1797074871.0556352,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b1d5be757d474f25f2b15a830ae33d96",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/velcro.jpg": {
+    "mtime": 1797074871.0556352,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ff2af73ef8a37c1061764cbf2e64f6b2",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/walnut.jpg": {
+    "mtime": 1798022230.9883077,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4969b2657a21eac47b111d9a340d8725",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/water.jpg": {
+    "mtime": 1798022229.9776597,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d74cdc11e166e77a32cc69522f5b2884",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/watermelon.jpg": {
+    "mtime": 1798022230.9898145,
+    "seen": 1798373199.9566727,
+    "ast_hash": "02abedd07e3ef14f668da5fe6d533411",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/zebra.jpg": {
+    "mtime": 1798022230.9869165,
+    "seen": 1798373199.9566727,
+    "ast_hash": "8223506782b59d7afce640f56f9e9590",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/blur-picture/images/zipper.jpg": {
+    "mtime": 1797074871.0566425,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7309dfcd61bc57586780d1a50c7c4c50",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/banana.png": {
+    "mtime": 1792255263.8177364,
+    "seen": 1798373199.9566727,
+    "ast_hash": "cd2c942c39d7d09248aa72536dcc8f61",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/cap.png": {
+    "mtime": 1792254454.0083818,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6410b4810db55cc42ad6c9deccc81ddb",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/cucumber.png": {
+    "mtime": 1792254259.3195338,
+    "seen": 1798373199.9566727,
+    "ast_hash": "11c376300c0a4be76753ee9ea959262a",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/gun.png": {
+    "mtime": 1792254641.6148098,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a02a3190845553403299992eb0026ba7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/key.png": {
+    "mtime": 1792254823.1674068,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fbf6e9fd1c677a35bbbe78e2072e9d96",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/orange.png": {
+    "mtime": 1792255521.281969,
+    "seen": 1798373199.9566727,
+    "ast_hash": "8449f5812a75c7b874dd52d300206e0d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/plunger.png": {
+    "mtime": 1792255729.4623284,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ab3decc219f816758db9a6400e54a1dd",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/road cone.png": {
+    "mtime": 1792255838.9106073,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e6bccbddcff8ca59981c51f2e9939c64",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/web/banana.webp": {
+    "mtime": 1792256084.8747275,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4d3a0f48e83bedbcf541fb9cacdcf3ad",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/web/cap.webp": {
+    "mtime": 1792256089.6229491,
+    "seen": 1798373199.9566727,
+    "ast_hash": "157b406567c25ff80252d88a0ff43ae7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/web/cone.webp": {
+    "mtime": 1792256109.6416304,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4de0c95e6b38cc3366e2f43a3ff71c0f",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/web/cucumber.webp": {
+    "mtime": 1792256092.7346838,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c1d1024b63fc6d8d3ffc2cdbe1a0c1c6",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/web/gun.webp": {
+    "mtime": 1792256095.6671402,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fafe574869e12f7f3566c63e393928ba",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/web/orange.webp": {
+    "mtime": 1792256102.8226612,
+    "seen": 1798373199.9566727,
+    "ast_hash": "eeefd40077e6387a0dfe077358fa25a5",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/web/plunger.webp": {
+    "mtime": 1792256106.3003602,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f3f4db7357450ed57b946298bac7a921",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/memory/web/wrench.webp": {
+    "mtime": 1792256097.9956806,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c65c345e6cd5bead9011cadbd2b6ee3a",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/rat/web/charger.webp": {
+    "mtime": 1792252334.699884,
+    "seen": 1798373199.9566727,
+    "ast_hash": "81723d9d2ec4cd3cbae386f7dbf77d39",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/rat/web/classroom.webp": {
+    "mtime": 1792252332.5655832,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fbac4c1e2535b7e78650ac34690c8ca7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/rps/web/paper.webp": {
+    "mtime": 1797253639.984219,
+    "seen": 1798373199.9566727,
+    "ast_hash": "096cba7a42c556323c7a4649104c6293",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/rps/web/rock.webp": {
+    "mtime": 1797253639.9852507,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c35ea78bdafd6b2bc3ac65df23436e88",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/rps/web/scissors.webp": {
+    "mtime": 1797253639.9852507,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f4c646dffdfd2c6343966f002878861d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/rps/web/solder.webp": {
+    "mtime": 1797253639.9863381,
+    "seen": 1798373199.9566727,
+    "ast_hash": "045a4cbae04c8b289729d4a7b11d523f",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/rps/web/yanukovych.webp": {
+    "mtime": 1797253639.9874384,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b7237ffcb1c2119e132c256cf3a13c17",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/arena.webp": {
+    "mtime": 1792241369.1574805,
+    "seen": 1798373199.9566727,
+    "ast_hash": "56071c16bc19fe0e1e3ded10d3181fac",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/blue_1.webp": {
+    "mtime": 1792245987.7836204,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0b318ad34fe070d959404ae1767ddf63",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/blue_2.webp": {
+    "mtime": 1792245994.696773,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e2000d0448f57124e591150adbeeb899",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/blue_3.webp": {
+    "mtime": 1792246001.0198903,
+    "seen": 1798373199.9566727,
+    "ast_hash": "2f7b46262b7f6d9c857007f34643727b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/blue_4.webp": {
+    "mtime": 1792246007.260552,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ed10343bbafe186b3feb1efa6a8e0063",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/blue_5.webp": {
+    "mtime": 1792246015.417647,
+    "seen": 1798373199.9566727,
+    "ast_hash": "5ee2cbaa6bfc946860c8c2fcb6a67352",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/blue_6.webp": {
+    "mtime": 1792246023.5145538,
+    "seen": 1798373199.9566727,
+    "ast_hash": "1d30bb40c7d923ad47368ae05d99744e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/blue_7.webp": {
+    "mtime": 1792246030.0048013,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0a969496bc45ba1399800e61c50812b6",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/blue_8.webp": {
+    "mtime": 1792246036.8925786,
+    "seen": 1798373199.9566727,
+    "ast_hash": "892b60415b2651486ea09e1680da3c5c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_blue_1.webp": {
+    "mtime": 1792246044.80835,
+    "seen": 1798373199.9566727,
+    "ast_hash": "76187cd4d3810cb3c1b070d39b384355",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_blue_2.webp": {
+    "mtime": 1792246052.5500834,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e41f8c6d8b47ab8306dc16d4f9476112",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_blue_3.webp": {
+    "mtime": 1792246059.7592013,
+    "seen": 1798373199.9566727,
+    "ast_hash": "43c3ba19978bb144553cf321ab15b5e0",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_blue_4.webp": {
+    "mtime": 1792246066.8303816,
+    "seen": 1798373199.9566727,
+    "ast_hash": "cf8b980adc007139077ade8b9fee6d2b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_blue_5.webp": {
+    "mtime": 1792246075.3813548,
+    "seen": 1798373199.9566727,
+    "ast_hash": "06379d714f62c31b791891e1c7f22189",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_blue_6.webp": {
+    "mtime": 1792246083.8702354,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7b0f73710287e896b28317f51327ba46",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_blue_7.webp": {
+    "mtime": 1792246091.770073,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c05ee0950b6d06a81a1a2963fe8dd2c8",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_blue_8.webp": {
+    "mtime": 1792246099.6065545,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a1c0e6be76d6108427e2c1e685844587",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_red_1.webp": {
+    "mtime": 1792246048.8887784,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7ea32608ce2708735dae6b1157aad148",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_red_2.webp": {
+    "mtime": 1792246056.1655538,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b67d9e4b7f7b678f3b2e02c4439929d5",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_red_3.webp": {
+    "mtime": 1792246063.3193805,
+    "seen": 1798373199.9566727,
+    "ast_hash": "880cbf241f8d1f0afb9583e0cb4db998",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_red_4.webp": {
+    "mtime": 1792246070.3869364,
+    "seen": 1798373199.9566727,
+    "ast_hash": "5e8b556513077105c28f8809c19efa31",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_red_5.webp": {
+    "mtime": 1792246080.2944138,
+    "seen": 1798373199.9566727,
+    "ast_hash": "74a879053999817d2f5f4b6be50344e2",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_red_6.webp": {
+    "mtime": 1792246087.4299223,
+    "seen": 1798373199.9566727,
+    "ast_hash": "8c5502f12b32d0a6a5207c133b1c034a",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_red_7.webp": {
+    "mtime": 1792246096.0612564,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9ce0c3b0abb2b5bbdab3e5b0aaef90cc",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/lose_red_8.webp": {
+    "mtime": 1792246103.1128845,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a15d0c1408e564d2bd8e5ccbc938e99b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/red_1.webp": {
+    "mtime": 1792245991.1095898,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0fb320b5c9f1e50e610f48e9c66de24c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/red_2.webp": {
+    "mtime": 1792245998.2106621,
+    "seen": 1798373199.9566727,
+    "ast_hash": "19d1bf352514aa5089f5a9d0121e88e8",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/red_3.webp": {
+    "mtime": 1792246003.7862453,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e60dacea4211c61ced4cb5785a072214",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/red_4.webp": {
+    "mtime": 1792246010.704244,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b818e6ec85689a738f62801d7ac87fc5",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/red_5.webp": {
+    "mtime": 1792246020.0942955,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a9c69d5391cc8dd199865e5b7995cc9b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/red_6.webp": {
+    "mtime": 1792246026.8633685,
+    "seen": 1798373199.9566727,
+    "ast_hash": "f44dd1d5ef2199dd107ffdda64d5f02e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/red_7.webp": {
+    "mtime": 1792246033.098801,
+    "seen": 1798373199.9566727,
+    "ast_hash": "51d32f0abafb786d57efb0a09de59d09",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/red_8.webp": {
+    "mtime": 1792246040.6554239,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7b7abff6a50e55d6aed265d6f6c98a7b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_blue_1.webp": {
+    "mtime": 1792246106.69278,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7450a140a24eb9afb62871a1d83d5da4",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_blue_2.webp": {
+    "mtime": 1792246113.951903,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ac898b75ae52ec2cf3ecaae6428310e7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_blue_3.webp": {
+    "mtime": 1792246121.63757,
+    "seen": 1798373199.9566727,
+    "ast_hash": "78f1071c38a308dfab82b37f55fb4a75",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_blue_4.webp": {
+    "mtime": 1792246129.4175758,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e18904c0fb0b44483ac1e5bfc5f34fe3",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_blue_5.webp": {
+    "mtime": 1792246138.7788804,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e6adab013b2e1a4c0fa31540a5f634bf",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_blue_6.webp": {
+    "mtime": 1792246149.764339,
+    "seen": 1798373199.9566727,
+    "ast_hash": "915b12cbf805eea9cf2c0f7f6d37f309",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_blue_7.webp": {
+    "mtime": 1792246158.7784617,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d524a49beea73decf2ccff8606816f8f",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_blue_8.webp": {
+    "mtime": 1792246166.0720859,
+    "seen": 1798373199.9566727,
+    "ast_hash": "82a69d3f496631b82ff4b5e1140643fc",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_red_1.webp": {
+    "mtime": 1792246110.2443259,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e0b5841d279d9e9b39a765bfee2083e7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_red_2.webp": {
+    "mtime": 1792246117.6288862,
+    "seen": 1798373199.9566727,
+    "ast_hash": "207cda631124001834c3e0a705ec6b1d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_red_3.webp": {
+    "mtime": 1792246125.5959752,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7cf502ba25f2ae1e7b3f09e8dc3f8a77",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_red_4.webp": {
+    "mtime": 1792246133.1862385,
+    "seen": 1798373199.9566727,
+    "ast_hash": "861a976a4a873b92ec0835d1c1a740ff",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_red_5.webp": {
+    "mtime": 1792246144.2967062,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ca6a9c86e28c26afcffed8a9b96932cc",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_red_6.webp": {
+    "mtime": 1792246155.1865675,
+    "seen": 1798373199.9566727,
+    "ast_hash": "3fede5719e20677f628c26148e6f5749",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_red_7.webp": {
+    "mtime": 1792246162.3065438,
+    "seen": 1798373199.9566727,
+    "ast_hash": "90ba0bbd6442c2bcf88408233f67ada2",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/tug-of-war/web/win_red_8.webp": {
+    "mtime": 1792246169.7987607,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d53b67edc4aa1ffa8adb728675921322",
+    "semantic_hash": ""
+  },
+  "client/public/assets/ui/arrow-back.png": {
+    "mtime": 1773651984.7993317,
+    "seen": 1798373199.9566727,
+    "ast_hash": "43e95c133645bb337b7bd0e9786c6a4e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/ui/background-mobile.jpg": {
+    "mtime": 1792422503.1896665,
+    "seen": 1798373199.9566727,
+    "ast_hash": "774b34c1e40a6205b13cb7cd1eaf3a88",
+    "semantic_hash": ""
+  },
+  "client/public/assets/ui/logo-fun.png": {
+    "mtime": 1792479132.4328387,
+    "seen": 1798373199.9566727,
+    "ast_hash": "75bf0eec87031c741a1de518e0fb3387",
+    "semantic_hash": ""
+  },
+  "client/public/assets/ui/logo-whoiswho.jpg": {
+    "mtime": 1792478237.2385297,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7d8ce32260a183bdc7379935880429d0",
+    "semantic_hash": ""
+  },
+  "client/public/assets/ui/sound-off.png": {
+    "mtime": 1773649074.2024508,
+    "seen": 1798373199.9566727,
+    "ast_hash": "483a6e7da50acd3e16911aae977ca206",
+    "semantic_hash": ""
+  },
+  "client/public/logo192.png": {
+    "mtime": 1792478237.2984204,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e5494884ff98dd30385092e4f71bf485",
+    "semantic_hash": ""
+  },
+  "client/public/logo512.png": {
+    "mtime": 1792478237.2792003,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ad6f34371b75168424613413ecd8aca5",
+    "semantic_hash": ""
+  },
+  "client/screen/81be44e3-187c-48ff-979c-aff3b889c3e4.png": {
+    "mtime": 1792479084.0865214,
+    "seen": 1798373199.9566727,
+    "ast_hash": "2a2e12833b565b5d16b6686689c172c4",
+    "semantic_hash": ""
+  },
+  "client/screen/Screenshot_1.png": {
+    "mtime": 1792477293.1789498,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c8ad830fb8ce0e8eaea35ba7e91ee6b4",
+    "semantic_hash": ""
+  },
+  "client/screen/Screenshot_2.png": {
+    "mtime": 1792477387.7727735,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ada2f575279e754ce4b0aa5029a74911",
+    "semantic_hash": ""
+  },
+  "client/screen/download.png": {
+    "mtime": 1792480589.2476907,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4d1bbf5d61750567a9bfc9dda5dfccbd",
+    "semantic_hash": ""
+  },
+  "client/screen/logo512.png": {
+    "mtime": 1792478172.6911325,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6d408be7e7556ee7aaa52186f59433d1",
+    "semantic_hash": ""
+  },
+  "client/screen/photo_2026-10-20_09-30-12.jpg": {
+    "mtime": 1792477821.404606,
+    "seen": 1798373199.9566727,
+    "ast_hash": "1f1544d34ae69e6c360de55032b7913c",
+    "semantic_hash": ""
+  },
+  "client/screen/photo_2026-10-20_11-59-48.jpg": {
+    "mtime": 1792486792.0320995,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fd5dd1a286da68cf1e2672ff4aebadbd",
+    "semantic_hash": ""
+  },
+  "client/src/main.png": {
+    "mtime": 1773399134.181291,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c4794503ddccd27b52ef42f0da49afed",
+    "semantic_hash": ""
+  },
+  "design/minigames/rat/backgroundwithoutcharge.webp": {
+    "mtime": 1792252234.8206038,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a5583af3bfb4441be6ea4510a0b0c0ef",
+    "semantic_hash": ""
+  },
+  "design/minigames/rat/charge.png": {
+    "mtime": 1792252155.071563,
+    "seen": 1798373199.9566727,
+    "ast_hash": "457f04469ac35fc778dfc0dd3373229c",
+    "semantic_hash": ""
+  },
+  "design/minigames/rps/paper.png": {
+    "mtime": 1792221817.6326296,
+    "seen": 1798373199.9566727,
+    "ast_hash": "e3875fc10fbf476dbf5f1a98e355fe13",
+    "semantic_hash": ""
+  },
+  "design/minigames/rps/rock.png": {
+    "mtime": 1792222047.3590357,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a89e8060d7357fff7c0577714c4f9277",
+    "semantic_hash": ""
+  },
+  "design/minigames/rps/scissors.png": {
+    "mtime": 1792222091.1705093,
+    "seen": 1798373199.9566727,
+    "ast_hash": "8cbcdb744082827f7d1718fa0f767df1",
+    "semantic_hash": ""
+  },
+  "design/minigames/rps/solder.png": {
+    "mtime": 1792222060.288545,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d9f6903466a4e52076edba1d7deee740",
+    "semantic_hash": ""
+  },
+  "design/minigames/rps/yanukovich.png": {
+    "mtime": 1792221841.064441,
+    "seen": 1798373199.9566727,
+    "ast_hash": "93e3216967bebbbed86f72d904434aea",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/background.webp": {
+    "mtime": 1792238067.303593,
+    "seen": 1798373199.9566727,
+    "ast_hash": "102eac55cef39824cca2f032ec1c6cc9",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/1.png": {
+    "mtime": 1792238185.5427465,
+    "seen": 1798373199.9566727,
+    "ast_hash": "85f2e018a87ddcb81ad288b924c5a55e",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/2.png": {
+    "mtime": 1792238256.49648,
+    "seen": 1798373199.9566727,
+    "ast_hash": "2dc61240ade1f5b074d2fbac120457d8",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/3.png": {
+    "mtime": 1792238812.24066,
+    "seen": 1798373199.9566727,
+    "ast_hash": "5e74a70cd01ed0deab873d5ca366befd",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/4.png": {
+    "mtime": 1792238390.8863008,
+    "seen": 1798373199.9566727,
+    "ast_hash": "1f0092f624891465d53982709b32248d",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/5.png": {
+    "mtime": 1792238540.7734787,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0418e87f9d29a1ea81a93793b6173f29",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/6.png": {
+    "mtime": 1792245193.0640678,
+    "seen": 1798373199.9566727,
+    "ast_hash": "d1bf34d2087ceec85923c22f84d64498",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/7.png": {
+    "mtime": 1792239980.019544,
+    "seen": 1798373199.9566727,
+    "ast_hash": "a42993450fedd0fe3dce426cc0495862",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/8.png": {
+    "mtime": 1792240493.4762619,
+    "seen": 1798373199.9566727,
+    "ast_hash": "5d40757198a3788a65104119dc47193f",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/lose/1.png": {
+    "mtime": 1792243364.715926,
+    "seen": 1798373199.9566727,
+    "ast_hash": "de6a5a27308837b2abd8b11fd6c0c366",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/lose/2.png": {
+    "mtime": 1792243440.4429145,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ddecaf03ea82c43c71fdd2df062bd211",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/lose/3.png": {
+    "mtime": 1792243678.2088833,
+    "seen": 1798373199.9566727,
+    "ast_hash": "73b5d01cd7d6c1faa253c119333942d0",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/lose/4.png": {
+    "mtime": 1792243774.50528,
+    "seen": 1798373199.9566727,
+    "ast_hash": "c5e961cfdb5cfceb535c1b5eed0bb757",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/lose/5.png": {
+    "mtime": 1792243994.7703524,
+    "seen": 1798373199.9566727,
+    "ast_hash": "58ce16889bf8b911cc7a3640c023731c",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/lose/6.png": {
+    "mtime": 1792245296.8887637,
+    "seen": 1798373199.9566727,
+    "ast_hash": "4b0991ff828e9e1626da947bdbd80ca3",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/lose/7.png": {
+    "mtime": 1792244271.961757,
+    "seen": 1798373199.9566727,
+    "ast_hash": "42ec980fbe48a438c14b51e9497168b5",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/lose/8.png": {
+    "mtime": 1792244409.7471652,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9ca44fa74344cbc288955b5b1b1536c0",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/win/1.png": {
+    "mtime": 1792244583.7788498,
+    "seen": 1798373199.9566727,
+    "ast_hash": "753de495ae49dbc621386f6f0c854d4b",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/win/2.png": {
+    "mtime": 1792244667.1589334,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0d3d371475f29ed07c252f584bedd92f",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/win/3.png": {
+    "mtime": 1792244756.0917854,
+    "seen": 1798373199.9566727,
+    "ast_hash": "ec85ddd07e989448fad970ab75df0ac8",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/win/4.png": {
+    "mtime": 1792244829.0193484,
+    "seen": 1798373199.9566727,
+    "ast_hash": "1e8fba86c797107cc31ac2de876550b1",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/win/5.png": {
+    "mtime": 1792244900.6502776,
+    "seen": 1798373199.9566727,
+    "ast_hash": "851227d8b2568146ca42fb0af7451839",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/win/6.png": {
+    "mtime": 1792245419.0192485,
+    "seen": 1798373199.9566727,
+    "ast_hash": "53653d671fc0863ce02af6b003942d8c",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/win/7.png": {
+    "mtime": 1792245872.5032456,
+    "seen": 1798373199.9566727,
+    "ast_hash": "9390197d2232ce87206d8bc358edd7d2",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/characters/win/8.png": {
+    "mtime": 1792245934.155715,
+    "seen": 1798373199.9566727,
+    "ast_hash": "3f0235a663a82a497dfaf49d2e570b2b",
+    "semantic_hash": ""
+  },
+  "design/minigames/tug-of-war/e026ef7f-0c21-4860-99cd-d5dededcc78d.png": {
+    "mtime": 1792237789.6352396,
+    "seen": 1798373199.9566727,
+    "ast_hash": "424d29c7a33b88d066058d108046e1eb",
+    "semantic_hash": ""
+  },
+  "design/unused/617423bb-42c7-4a49-b448-eefebfa32831.png": {
+    "mtime": 1792516499.585494,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6a140fce40f3b3eba923aedb2078e39e",
+    "semantic_hash": ""
+  },
+  "design/unused/images/background.png": {
+    "mtime": 1774009489.165764,
+    "seen": 1798373199.9566727,
+    "ast_hash": "3149a7ae0228c9c9a768df562bd82155",
+    "semantic_hash": ""
+  },
+  "design/unused/images/exit.png": {
+    "mtime": 1773651715.08027,
+    "seen": 1798373199.9566727,
+    "ast_hash": "93406c7fcbfb7ff3fdfb1a4a8da9deff",
+    "semantic_hash": ""
+  },
+  "design/unused/images/logo.png": {
+    "mtime": 1773649563.6861687,
+    "seen": 1798373199.9566727,
+    "ast_hash": "fd70fee58210d2f557032ce6dec01279",
+    "semantic_hash": ""
+  },
+  "design/unused/images/npc/final NPC.png": {
+    "mtime": 1792173806.1920173,
+    "seen": 1798373199.9566727,
+    "ast_hash": "0048b42aec1afa89c72602ca1c54c9d9",
+    "semantic_hash": ""
+  },
+  "design/unused/images/play.png": {
+    "mtime": 1773650438.8241389,
+    "seen": 1798373199.9566727,
+    "ast_hash": "b6f79289bfe423d6525e533ca5948595",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/wednesday-round-5.png": {
+    "mtime": 1798363592.9494522,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6edce64d6bd216186c98088ab5339514",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/wednesday-start.png": {
+    "mtime": 1798363592.8090186,
+    "seen": 1798373199.9566727,
+    "ast_hash": "6a6a6bb0d5c986ea59834d5fa8e734a9",
+    "semantic_hash": ""
+  },
+  "client/public/assets/final/finalbattle.mp3": {
+    "mtime": 1798369707.9569824,
+    "seen": 1798373199.9566727,
+    "ast_hash": "7a04d62f5de3f6ab9dd1aeea6daad530",
+    "semantic_hash": ""
+  },
+  "server/tools/add-round-clip.py": {
+    "mtime": 1798451637.6894255,
+    "seen": 1798451683.220017,
+    "ast_hash": "9410d61a253be988100d14ae9be0052d",
+    "semantic_hash": ""
+  },
+  "temp files/\u0406\u041d\u0421\u0422\u0420\u0423\u041a\u0426\u0406\u042f.md": {
+    "mtime": 1798455895.5436988,
+    "seen": 1798464363.495057,
+    "ast_hash": "4729eb8c7946f7c7bdf9195428d1b6ac",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/round-7-open-box.png": {
+    "mtime": 1798450930.0767298,
+    "seen": 1798451683.2205324,
+    "ast_hash": "de9a4edbaecd92a4683ab8d4ec3f83df",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/round-7-sign.png": {
+    "mtime": 1798450930.634051,
+    "seen": 1798451683.2205324,
+    "ast_hash": "d7555936c1b6df0a8bd7c30cea712d62",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/round-8-back.png": {
+    "mtime": 1798451613.2628543,
+    "seen": 1798451683.2205324,
+    "ast_hash": "b76f972422a14a80b430520cc86ffea5",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/round-8-sign.png": {
+    "mtime": 1798451401.7254126,
+    "seen": 1798451683.2205324,
+    "ast_hash": "a81d42734befbc78e9dd38874eb1184b",
+    "semantic_hash": ""
+  },
+  "temp files/1.png": {
+    "mtime": 1798450451.2802923,
+    "seen": 1798451683.2205324,
+    "ast_hash": "ba84952446f44bb30b851b84a1329815",
+    "semantic_hash": ""
+  },
+  "temp files/2.png": {
+    "mtime": 1798450957.5777583,
+    "seen": 1798451683.2205324,
+    "ast_hash": "204d54e367829369b0eaabc1748a0853",
+    "semantic_hash": ""
+  },
+  "temp files/3.png": {
+    "mtime": 1798451629.4555283,
+    "seen": 1798451683.2205324,
+    "ast_hash": "b6f16e74bce203fa383e2218609e34b8",
+    "semantic_hash": ""
+  },
+  "client/public/assets/rounds/announce/round-7/3.mp4": {
+    "mtime": 1798450971.7781887,
+    "seen": 1798451683.2205324,
+    "ast_hash": "8b04195768d7d6b56c943f8ea7d3183d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/rounds/announce/round-8/3.mp4": {
+    "mtime": 1798451644.70422,
+    "seen": 1798451683.2205324,
+    "ast_hash": "0dc1c25bc5f9819cdaaa4985e313ba08",
+    "semantic_hash": ""
+  },
+  "design/video-tests/round-7-nova-poshta.mp4": {
+    "mtime": 1798450930.001006,
+    "seen": 1798451683.2205324,
+    "ast_hash": "3b36ba84d8b8888df858575ac82f9016",
+    "semantic_hash": ""
+  },
+  "design/video-tests/round-8-ninja-v2-orbit.mp4": {
+    "mtime": 1798451613.3302464,
+    "seen": 1798451683.2205324,
+    "ast_hash": "6cfb32ddf053a5e78e8cc02ed4f8e297",
+    "semantic_hash": ""
+  },
+  "design/video-tests/round-8-ninja.mp4": {
+    "mtime": 1798451401.5006244,
+    "seen": 1798451683.2205324,
+    "ast_hash": "ae837008e12f8e82d70cd45214bcc950",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/wait-crossed.jpg": {
+    "mtime": 1798452930.52058,
+    "seen": 1798464363.4960637,
+    "ast_hash": "ede83dda6e6b46fe0b13ab0c310f4a42",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/wait-watch.jpg": {
+    "mtime": 1798452930.5466127,
+    "seen": 1798464363.4960637,
+    "ast_hash": "2c52299ff0acd544d57df40e2ab43657",
+    "semantic_hash": ""
+  },
+  "design/video-tests/frames/wait-whistle-correct.png": {
+    "mtime": 1798452919.919672,
+    "seen": 1798464363.4960637,
+    "ast_hash": "cd3de2fe8fc9a6dd7a5a25cf2ea4f9c7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/rounds/question/5.mp4": {
+    "mtime": 1798455889.152279,
+    "seen": 1798464363.4970694,
+    "ast_hash": "337d9a2d5cc9dc26f94391eff0c0ab2a",
+    "semantic_hash": ""
+  },
+  "design/video-tests/wait-1-whistle-h3.mp4": {
+    "mtime": 1798452520.3154447,
+    "seen": 1798464363.4970694,
+    "ast_hash": "d6a86c2a5ddc901a83f737bbd4104c02",
+    "semantic_hash": ""
+  },
+  "design/video-tests/wait-2-asleep-h3.mp4": {
+    "mtime": 1798452410.418168,
+    "seen": 1798464363.4970694,
+    "ast_hash": "a7dc8f6a5b5c72871ec8304acc3df1b2",
+    "semantic_hash": ""
+  },
+  "design/video-tests/wait-question-20s.mp4": {
+    "mtime": 1798452602.6677945,
+    "seen": 1798464363.4970694,
+    "ast_hash": "39d1df3b6801d082b7820d06500dbb60",
+    "semantic_hash": ""
+  },
+  "design/video-tests/wait-question-30s.mp4": {
+    "mtime": 1798455887.8421836,
+    "seen": 1798464363.4970694,
+    "ast_hash": "388fa28a6fd4d837cbdff3ad8253e65e",
+    "semantic_hash": ""
+  },
+  "design/video-tests/wait-whistle-happywan.mp4": {
+    "mtime": 1798452212.3146822,
+    "seen": 1798464363.4970694,
+    "ast_hash": "38d99089c46510b45fddc513535383dd",
+    "semantic_hash": ""
+  },
+  "design/video-tests/wait30-1-whistle.mp4": {
+    "mtime": 1798455641.981489,
+    "seen": 1798464363.4970694,
+    "ast_hash": "4854abd36b38bd020d937dd4750a118b",
+    "semantic_hash": ""
+  },
+  "design/video-tests/wait30-2-watching.mp4": {
+    "mtime": 1798455769.3934548,
+    "seen": 1798464363.4970694,
+    "ast_hash": "dbcdbf481e3923ad3c465bfa13f8ab86",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {
+    "mtime": 1795712606.2854962,
+    "seen": 1798369152.3963625,
+    "ast_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc",
+    "semantic_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc"
+  },
+  "client/package-lock.json": {
+    "mtime": 1775150895.2612963,
+    "seen": 1798369152.4162974,
+    "ast_hash": "67ce311ad729c545eab4d7e26a98aaee",
+    "semantic_hash": "67ce311ad729c545eab4d7e26a98aaee"
+  },
+  "server/package-lock.json": {
+    "mtime": 1792484638.600944,
+    "seen": 1798369152.4162974,
+    "ast_hash": "6bba2f5b949e3c581fc9e1d3e062a37b",
+    "semantic_hash": "6bba2f5b949e3c581fc9e1d3e062a37b"
+  }
+}
