@@ -1,12 +1,12 @@
 # Graph Report - quizgame  (2026-12-28)
 
 ## Corpus Check
-- 216 files · ~375,567 words
+- 216 files · ~375,657 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 3, .ico 1)
 
 ## Summary
-- 2111 nodes · 5009 edges · 68 communities (64 shown, 4 thin omitted)
+- 2112 nodes · 5042 edges · 73 communities (69 shown, 4 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 454 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
@@ -14,7 +14,7 @@
 - mapUkraine.js
 - tapeMeasure.js
 - drawShape.js
-- src/index.js
+- loudness.js
 - hotBomb.js
 - blurPicture.js
 - nameThatTune.js
@@ -30,7 +30,7 @@
 - GlobeMinigame.jsx
 - TugOfWarMinigame.jsx
 - memory.test.js
-- phases.js
+- cancel
 - gameClock.js
 - rhythm.js
 - HotBombMinigame.jsx
@@ -50,7 +50,7 @@
 - finalTraps.js
 - TapeMeasureMinigame.jsx
 - MinigameHost.jsx
-- minigames/index.js
+- tugOfWar.js
 - DrawShapeMinigame.jsx
 - phases.test.js
 - ShellShockMinigame.jsx
@@ -61,20 +61,25 @@
 - mathRush.js
 - rat.test.js
 - cardWinners.test.js
+- rps.js
 - RatMinigame.jsx
 - createFinalPreview
-- RoundResults.jsx
-- deathSounds.js
+- HowTo
+- bots.js
+- trueFalse.js
 - FinalTraps.jsx
-- startFinalBattle
+- phases.js
+- config.js
 - PhoneScreenGuard.jsx
-- WelcomePlayers.jsx
+- FireTitle
 - store.test.js
+- mgFancy.jsx
 - manifest.json
 - Reactions.jsx
 - BurningWords
 - codebase-memory-mcp
-- clock.js
+- createUsage
+- RoundResults.jsx
 - ref_node_assert
 - MathRushMinigame.jsx
 
@@ -86,30 +91,30 @@
 5. `playVictory()` - 34 edges
 6. `gameClock` - 33 edges
 7. `GlobeMinigame()` - 27 edges
-8. `DisplayScene()` - 23 edges
-9. `BlurPictureMinigame()` - 23 edges
+8. `BlurPictureMinigame()` - 23 edges
+9. `DisplayScene()` - 23 edges
 10. `RhythmMinigame()` - 23 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `FinalBattle()` --indirect_call--> `randomVictory()`  [INFERRED]
-  client/src/components/FinalBattle.jsx → client/src/game/victory.js
-- `createFinalPreview()` --indirect_call--> `clearTimeout()`  [INFERRED]
-  client/src/components/finalBattlePreview.js → client/src/game/gameClock.js
+- `emitScores()` --indirect_call--> `serializePlayer()`  [INFERRED]
+  server/phases.js → server/rooms.js
 - `createStore()` --indirect_call--> `cryptoShuffle()`  [INFERRED]
   server/content/store.js → server/content/util.js
 - `freshStore()` --calls--> `createStore()`  [EXTRACTED]
   server/content/store.test.js → server/content/store.js
-- `socket.io-client@^4.8.4` --declares--> `socket.io-client`  [EXTRACTED]
-  server/package.json → client/package.json
+- `createFinalPreview()` --indirect_call--> `clearTimeout()`  [INFERRED]
+  client/src/components/finalBattlePreview.js → client/src/game/gameClock.js
+- `FinalBattle()` --indirect_call--> `randomVictory()`  [INFERRED]
+  client/src/components/FinalBattle.jsx → client/src/game/victory.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (68 total, 4 thin omitted)
+## Communities (73 total, 4 thin omitted)
 
 ### Community 0 - "mapUkraine.js"
-Cohesion: 0.06
-Nodes (63): accuracy(), addBot(), BOMB_WORDS, BOT_ACCURACY, bots, chooseAnswer(), crypto, fs (+55 more)
+Cohesion: 0.09
+Nodes (44): mapCities(), buildContest(), buildResults(), CATALOG_FILE, catalogProblem(), clean(), closeRound(), CONFIG (+36 more)
 
 ### Community 1 - "tapeMeasure.js"
 Cohesion: 0.07
@@ -119,13 +124,13 @@ Nodes (60): acceptStamp(), buildContest(), buildResults(), closeRound(), CONFIG,
 Cohesion: 0.06
 Nodes (56): bbox(), box(), buildContest(), buildResults(), circle(), cleanStrokes(), close(), closeRound() (+48 more)
 
-### Community 3 - "src/index.js"
-Cohesion: 0.13
-Nodes (21): download(), ensureWorker(), eta(), keyOf(), mb(), MediaPreloader(), plan(), detect() (+13 more)
+### Community 3 - "loudness.js"
+Cohesion: 0.14
+Nodes (21): autoMuted, blocked, build(), installAudioLeveler(), playing(), route(), routed, tracks (+13 more)
 
 ### Community 4 - "hotBomb.js"
 Cohesion: 0.08
-Nodes (58): bombWordsFor(), active(), arm(), broadcast(), buildContest(), buildResults(), CONFIG, crypto (+50 more)
+Nodes (57): active(), arm(), broadcast(), buildContest(), buildResults(), CONFIG, crypto, drawCategory() (+49 more)
 
 ### Community 5 - "blurPicture.js"
 Cohesion: 0.08
@@ -137,11 +142,11 @@ Nodes (45): afterIntro(), AUDIO_DIR, audioTokens, audioUrlFor(), buildContest(),
 
 ### Community 7 - "App.js"
 Cohesion: 0.07
-Nodes (37): AFTERMATH_DEBUG_MOCK, App(), applyFinished(), applyPause(), applyResume(), emitScoresDone(), finishResultsCheck(), resetToStart() (+29 more)
+Nodes (39): AFTERMATH_DEBUG_MOCK, App(), applyFinished(), applyPause(), applyResume(), emitScoresDone(), finishResultsCheck(), resetToStart() (+31 more)
 
 ### Community 8 - "globe.js"
-Cohesion: 0.09
-Nodes (47): globeCountries(), isDefenceCategory(), norm(), buildContest(), buildResults(), CATALOG_FILE, catalogProblem(), centerOf() (+39 more)
+Cohesion: 0.07
+Nodes (54): isDefenceCategory(), norm(), buildContest(), buildResults(), CATALOG_FILE, catalogProblem(), centerOf(), closeRound() (+46 more)
 
 ### Community 9 - "shellShock.js"
 Cohesion: 0.09
@@ -149,7 +154,7 @@ Nodes (43): buildContest(), buildResults(), closeRound(), CONFIG, correctAnswer(
 
 ### Community 10 - "handlers.js"
 Cohesion: 0.13
-Nodes (16): handleDeparture(), removePlayer(), resolveCategoryId(), fakeIo(), setup(), categoryReadiness(), addPlayer(), createRoom() (+8 more)
+Nodes (19): handleDeparture(), removePlayer(), resolveCategoryId(), fakeIo(), setup(), categoryReadiness(), addPlayer(), createRoom() (+11 more)
 
 ### Community 11 - "client/package.json"
 Cohesion: 0.06
@@ -160,12 +165,12 @@ Cohesion: 0.10
 Nodes (38): answer(), blank(), boardPayload(), bombTarget(), buildContest(), buildResults(), cardFor(), closeRound() (+30 more)
 
 ### Community 13 - "createStore"
-Cohesion: 0.15
-Nodes (33): createStore(), countQuestionsInCategory(), createCategory(), createQuestion(), deleteCategory(), deleteQuestion(), duplicateQuestion(), ensureLoaded() (+25 more)
+Cohesion: 0.14
+Nodes (41): buildSeed(), legacyToQuestion(), createStore(), countQuestionsInCategory(), createCategory(), createQuestion(), deleteCategory(), deleteQuestion() (+33 more)
 
 ### Community 14 - "exam.js"
-Cohesion: 0.10
-Nodes (38): defaultStore, allDone(), answer(), armTimer(), cleanName(), create(), crypto, csvFor() (+30 more)
+Cohesion: 0.11
+Nodes (37): allDone(), answer(), armTimer(), cleanName(), create(), crypto, csvFor(), exams (+29 more)
 
 ### Community 15 - "translate.js"
 Cohesion: 0.11
@@ -183,21 +188,21 @@ Nodes (37): Arena, AVATAR(), Banner(), Bolt(), boltLevel(), Bolts(), Crown(), Fi
 Cohesion: 0.10
 Nodes (37): answering(), buildContest(), buildResults(), card(), COLORS, CONFIG, crypto, fs (+29 more)
 
-### Community 19 - "phases.js"
-Cohesion: 0.13
-Nodes (36): cancel(), schedule(), advanceRound(), applyMinigameLives(), armMinigame(), awardScore(), checkAnswers(), clearMinigame() (+28 more)
+### Community 19 - "cancel"
+Cohesion: 0.36
+Nodes (17): cancel(), schedule(), advanceRound(), applyMinigameLives(), checkAnswers(), emitQuestionAnnounce(), emitQuestionPlay(), emitScores() (+9 more)
 
 ### Community 20 - "gameClock.js"
-Cohesion: 0.09
-Nodes (16): CinemaClip(), DARK_PAUSE_MS, DarkPause(), HorrorTimer(), IntroScene(), markAutoMuted(), arm(), clearTimeout() (+8 more)
+Cohesion: 0.07
+Nodes (24): CinemaClip(), DARK_PAUSE_MS, DarkPause(), TrapCardNotice(), HorrorTimer(), IntroScene(), PauseOverlay(), DEAD_SPRITE() (+16 more)
 
 ### Community 21 - "rhythm.js"
-Cohesion: 0.05
-Nodes (60): createUsage(), draw(), entry(), has(), load(), mark(), save(), usedSet() (+52 more)
+Cohesion: 0.12
+Nodes (33): buildContest(), buildResults(), cleanTaps(), closeRound(), CONFIG, crypto, decideLosers(), goPayload() (+25 more)
 
 ### Community 22 - "HotBombMinigame.jsx"
-Cohesion: 0.11
-Nodes (33): Bomb(), centerOf(), Chain(), clockText(), DEAD_SPRITE(), DEFAULT_CATEGORY, Embers(), EXAMPLE (+25 more)
+Cohesion: 0.08
+Nodes (41): Bomb(), centerOf(), Chain(), clockText(), DEAD_SPRITE(), DEFAULT_CATEGORY, Embers(), EXAMPLE (+33 more)
 
 ### Community 23 - "admin.js"
 Cohesion: 0.20
@@ -213,27 +218,27 @@ Nodes (26): assert, crypto, fs, mkQ(), os, path, seed(), test (+18 more)
 
 ### Community 26 - "FinalBattle.jsx"
 Cohesion: 0.10
-Nodes (38): FinalBattlePreview(), aliveSprite(), assignRows(), atDoorOf(), cellX(), CREDIT_ROLES, deadSprite(), DisplayScene() (+30 more)
+Nodes (45): FinalBattlePreview(), aliveSprite(), assignRows(), atDoorOf(), cellX(), CREDIT_ROLES, deadSprite(), DisplayScene() (+37 more)
 
 ### Community 27 - "RhythmMinigame.jsx"
-Cohesion: 0.14
-Nodes (28): StartPill(), audioCtx(), clickAt(), fallbackUrls(), noiseBuffer(), playUrl(), snareAt(), unlockAudio() (+20 more)
+Cohesion: 0.15
+Nodes (27): audioCtx(), clickAt(), fallbackUrls(), noiseBuffer(), playUrl(), snareAt(), unlockAudio(), urls (+19 more)
 
 ### Community 28 - "normalize-media.py"
 Cohesion: 0.12
 Nodes (12): load(), main(), probe(), main(), todo(), work(), bitrate(), is_music() (+4 more)
 
 ### Community 29 - "store.js"
-Cohesion: 0.13
-Nodes (22): RFC-4180, escapeField(), parseCsv(), toCsv(), buildSeed(), EXAMPLE_CATEGORIES, fs, legacyToQuestion() (+14 more)
+Cohesion: 0.24
+Nodes (8): RFC-4180, escapeField(), parseCsv(), toCsv(), importCSV(), fs, path, QUESTION_TYPES
 
 ### Community 30 - "finalBattle.test.js"
 Cohesion: 0.14
-Nodes (24): activeRacers(), allAnswered(), beginStep(), byId(), createRace(), darknessAt(), darknessScheduleFor(), duelPair() (+16 more)
+Nodes (24): activeRacers(), beginStep(), byId(), createRace(), darknessAt(), darknessScheduleFor(), duelPair(), ENDING (+16 more)
 
 ### Community 31 - "ColorTrapMinigame.jsx"
-Cohesion: 0.09
-Nodes (33): Card(), COLORS, ColorTrapMinigame(), demoCard(), DemoCards(), HEX, Lives(), LOSE_SOUNDS (+25 more)
+Cohesion: 0.12
+Nodes (27): Card(), COLORS, ColorTrapMinigame(), demoCard(), DemoCards(), HEX, Lives(), LOSE_SOUNDS (+19 more)
 
 ### Community 32 - "MapUkraineMinigame.jsx"
 Cohesion: 0.14
@@ -252,8 +257,8 @@ Cohesion: 0.11
 Nodes (25): ANNOUNCE_DIR, ANNOUNCE_STATE_FILE, announceVideo(), ASSETS_DIR, crypto, dealFrom(), fs, LEGACY_RESULT (+17 more)
 
 ### Community 36 - "finalTraps.js"
-Cohesion: 0.17
-Nodes (27): afterStep(), ATTACKS, canRace(), CARD, closePick(), dealToEmptyHands(), drawCard(), eligiblePlayers() (+19 more)
+Cohesion: 0.18
+Nodes (25): afterStep(), ATTACKS, canRace(), CARD, dealToEmptyHands(), drawCard(), eligiblePlayers(), ensure() (+17 more)
 
 ### Community 37 - "TapeMeasureMinigame.jsx"
 Cohesion: 0.14
@@ -261,27 +266,27 @@ Nodes (25): clamp01(), cm(), ease(), FALLBACK, IdleTape(), jokeFor(), Lives(), l
 
 ### Community 38 - "MinigameHost.jsx"
 Cohesion: 0.21
-Nodes (14): LETTERS, Lives(), LOSE_SOUNDS, NameThatTuneMinigame(), Ring(), sfx(), SPRITE(), Stage() (+6 more)
+Nodes (13): MINIGAME_COMPONENTS, LETTERS, Lives(), LOSE_SOUNDS, NameThatTuneMinigame(), Ring(), sfx(), SPRITE() (+5 more)
 
-### Community 39 - "minigames/index.js"
-Cohesion: 0.06
-Nodes (49): DISABLED, MINIGAMES, REGISTRY, selectForRound(), shuffle(), ALL, assert, test (+41 more)
+### Community 39 - "tugOfWar.js"
+Cohesion: 0.15
+Nodes (22): begin(), buildContest(), buildResults(), canPlay(), CONFIG, crypto, failersOf(), finish() (+14 more)
 
 ### Community 40 - "DrawShapeMinigame.jsx"
-Cohesion: 0.13
-Nodes (27): ACCUSATIVE, bbox(), DrawPad(), DrawShapeMinigame(), fitTo(), Lives(), LOSE_SOUNDS, pctClass() (+19 more)
+Cohesion: 0.15
+Nodes (23): ACCUSATIVE, bbox(), DrawPad(), DrawShapeMinigame(), fitTo(), Lives(), LOSE_SOUNDS, pctClass() (+15 more)
 
 ### Community 41 - "phases.test.js"
-Cohesion: 0.14
-Nodes (7): assert, crypto, fs, os, path, test, TMP
+Cohesion: 0.09
+Nodes (18): arm(), cancelAll(), isPaused(), pause(), resume(), assert, test, awardScore() (+10 more)
 
 ### Community 42 - "ShellShockMinigame.jsx"
 Cohesion: 0.15
 Nodes (23): ac(), CupArt(), CupDefs(), CUPS, ease(), knock(), Lives(), loop() (+15 more)
 
 ### Community 43 - "TranslateMinigame.jsx"
-Cohesion: 0.15
-Nodes (21): Scanlines(), DEMO, Demo(), LEVEL, Lives(), LOSE_SOUNDS, plural(), pointsWord() (+13 more)
+Cohesion: 0.13
+Nodes (25): Scanlines(), DEMO, Demo(), LEVEL, Lives(), LOSE_SOUNDS, plural(), pointsWord() (+17 more)
 
 ### Community 44 - "PerfectSecondMinigame.jsx"
 Cohesion: 0.16
@@ -289,11 +294,11 @@ Nodes (19): diffText(), FALLBACK, Lives(), loop(), LOSE_SOUNDS, PerfectSecondMin
 
 ### Community 45 - "src/index.js"
 Cohesion: 0.07
-Nodes (50): SoundUnlock(), call(), connectExam(), fmtDuration(), grade12(), gradeLevel(), gradeScale(), readJSON() (+42 more)
+Nodes (48): download(), ensureWorker(), eta(), keyOf(), mb(), MediaPreloader(), plan(), SoundUnlock() (+40 more)
 
 ### Community 46 - "RockPaperScissorsMinigame.jsx"
-Cohesion: 0.17
-Nodes (21): Arena, arrowGeometry(), battleLines(), BEATS, BUTTON_ORDER, FIGHTERS, IMG(), LOSE_SOUNDS (+13 more)
+Cohesion: 0.16
+Nodes (22): Arena, arrowGeometry(), battleLines(), BEATS, BUTTON_ORDER, FIGHTERS, IMG(), LOSE_SOUNDS (+14 more)
 
 ### Community 47 - "mathRush.js"
 Cohesion: 0.17
@@ -307,6 +312,10 @@ Nodes (21): buildContest(), buildResults(), CHOICES, CONFIG, decide(), goPayload
 Cohesion: 0.31
 Nodes (9): better(), cardWinners(), paidPlaces(), placeKeys(), assert, ids(), run(), scored() (+1 more)
 
+### Community 50 - "rps.js"
+Cohesion: 0.15
+Nodes (19): BEATS, beats(), buildContest(), buildResults(), CHOICES, crypto, finishChoosing(), onClientEvent() (+11 more)
+
 ### Community 51 - "RatMinigame.jsx"
 Cohesion: 0.18
 Nodes (17): AlarmClock(), Chalkboard(), Classroom(), DECISION_SOUND(), DeskScene(), HOST_LINES, Lives(), LOSE_SOUNDS (+9 more)
@@ -315,33 +324,45 @@ Nodes (17): AlarmClock(), Chalkboard(), Classroom(), DECISION_SOUND(), DeskScene
 Cohesion: 0.22
 Nodes (17): AT_ME, ATTACKS, createFinalPreview(), ask(), closeTraps(), openTraps(), pass(), play() (+9 more)
 
-### Community 53 - "RoundResults.jsx"
-Cohesion: 0.10
-Nodes (22): FadeVideo, LITE_STILLS, MINIGAME_COMPONENTS, MinigameHost(), PauseOverlay(), mood(), ROUND_RESULTS_MS, RoundResults() (+14 more)
+### Community 53 - "HowTo"
+Cohesion: 0.23
+Nodes (10): FadeVideo, LITE_STILLS, HowTo(), FALLBACK_STATEMENTS, LiveBoard, sfx(), shuffle(), SPRITE() (+2 more)
 
-### Community 54 - "deathSounds.js"
-Cohesion: 0.29
-Nodes (8): DEATH_SOUNDS, KILL_SOUNDS, nextDeath, nextKill, playDeathSound(), playKillAndDeath(), playKillSound(), playOnce()
+### Community 54 - "bots.js"
+Cohesion: 0.15
+Nodes (21): accuracy(), addBot(), BOMB_WORDS, bombWordsFor(), BOT_ACCURACY, bots, chooseAnswer(), crypto (+13 more)
+
+### Community 55 - "trueFalse.js"
+Cohesion: 0.21
+Nodes (10): fs, loadStatements(), onClientEvent(), onStart(), path, resolveLosers(), startPayload(), STATEMENTS_FILE (+2 more)
 
 ### Community 56 - "FinalTraps.jsx"
-Cohesion: 0.15
-Nodes (25): MobileController(), statusLabel(), CARD_INFO, cardOf(), CurseBanner(), cursedText(), ERRORS, errorText() (+17 more)
+Cohesion: 0.18
+Nodes (15): CARD_INFO, ERRORS, errorText(), FORCES, groupCards(), INK, maskLetters(), MOVERS (+7 more)
 
-### Community 57 - "startFinalBattle"
-Cohesion: 0.22
-Nodes (21): now(), awardTrapCards(), displayMinigameSnapshot(), emitToPlayer(), endTrapPick(), finalSnapshot(), handleFinalDeparture(), nextFinalStep() (+13 more)
+### Community 57 - "phases.js"
+Cohesion: 0.11
+Nodes (37): now(), allAnswered(), closePick(), publicPlay(), armMinigame(), awardTrapCards(), clearMinigame(), displayMinigameSnapshot() (+29 more)
+
+### Community 58 - "config.js"
+Cohesion: 0.18
+Nodes (7): path, EXAMPLE_CATEGORIES, fs, loadLegacyRound(), path, crypto, TRANSLIT
 
 ### Community 59 - "PhoneScreenGuard.jsx"
 Cohesion: 0.47
 Nodes (10): PhoneScreenGuard(), canFullscreen(), doc(), enterFullscreen(), exitFullscreen(), isFullscreen(), isInstalledApp(), isIOS() (+2 more)
 
-### Community 60 - "WelcomePlayers.jsx"
-Cohesion: 0.40
-Nodes (4): BUTTON_COLORS, sprite(), WELCOME_MS, WelcomePlayers()
+### Community 60 - "FireTitle"
+Cohesion: 0.24
+Nodes (6): FireTitle(), RoundIntro(), BUTTON_COLORS, sprite(), WELCOME_MS, WelcomePlayers()
 
 ### Community 61 - "store.test.js"
-Cohesion: 0.18
-Nodes (9): assert, crypto, fourAnswers(), freshStore(), fs, makeQuestion(), os, path (+1 more)
+Cohesion: 0.12
+Nodes (13): assert, crypto, fourAnswers(), freshStore(), fs, makeQuestion(), os, path (+5 more)
+
+### Community 62 - "mgFancy.jsx"
+Cohesion: 0.31
+Nodes (7): Stage(), CHALK, Drips(), Particles(), rnd(), SPLAT_COLORS, StartPill()
 
 ### Community 63 - "manifest.json"
 Cohesion: 0.22
@@ -351,17 +372,21 @@ Nodes (8): background_color, display, display_override, icons, name, short_name,
 Cohesion: 0.31
 Nodes (7): REACTION_EMOJI, ReactionBar(), ReactionFloat(), ReactionLayer(), SLOT_COLORS, slotColor(), useReactionSender()
 
-### Community 69 - "clock.js"
-Cohesion: 0.24
-Nodes (9): arm(), cancelAll(), isPaused(), pause(), resume(), assert, test, checkAllAnswered() (+1 more)
+### Community 69 - "createUsage"
+Cohesion: 0.44
+Nodes (9): createUsage(), draw(), entry(), has(), load(), mark(), save(), usedSet() (+1 more)
+
+### Community 70 - "RoundResults.jsx"
+Cohesion: 0.43
+Nodes (5): mood(), ROUND_RESULTS_MS, RoundResults(), sprite(), Verdict()
 
 ### Community 71 - "ref_node_assert"
-Cohesion: 0.25
-Nodes (5): CONFIG, EMOJI, react(), assert, test
+Cohesion: 0.15
+Nodes (9): assert, items, quiet, test, CONFIG, EMOJI, react(), assert (+1 more)
 
 ### Community 84 - "MathRushMinigame.jsx"
-Cohesion: 0.23
-Nodes (13): Backdrop(), DEAD_SPRITE(), DOODLES, LOSE_SOUNDS, MathRushMinigame(), OPTION_COLORS, Race, randomLoseSound() (+5 more)
+Cohesion: 0.21
+Nodes (14): Backdrop(), DEAD_SPRITE(), DOODLES, LOSE_SOUNDS, MathRushMinigame(), OPTION_COLORS, Race, randomLoseSound() (+6 more)
 
 ## Knowledge Gaps
 - **2 isolated node(s):** `RFC-4180`, `codebase-memory-mcp`
@@ -371,17 +396,17 @@ Nodes (13): Backdrop(), DEAD_SPRITE(), DOODLES, LOSE_SOUNDS, MathRushMinigame(),
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `RoundResults.jsx` to `src/index.js`, `App.js`, `client/package.json`, `GlobeMinigame.jsx`, `TugOfWarMinigame.jsx`, `gameClock.js`, `HotBombMinigame.jsx`, `BlurPictureMinigame.jsx`, `FinalBattle.jsx`, `RhythmMinigame.jsx`, `ColorTrapMinigame.jsx`, `MapUkraineMinigame.jsx`, `MemoryMinigame.jsx`, `TapeMeasureMinigame.jsx`, `MinigameHost.jsx`, `DrawShapeMinigame.jsx`, `ShellShockMinigame.jsx`, `TranslateMinigame.jsx`, `PerfectSecondMinigame.jsx`, `src/index.js`, `RockPaperScissorsMinigame.jsx`, `RatMinigame.jsx`, `FinalTraps.jsx`, `PhoneScreenGuard.jsx`, `WelcomePlayers.jsx`, `Reactions.jsx`, `MathRushMinigame.jsx`?**
-  _High betweenness centrality (0.121) - this node is a cross-community bridge._
+- **Why does `react` connect `gameClock.js` to `App.js`, `client/package.json`, `GlobeMinigame.jsx`, `TugOfWarMinigame.jsx`, `HotBombMinigame.jsx`, `BlurPictureMinigame.jsx`, `FinalBattle.jsx`, `RhythmMinigame.jsx`, `ColorTrapMinigame.jsx`, `MapUkraineMinigame.jsx`, `MemoryMinigame.jsx`, `TapeMeasureMinigame.jsx`, `MinigameHost.jsx`, `DrawShapeMinigame.jsx`, `ShellShockMinigame.jsx`, `TranslateMinigame.jsx`, `PerfectSecondMinigame.jsx`, `src/index.js`, `RockPaperScissorsMinigame.jsx`, `RatMinigame.jsx`, `HowTo`, `FinalTraps.jsx`, `PhoneScreenGuard.jsx`, `FireTitle`, `mgFancy.jsx`, `Reactions.jsx`, `RoundResults.jsx`, `MathRushMinigame.jsx`?**
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
 - **Are the 26 inferred relationships involving `createStore()` (e.g. with `countQuestionsInCategory()` and `createCategory()`) actually correct?**
   _`createStore()` has 26 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-4180`, `codebase-memory-mcp` to the rest of the system?**
   _2 weakly-connected nodes found - possible missing edges._
 - **Should `mapUkraine.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.05711849957374254 - nodes in this community are weakly interconnected._
-- **Why does `gameClock` connect `gameClock.js` to `App.js`, `GlobeMinigame.jsx`, `TugOfWarMinigame.jsx`, `HotBombMinigame.jsx`, `BlurPictureMinigame.jsx`, `FinalBattle.jsx`, `RhythmMinigame.jsx`, `ColorTrapMinigame.jsx`, `MapUkraineMinigame.jsx`, `MemoryMinigame.jsx`, `TapeMeasureMinigame.jsx`, `MinigameHost.jsx`, `DrawShapeMinigame.jsx`, `ShellShockMinigame.jsx`, `TranslateMinigame.jsx`, `PerfectSecondMinigame.jsx`, `RockPaperScissorsMinigame.jsx`, `RatMinigame.jsx`, `RoundResults.jsx`, `deathSounds.js`, `FinalTraps.jsx`, `WelcomePlayers.jsx`, `MathRushMinigame.jsx`?**
+  _Cohesion score 0.09065679925994449 - nodes in this community are weakly interconnected._
+- **Why does `gameClock` connect `gameClock.js` to `App.js`, `GlobeMinigame.jsx`, `TugOfWarMinigame.jsx`, `HotBombMinigame.jsx`, `BlurPictureMinigame.jsx`, `FinalBattle.jsx`, `RhythmMinigame.jsx`, `ColorTrapMinigame.jsx`, `MapUkraineMinigame.jsx`, `MemoryMinigame.jsx`, `TapeMeasureMinigame.jsx`, `MinigameHost.jsx`, `DrawShapeMinigame.jsx`, `ShellShockMinigame.jsx`, `TranslateMinigame.jsx`, `PerfectSecondMinigame.jsx`, `RockPaperScissorsMinigame.jsx`, `RatMinigame.jsx`, `HowTo`, `FinalTraps.jsx`, `FireTitle`, `RoundResults.jsx`, `MathRushMinigame.jsx`?**
   _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **Should `tapeMeasure.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06874717322478517 - nodes in this community are weakly interconnected._
-- **Should `drawShape.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.062003968253968256 - nodes in this community are weakly interconnected._
+- **Why does `wire()` connect `bots.js` to `mapUkraine.js`, `drawShape.js`, `hotBomb.js`, `translate.js`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._

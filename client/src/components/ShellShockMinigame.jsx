@@ -3,6 +3,7 @@ import { HowTo } from "./mgFancy";
 import "./ShellShockMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Не кліпай!» (id: shellShock) — the shell game. Server-authoritative
@@ -607,7 +608,7 @@ export default function ShellShockMinigame({
 
   // ---------------------------------------------------------------- sounds (TV)
   const musicOn = isDisplay && phase !== "wait";
-  useEffect(() => (musicOn ? loop(MUSIC, 0.45) : undefined), [musicOn]);
+  useEffect(() => (musicOn ? loop(MUSIC, MINIGAME_MUSIC) : undefined), [musicOn]);
   const soundKey = !isDisplay || !round ? null : `${round.round}:${phase}`;
   useEffect(() => {
     if (!soundKey || soundRef.current[soundKey]) return;

@@ -379,7 +379,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
     preloadDeathSounds();
     const a = audio.ambient.current;
     if (a) {
-      a.volume = 0.4;
+      a.volume = 0.6;
       a.play().catch(() => {});
     }
     return () => a?.pause();
@@ -422,7 +422,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
   // duel: the music sinks and a heart beats, faster as the shadow closes in
   useEffect(() => {
     if (!isDisplay || race.ending || !audio.ambient.current) return;
-    audio.ambient.current.volume = duel ? 0.2 : matchPoint ? 0.75 : 0.4;
+    audio.ambient.current.volume = duel ? 0.3 : matchPoint ? 0.85 : 0.6;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDisplay, matchPoint, duel, race.ending]);
   const duelGap = duel

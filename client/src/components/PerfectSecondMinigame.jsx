@@ -3,6 +3,7 @@ import { HowTo } from "./mgFancy";
 import "./PerfectSecondMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory, randomVictory } from "../game/victory";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Ідеальна секунда» (id: perfectSecond). Server-authoritative
@@ -296,7 +297,7 @@ export default function PerfectSecondMinigame({
   const musicOn = isDisplay && phase !== "wait";
   useEffect(() => {
     if (!musicOn) return undefined;
-    return loop(SOUND.music, 0.22);
+    return loop(SOUND.music, MINIGAME_MUSIC);
   }, [musicOn]);
   const tensionOn = isDisplay && phase === "hidden";
   useEffect(() => {

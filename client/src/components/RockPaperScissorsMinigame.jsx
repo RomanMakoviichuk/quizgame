@@ -3,6 +3,7 @@ import { HowTo } from "./mgFancy";
 import "./RockPaperScissorsMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * "Камінь-Ножиці-Папір-Паяльник-Янукович" — server-authoritative elimination
@@ -60,7 +61,7 @@ const TICK_MS = 250; // countdown / timer ring refresh — no need for more
 
 const MUSIC = "/assets/minigames/rps/background.mp3";
 const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
-const MUSIC_VOLUME = 1; // level set by game/loudness.js
+const MUSIC_VOLUME = MINIGAME_MUSIC;
 
 // Lose sounds come from a shuffled bag: all four play before any repeats.
 let loseBag = [];

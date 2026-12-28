@@ -4,6 +4,7 @@ import "./MemoryMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
 import { COLOR_IDS, MEMORY_COLORS, TintedItem, preloadTints, tintedUrl } from "../game/tintItem";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Меморі: кольоровий хаос» (id: memory). Server-authoritative
@@ -19,7 +20,7 @@ import { COLOR_IDS, MEMORY_COLORS, TintedItem, preloadTints, tintedUrl } from ".
  */
 
 const MUSIC = "/assets/minigames/memory/background.mp3";
-const MUSIC_VOLUME = 1; // level set by game/loudness.js
+const MUSIC_VOLUME = MINIGAME_MUSIC;
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;

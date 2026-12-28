@@ -4,6 +4,7 @@ import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { FancyTitle, HowTo, Particles, StartPill, Vyshyvanka } from "./mgFancy";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Карта України» (id: map) — 3 rounds, distance scoring. Server-authoritative
@@ -36,7 +37,7 @@ const SOUNDS = {
   reveal: "/assets/sounds/notification.mp3", // the real place + the pins
   final: null, // the final table (null -> the game's victory sound)
 };
-const VOLUME = { music: 0.35, intro: 0.6, countdown: 0.4, roundStart: 0.6, answer: 0.4, hurry: 0.5, reveal: 0.5, final: 0.6 };
+const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, roundStart: 0.6, answer: 0.4, hurry: 0.5, reveal: 0.5, final: 0.6 };
 void SOUND_DIR;
 
 const MAP_URL = "/assets/minigames/ukraine-map/ukraine-map.json";

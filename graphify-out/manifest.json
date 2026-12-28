@@ -69,10 +69,10 @@
     "semantic_hash": ""
   },
   "client/src/components/BlurPictureMinigame.jsx": {
-    "mtime": 1797253640.3229322,
-    "seen": 1798369152.3701985,
-    "ast_hash": "2a9447631b8d954c7687e0197ef5b186",
-    "semantic_hash": "2a9447631b8d954c7687e0197ef5b186"
+    "mtime": 1798470115.7573013,
+    "seen": 1798470123.6682863,
+    "ast_hash": "65e6726c4c901e324dffde944df9d755",
+    "semantic_hash": ""
   },
   "client/src/components/CinemaClip.css": {
     "mtime": 1792352417.54626,
@@ -94,10 +94,10 @@
     "semantic_hash": ""
   },
   "client/src/components/ColorTrapMinigame.jsx": {
-    "mtime": 1797253640.359997,
-    "seen": 1798369152.3701985,
-    "ast_hash": "8489915e83eebdb7dfc652d5fd3969ea",
-    "semantic_hash": "8489915e83eebdb7dfc652d5fd3969ea"
+    "mtime": 1798470115.7583008,
+    "seen": 1798470123.6682863,
+    "ast_hash": "9f8b60a634e18e702fc3fcaa843cbaec",
+    "semantic_hash": ""
   },
   "client/src/components/DarkPause.css": {
     "mtime": 1792411904.00598,
@@ -120,10 +120,10 @@
     "ast_empty": true
   },
   "client/src/components/DrawShapeMinigame.jsx": {
-    "mtime": 1797253640.3889737,
-    "seen": 1798369152.3701985,
-    "ast_hash": "63927d430363f261ca1320cb3f5f33e8",
-    "semantic_hash": "63927d430363f261ca1320cb3f5f33e8"
+    "mtime": 1798470115.7583008,
+    "seen": 1798470123.6682863,
+    "ast_hash": "f48aeeac32f6d50ce11636cbbd438c0b",
+    "semantic_hash": ""
   },
   "client/src/components/FadeVideo.css": {
     "mtime": 1792514412.530022,
@@ -145,9 +145,9 @@
     "semantic_hash": ""
   },
   "client/src/components/FinalBattle.jsx": {
-    "mtime": 1798467883.9871461,
-    "seen": 1798468090.0660505,
-    "ast_hash": "ce50b1131ce19ae53c06dbfea1dcecc8",
+    "mtime": 1798470115.7740312,
+    "seen": 1798470123.6682863,
+    "ast_hash": "74edc6ae735c89a9d63ab43e3f939df7",
     "semantic_hash": ""
   },
   "client/src/components/FinalTraps.css": {
@@ -196,10 +196,10 @@
     "ast_empty": true
   },
   "client/src/components/GlobeMinigame.jsx": {
-    "mtime": 1797253640.472291,
-    "seen": 1798369152.3717039,
-    "ast_hash": "1fcd433d00d4e95324aa94ae044e4a9f",
-    "semantic_hash": "1fcd433d00d4e95324aa94ae044e4a9f"
+    "mtime": 1798470115.760811,
+    "seen": 1798470123.6682863,
+    "ast_hash": "e57a59640a0e314979ed9cb806853fb7",
+    "semantic_hash": ""
   },
   "client/src/components/HorrorTimer.css": {
     "mtime": 1773562767.1061592,
@@ -221,10 +221,10 @@
     "semantic_hash": ""
   },
   "client/src/components/HotBombMinigame.jsx": {
-    "mtime": 1797253640.546877,
-    "seen": 1798369152.3717039,
-    "ast_hash": "7f114820b80fc9f49591c1b4545bd46a",
-    "semantic_hash": "7f114820b80fc9f49591c1b4545bd46a"
+    "mtime": 1798470115.7628112,
+    "seen": 1798470123.6682863,
+    "ast_hash": "ac9fc6e701d80484ff06d55400d92ca4",
+    "semantic_hash": ""
   },
   "client/src/components/IntroScene.jsx": {
     "mtime": 1796575186.572527,
@@ -239,10 +239,10 @@
     "semantic_hash": ""
   },
   "client/src/components/MapUkraineMinigame.jsx": {
-    "mtime": 1797253640.5677526,
-    "seen": 1798369152.3717039,
-    "ast_hash": "a64299d304145f3b3deb424da17d4666",
-    "semantic_hash": "a64299d304145f3b3deb424da17d4666"
+    "mtime": 1798470115.7618103,
+    "seen": 1798470123.6682863,
+    "ast_hash": "8122c5be1409ad22b74bbd19eeec306b",
+    "semantic_hash": ""
   },
   "client/src/components/MathRushMinigame.css": {
     "mtime": 1797253640.6118062,
@@ -252,10 +252,10 @@
     "ast_empty": true
   },
   "client/src/components/MathRushMinigame.jsx": {
-    "mtime": 1797253640.6219735,
-    "seen": 1798369152.3717039,
-    "ast_hash": "6674826f836392e0e9fc66887e8008c4",
-    "semantic_hash": "6674826f836392e0e9fc66887e8008c4"
+    "mtime": 1798470115.764316,
+    "seen": 1798470123.6682863,
+    "ast_hash": "19d6ea945d0053bfa1d29775afcdcf1c",
+    "semantic_hash": ""
   },
   "client/src/components/MediaPreloader.css": {
     "mtime": 1792569836.6992478,
@@ -278,10 +278,10 @@
     "ast_empty": true
   },
   "client/src/components/MemoryMinigame.jsx": {
-    "mtime": 1797253640.6711075,
-    "seen": 1798369152.37271,
-    "ast_hash": "f962d116ed153357de6d8463f4f6b72a",
-    "semantic_hash": "f962d116ed153357de6d8463f4f6b72a"
+    "mtime": 1798470115.7653224,
+    "seen": 1798470123.6682863,
+    "ast_hash": "fd0f14081ba9983381d73769f2e97d34",
+    "semantic_hash": ""
   },
   "client/src/components/MinigameHost.jsx": {
     "mtime": 1797253640.840282,
@@ -310,10 +310,10 @@
     "ast_empty": true
   },
   "client/src/components/NameThatTuneMinigame.jsx": {
-    "mtime": 1797253641.0332513,
-    "seen": 1798369152.37271,
-    "ast_hash": "609a387d990e2020c20148cced534347",
-    "semantic_hash": "609a387d990e2020c20148cced534347"
+    "mtime": 1798470115.766322,
+    "seen": 1798470123.6682863,
+    "ast_hash": "c7ab1c8fb2b1983787b8168c809b76b6",
+    "semantic_hash": ""
   },
   "client/src/components/PauseOverlay.css": {
     "mtime": 1798370244.465617,
@@ -334,10 +334,10 @@
     "semantic_hash": ""
   },
   "client/src/components/PerfectSecondMinigame.jsx": {
-    "mtime": 1797253641.117634,
-    "seen": 1798369152.37271,
-    "ast_hash": "539937b09ec4ff3db4eed4a3725aedd5",
-    "semantic_hash": "539937b09ec4ff3db4eed4a3725aedd5"
+    "mtime": 1798470115.770322,
+    "seen": 1798470123.6682863,
+    "ast_hash": "c653eb12e370a62b9addc8a5bf2c4fcb",
+    "semantic_hash": ""
   },
   "client/src/components/PhoneScreenGuard.css": {
     "mtime": 1798371638.1402228,
@@ -359,10 +359,10 @@
     "ast_empty": true
   },
   "client/src/components/RatMinigame.jsx": {
-    "mtime": 1797253641.2367868,
-    "seen": 1798369152.37271,
-    "ast_hash": "1304783f4d7727d8d62075354da0c1ef",
-    "semantic_hash": "1304783f4d7727d8d62075354da0c1ef"
+    "mtime": 1798470115.7673213,
+    "seen": 1798470123.6682863,
+    "ast_hash": "7993d0c6b56d06ebd1c8adb4f5211124",
+    "semantic_hash": ""
   },
   "client/src/components/Reactions.css": {
     "mtime": 1797253641.25402,
@@ -397,10 +397,10 @@
     "semantic_hash": ""
   },
   "client/src/components/RockPaperScissorsMinigame.jsx": {
-    "mtime": 1797253641.379465,
-    "seen": 1798369152.37271,
-    "ast_hash": "940774a96eff361955d147f33d46a740",
-    "semantic_hash": "940774a96eff361955d147f33d46a740"
+    "mtime": 1798470115.7683222,
+    "seen": 1798470123.6682863,
+    "ast_hash": "4aece09ede2085f7fd2b7f503a783612",
+    "semantic_hash": ""
   },
   "client/src/components/RoundIntro.css": {
     "mtime": 1788442322.920292,
@@ -442,10 +442,10 @@
     "ast_empty": true
   },
   "client/src/components/ShellShockMinigame.jsx": {
-    "mtime": 1797253641.4266942,
-    "seen": 1798369152.374215,
-    "ast_hash": "adef3a9ca588d32f7bb507c701cfc805",
-    "semantic_hash": "adef3a9ca588d32f7bb507c701cfc805"
+    "mtime": 1798470115.772825,
+    "seen": 1798470123.6682863,
+    "ast_hash": "9dc28abc3df86cf4beba47fd9de5d3cc",
+    "semantic_hash": ""
   },
   "client/src/components/SoundUnlock.jsx": {
     "mtime": 1792571673.3154964,
@@ -460,10 +460,10 @@
     "semantic_hash": ""
   },
   "client/src/components/TapeMeasureMinigame.jsx": {
-    "mtime": 1797253641.4617474,
-    "seen": 1798369152.374215,
-    "ast_hash": "6c1825ee3ff8a70e2fd60a9b8ab7398e",
-    "semantic_hash": "6c1825ee3ff8a70e2fd60a9b8ab7398e"
+    "mtime": 1798470115.771322,
+    "seen": 1798470123.6682863,
+    "ast_hash": "a5f53761b138dfa99a954eb48abe8ea5",
+    "semantic_hash": ""
   },
   "client/src/components/TranslateMinigame.css": {
     "mtime": 1797253641.496292,
@@ -473,10 +473,10 @@
     "ast_empty": true
   },
   "client/src/components/TranslateMinigame.jsx": {
-    "mtime": 1797253641.5250287,
-    "seen": 1798369152.374215,
-    "ast_hash": "77e4ecb07099348d447a419d21ef9660",
-    "semantic_hash": "77e4ecb07099348d447a419d21ef9660"
+    "mtime": 1798470115.7628112,
+    "seen": 1798470123.6682863,
+    "ast_hash": "42e1d3537db14f90da13db8e0cc1dbea",
+    "semantic_hash": ""
   },
   "client/src/components/TrueFalseAftermath.css": {
     "mtime": 1792518659.1834257,
@@ -510,10 +510,10 @@
     "semantic_hash": ""
   },
   "client/src/components/TugOfWarMinigame.jsx": {
-    "mtime": 1797253641.694026,
-    "seen": 1798369152.375221,
-    "ast_hash": "9077dca53b15a19986db16de3df07d59",
-    "semantic_hash": "9077dca53b15a19986db16de3df07d59"
+    "mtime": 1798470115.769322,
+    "seen": 1798470123.6682863,
+    "ast_hash": "bf717dccb6e21400b3fe0b7726e5810a",
+    "semantic_hash": ""
   },
   "client/src/components/TypewriterSubtitles.css": {
     "mtime": 1773562767.1071537,
@@ -633,9 +633,9 @@
     "semantic_hash": "29f7b46afa7280eea57dcce42af6cbe1"
   },
   "client/src/game/loudness.js": {
-    "mtime": 1798369698.832808,
-    "seen": 1798373199.9566727,
-    "ast_hash": "a41f15d36770a66b565bc113df3a993e",
+    "mtime": 1798470115.772825,
+    "seen": 1798470123.6682863,
+    "ast_hash": "869a856cf0a17005cdd7c47c4fc396f9",
     "semantic_hash": ""
   },
   "client/src/game/mediaGuard.js": {
@@ -1334,16 +1334,10 @@
     "semantic_hash": "83d2a6534f09f27fec9eece5094ae101"
   },
   "client/public/assets/final/monster.mp4": {
-    "mtime": 1795712603.4300156,
-    "seen": 1798369152.3887768,
-    "ast_hash": "00efd076ba2a0ea6415d34154541af66",
-    "semantic_hash": "00efd076ba2a0ea6415d34154541af66"
-  },
-  "client/public/assets/final/music.mp3": {
-    "mtime": 1795712604.0376706,
-    "seen": 1798369152.3887768,
-    "ast_hash": "a487fd435523a1b2973585a84c5d570c",
-    "semantic_hash": "a487fd435523a1b2973585a84c5d570c"
+    "mtime": 1798470006.562863,
+    "seen": 1798470123.6692853,
+    "ast_hash": "cb1764a7d724117b491914fb91dc3f9d",
+    "semantic_hash": ""
   },
   "client/public/assets/game/background.mp4": {
     "mtime": 1792514935.0764387,
@@ -1928,58 +1922,58 @@
     "semantic_hash": "48737e65a9d8d9e5cffce848658c0436"
   },
   "client/public/assets/rounds/after-round/1.mp4": {
-    "mtime": 1795712609.376374,
-    "seen": 1798369152.4029062,
-    "ast_hash": "b476f19b856883f5290975f1fd25e148",
-    "semantic_hash": "b476f19b856883f5290975f1fd25e148"
+    "mtime": 1798469503.7068982,
+    "seen": 1798470123.6692853,
+    "ast_hash": "fb07fdd6c9e79042650690527f94f5f2",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/after-round/2.1.mp4": {
-    "mtime": 1795712609.3359325,
-    "seen": 1798369152.4029062,
-    "ast_hash": "a29e549cef814c63e070ef8069ca594b",
-    "semantic_hash": "a29e549cef814c63e070ef8069ca594b"
+    "mtime": 1798469503.6882205,
+    "seen": 1798470123.6692853,
+    "ast_hash": "478dcc59636ac0a96b5c16af02bbe575",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/after-round/3.1.mp4": {
-    "mtime": 1795712609.296165,
-    "seen": 1798369152.4029062,
-    "ast_hash": "77d9b417d1271d937c5094f25e7a4f99",
-    "semantic_hash": "77d9b417d1271d937c5094f25e7a4f99"
+    "mtime": 1798469503.659404,
+    "seen": 1798470123.6692853,
+    "ast_hash": "f2ab0c24450de6545bcafb64be487c09",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/after-round/4.1.mp4": {
-    "mtime": 1795712609.4173677,
-    "seen": 1798369152.4029062,
-    "ast_hash": "bb99b1d19a6c70bb789db234e4a239ca",
-    "semantic_hash": "bb99b1d19a6c70bb789db234e4a239ca"
+    "mtime": 1798469503.6679652,
+    "seen": 1798470123.6692853,
+    "ast_hash": "f3555f9df4a751d1b66e5dfe17ff85bb",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/after-round/5.1.mp4": {
-    "mtime": 1795712610.0949097,
-    "seen": 1798369152.403906,
-    "ast_hash": "bc4dfe19382041aa2084d3c1fc5b3d60",
-    "semantic_hash": "bc4dfe19382041aa2084d3c1fc5b3d60"
+    "mtime": 1798469503.6874528,
+    "seen": 1798470123.6692853,
+    "ast_hash": "d8f7be242081d77e4524968f70d3c35f",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/after-round/6.1.mp4": {
-    "mtime": 1795712610.160628,
-    "seen": 1798369152.403906,
-    "ast_hash": "52caa3e6f71b7742adca3b9450da9f5e",
-    "semantic_hash": "52caa3e6f71b7742adca3b9450da9f5e"
+    "mtime": 1798469503.7575705,
+    "seen": 1798470123.6692853,
+    "ast_hash": "4146199e364ce99003f00d4246873ac3",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/after-round/7.1.mp4": {
-    "mtime": 1795712610.058703,
-    "seen": 1798369152.403906,
-    "ast_hash": "edf38959d9dc6f81c82b482a1ec3bd82",
-    "semantic_hash": "edf38959d9dc6f81c82b482a1ec3bd82"
+    "mtime": 1798469503.9677947,
+    "seen": 1798470123.6692853,
+    "ast_hash": "456bd1ff565b29fd24fec0ea87c9e624",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/after-round/8.1.mp4": {
-    "mtime": 1795712610.1621802,
-    "seen": 1798369152.4044113,
-    "ast_hash": "4713507f6a97253073dda2df94db38a0",
-    "semantic_hash": "4713507f6a97253073dda2df94db38a0"
+    "mtime": 1798469503.9934223,
+    "seen": 1798470123.6692853,
+    "ast_hash": "d7c30464e2521c3258e4af21d5708e32",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/after-round/9.1.mp4": {
-    "mtime": 1795712610.096422,
-    "seen": 1798369152.4044113,
-    "ast_hash": "cf88d45b2d5f8dbe3274c37de8463fcc",
-    "semantic_hash": "cf88d45b2d5f8dbe3274c37de8463fcc"
+    "mtime": 1798469504.033213,
+    "seen": 1798470123.6692853,
+    "ast_hash": "e43e172952ca85929ec2b89a311ce140",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/announce/round-1/2.mp4": {
     "mtime": 1792514818.287817,
@@ -2000,10 +1994,10 @@
     "semantic_hash": "9712c7b61149b782e38015651e096f20"
   },
   "client/public/assets/rounds/announce/round-2/2.1.mp4": {
-    "mtime": 1794762312.723686,
-    "seen": 1798369152.4044113,
-    "ast_hash": "67a81b5f5007f95d8e08b22dad57ef05",
-    "semantic_hash": "67a81b5f5007f95d8e08b22dad57ef05"
+    "mtime": 1798469595.9417157,
+    "seen": 1798470123.6692853,
+    "ast_hash": "2d81925315338555bccd4ec931b95a07",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/announce/round-3/1.mp4": {
     "mtime": 1795712610.5324042,
@@ -2036,10 +2030,10 @@
     "semantic_hash": "af1797f680800fe10d863d32d2f6e6ed"
   },
   "client/public/assets/rounds/announce/round-5/2.mp4": {
-    "mtime": 1798364748.183352,
-    "seen": 1798369152.405417,
-    "ast_hash": "02c9e1e7b08a4cd910f14d91c45a79d1",
-    "semantic_hash": "02c9e1e7b08a4cd910f14d91c45a79d1"
+    "mtime": 1798472141.9979384,
+    "seen": 1798480840.7340338,
+    "ast_hash": "7b6c62d5f8f74d6f182fb0e225169a0d",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/announce/round-6/1.mp4": {
     "mtime": 1795712611.2820182,
@@ -2048,10 +2042,10 @@
     "semantic_hash": "9ce63158aa2c764bcf3d39f5bc94deed"
   },
   "client/public/assets/rounds/announce/round-6/2.mp4": {
-    "mtime": 1795712611.581756,
-    "seen": 1798369152.405417,
-    "ast_hash": "dc842353ac455ee4db98c33c89895fab",
-    "semantic_hash": "dc842353ac455ee4db98c33c89895fab"
+    "mtime": 1798469596.8330796,
+    "seen": 1798470123.6692853,
+    "ast_hash": "35f2f25e57f8d7e697d22fa63f1824ce",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/announce/round-7/1.mp4": {
     "mtime": 1795712611.3990998,
@@ -2096,106 +2090,106 @@
     "semantic_hash": "77c1b70029afaa7b46c2720de35553d7"
   },
   "client/public/assets/rounds/question/4.1.mp4": {
-    "mtime": 1795712612.8153877,
-    "seen": 1798369152.406417,
-    "ast_hash": "085d97bcbcbceecfaa1f2e870ffcfd11",
-    "semantic_hash": "085d97bcbcbceecfaa1f2e870ffcfd11"
+    "mtime": 1798469598.84846,
+    "seen": 1798470123.6692853,
+    "ast_hash": "dc652d45f3b5f6081e88c24e47f56879",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/all-correct/1.1.mp4": {
-    "mtime": 1795712612.5208912,
-    "seen": 1798369152.406417,
-    "ast_hash": "39238b2e559a5970050056e3e0e1ebd2",
-    "semantic_hash": "39238b2e559a5970050056e3e0e1ebd2"
+    "mtime": 1798469502.575639,
+    "seen": 1798470123.6692853,
+    "ast_hash": "c22946bcb61fd6c7a6a3d9dab3ca4445",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/all-correct/2.1.mp4": {
-    "mtime": 1795712612.557616,
-    "seen": 1798369152.406417,
-    "ast_hash": "b234cda8a10b6717300dc1f2b888aa5f",
-    "semantic_hash": "b234cda8a10b6717300dc1f2b888aa5f"
+    "mtime": 1798469504.0130193,
+    "seen": 1798470123.6692853,
+    "ast_hash": "25814b226017ea99700cccf1815dbd17",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/all-correct/3.1.mp4": {
-    "mtime": 1795712612.7032638,
-    "seen": 1798369152.406417,
-    "ast_hash": "198f8e980a084795b915264b469ce5a8",
-    "semantic_hash": "198f8e980a084795b915264b469ce5a8"
+    "mtime": 1798469504.026698,
+    "seen": 1798470123.6692853,
+    "ast_hash": "41599724db8c4f15ee66f392bc743b33",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/all-correct/4.1.mp4": {
-    "mtime": 1795712612.8941765,
-    "seen": 1798369152.406417,
-    "ast_hash": "7bf6f0a97861ecf4b33b5bee37103c3c",
-    "semantic_hash": "7bf6f0a97861ecf4b33b5bee37103c3c"
+    "mtime": 1798469504.095401,
+    "seen": 1798470123.6692853,
+    "ast_hash": "ede25965d0e4a57576f29aa830ba91d1",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/all-correct/5.1.mp4": {
-    "mtime": 1795712613.0878954,
-    "seen": 1798369152.4081955,
-    "ast_hash": "5b18e444485d248b7e5b0646472ecdb8",
-    "semantic_hash": "5b18e444485d248b7e5b0646472ecdb8"
+    "mtime": 1798469504.3045988,
+    "seen": 1798470123.6692853,
+    "ast_hash": "0c7c77a8629eed549635e3bce8404300",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/all-correct/6.1.mp4": {
-    "mtime": 1795712613.1159961,
-    "seen": 1798369152.4081955,
-    "ast_hash": "04077a95111d17b3d8c38726517aa7f8",
-    "semantic_hash": "04077a95111d17b3d8c38726517aa7f8"
+    "mtime": 1798469504.351252,
+    "seen": 1798470123.6692853,
+    "ast_hash": "30b885f497bfafae946eda9752ab14ec",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/all-correct/7.1.mp4": {
-    "mtime": 1795712613.0878954,
-    "seen": 1798369152.4081955,
-    "ast_hash": "5f7425ead4640c60a1fb22599aed5857",
-    "semantic_hash": "5f7425ead4640c60a1fb22599aed5857"
+    "mtime": 1798469504.3492546,
+    "seen": 1798470123.6692853,
+    "ast_hash": "1b552968bd218ab6215bac8c4cf24eab",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/all-wrong/1.1.mp4": {
-    "mtime": 1795712613.2923129,
-    "seen": 1798369152.4081955,
-    "ast_hash": "5aff71cfecc66af0bc13dd3a5ae4b2f6",
-    "semantic_hash": "5aff71cfecc66af0bc13dd3a5ae4b2f6"
+    "mtime": 1798469504.7112775,
+    "seen": 1798470123.6692853,
+    "ast_hash": "69df6b840a6173ae8fa7689ad1215349",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/fallback/score-all-correct.1.mp4": {
-    "mtime": 1794762323.7744596,
-    "seen": 1798369152.4081955,
-    "ast_hash": "6edc7b800f455d4702aa2ca2c911bef2",
-    "semantic_hash": "6edc7b800f455d4702aa2ca2c911bef2"
+    "mtime": 1798469504.7233124,
+    "seen": 1798470123.6692853,
+    "ast_hash": "55f6485bc96e5a8c4e0b2533bb355365",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/fallback/score.1.mp4": {
-    "mtime": 1795712613.7439919,
-    "seen": 1798369152.4081955,
-    "ast_hash": "ff19ba366e618c942f0e476239fa153c",
-    "semantic_hash": "ff19ba366e618c942f0e476239fa153c"
+    "mtime": 1798469504.8433897,
+    "seen": 1798470123.6692853,
+    "ast_hash": "c11d677e9dc0e61699570e349f622054",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/partial/1.mp4": {
-    "mtime": 1795712613.7278092,
-    "seen": 1798369152.4092045,
-    "ast_hash": "4bf56de3493248e6b916300f38fd00db",
-    "semantic_hash": "4bf56de3493248e6b916300f38fd00db"
+    "mtime": 1798469504.3271728,
+    "seen": 1798470123.6692853,
+    "ast_hash": "c4076c13c6e5d8d14a29053cf83a46da",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/partial/2.mp4": {
-    "mtime": 1795712613.7520523,
-    "seen": 1798369152.4092045,
-    "ast_hash": "518b0d90bdb245749d935d057c4c3e85",
-    "semantic_hash": "518b0d90bdb245749d935d057c4c3e85"
+    "mtime": 1798469504.3607748,
+    "seen": 1798470123.6692853,
+    "ast_hash": "3608a3b470796efa3bb07feb9e65dcc6",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/partial/3.mp4": {
-    "mtime": 1795712613.7252834,
-    "seen": 1798369152.4092045,
-    "ast_hash": "07c856041a96fe1076dddfb0f7ca3707",
-    "semantic_hash": "07c856041a96fe1076dddfb0f7ca3707"
+    "mtime": 1798469504.4234717,
+    "seen": 1798470123.6692853,
+    "ast_hash": "871793fe3d424ff86e249065615f6260",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/partial/4.mp4": {
-    "mtime": 1795712613.6834638,
-    "seen": 1798369152.4092045,
-    "ast_hash": "033580f3da83a8b2b90b17a7e59e838e",
-    "semantic_hash": "033580f3da83a8b2b90b17a7e59e838e"
+    "mtime": 1798469504.653236,
+    "seen": 1798470123.6692853,
+    "ast_hash": "84c2731c08455717c3c5a08e1ee1c725",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/partial/5.mp4": {
-    "mtime": 1795712613.8422377,
-    "seen": 1798369152.4092045,
-    "ast_hash": "92891e2ff2fda4faf47b0a7383d207b1",
-    "semantic_hash": "92891e2ff2fda4faf47b0a7383d207b1"
+    "mtime": 1798469504.6760345,
+    "seen": 1798470123.6692853,
+    "ast_hash": "644d45fb4c5f563331dd8e54d4ff9ac9",
+    "semantic_hash": ""
   },
   "client/public/assets/rounds/results/partial/7.mp4": {
-    "mtime": 1794759714.7736275,
-    "seen": 1798369152.4092045,
-    "ast_hash": "01c1d9bfc7844a8f7035b851d81af18f",
-    "semantic_hash": "01c1d9bfc7844a8f7035b851d81af18f"
+    "mtime": 1798469504.670814,
+    "seen": 1798470123.6692853,
+    "ast_hash": "aae55e152088361fd36284eef01c29b3",
+    "semantic_hash": ""
   },
   "client/public/assets/rules/rules.mp4": {
     "mtime": 1795712615.4745884,
@@ -4136,15 +4130,15 @@
     "semantic_hash": ""
   },
   "client/public/assets/rounds/announce/round-7/3.mp4": {
-    "mtime": 1798450971.7781887,
-    "seen": 1798451683.2205324,
-    "ast_hash": "8b04195768d7d6b56c943f8ea7d3183d",
+    "mtime": 1798471585.170681,
+    "seen": 1798480840.7340338,
+    "ast_hash": "6f443b510f5bd62887fd9c9d8085f932",
     "semantic_hash": ""
   },
   "client/public/assets/rounds/announce/round-8/3.mp4": {
-    "mtime": 1798451644.70422,
-    "seen": 1798451683.2205324,
-    "ast_hash": "0dc1c25bc5f9819cdaaa4985e313ba08",
+    "mtime": 1798472140.8222787,
+    "seen": 1798480840.7340338,
+    "ast_hash": "ed403c21d99ff7e730e5fe1957d8f0ef",
     "semantic_hash": ""
   },
   "design/video-tests/round-7-nova-poshta.mp4": {
@@ -4184,9 +4178,9 @@
     "semantic_hash": ""
   },
   "client/public/assets/rounds/question/5.mp4": {
-    "mtime": 1798455889.152279,
-    "seen": 1798464363.4970694,
-    "ast_hash": "337d9a2d5cc9dc26f94391eff0c0ab2a",
+    "mtime": 1798480650.8285851,
+    "seen": 1798480840.7340338,
+    "ast_hash": "545cd0e53bb0efd9f0e4f18d3b7f8449",
     "semantic_hash": ""
   },
   "design/video-tests/wait-1-whistle-h3.mp4": {
@@ -4235,6 +4229,36 @@
     "mtime": 1798467883.8355303,
     "seen": 1798468090.06705,
     "ast_hash": "d25f0ccfd99345b3494c97becb349d69",
+    "semantic_hash": ""
+  },
+  "client/public/assets/rounds/announce/round-1/1.mp4": {
+    "mtime": 1798469595.5296392,
+    "seen": 1798470123.6692853,
+    "ast_hash": "984f2c9d4dd69c10820f197806e1358c",
+    "semantic_hash": ""
+  },
+  "client/public/assets/rounds/announce/round-5/3.mp4": {
+    "mtime": 1798469596.3770654,
+    "seen": 1798470123.6692853,
+    "ast_hash": "0b7ec15c187847737ecc8e8c6ec6e26d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/rounds/question/1.mp4": {
+    "mtime": 1798469597.5509634,
+    "seen": 1798470123.6692853,
+    "ast_hash": "42e055f86ccd04cab1f5341d6fe0fb0d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/rounds/question/2.mp4": {
+    "mtime": 1798469598.164377,
+    "seen": 1798470123.6692853,
+    "ast_hash": "a3a1e20248e55c3e2f662d7618fe7cc4",
+    "semantic_hash": ""
+  },
+  "client/public/assets/rounds/results/partial/6.mp4": {
+    "mtime": 1798469599.2636886,
+    "seen": 1798470123.6692853,
+    "ast_hash": "ad4f4394ebcd64017cdc090d47463c39",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {

@@ -169,3 +169,6 @@ export function gainFor(src) {
   const g = 10 ** ((TARGET_DB[kindOf(path)] - measured) / 20) * (TRIM[path] ?? 1);
   return Math.max(0.15, Math.min(10, g));
 }
+
+/** One volume for the music bed of every minigame (the files are all at -21 LUFS): about 7 dB under the voice. */
+export const MINIGAME_MUSIC = 0.6;

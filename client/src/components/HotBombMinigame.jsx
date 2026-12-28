@@ -5,6 +5,7 @@ import gameClock from "../game/gameClock";
 import { playKillAndDeath } from "../game/deathSounds";
 import { playVictory } from "../game/victory";
 import { createHotBombFx } from "../game/hotBombFx";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Гаряча бомба» — animal word chain with a bomb. Server-authoritative:
@@ -50,7 +51,7 @@ const DEFAULT_CATEGORY = {
  */
 const HB_SOUND_DIR = "/assets/minigames/hot-bomb";
 const HB_MUSIC = `${HB_SOUND_DIR}/background.mp3`; // quiet bed under the whole minigame
-const HB_MUSIC_VOLUME = 1; // level set by game/loudness.js
+const HB_MUSIC_VOLUME = MINIGAME_MUSIC;
 const HB_SOUNDS = {
   fuse: "timer.mp3", // loop while the fuse burns (louder + faster as the danger grows)
   pass: "change player.mp3", // the bomb flies to the next player

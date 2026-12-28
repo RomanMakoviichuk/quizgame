@@ -4,6 +4,7 @@ import "./TugOfWarMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
 import { createTugFx } from "../game/tugFx";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Перетягни канат» — two equal teams tap as fast as they can for 10 seconds.
@@ -29,7 +30,7 @@ import { createTugFx } from "../game/tugFx";
 const ASSET = "/assets/minigames/tug-of-war";
 const ARENA = `${ASSET}/web/arena.webp`;
 const MUSIC = `${ASSET}/background.mp3`; // the whole minigame
-const MUSIC_VOLUME = 1; // level set by game/loudness.js
+const MUSIC_VOLUME = MINIGAME_MUSIC;
 
 const okSlot = (slot) => (slot >= 1 && slot <= 8 ? slot : 1);
 const PULLER = (team, slot) => `${ASSET}/web/${team}_${okSlot(slot)}.webp`;

@@ -3,6 +3,7 @@ import { HowTo } from "./mgFancy";
 import "./MathRushMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * "Тупоматика" (id: mathRush) — server-authoritative arithmetic sprint.
@@ -25,7 +26,7 @@ const DEAD_SPRITE = (slot) =>
   `/assets/characters/dead/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const MUSIC = "/assets/minigames/math-rush/background.mp3"; // TV, the whole minigame
-const MUSIC_VOLUME = 1; // level set by game/loudness.js
+const MUSIC_VOLUME = MINIGAME_MUSIC;
 const RIGHT_SOUND = "/assets/minigames/math-rush/click.mp3"; // phone, a right answer
 const TICK_MS = 250;
 const OPTION_COLORS = ["#ff4fa3", "#3fd0ff", "#c6ff4a", "#ffb22e"];

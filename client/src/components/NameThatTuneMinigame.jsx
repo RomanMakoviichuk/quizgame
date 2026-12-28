@@ -3,6 +3,7 @@ import { HowTo } from "./mgFancy";
 import "./NameThatTuneMinigame.css";
 import gameClock from "../game/gameClock";
 import { playVictory } from "../game/victory";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Вгадай мелодію» (id: tune) — 5 rounds, speed scoring. Server-authoritative
@@ -32,7 +33,7 @@ const FINAL_SCENE_MS = 11000;
 const CLIP_VOLUME = 0.95;
 // lounge music under the whole minigame (TV); it ducks out while a clip plays
 const BED_MUSIC = "/assets/minigames/name-that-tune/background.mp3";
-const BED_VOLUME = 1; // level set by game/loudness.js
+const BED_VOLUME = MINIGAME_MUSIC;
 const BED_DUCK_MS = 900; // fade out when a clip starts
 const BED_RISE_MS = 1800; // fade back in when the clip is over
 

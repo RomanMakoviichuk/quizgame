@@ -3,6 +3,7 @@ import { HowTo } from "./mgFancy";
 import "./TapeMeasureMinigame.css";
 import gameClock from "../game/gameClock";
 import { randomVictory } from "../game/victory";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «До міліметра!» (id: tapeMeasure). Server-authoritative rounds
@@ -667,7 +668,7 @@ export default function TapeMeasureMinigame({
   // ---------------------------------------------------------------- sounds (TV)
   // a soft bed under the whole minigame, from the rules to the final board
   const musicOn = isDisplay && phase !== "wait";
-  useEffect(() => (musicOn ? loop(SOUND.music, 0.55) : undefined), [musicOn]);
+  useEffect(() => (musicOn ? loop(SOUND.music, MINIGAME_MUSIC) : undefined), [musicOn]);
   const workshopOn = isDisplay && phase === "pull";
   useEffect(() => (workshopOn ? loop(SOUND.workshop, 0.5) : undefined), [workshopOn]);
   const lockedCount = progress.lockedIds.length;

@@ -4,6 +4,7 @@ import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { FancyTitle, FilmFrame, HowTo, LensHero, Particles } from "./mgFancy";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Розмита картинка» (id: blur) — 5 rounds, speed scoring. Server-authoritative
@@ -42,7 +43,7 @@ const SOUNDS = {
   reveal: "/assets/sounds/notification.mp3", // the sharp picture + the answer
   final: null, // the final table (null -> the game's victory sound)
 };
-const VOLUME = { music: 0.35, intro: 0.6, countdown: 0.4, roundStart: 0.6, blurStep: 0.35, answer: 0.4, hurry: 0.5, reveal: 0.5, final: 0.6 };
+const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, roundStart: 0.6, blurStep: 0.35, answer: 0.4, hurry: 0.5, reveal: 0.5, final: 0.6 };
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);

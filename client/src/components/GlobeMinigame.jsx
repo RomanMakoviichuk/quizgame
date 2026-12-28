@@ -4,6 +4,7 @@ import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { HowTo } from "./mgFancy";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Глобус» (id: globe) — 3 rounds: a country's name appears, everybody finds it
@@ -42,7 +43,7 @@ const SOUNDS = {
   reveal: "/assets/sounds/notification.mp3",
   final: null, // null -> the game's victory sound
 };
-const VOLUME = { music: 0.35, intro: 0.6, countdown: 0.4, roundStart: 0.6, answer: 0.4, hurry: 0.5, reveal: 0.5, final: 0.6 };
+const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, roundStart: 0.6, answer: 0.4, hurry: 0.5, reveal: 0.5, final: 0.6 };
 void SOUND_DIR;
 
 const WORLD_URL = "/assets/minigames/globe/world.json";

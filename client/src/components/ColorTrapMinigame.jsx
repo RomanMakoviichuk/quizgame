@@ -4,6 +4,7 @@ import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { Drips, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
+import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
  * «Пастка кольору» (id: colorTrap) — a Stroop race in 3 rounds. Server-
@@ -39,7 +40,7 @@ const SOUNDS = {
   reveal: "/assets/sounds/notification.mp3",
   final: null, // null -> the game's victory sound
 };
-const VOLUME = { music: 0.35, intro: 0.6, countdown: 0.4, roundStart: 0.6, boom: 0.6, hurry: 0.5, reveal: 0.5, final: 0.6 };
+const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, roundStart: 0.6, boom: 0.6, hurry: 0.5, reveal: 0.5, final: 0.6 };
 void SOUND_DIR;
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
