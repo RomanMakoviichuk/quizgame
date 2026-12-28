@@ -245,6 +245,7 @@ test("final race end to end: questions, 3/2/1, winner once, gameFinished", (t) =
     phases.submitFinalAnswer(room, b, (q.correctIndex + 1) % 4);
     // all answered -> resolved immediately; next question after REVEAL_MS
     t.mock.timers.tick(FINAL.REVEAL_MS);
+    if (room.finalBattle.stage === "duel") t.mock.timers.tick(FINAL.DUEL_MS);
   }
   const results = events(io, "finalStepResult");
   const first = results[0].data;
@@ -658,6 +659,26 @@ test("trap cards: pick -> reveal with Оберіг -> question with curses -> kn
   const snap = phases.finalSnapshot(room, a.id);
   assert.deepEqual(snap.myCards, ["steal"]);
   assert.deepEqual(snap.question.curses, {});
+});
+
+test("duel: the title card comes after the reveal, then the next question", (t) => {
+  const { io, phases, room, cleanup } = setup(3);
+  t.after(cleanup);
+  t.mock.timers.enable({ apis: ["setTimeout", "setInterval", "Date"] });
+  room.players.forEach((p) => (p.trapCards = ["ward"]));
+  phases.startFinalBattle(room);
+  phases.handleFinalIntroDone(room);
+  const race = room.finalBattle;
+  race.participants[2].status = "consumed";
+  t.mock.timers.tick(FINAL.ANSWER_MS);
+  assert.equal(race.stage, "reveal");
+  assert.equal(events(io, "finalDuel").length, 0);
+  t.mock.timers.tick(FINAL.REVEAL_MS + 1500);
+  assert.deepEqual(events(io, "finalDuel")[0].data.duel, race.participants.slice(0, 2).map((p) => p.id));
+  assert.equal(phases.finalSnapshot(room, race.participants[0].id).stage, "duel");
+  assert.equal(events(io, "finalQuestion").length, 1);
+  t.mock.timers.tick(FINAL.DUEL_MS);
+  assert.equal(events(io, "finalQuestion").length, 2);
 });
 
 test("trap cards: the pick times out; plays made in time still count", (t) => {

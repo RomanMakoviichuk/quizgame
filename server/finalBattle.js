@@ -69,6 +69,8 @@ function createRace(players) {
     exit: FINAL.EXIT,
     winnerId: null,
     ending: null,
+    duel: null, // [id, id] while two racers fight it out (duelPair)
+    duelsShown: [],
     open: false, // accepting answers
     correctIndex: null,
     answers: new Map(), // playerId -> { answerIndex, seq }
@@ -210,6 +212,7 @@ function resolveStep(race, fx = {}) {
   if (finisher) {
     byId(race, finisher.id).status = "escaped";
     race.winnerId = finisher.id;
+    race.duel = null;
     race.ending = ENDING.ESCAPED;
     result.winnerId = finisher.id;
     result.ending = race.ending;
@@ -242,7 +245,25 @@ function resolveStep(race, fx = {}) {
     race.ending = ENDING.ALL_CONSUMED;
     result.ending = race.ending;
   }
+  race.duel = duelPair(race);
+  // each pair gets the title card once
+  const pairKey = race.duel?.join("|");
+  result.duelStart = !!pairKey && !race.duelsShown.includes(pairKey);
+  if (result.duelStart) race.duelsShown.push(pairKey);
   return result;
+}
+
+/**
+ * A duel changes no rule, only how the TV and the phones look: two racers are
+ * left, or exactly two stand at the door (the next right answer may end it).
+ * A final of two is one long duel already, so it never gets the scene.
+ */
+function duelPair(race) {
+  if (race.ending || race.playerCount < 3) return null;
+  const racing = race.participants.filter((p) => p.status === "racing");
+  const atDoor = racing.filter((p) => p.pos >= race.exit);
+  const pair = racing.length === 2 ? racing : atDoor.length === 2 ? atDoor : null;
+  return pair && pair.map((p) => p.id);
 }
 
 /** Winner, then racers by cell, then consumed (latest first); rating breaks ties. */
@@ -283,6 +304,7 @@ function publicState(race) {
     darkness: race.darkness,
     winnerId: race.winnerId,
     ending: race.ending,
+    duel: race.duel,
     participants: race.participants.map(publicParticipant),
   };
 }

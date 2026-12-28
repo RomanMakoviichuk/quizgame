@@ -34,18 +34,19 @@ const MY_CARDS = [["steal", "ward"], ["ice"], ["trip"], ["ink"], ["flip", "ward"
 const startCell = (score) => 6 + Math.floor((Math.min(1000, Math.round((score / 99) * 1000)) * 9) / 1001);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-export function createFinalPreview({ answerMs = 8000, revealMs = 3500, pickMs = 7000, trapRevealMs = 4500 } = {}) {
+export function createFinalPreview({ answerMs = 8000, revealMs = 3500, pickMs = 7000, trapRevealMs = 4500, duel = false } = {}) {
   const handlers = {};
   const fire = (ev, data) => (handlers[ev] || []).forEach((fn) => fn(data));
   const participants = FINAL_PREVIEW_PLAYERS.map((p) => ({
     ...p,
     start: startCell(p.score),
     pos: startCell(p.score),
-    status: "racing",
+    status: duel && p.id !== "fp-1" && p.id !== ME ? "consumed" : "racing", // ?duel=1: only two are left
     consumedAtStep: null,
     disconnected: false,
   }));
-  const race = { step: 0, exit: 30, darkness: 2, participants, winnerId: null, ending: null };
+  const race = { step: 0, exit: 30, darkness: 2, participants, winnerId: null, ending: null, duel: null };
+  let duelShown = "";
   const hands = Object.fromEntries(participants.map((p) => [p.id, p.id === ME ? [] : [pick(KINDS), pick(KINDS)]]));
   const timers = [];
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -236,8 +237,14 @@ export function createFinalPreview({ answerMs = 8000, revealMs = 3500, pickMs = 
     }
     // the bots win a card now and then (as if from minigames)
     for (const p of racing()) if (p.id !== ME && hands[p.id].length < 2 && Math.random() < 0.5) hands[p.id].push(pick(KINDS));
+    const left = racing().length === 2 ? racing() : racing().filter((p) => p.pos >= race.exit);
+    race.duel = !race.ending && left.length === 2 ? left.map((p) => p.id) : null;
+    result.duelStart = !!race.duel && duelShown !== race.duel.join();
+    if (result.duelStart) duelShown = race.duel.join();
     fire("finalStepResult", { ...result, ...snapshot(), cardCounts: counts(), shields: [] });
-    if (!race.ending) later(openTraps, revealMs + (knocks.length ? 1500 : 0));
+    const wait = revealMs + (knocks.length ? 1500 : 0);
+    if (result.duelStart) later(() => fire("finalDuel", { duel: race.duel }), wait);
+    if (!race.ending) later(openTraps, wait + (result.duelStart ? 4000 : 0));
   }
 
   const socket = {

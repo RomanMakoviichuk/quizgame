@@ -550,8 +550,17 @@ module.exports = function createPhases(io) {
     } else {
       // knocks back need a little longer on the TV
       const extra = result.knocks?.length ? 1500 : 0;
-      setFinalTimer(room, () => nextFinalStep(room), FINAL.REVEAL_MS + extra);
+      setFinalTimer(room, () => (result.duelStart ? startDuel(room) : nextFinalStep(room)), FINAL.REVEAL_MS + extra);
     }
+  }
+
+  /** Two racers left (or two at the door): a title card, then the race goes on by the same rules. */
+  function startDuel(room) {
+    const race = room.finalBattle;
+    if (room.gameState !== GAME_STATE.FINAL_BATTLE || race?.stage !== "reveal") return;
+    race.stage = "duel";
+    to(room).emit("finalDuel", { duel: race.duel });
+    setFinalTimer(room, () => nextFinalStep(room), FINAL.DUEL_MS);
   }
 
   /** A player left mid-final: they stop being waited for (darkness takes them). */

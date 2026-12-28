@@ -35,7 +35,7 @@ import {
  * Wire events: finalBattle (intro, via `intro` prop) · finalQuestion ·
  * finalAnswerAck · finalAnswerProgress · finalStepResult; trap cards
  * (FinalTraps.jsx): finalTrapHand · finalTrapPick · finalTrapProgress ·
- * finalTrapReveal · finalTrapWarded, and back finalTrapPlay / finalTrapPass /
+ * finalTrapReveal · finalTrapWarded; finalDuel (two left: the title card); and back finalTrapPlay / finalTrapPass /
  * finalTrapWard.
  */
 
@@ -187,6 +187,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
   const [pendingAnswer, setPendingAnswer] = useState(null);
   const [result, setResult] = useState(null);
   const [shake, setShake] = useState(0);
+  const [duel, setDuel] = useState(null); // [id, id]: the dark hall of the last two
   const introDoneRef = useRef(false);
   // trap cards
   const [hand, setHand] = useState([]); // my cards (phone)
@@ -205,6 +206,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
     beep: useRef(null),
     win: useRef(null),
     step: useRef(null),
+    heart: useRef(null),
   };
   const [winSrc] = useState(randomVictory); // the champion's fanfare: a random victory track
   const play = (ref, volume = 1) => {
@@ -257,6 +259,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
     const onResult = (d) => {
       trapsPublic(d);
       setResult(d);
+      setDuel(d.duelStart ? null : d.duel || null); // a new duel waits for its title card
       setStage(d.ending ? "done" : "reveal");
       setRace({
         exit: d.exit,
@@ -267,6 +270,11 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
         ending: d.ending,
       });
     };
+    const onDuel = (d) => {
+      setDuel(d?.duel || null);
+      setStage("duel");
+    };
+    socket.on("finalDuel", onDuel);
     socket.on("finalQuestion", onQuestion);
     socket.on("finalAnswerAck", onAck);
     socket.on("finalAnswerProgress", onProgress);
@@ -277,6 +285,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
     socket.on("finalTrapReveal", onTrapReveal);
     socket.on("finalTrapWarded", onTrapWarded);
     return () => {
+      socket.off("finalDuel", onDuel);
       socket.off("finalTrapHand", onHand);
       socket.off("finalTrapPick", onTrapPick);
       socket.off("finalTrapProgress", onTrapProgress);
@@ -316,6 +325,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
           winnerId: d.winnerId,
           ending: d.ending,
         });
+        if (d.stage !== "reveal") setDuel(d.duel || null);
         if (d.question) {
           setStage("question");
           setQuestion((q) => (q?.step === d.question.step ? q : d.question));
@@ -328,7 +338,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
         } else if (d.stage === "trapReveal" && d.trapReveal) {
           setTrapReveal({ ...d.trapReveal, endsAt: Number(d.serverNow) + 1500 });
           setStage("trapReveal");
-        } else if (d.stage === "reveal" || d.stage === "done") {
+        } else if (d.stage === "reveal" || d.stage === "done" || d.stage === "duel") {
           setStage(d.stage);
         }
       });
@@ -405,10 +415,28 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
   const matchPoint = !race.ending && atDoorOf(race).length > 0;
   useEffect(() => {
     if (!isDisplay || race.ending) return;
-    if (audio.ambient.current) audio.ambient.current.volume = matchPoint ? 0.75 : 0.4;
     if (matchPoint) play(audio.sting, 0.8);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDisplay, matchPoint, race.ending]);
+
+  // duel: the music sinks and a heart beats, faster as the shadow closes in
+  useEffect(() => {
+    if (!isDisplay || race.ending || !audio.ambient.current) return;
+    audio.ambient.current.volume = duel ? 0.2 : matchPoint ? 0.75 : 0.4;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDisplay, matchPoint, duel, race.ending]);
+  const duelGap = duel
+    ? Math.min(...race.participants.filter((p) => duel.includes(p.id)).map((p) => p.pos)) - race.darkness
+    : null;
+  const beatMs = duelGap == null || race.ending ? 0 : duelGap <= 3 ? 620 : duelGap <= 6 ? 850 : 1100;
+  useEffect(() => {
+    if (!isDisplay || !beatMs) return undefined;
+    const beat = () => play(audio.heart, 1);
+    beat();
+    const t = gameClock.setInterval(beat, beatMs);
+    return () => gameClock.clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDisplay, beatMs]);
 
   const timeLeft = useCountdown(stage === "question" ? question?.endsAt : null, clock);
 
@@ -470,6 +498,8 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
         timeLeft={timeLeft}
         answeredIds={answeredIds}
         result={result}
+        duel={duel}
+        beatMs={beatMs}
         winner={winner}
         audio={audio}
         winSrc={winSrc}
@@ -494,6 +524,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
       myAnswer={myAnswer ?? pendingAnswer}
       acknowledged={myAnswer !== null}
       result={result}
+      duel={duel}
       winner={winner}
       onAnswer={sendAnswer}
       traps={{ hand, phase: trapPhase, reveal: trapReveal, shields, clock, socket }}
@@ -503,7 +534,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
 
 // ======================================================================= TV
 
-function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, answeredIds, result, winner, audio, winSrc, shake, moves, otherMove, rules, traps }) {
+function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, answeredIds, result, duel, beatMs, winner, audio, winSrc, shake, moves, otherMove, rules, traps }) {
   const { exit, darkness, participants } = race;
   const vp = useViewport();
   const n = Math.max(1, participants.length);
@@ -540,6 +571,7 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
   const shownPos = (p) => (knockById[p.id] && !knocksLanded ? knockById[p.id].from : p.pos);
   const cursesNow = stage === "question" ? question?.curses || {} : {};
   const shielded = new Set(traps?.shields || []);
+  const strikeId = stage === "reveal" ? duelStrike(duel, result) : null;
   const dust = useParticles(36, 7);
   const sw = stripW(exit);
   const doorNames = race.ending ? [] : atDoorOf(race).map((p) => p.name);
@@ -562,12 +594,16 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
   }, [escaped]);
 
   return (
-    <div className={`fb-scene fb-stage-${stage} ${race.ending ? `fb-ending-${race.ending}` : ""}`}>
+    <div
+      className={`fb-scene fb-stage-${stage} ${race.ending ? `fb-ending-${race.ending}` : duel ? "fb-duel" : ""}`}
+      style={beatMs ? { ["--beat"]: `${beatMs}ms` } : undefined}
+    >
       <audio ref={audio.ambient} src="/assets/final/finalbattle.mp3" loop preload="auto" />
       <audio ref={audio.sting} src="/assets/sounds/chain.mp3" preload="auto" />
       <audio ref={audio.beep} src="/assets/sounds/beep.mp3" preload="auto" />
       <audio ref={audio.win} src={winSrc} preload="auto" />
       <audio ref={audio.step} src="/assets/sounds/notification.mp3" preload="auto" />
+      <audio ref={audio.heart} src="/assets/final/heartbeat.mp3" preload="auto" />
 
       <StitchDefs />
       <div className="fb-world" key={`shake-${shake}`} data-shake={shake > 0 ? "1" : "0"}>
@@ -630,6 +666,8 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
             p.status === "escaped" ? "fb-racer-escaped" : "",
             p.status === "racing" && p.pos >= exit ? "fb-racer-door" : "",
             mv ? "fb-racer-moved" : "",
+            duel?.includes(p.id) ? "fb-racer-duel" : "",
+            strikeId === p.id ? "fb-racer-strike" : "",
             stage === "intro" ? "fb-racer-enter" : "",
           ].join(" ");
           return (
@@ -705,7 +743,7 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
         {question && (
           <>
             <div className="fb-panel-head">
-              <span>Питання {question.step}</span>
+              <span>{duel ? "⚔️ Дуель · " : ""}Питання {question.step}</span>
               <span className={`fb-timer ${timeLeft <= 3 ? "fb-timer-low" : ""}`}>{timeLeft}</span>
             </div>
             {doorNames.length > 0 && showPanel && (
@@ -749,6 +787,8 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
           🖐️ <b>{namesOf(race, result.grabbers)}</b> з темряви: <b>{namesOf(race, [grab.id])}</b> −{grab.from - grab.to}
         </div>
       )}
+
+      {stage === "duel" && duel && <DuelScene race={race} duel={duel} />}
 
       {/* ------------------------------------------------ intro overlays */}
       {stage === "intro" && introPart === "title" && (
@@ -806,6 +846,35 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
           <p className="fb-subtitle">Тінь забрала всіх — ніхто не дістався світла</p>
         </div>
       )}
+    </div>
+  );
+}
+
+/** Who struck in this step of the duel: the first of the two to answer right (and move). */
+function duelStrike(duel, result) {
+  return (duel && result?.movers?.find((m) => duel.includes(m.id) && !m.tripped)?.id) || null;
+}
+
+const duelText = (race) =>
+  atDoorOf(race).length === 2 ? "Обоє біля дверей. Одна правильна відповідь — і це перемога" : "Лишилися двоє";
+
+/** The title card: the two dolls fly in from the sides of the dark hall (FINAL.DUEL_MS). */
+function DuelScene({ race, duel }) {
+  const pair = duel.map((id) => race.participants.find((p) => p.id === id)).filter(Boolean);
+  return (
+    <div className="fb-overlay fb-overlay-duel">
+      <div className="fb-duel-row">
+        {pair.map((p, i) => (
+          <div key={p.id} className={`fb-duelist ${i ? "right" : "left"} ${p.wasGhost ? "ghost" : ""}`}>
+            <img src={spriteOf(p)} alt="" />
+            <b>{p.name}</b>
+          </div>
+        ))}
+        <div className="fb-title fb-duel-title">
+          <FireTitle text="ДУЕЛЬ" />
+        </div>
+      </div>
+      <p className="fb-subtitle">{duelText(race)}</p>
     </div>
   );
 }
@@ -1265,7 +1334,7 @@ function MobileTrack({ race, me }) {
   );
 }
 
-function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswer, acknowledged, result, winner, rules, onAnswer, traps }) {
+function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswer, acknowledged, result, duel, winner, rules, onAnswer, traps }) {
   if (!me) {
     return (
       <section className="fb-mobile">
@@ -1292,6 +1361,9 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
   const toExit = Math.max(0, exit - me.pos);
   // the shadow climbs the screen as it closes in (all of it once it took me)
   const atDoor = racing && me.pos >= exit;
+  const inDuel = !!duel?.includes(me.id);
+  const duelRivals = (duel || []).filter((id) => id !== me.id);
+  const strikeId = stage === "reveal" ? duelStrike(duel, result) : null;
   const danger = consumed ? 1 : escaped ? 0 : Math.max(0, Math.min(1, 1 - (gap - 1) / 10));
   const shadowH = consumed ? 100 : 10 + danger * 38;
 
@@ -1338,6 +1410,7 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
         me.wasGhost ? "fb-mobile-ghost" : "",
         `fb-m-${me.status}`,
         danger > 0.75 && racing ? "fb-m-danger" : "",
+        inDuel && strikeId && strikeId !== me.id ? "fb-m-struck" : "",
       ].join(" ")}
     >
       <div className="fb-m-bg" style={{ backgroundImage: `url(${BG})` }} aria-hidden />
@@ -1388,6 +1461,34 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
                 </span>
               </>
             )}
+          </div>
+        )}
+
+        {duel && stage !== "duel" && !race.ending && (
+          <div className="fb-m-chips">
+            <span className="fb-m-chip door">
+              ⚔️ {inDuel ? "Дуель! Твій суперник" : "Дуель"}: <b>{namesOf(race, duelRivals)}</b>
+            </span>
+          </div>
+        )}
+
+        {stage === "duel" && duel && (
+          <div className="fb-m-panel fb-m-duel">
+            <h3>
+              <FireTitle text="ДУЕЛЬ" />
+            </h3>
+            <div className="fb-m-duel-row">
+              {duel.map((id) => {
+                const p = race.participants.find((x) => x.id === id);
+                return p && (
+                  <div key={id}>
+                    <img src={spriteOf(p)} alt="" />
+                    <b>{id === me.id ? "Ти" : p.name}</b>
+                  </div>
+                );
+              })}
+            </div>
+            <p>{inDuel ? `${duelText(race)}. Будь швидшим!` : consumed ? "Твоя рука ще може завадити лідерові." : duelText(race)}</p>
           </div>
         )}
 
@@ -1519,7 +1620,7 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
           </div>
         )}
 
-        {consumed && stage !== "done" && stage !== "question" && (
+        {consumed && stage !== "done" && stage !== "question" && stage !== "duel" && (
           <div className="fb-m-panel fb-m-fate">
             <h3>Тінь тебе накрила</h3>
             <p>Але ти ще в грі: відповідай правильно, і твоя рука тягтиме лідера назад.</p>

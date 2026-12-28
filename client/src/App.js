@@ -249,7 +249,7 @@ const readFinalPreview = () => {
 };
 
 function FinalBattlePreview({ mode }) {
-  const [pv] = useState(() => createFinalPreview());
+  const [pv] = useState(() => createFinalPreview({ duel: new URLSearchParams(window.location.search).has("duel") }));
   useEffect(() => {
     if (mode === "mobile") pv.startNow();
     return () => pv.stop();

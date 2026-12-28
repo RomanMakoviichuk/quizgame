@@ -26,6 +26,29 @@ function raceAt(positions, extra = {}) {
 }
 
 const pos = (race, id) => race.participants.find((p) => p.id === id).pos;
+test("duel: two racers left, or exactly two at the door; one title card per pair; never in a final of two", () => {
+  const left = raceAt([20, 21, 22]);
+  const [a, b, c] = left.participants.map((p) => p.id);
+  assert.equal(fb.publicState(left).duel, null);
+  let r = step(left, []);
+  assert.deepEqual([left.duel, r.duelStart], [null, false]);
+  left.participants[2].status = "consumed";
+  r = step(left, []);
+  assert.deepEqual([fb.publicState(left).duel, r.duelStart], [[a, b], true]);
+  r = step(left, []);
+  assert.deepEqual([left.duel, r.duelStart], [[a, b], false]);
+
+  const door = raceAt([29, 29, 20]);
+  const ids = door.participants.map((p) => p.id);
+  r = step(door, [[ids[0], 0], [ids[1], 0]]);
+  assert.deepEqual([door.duel, r.duelStart], [ids.slice(0, 2), true]);
+  r = step(door, [[ids[0], 0]]);
+  assert.deepEqual([r.ending, door.duel, !!r.duelStart], [fb.ENDING.ESCAPED, null, false]);
+
+  const two = raceAt([20, 20]);
+  assert.equal(step(two, []).duelStart, false);
+});
+
 const status = (race, id) => race.participants.find((p) => p.id === id).status;
 
 /** One question: answers = [[id, index], ...] in arrival order; correct index 0. */

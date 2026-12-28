@@ -84,6 +84,7 @@ module.exports = {
     GRAB_MAX: 2, // ...2 at most per question
     ANSWER_MS: 10000,
     REVEAL_MS: 4500, // racers move (~1.5s), then the shadow advances and swallows (~3.4s)
+    DUEL_MS: 4000, // the «ДУЕЛЬ» title card, before the next question
     INTRO_MAX_MS: 30000, // fallback if the display never sends finalBattleIntroDone
     END_SCENE_MS: 11000, // winner / "all consumed" scene before gameFinished (then credits on the TV)
     DECK_SIZE: 40, // more than the darkness ever allows (it passes EXIT on step 13)

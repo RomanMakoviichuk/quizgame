@@ -590,6 +590,85 @@
   to { filter: brightness(1.35) drop-shadow(0 0 1.6vh rgba(255, 215, 106, 0.95)); }
 }
 
+/* ------------------------------------------------------------- duel: the last two */
+
+.fb-bg, .fb-torches, .fb-doorglow, .fb-dust, .fb-strips { transition: opacity 1.5s ease; }
+.fb-scene { background-color: #000; }
+.fb-duel .fb-bg { opacity: 0.3; }
+.fb-duel .fb-torches { opacity: 0.2; }
+.fb-duel .fb-dust { opacity: 0; }
+.fb-duel .fb-doorglow { opacity: 0.55; animation: none; }
+.fb-duel .fb-strips { opacity: 0.6; }
+.fb-duel .fb-racer:not(.fb-racer-duel) .fb-racer-sprite { filter: brightness(0.4); }
+/* a cone of light from above follows each of the two */
+.fb-racer-duel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--sprite) * 2);
+  height: 100vh;
+  transform: translateX(-50%);
+  background: linear-gradient(to top, transparent, rgba(255, 226, 160, 0.4) 14%, rgba(255, 226, 160, 0.08) 75%, transparent);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.fb-racer-strike::before { animation: fb-strike 1.6s ease-out; }
+@keyframes fb-strike {
+  0%, 100% { filter: none; }
+  25% { filter: brightness(2.6) saturate(1.6); }
+}
+/* the heart: the edges of the screen pulse with the beat */
+.fb-duel .fb-vignette {
+  background: radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(110, 8, 4, 0.75));
+  animation: fb-heart var(--beat, 1100ms) ease-out infinite;
+}
+@keyframes fb-heart {
+  0%, 100% { opacity: 0.35; }
+  12% { opacity: 1; }
+  30% { opacity: 0.55; }
+  42% { opacity: 0.85; }
+}
+.fb-overlay-duel {
+  background: radial-gradient(ellipse at center, rgba(40, 4, 2, 0.8), rgba(0, 0, 0, 0.96) 75%);
+}
+.fb-duel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(92vw, 170vh);
+}
+.fb-duel-title { order: 1; animation: fb-zoom 4s ease-out 0.5s both; }
+.fb-duelist {
+  width: 27%;
+  font-size: clamp(1.2rem, 3vw, 3.4rem);
+  animation: fb-duel-left 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.fb-duelist.right { order: 2; animation-name: fb-duel-right; }
+.fb-duelist img {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  filter: drop-shadow(0 0 3vh rgba(255, 130, 50, 0.75));
+}
+.fb-duelist.ghost img { filter: drop-shadow(0 0 3vh rgba(143, 240, 234, 0.85)); }
+.fb-duelist b { display: block; overflow-wrap: anywhere; text-shadow: 0 2px 10px #000; }
+@keyframes fb-duel-left { from { transform: translateX(-60vw) rotate(-12deg); } }
+@keyframes fb-duel-right { from { transform: translateX(60vw) rotate(12deg); } }
+
+/* the phone */
+.fb-m-duel { text-align: center; }
+.fb-m-duel-row { display: flex; justify-content: center; gap: 12%; margin: 8px 0; }
+.fb-m-duel-row div { width: 36%; }
+.fb-m-duel-row img { display: block; width: 100%; height: 110px; object-fit: contain; }
+.fb-m-duel-row b { overflow-wrap: anywhere; }
+.fb-m-struck .fb-m-body { animation: fb-shake 0.5s linear 2; }
+@media (prefers-reduced-motion: reduce) {
+  .fb-m-struck .fb-m-body { animation: none; }
+}
+
 /* ------------------------------------------------------------- overlays */
 
 .fb-overlay {
