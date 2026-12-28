@@ -144,26 +144,42 @@ test("position never exceeds the exit", () => {
   assert.equal(r.movers[0].to, 30);
 });
 
-test("reaching the exit wins, once; the race then ignores further steps", () => {
+test("the exit is locked: reaching it is not a win, one more correct answer there is", () => {
   const race = raceAt([28, 10]);
   const r = step(race, [["p1", 0]]);
-  assert.equal(r.winnerId, "p1");
-  assert.equal(r.ending, fb.ENDING.ESCAPED);
+  assert.equal(r.winnerId, null);
+  assert.equal(pos(race, "p1"), FINAL.EXIT);
+  const r2 = step(race, [["p1", 0]]);
+  assert.equal(r2.winnerId, "p1");
+  assert.equal(r2.ending, fb.ENDING.ESCAPED);
   assert.equal(status(race, "p1"), "escaped");
   assert.equal(fb.beginStep(race, 0), false);
   assert.equal(fb.resolveStep(race), null);
   assert.equal(race.participants.filter((p) => p.status === "escaped").length, 1);
 });
 
-test("two players reach the exit in one step: the earlier server answer wins", () => {
-  const race = raceAt([28, 29]);
-  const r = step(race, [["p2", 0], ["p1", 0]]); // p2 first -> +4, p1 second -> +3 (both reach 30)
+test("at the door a wrong or missing answer costs DOOR_SLAM cells", () => {
+  const race = raceAt([30, 30, 10]);
+  const r = step(race, [["p1", 1], ["p3", 0]]);
+  assert.equal(r.winnerId, null);
+  assert.deepEqual([pos(race, "p1"), pos(race, "p2")], [30 - FINAL.DOOR_SLAM, 30 - FINAL.DOOR_SLAM]);
+  assert.deepEqual(r.knocks.map((k) => [k.id, k.kind]), [["p1", "door"], ["p2", "door"]]);
+});
+
+test("two players at the door: the earlier server answer wins, not one who only just arrives", () => {
+  const race = raceAt([30, 30, 29]);
+  const r = step(race, [["p3", 0], ["p2", 0], ["p1", 0]]);
   assert.equal(r.winnerId, "p2");
   assert.equal(status(race, "p1"), "racing");
+});
 
-  const race2 = raceAt([28, 29]);
-  const r2 = step(race2, [["p1", 0], ["p2", 0]]);
-  assert.equal(r2.winnerId, "p1"); // same cells, opposite arrival -> opposite winner
+test("second wind: a correct answer next to the darkness moves SECOND_WIND more", () => {
+  const near = FINAL.DARKNESS_START + FINAL.SECOND_WIND_GAP;
+  const race = raceAt([near, near + 1]);
+  const r = step(race, [["p1", 0], ["p2", 0]]);
+  assert.equal(pos(race, "p1"), near + 4 + FINAL.SECOND_WIND);
+  assert.equal(pos(race, "p2"), near + 1 + 3);
+  assert.deepEqual(r.movers.map((m) => !!m.wind), [true, false]);
 });
 
 test("simultaneous answers are ordered by the server's acceptance seq, never ties", () => {
@@ -178,11 +194,12 @@ test("simultaneous answers are ordered by the server's acceptance seq, never tie
 
 // -------------------------------------------------------------- darkness
 
-test("darkness schedule: grace 2, +2 until step 6, then +3 — past the exit on step 13", () => {
-  for (const n of [1, 2, 4, 8]) {
+test("darkness schedule: slow start up to 3 players, an early bite with 4+; past the exit by step 13", () => {
+  const steps = [1, 2, 3, 4, 5, 6, 7, 8, 11, 12];
+  for (const n of [1, 2, 3, 4, 8]) {
     assert.deepEqual(
-      [1, 2, 3, 4, 5, 6, 7, 8, 11, 12].map((s) => fb.darknessAt(s, n)),
-      [2, 2, 4, 6, 8, 10, 13, 16, 25, 28]
+      steps.map((s) => fb.darknessAt(s, n)),
+      n <= 3 ? [2, 2, 4, 6, 8, 10, 13, 16, 25, 28] : [2, 5, 8, 11, 13, 15, 17, 20, 29, 32]
     );
     assert.ok(fb.darknessAt(13, n) >= FINAL.EXIT);
   }
@@ -202,14 +219,53 @@ test("darkness consumes racers on or behind it — not after a single bad step",
   assert.equal(race.participants[0].consumedAtStep, 4);
 });
 
-test("a consumed player can't answer or move any more", () => {
-  const race = raceAt([6, 20]);
-  for (let i = 0; i < 4; i++) step(race, []);
-  assert.equal(status(race, "p1"), "consumed");
+test("consumed players don't move and aren't waited for, but their correct answers pull the leader back", () => {
+  const race = raceAt([6, 6, 6, 20, 25, 30]);
+  for (const p of race.participants.slice(0, 3)) p.status = "consumed";
   fb.beginStep(race, 0);
-  assert.equal(fb.submitAnswer(race, "p1", 0).accepted, false);
-  fb.resolveStep(race);
+  for (const id of ["p1", "p2", "p3"]) assert.equal(fb.submitAnswer(race, id, 0).accepted, true);
+  assert.equal(fb.allAnswered(race), false);
+  for (const id of ["p4", "p5", "p6"]) fb.submitAnswer(race, id, 1);
+  assert.equal(fb.allAnswered(race), true);
+  const r = fb.resolveStep(race);
+  assert.deepEqual(r.grabbers, ["p1", "p2", "p3"]);
+  assert.deepEqual(r.movers, []);
   assert.equal(pos(race, "p1"), 6);
+  // p6 was thrown off the door to 27: now the leader, pulled GRAB_MAX back, not 3
+  assert.equal(pos(race, "p6"), 30 - FINAL.DOOR_SLAM - FINAL.GRAB_MAX);
+  assert.equal(pos(race, "p5"), 25);
+});
+
+test("a mistake at the door leaves one more try before the darkness", () => {
+  const race = raceAt([30, 12], { step: 9, darkness: 25 });
+  step(race, [["p1", 1]]);
+  assert.equal(pos(race, "p1"), 30 - FINAL.DOOR_SLAM);
+  assert.equal(status(race, "p1"), "racing");
+});
+
+test("the darkness stops behind the leading racer until MERCY_STEPS, a hand never drags into it", () => {
+  const race = raceAt([6, 9, 7], { step: 7, darkness: 7 });
+  race.participants[0].status = "consumed";
+  const r = step(race, [["p1", 0]]); // one cell to pull at most, then the darkness (+3) stops at 7
+  assert.equal(pos(race, "p2"), 8);
+  assert.deepEqual(r.consumed, ["p3"]);
+  assert.equal(status(race, "p2"), "racing");
+  const r2 = step(race, [["p1", 0]]); // already at the edge: nothing left to pull
+  assert.deepEqual(r2.knocks, []);
+  assert.equal(r2.ending, null);
+  race.step = FINAL.MERCY_STEPS;
+  assert.equal(step(race, []).ending, fb.ENDING.ALL_CONSUMED);
+});
+
+test("the door cell is lit: neither a grab nor the darkness reaches it", () => {
+  const race = raceAt([6, 28, 10], { step: FINAL.MERCY_STEPS, darkness: 28 });
+  race.participants[0].status = "consumed";
+  const r = step(race, [["p1", 0], ["p2", 0]]);
+  assert.equal(pos(race, "p2"), 30);
+  assert.equal(status(race, "p2"), "racing");
+  assert.equal(r.knocks.some((k) => k.id === "p2"), false);
+  assert.equal(status(race, "p3"), "consumed");
+  assert.equal(r.darkness.to, 29);
 });
 
 test("everyone consumed -> 'all consumed' ending, and it always terminates", () => {
@@ -222,7 +278,7 @@ test("everyone consumed -> 'all consumed' ending, and it always terminates", () 
       steps++;
     } while (!r.ending && steps < 100);
     assert.equal(r.ending, fb.ENDING.ALL_CONSUMED, `n=${n}`);
-    assert.ok(steps <= 13, `n=${n} took ${steps} steps`);
+    assert.ok(steps <= FINAL.MERCY_STEPS + 5, `n=${n} took ${steps} steps`);
     assert.equal(race.winnerId, null);
   }
 });

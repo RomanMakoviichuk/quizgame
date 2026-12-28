@@ -566,6 +566,30 @@
   100% { transform: translate(-50%, -150%); opacity: 0; }
 }
 
+/* a consumed player's hand pulled the leader back: under the right answer */
+.fb-grab-chip {
+  top: 9%;
+  background: rgba(45, 12, 50, 0.9);
+  border-color: rgba(220, 130, 255, 0.6);
+  animation-delay: 1.2s;
+  animation-duration: 3s;
+}
+.fb-grab-chip b { color: #e6a8ff; }
+
+/* match point: a racer at the locked door */
+.fb-matchpoint {
+  margin: 0 0 0.6vh;
+  font-size: clamp(1rem, 1.7vw, 2rem);
+  color: var(--fb-gold);
+  animation: fb-matchpoint 0.8s ease-in-out infinite alternate;
+}
+.fb-racer-door .fb-racer-sprite {
+  animation: fb-matchpoint 0.8s ease-in-out infinite alternate;
+}
+@keyframes fb-matchpoint {
+  to { filter: brightness(1.35) drop-shadow(0 0 1.6vh rgba(255, 215, 106, 0.95)); }
+}
+
 /* ------------------------------------------------------------- overlays */
 
 .fb-overlay {
@@ -1139,6 +1163,17 @@
 }
 .fb-m-chip.hot b {
   color: #ff7a6e;
+}
+.fb-m-chip.door {
+  border-color: var(--fb-gold);
+  background: rgba(80, 58, 8, 0.8);
+  animation: fb-m-hot 0.9s ease-in-out infinite alternate;
+}
+.fb-m-hand {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  text-align: center;
+  color: #e6a8ff;
 }
 @keyframes fb-m-hot {
   to { box-shadow: 0 0 14px rgba(255, 60, 40, 0.6); }
@@ -1936,4 +1971,58 @@
   0% { opacity: 0; }
   25% { opacity: 1; }
   100% { opacity: 0.35; }
+}
+
+/* a small phone (up to 700px high): the whole question with its four answers, or all the
+   rivals to throw a card at, on one screen; there is no time to scroll in the final */
+.fb-m-step { white-space: nowrap; }
+@media (max-height: 700px) {
+  .fb-m-body { gap: 7px; padding-top: max(env(safe-area-inset-top, 0px), 8px); padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px); }
+  .fb-m-top { min-height: 42px; }
+  .fb-m-title { font-size: 1.35rem; }
+  .fb-m-step { font-size: 0.68rem; letter-spacing: 0.04em; padding: 4px 8px; }
+  .fb-m-card { padding: 4px 12px 4px 8px; }
+  .fb-m-sprite { width: 42px; height: 42px; }
+  .fb-m-name { font-size: 1rem; }
+  .fb-m-status { font-size: 0.7rem; }
+  .fb-m-cell b { font-size: 1.5rem; }
+  .fb-m-track { margin-top: 12px; }
+  .fb-m-cells { height: 12px; }
+  .fb-m-token { width: 28px; height: 28px; }
+  .fb-m-chip { padding: 4px 8px; font-size: 0.78rem; }
+  .fb-m-panel { padding: 10px; }
+  .fb-m-qhead { gap: 10px; margin-bottom: 8px; }
+  .fb-m-ring { width: 46px; height: 46px; }
+  .fb-m-panel .fb-m-question { font-size: 1rem; line-height: 1.22; }
+  .fb-m-options { gap: 6px; }
+  .fb-m-option { min-height: 44px; padding: 5px 10px; font-size: 0.94rem; line-height: 1.2; }
+  .fb-m-option b { width: 26px; height: 26px; }
+  .fb-m-wait { margin-top: 6px; font-size: 0.85rem; }
+  /* my cards are not needed while I answer */
+  .fb-m-body:has(.fb-m-q) .ft-hand { display: none; }
+}
+@media (max-height: 600px) {
+  .fb-m-body:has(.fb-m-q) .fb-m-chips,
+  .fb-m-body:has(.ft-cards.many) .fb-m-chips,
+  .fb-m-body:has(.ft-targets.many) .fb-m-chips { display: none; }
+}
+
+/* the results on a small phone: podium, everyone else and the exit button on one screen */
+@media (max-height: 700px) and (max-width: 640px) {
+  .fr-inner { gap: 7px; padding: 8px 12px; }
+  .fr-kicker { font-size: 0.7rem; }
+  .fr-title { font-size: 1.6rem; margin: 0; }
+  .fr-sub { font-size: 0.8rem; }
+  .fr-portrait { width: 52px; }
+  .fr-place-1 .fr-portrait { width: 68px; }
+  .fr-plinth { gap: 3px; padding: 14px 4px 6px; }
+  .fr-place { width: 26px; height: 26px; font-size: 1rem; }
+  .fr-name { font-size: 0.9rem; }
+  .fr-place-1 .fr-name { font-size: 1rem; }
+  .fr-rating { font-size: 0.9rem; }
+  .fr-list { gap: 5px; }
+  .fr-row { grid-template-columns: 22px 28px minmax(0, 1fr) auto; gap: 8px; padding: 1px 10px; border-radius: 10px; }
+  .fr-row-place { font-size: 1.1rem; }
+  .fr-row img { width: 28px; height: 28px; }
+  .fr-exit { padding: 9px 20px; }
 }

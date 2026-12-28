@@ -567,12 +567,11 @@ test("no repeats: a new question of another difficulty beats a repeat of the wan
 
 // -------------------------------------------------------------- trap cards
 
-test("trap cards: a minigame winner draws one (hand of 3 max), told privately", (t) => {
+test("trap cards: each top place draws its own, told privately; the hand has no limit", (t) => {
   const { io, phases, room, players, cleanup } = setup(3);
   t.after(cleanup);
-  room.trapRng = () => 0; // always the first kind: «Підніжка»
   fakeResolvedMinigame(room, { winner: players[1].id });
-  room.minigame.pendingTrapCard = "trip";
+  room.minigame.pendingTrapCards = { [players[1].id]: "trip" };
   phases.applyMinigameLives(room);
   assert.deepEqual(players[1].trapCards, ["trip"]);
   const gained = events(io, "trapCardGained");
@@ -580,15 +579,15 @@ test("trap cards: a minigame winner draws one (hand of 3 max), told privately", 
   assert.equal(gained[0].target, "sock1");
   assert.equal(gained[0].data.card, "trip");
   const shown = events(io, "trapCardAwarded")[0].data;
-  assert.equal(shown.playerId, players[1].id);
-  assert.equal("card" in shown, false, "the TV doesn't see which card");
+  assert.deepEqual(shown.winners, [{ playerId: players[1].id, name: players[1].name }], "the TV doesn't see which card");
 
   players[1].trapCards = ["ice", "ink", "ward"];
   fakeResolvedMinigame(room, { winner: players[1].id });
-  room.minigame.pendingTrapCard = "trip";
+  room.minigame.pendingTrapCards = { [players[1].id]: "trip", [players[2].id]: "ink" };
   phases.applyMinigameLives(room);
-  assert.deepEqual(players[1].trapCards, ["ice", "ink", "ward"]);
-  assert.equal(events(io, "trapCardGained")[1].data.full, true);
+  assert.deepEqual(players[1].trapCards, ["ice", "ink", "ward", "trip"]);
+  assert.deepEqual(players[2].trapCards, ["ink"]);
+  assert.equal(events(io, "trapCardAwarded")[1].data.winners.length, 2);
 });
 
 test("trap cards: pick -> reveal with Оберіг -> question with curses -> knocks", (t) => {
@@ -599,13 +598,14 @@ test("trap cards: pick -> reveal with Оберіг -> question with curses -> kn
   a.score = 90;
   b.score = 60;
   c.score = 50;
-  room.trapRng = () => 0.999; // the catch-up card for c (lowest): «Оберіг»
-  a.trapCards = ["ink", "trap"];
+  room.trapRng = () => 0.999; // the card dealt to c's empty hand: «Оберіг»
+  a.trapCards = ["ink", "steal"];
   b.trapCards = ["trip"];
   room.currentRoundIndex = TOTAL_ROUNDS;
   phases.startFinalBattle(room);
   assert.deepEqual(c.trapCards, ["ward"]);
-  assert.equal(events(io, "finalBattle")[0].data.traps.catchUpId, c.id);
+  assert.deepEqual(events(io, "finalBattle")[0].data.traps.catchUpIds, [c.id]);
+  assert.equal(events(io, "trapCardGained")[0].data.gift, true);
   assert.ok(events(io, "finalTrapHand").length >= 3);
 
   phases.handleFinalIntroDone(room);
@@ -616,7 +616,7 @@ test("trap cards: pick -> reveal with Оберіг -> question with curses -> kn
 
   assert.equal(phases.playFinalTrap(room, a.id, { kind: "ink", targetId: a.id }).error, "self");
   assert.equal(phases.playFinalTrap(room, a.id, { kind: "ink", targetId: c.id }).ok, true);
-  assert.deepEqual(a.trapCards, ["trap"]);
+  assert.deepEqual(a.trapCards, ["steal"]);
   // b: «Підніжка» aimed at a, then everybody has played -> the reveal starts at once
   assert.equal(phases.playFinalTrap(room, b.id, { kind: "trip", targetId: a.id }).ok, true);
   const reveal = events(io, "finalTrapReveal")[0].data;
@@ -634,18 +634,18 @@ test("trap cards: pick -> reveal with Оберіг -> question with curses -> kn
   const q = events(io, "finalQuestion")[0].data;
   assert.deepEqual(q.curses, { [a.id]: ["trip"] }); // the ink was cancelled
 
-  // b answers first: the trip fires, a (+3) is knocked back 3
+  // a is right, but the trip keeps them in place
   const startA = room.finalBattle.participants.find((p) => p.id === a.id).pos;
   phases.submitFinalAnswer(room, b.id, room.finalBattle.correctIndex);
   phases.submitFinalAnswer(room, a.id, room.finalBattle.correctIndex);
   phases.submitFinalAnswer(room, c.id, (room.finalBattle.correctIndex + 1) % 4);
   const res = events(io, "finalStepResult")[0].data;
-  assert.deepEqual(res.trips, [{ by: b.id, targetId: a.id, fired: true }]);
-  assert.deepEqual(res.knocks.map((k) => [k.id, k.kind, k.from - k.to]), [[a.id, "trip", 3]]);
+  assert.deepEqual(res.knocks, []);
+  assert.equal(res.movers.find((m) => m.id === a.id).tripped, true);
   assert.equal(res.participants.find((p) => p.id === a.id).pos, startA);
   assert.equal(res.cardCounts[a.id], 1);
 
-  // next question: a still holds «Пастка» -> another pick, nobody else can play
+  // next question: a still holds «Крадіжка» -> another pick, nobody else can play
   t.mock.timers.tick(FINAL.REVEAL_MS + 1500);
   const pick2 = events(io, "finalTrapPick")[1].data;
   assert.deepEqual(pick2.eligible, [a.id]);
@@ -656,7 +656,7 @@ test("trap cards: pick -> reveal with Оберіг -> question with curses -> kn
 
   // a phone that reloads mid-question still gets its curses and its hand
   const snap = phases.finalSnapshot(room, a.id);
-  assert.deepEqual(snap.myCards, ["trap"]);
+  assert.deepEqual(snap.myCards, ["steal"]);
   assert.deepEqual(snap.question.curses, {});
 });
 
@@ -668,7 +668,7 @@ test("trap cards: the pick times out; plays made in time still count", (t) => {
   a.score = 10;
   b.score = 20;
   c.score = 30;
-  room.trapRng = () => 0.4; // catch-up for a: «Лід» (index 2)
+  room.trapRng = () => 0.4; // dealt to the empty hands of a and c: «Лід» (index 2)
   b.trapCards = ["flip"];
   room.currentRoundIndex = TOTAL_ROUNDS;
   phases.startFinalBattle(room);

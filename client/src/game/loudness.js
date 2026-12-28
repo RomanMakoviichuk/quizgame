@@ -27,6 +27,7 @@ export const MEASURED_DB = {
   "/assets/minigames/math-rush/background.mp3": -12.7,
   "/assets/final/end-music.mp3": -19.8,
   "/assets/final/music.mp3": -13.5,
+  "/assets/final/finalbattle.mp3": -8.6,
   "/assets/menu/music.mp3": -11.5,
   "/assets/intro/music.mp3": -18.1,
   // voice: the host and the narrated clips

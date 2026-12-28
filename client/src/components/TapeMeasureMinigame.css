@@ -684,3 +684,10 @@
 @media (prefers-reduced-motion: reduce) {
   .tm-hazard, .tm-target-sign, .tm-player.busy, .tm-grab { animation: none; }
 }
+
+/* a narrow phone: the notes beside the blade keep whole words, and the round tag stays clear of the pause button */
+@media (max-width: 380px) {
+  .tm-mobile .tm-over .tm-side-label { font-size: 0.68rem; letter-spacing: 0.04em; }
+  .tm-mobile .tm-over .tm-side-note { font-size: 0.72rem; line-height: 1.2; }
+}
+body:has(.pause-fab) .tm-mobile .tm-over.right { padding-top: 46px; }

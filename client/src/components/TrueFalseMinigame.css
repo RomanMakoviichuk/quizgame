@@ -337,7 +337,7 @@
   box-shadow: inset 0 0 80px rgba(220, 248, 255, 0.9);
   animation: tf-freeze-in 0.3s ease-out;
 }
-.tf-freeze-title { margin: 0; font-family: var(--tf-display); font-weight: 800; font-size: 1.8rem; color: #e8fbff; text-shadow: 0 0 18px rgba(159, 231, 255, 0.9); }
+.tf-freeze-title { margin: 0; font-family: var(--tf-display); font-weight: 800; font-size: clamp(1.2rem, 7.4vw, 1.8rem); text-align: center; color: #e8fbff; text-shadow: 0 0 18px rgba(159, 231, 255, 0.9); }
 .tf-freeze-count { margin: 0; font-family: var(--tf-display); font-weight: 800; font-size: 6rem; line-height: 1; color: #fff; text-shadow: 0 0 30px rgba(159, 231, 255, 0.9); animation: tf-pop 0.35s cubic-bezier(.3, 1.6, .5, 1); }
 .tf-freeze-truth { margin: 0.4rem 0 0; font-size: 1.1rem; font-weight: 700; }
 .tf-freeze-truth b { font-family: var(--tf-display); }

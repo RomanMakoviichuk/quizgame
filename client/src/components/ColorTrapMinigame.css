@@ -407,3 +407,9 @@
 .ct-why b { -webkit-text-stroke: 0.04em #fff; paint-order: stroke fill; }
 .ct-swatch { display: inline-block; width: 1em; height: 1em; border-radius: 0.25em; border: 2px solid #fff; vertical-align: -0.15em; }
 .ct-freeze b { font-size: 2.4rem; }
+/* phone: the score stays on one line, and «Не той колір» sits on the buttons, not on the explanation */
+.ct-phone-top b { white-space: nowrap; }
+.ct-mobile .ct-freeze { place-items: end center; padding-bottom: 14svh; }
+@media (max-width: 340px) {
+  .ct-mobile .ct-phone-top > :first-child b { font-size: 1.7rem; }
+}

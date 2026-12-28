@@ -107,6 +107,27 @@
   opacity: 0.85;
 }
 
+.ft-card { position: relative; }
+.ft-card-n {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #1a0d06;
+  background: var(--fb-gold);
+}
+/* a big hand (no limit): all the kinds fit on a small phone without scrolling */
+.ft-cards.some { gap: 8px; }
+.ft-cards.some .ft-card { min-height: 0; padding: 8px 6px; }
+.ft-cards.some .ft-card-emoji { font-size: 1.6rem; }
+.ft-cards.many { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ft-cards.many .ft-card { min-height: 0; padding: 7px 3px; gap: 2px; }
+.ft-cards.many .ft-card-emoji { font-size: 1.4rem; }
+.ft-cards.many .ft-card-name { font-size: 0.72rem; }
+.ft-cards.many .ft-card small { font-size: 0.62rem; line-height: 1.15; }
+
 .ft-step {
   margin: 0 0 10px;
   font-size: 1rem;
@@ -116,7 +137,6 @@
   gap: 8px;
 }
 .ft-target,
-.ft-guess,
 .ft-ward {
   display: flex;
   align-items: center;
@@ -132,31 +152,16 @@
   font-weight: 700;
   -webkit-tap-highlight-color: transparent;
 }
+/* many rivals: two columns, so nobody hides below the edge */
+.ft-targets.many { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ft-targets.many .ft-target { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; min-height: 48px; padding: 5px 10px; text-align: left; }
+.ft-targets.many .ft-target span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ft-target small {
   font-weight: 500;
   opacity: 0.75;
 }
 .ft-target:disabled {
   opacity: 0.4;
-}
-.ft-target-self {
-  border-color: var(--fb-gold);
-  background: linear-gradient(rgba(255, 215, 106, 0.22), rgba(255, 140, 50, 0.08));
-}
-.ft-guesses {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-.ft-guess {
-  justify-content: center;
-  padding: 8px 4px;
-  font-family: var(--fb-display);
-  font-size: 0.9rem;
-}
-.ft-guess:first-child {
-  font-family: var(--fb-text);
-  font-size: 0.78rem;
 }
 .ft-back,
 .ft-skip {
@@ -384,8 +389,7 @@
   font-family: var(--fb-display);
   font-size: 0.75em;
 }
-.ft-tv-self,
-.ft-tv-secret {
+.ft-tv-hit {
   font-size: 0.7em;
   font-weight: 500;
   opacity: 0.8;
@@ -425,13 +429,17 @@
 
 .ft-knock {
   position: absolute;
-  top: -1.3em;
+  top: -2.3em; /* above the move badge */
   z-index: 4;
   font-family: var(--fb-display);
   font-size: clamp(1.3rem, 2.6vw, 3rem);
   color: #ff5a4d;
   text-shadow: 0 0 0.3em #000, 0 0 0.6em #ff5a4d;
   animation: fb-badge 2.6s ease-out 1.4s both;
+}
+.ft-gain {
+  color: #9dffbf;
+  text-shadow: 0 0 0.3em #000, 0 0 0.6em #9dffbf;
 }
 .fb-racer-knocked .fb-racer-sprite {
   animation: ft-stagger 0.5s ease-in-out 1.5s 2;
@@ -483,4 +491,14 @@
   0% { opacity: 0; translate: 0 -20px; }
   8%, 88% { opacity: 1; translate: 0 0; }
   100% { opacity: 0; translate: 0 -10px; }
+}
+
+@media (max-height: 700px) {
+  .fb-mobile .ft-hand { margin-top: 0; font-size: 0.78rem; }
+  .fb-mobile .ft-pick-head { margin-bottom: 4px; }
+  .fb-mobile .ft-sec { min-width: 32px; height: 32px; }
+  .fb-mobile .ft-back,
+  .fb-mobile .ft-skip { margin-top: 4px; padding: 8px; }
+  .fb-mobile .ft-step { margin: 0 0 5px; }
+  .ft-targets.many .ft-target { min-height: 44px; padding: 3px 10px; }
 }

@@ -25,6 +25,11 @@ html.game-paused body *:not(.pause-layer):not(.pause-layer *)::after {
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
+/* phone: smaller, so it covers less of a minigame's title */
+@media (max-width: 480px) {
+  .pause-fab { width: 42px; height: 42px; top: calc(9px + env(safe-area-inset-top, 0px)); right: 9px; }
+  .pause-fab-icon { transform: scale(0.8); }
+}
 .pause-fab:active {
   transform: scale(0.92);
 }

@@ -40,6 +40,20 @@ app.use((req, res, next) => {
   next();
 });
 
+// Every event handler of every socket: an error on a malformed message (a callback that is
+// not a function, a name that is not a string) is logged instead of taking all rooms down.
+io.use((socket, next) => {
+  const on = socket.on.bind(socket);
+  socket.on = (event, fn) =>
+    on(event, (...args) => {
+      try {
+        return fn(...args);
+      } catch (err) {
+        console.error(`[socket] "${String(event)}" failed:`, err);
+      }
+    });
+  next();
+});
 registerHandlers(io);
 exam.register(io); // «Перевірка знань»: /teacher + /test
 

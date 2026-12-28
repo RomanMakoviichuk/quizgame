@@ -368,7 +368,8 @@
 
 /* ------------------------------------------------------------ phone */
 .ps-mobile { gap: 2.4vh; gap: 2.4svh; padding: 4vh 6vw; padding: 4svh 6vw; }
-.ps-mobile .ps-title { font-size: clamp(1.8rem, 10vw, 3rem); }
+.ps-mobile .ps-title { font-size: clamp(1.8rem, 9vw, 3rem); }
+.ps-mobile .ps-title em { white-space: nowrap; letter-spacing: 0.1em; }
 .ps-mobile .ps-countdown { font-size: clamp(6rem, 42vw, 12rem); }
 .ps-phone-hint { display: flex; flex-direction: column; gap: 1vh; gap: 1svh; padding: 2vh 5vw; padding: 2svh 5vw; border-radius: 2vh; border-radius: 2svh; background: rgba(255, 255, 255, 0.06); font-size: 1rem; }
 .ps-phone-hint b { font-size: 1.2rem; }

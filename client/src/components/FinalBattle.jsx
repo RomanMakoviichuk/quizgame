@@ -69,7 +69,7 @@ const cellX = (cell, exit) => stripLeft(Math.max(0, Math.min(exit, cell)), exit)
 const shadowX = (darkness, exit) => stripLeft(Math.max(0, Math.min(exit + 1, darkness)), exit);
 
 // Display intro timeline (ms). The server falls back after INTRO_MAX_MS anyway.
-const INTRO = { TITLE: 4200, RULES: 9000, COUNT: 3000 };
+const INTRO = { TITLE: 4200, RULES: 11000, COUNT: 3000 };
 
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -128,6 +128,10 @@ export function drawText(ending) {
     ? "Нічия — усі загинули ще до фіналу"
     : "Нічия — тінь забрала всіх, ніхто не дістався світла";
 }
+
+/** Racers standing at the locked door: one more correct answer and they are out. */
+const atDoorOf = (race) => race.participants.filter((p) => p.status === "racing" && p.pos >= race.exit);
+const namesOf = (race, ids) => (ids || []).map((id) => race.participants.find((p) => p.id === id)?.name || "?").join(", ");
 
 function statusLabel(p) {
   if (p.status === "escaped") return "НА СВОБОДІ";
@@ -397,6 +401,15 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);
 
+  // match point: somebody is at the door — the music swells until they fall back or escape
+  const matchPoint = !race.ending && atDoorOf(race).length > 0;
+  useEffect(() => {
+    if (!isDisplay || race.ending) return;
+    if (audio.ambient.current) audio.ambient.current.volume = matchPoint ? 0.75 : 0.4;
+    if (matchPoint) play(audio.sting, 0.8);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDisplay, matchPoint, race.ending]);
+
   const timeLeft = useCountdown(stage === "question" ? question?.endsAt : null, clock);
 
   const me = race.participants.find((p) => p.id === myPlayerId) || null;
@@ -441,7 +454,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
 
   const sendAnswer = (idx) => {
     if (!socket || stage !== "question" || myAnswer !== null || pendingAnswer !== null) return;
-    if (!me || me.status !== "racing") return;
+    if (!me || me.status === "escaped") return; // the consumed answer too: they pull the leader back
     setPendingAnswer(idx);
     socket.emit("finalAnswer", { answerIndex: idx });
   };
@@ -463,6 +476,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
         shake={shake}
         moves={intro?.rules?.moves || [4, 3, 2]}
         otherMove={intro?.rules?.otherMove ?? 1}
+        rules={intro?.rules}
         traps={{ enabled: !!intro?.traps, phase: trapPhase, reveal: trapReveal, cardCounts, shields, clock }}
       />
     );
@@ -489,7 +503,7 @@ export default function FinalBattle({ uiMode = "display", socket, intro, myPlaye
 
 // ======================================================================= TV
 
-function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, answeredIds, result, winner, audio, winSrc, shake, moves, otherMove, traps }) {
+function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, answeredIds, result, winner, audio, winSrc, shake, moves, otherMove, rules, traps }) {
   const { exit, darkness, participants } = race;
   const vp = useViewport();
   const n = Math.max(1, participants.length);
@@ -514,6 +528,8 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
       const was = knockById[k.id];
       knockById[k.id] = was ? { ...was, to: k.to } : { ...k };
     }
+  // «Крадіжка»: cells this racer took from the others
+  const gainsOf = (id) => (result?.gains || []).filter((g) => g.id === id).reduce((n, g) => n + g.cells, 0);
   const [knocksLanded, setKnocksLanded] = useState(true);
   useEffect(() => {
     if (!result?.knocks?.length) return setKnocksLanded(true);
@@ -526,6 +542,8 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
   const shielded = new Set(traps?.shields || []);
   const dust = useParticles(36, 7);
   const sw = stripW(exit);
+  const doorNames = race.ending ? [] : atDoorOf(race).map((p) => p.name);
+  const grab = (result?.knocks || []).find((k) => k.kind === "grab");
   const showPanel = stage === "question" && question;
   const correctText =
     result && question && stage !== "question" ? question.options?.[result.correctIndex] : null;
@@ -545,7 +563,7 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
 
   return (
     <div className={`fb-scene fb-stage-${stage} ${race.ending ? `fb-ending-${race.ending}` : ""}`}>
-      <audio ref={audio.ambient} src="/assets/final/music.mp3" loop preload="auto" />
+      <audio ref={audio.ambient} src="/assets/final/finalbattle.mp3" loop preload="auto" />
       <audio ref={audio.sting} src="/assets/sounds/chain.mp3" preload="auto" />
       <audio ref={audio.beep} src="/assets/sounds/beep.mp3" preload="auto" />
       <audio ref={audio.win} src={winSrc} preload="auto" />
@@ -610,6 +628,7 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
             p.wasGhost ? "fb-racer-ghost" : "",
             p.status === "consumed" ? (dyingNow ? "fb-racer-dying" : "fb-racer-gone") : "",
             p.status === "escaped" ? "fb-racer-escaped" : "",
+            p.status === "racing" && p.pos >= exit ? "fb-racer-door" : "",
             mv ? "fb-racer-moved" : "",
             stage === "intro" ? "fb-racer-enter" : "",
           ].join(" ");
@@ -627,12 +646,11 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
             >
               {mv && stage !== "question" && (
                 <span className={`fb-move-badge fb-rank-${mv.rank}`}>
-                  +{mv.to - mv.from}
-                  {mv.iced ? " 🧊" : ""}
-                  {mv.tripBonus ? " 🦶" : ""}
+                  {mv.tripped ? "🦶" : mv.from >= exit ? "🔑" : `+${mv.to - mv.from}${mv.iced ? " 🧊" : ""}${mv.wind ? " 💨" : ""}`}
                 </span>
               )}
               {stage === "reveal" && <TvKnockBadge knock={knock} />}
+              {stage === "reveal" && !knock && gainsOf(p.id) > 0 && <span className="ft-knock ft-gain">+{gainsOf(p.id)} 🦝</span>}
               {traps?.enabled && p.status === "racing" && (
                 <TvRacerTraps
                   count={traps.cardCounts?.[p.id] || 0}
@@ -690,6 +708,11 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
               <span>Питання {question.step}</span>
               <span className={`fb-timer ${timeLeft <= 3 ? "fb-timer-low" : ""}`}>{timeLeft}</span>
             </div>
+            {doorNames.length > 0 && showPanel && (
+              <p className="fb-matchpoint">
+                🚪 <b>{doorNames.join(", ")}</b> біля дверей! Правильна відповідь — і це перемога
+              </p>
+            )}
             <h2 className="fb-question">{question.text}</h2>
             <div
               className={`fb-options ${
@@ -721,6 +744,12 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
         </div>
       )}
 
+      {grab && stage === "reveal" && (
+        <div className="fb-correct-chip fb-grab-chip" key={`grab-${result.step}`}>
+          🖐️ <b>{namesOf(race, result.grabbers)}</b> з темряви: <b>{namesOf(race, [grab.id])}</b> −{grab.from - grab.to}
+        </div>
+      )}
+
       {/* ------------------------------------------------ intro overlays */}
       {stage === "intro" && introPart === "title" && (
         <div className="fb-overlay fb-overlay-title">
@@ -738,17 +767,21 @@ function DisplayScene({ race, stage, introPart, countNum, question, timeLeft, an
               <li>
                 Старт — за балами всієї гри: лідер починає <b>з середини</b> доріжки, решта — ближче до тіні.
               </li>
-              <li>Відповідайте на телефонах. Рахується лише <b>перша</b> відповідь.</li>
               <li>
                 Найшвидші правильні відповіді: <b>+{moves[0]}</b>, <b>+{moves[1]}</b> і <b>+{moves[2]}</b> смуги
                 вперед, кожна наступна правильна — <b>+{otherMove}</b>.
               </li>
-              <li>Хто першим дістанеться світла на смузі {exit} — переміг.</li>
-              <li>Позаду насувається тінь. Кого вона накриє — той вибуває.</li>
+              <li>
+                🚪 Двері замкнені. Дійди до них і відповідай правильно <b>ще раз</b> — це перемога. Помилка:{" "}
+                <b>−{rules?.doorSlam ?? 3}</b>.
+              </li>
+              <li>
+                💨 Тінь за крок? Правильна відповідь дає ще <b>+{rules?.wind ?? 2}</b>.
+              </li>
+              <li>🖐️ Кого накрила тінь, той відповідає далі й тягне лідера назад.</li>
               <li>👻 Привиди теж біжать. У них ще є шанс вирватися.</li>
               <li>
-                🎴 Картки пасток з міні-ігор: перед кожним питанням можна кинути одну на суперника. 🛡 Оберіг
-                знімає пастку.
+                🎴 Перед питанням обери картку й кинь на суперника. Він може зняти її 🛡 Оберегом.
               </li>
             </ul>
           </div>
@@ -1258,11 +1291,11 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
   const gap = Math.max(0, me.pos - race.darkness);
   const toExit = Math.max(0, exit - me.pos);
   // the shadow climbs the screen as it closes in (all of it once it took me)
+  const atDoor = racing && me.pos >= exit;
   const danger = consumed ? 1 : escaped ? 0 : Math.max(0, Math.min(1, 1 - (gap - 1) / 10));
   const shadowH = consumed ? 100 : 10 + danger * 38;
 
   const myMove = result?.movers?.find((m) => m.id === me.id);
-  const wasCorrect = result?.correctIds?.includes(me.id);
   const answered = result?.answeredIds?.includes(me.id);
   const justConsumed = result?.consumed?.includes(me.id);
   const showResult = (stage === "reveal" || stage === "done") && result;
@@ -1272,14 +1305,24 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
     if (myMove) {
       const d = myMove.to - myMove.from;
       const word = d === 1 ? "смуга" : d < 5 ? "смуги" : "смуг";
-      feedback = { cls: "good", icon: "🔥", title: `${myMove.rank}-й!`, text: `+${d} ${word} вперед` };
-    } else if (wasCorrect) feedback = { cls: "meh", icon: "✓", title: "Правильно", text: "але інші були швидші" };
+      if (myMove.tripped) feedback = { cls: "meh", icon: "🦶", title: "Правильно, але підніжка!", text: "стоїш на місці" };
+      else if (myMove.from >= exit) feedback = { cls: "meh", icon: "🚪", title: "Майже!", text: "двері відчинялись, але тебе збили" };
+      else if (atDoor) feedback = { cls: "good", icon: "🚪", title: "Ти біля дверей!", text: "ще одна правильна — і свобода" };
+      else feedback = { cls: "good", icon: "🔥", title: `${myMove.rank}-й!`, text: `+${d} ${word} вперед${myMove.iced ? " (лід 🧊 забрав половину)" : ""}${myMove.wind ? " 💨" : ""}` };
+    }
+    else if (consumed)
+      feedback = result.grabbers?.includes(me.id)
+        ? { cls: "good", icon: "🖐️", title: "Схопив!", text: "тягнеш лідера назад" }
+        : answered
+          ? { cls: "bad", icon: "✗", title: "Неправильно", text: "рука схопила повітря" }
+          : null;
     else if (answered) feedback = { cls: "bad", icon: "✗", title: "Неправильно", text: "стоїш на місці" };
     else if (racing) feedback = { cls: "bad", icon: "⏳", title: "Не встиг", text: "стоїш на місці" };
   }
 
   // cards that hit me: pushed back after the move, and curses on this question's answers
   const myKnocks = showResult ? (result.knocks || []).filter((k) => k.id === me.id) : [];
+  const myGains = showResult ? (result.gains || []).filter((g) => g.id === me.id) : [];
   const nameOf = (id) => race.participants.find((p) => p.id === id)?.name || "?";
   const myCurses = (stage === "question" && question?.curses?.[me.id]) || [];
 
@@ -1330,12 +1373,21 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
 
         {racing && (
           <div className="fb-m-chips">
-            <span className={`fb-m-chip ${gap <= 3 ? "hot" : ""}`}>
-              🌑 Тінь позаду: <b>{gap}</b>
-            </span>
-            <span className="fb-m-chip">
-              🚪 До виходу: <b>{toExit}</b>
-            </span>
+            {atDoor ? (
+              <span className="fb-m-chip door">
+                🚪 Ти біля дверей! <b>Правильна відповідь — перемога</b>
+              </span>
+            ) : (
+              <>
+                <span className={`fb-m-chip ${gap <= 3 ? "hot" : ""}`}>
+                  🌑 Тінь позаду: <b>{gap}</b>
+                  {gap <= (rules?.windGap ?? 3) ? ` 💨 +${rules?.wind ?? 2}` : ""}
+                </span>
+                <span className="fb-m-chip">
+                  🚪 До дверей: <b>{toExit}</b>
+                </span>
+              </>
+            )}
           </div>
         )}
 
@@ -1346,7 +1398,7 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
               Відповідай правильно і <b>швидко</b>: перші троє йдуть на <b>+{moves.join(" / +")}</b>, решта
               правильних — на <b>+{rules?.otherMove ?? 1}</b>.
             </p>
-            <p>Після кожного питання тінь наступає. Хто перший дійде до дверей — переміг!</p>
+            <p>Дійди до дверей і відповідай правильно <b>ще раз</b> — це перемога. Накриє тінь — тягни лідера назад!</p>
             <div className="fb-m-ember" aria-hidden />
           </div>
         )}
@@ -1375,7 +1427,7 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
           />
         )}
 
-        {stage === "question" && question && racing && (
+        {stage === "question" && question && (racing || consumed) && (
           <div className="fb-m-panel fb-m-q" key={question.step}>
             <div className="fb-m-qhead">
               <svg className={`fb-m-ring ${timeLeft <= 3 ? "low" : ""}`} viewBox="0 0 64 64" aria-label={`${timeLeft} с`}>
@@ -1394,6 +1446,7 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
               </svg>
               <h3 className="fb-m-question">{question.text}</h3>
             </div>
+            {consumed && <p className="fb-m-hand">🖐️ Ти рука з темряви. Відповідай правильно й тягни лідера назад!</p>}
             <CurseBanner curses={myCurses} />
             <InkBlot active={myCurses.includes("ink")} seed={`${question.step}-${me.id}`}>
               <div className={`fb-m-options ${shortOptions ? "grid" : ""}`}>
@@ -1434,12 +1487,23 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
           </div>
         )}
 
+        {myGains.map((g) => (
+          <div className="fb-m-feedback good" key={`gain-${result.step}-${g.from}`}>
+            <span className="icon">🦝</span>
+            <div>
+              <b>Вкрадено в гравця {nameOf(g.from)}</b>
+              <small>+{g.cells} тобі</small>
+            </div>
+          </div>
+        ))}
+
         {myKnocks.map((k, i) => (
           <div className="fb-m-feedback bad" key={`knock-${result.step}-${i}`}>
             <span className="icon">{cardOf(k.kind).emoji}</span>
             <div>
               <b>
-                {cardOf(k.kind).name} від гравця {nameOf(k.by)}
+                {cardOf(k.kind).name}
+                {k.kind === "grab" ? `: ${namesOf(race, result.grabbers)}` : k.by ? ` від гравця ${nameOf(k.by)}` : ""}
               </b>
               <small>−{k.from - k.to} назад</small>
             </div>
@@ -1455,10 +1519,10 @@ function MobileController({ race, me, stage, question, timeLeft, msLeft, myAnswe
           </div>
         )}
 
-        {consumed && stage !== "done" && (
+        {consumed && stage !== "done" && stage !== "question" && (
           <div className="fb-m-panel fb-m-fate">
             <h3>Тінь тебе накрила</h3>
-            <p>Ти вибув із гонки. Дивись на головний екран — хто вирветься?</p>
+            <p>Але ти ще в грі: відповідай правильно, і твоя рука тягтиме лідера назад.</p>
           </div>
         )}
 

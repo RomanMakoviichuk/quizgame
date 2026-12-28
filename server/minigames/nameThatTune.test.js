@@ -17,6 +17,7 @@ test("file names: 'Artist - Title', em dash too; the real folder has enough song
   assert.deepEqual(tune.parseFileName("Queen - Bohemian Raphsody.mp3"), { artist: "Queen", title: "Bohemian Raphsody" });
   assert.deepEqual(tune.parseFileName("KAZKA — ПЛАКАЛА.mp3"), { artist: "KAZKA", title: "ПЛАКАЛА" });
   assert.deepEqual(tune.parseFileName("Gorillaz - Feel Good Inc..mp3"), { artist: "Gorillaz", title: "Feel Good Inc." });
+  assert.deepEqual(tune.parseFileName("Ronson - Funk (Official Video) ft. Mars.mp3"), { artist: "Ronson", title: "Funk ft. Mars" });
   assert.deepEqual(tune.parseFileName("JustATitle.ogg"), { artist: "", title: "JustATitle" });
   const catalog = tune.loadCatalog();
   assert.ok(catalog.length >= 5, `songs found: ${catalog.length}`);

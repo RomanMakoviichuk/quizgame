@@ -4,7 +4,7 @@
  *   createRace(players)            everyone races; start cell from the rating vs the leader
  *   beginStep(race, correctIndex)  open a question
  *   submitAnswer(race, id, index)  first answer per player only; server arrival seq
- *   resolveStep(race, fx)          move 4/3/2 -> trap cards -> exit check -> darkness -> end check
+ *   resolveStep(race, fx)          move 4/3/2 -> door -> trap cards -> exit check -> grabs -> darkness -> end check
  *
  * Participant status: "racing" -> "escaped" (exactly one: race.winnerId)
  *                               -> "consumed" (darkness reached their cell)
@@ -36,7 +36,7 @@ function darknessScheduleFor(playerCount) {
   );
 }
 
-/** Darkness cell after `step` questions have been resolved. */
+/** Darkness cell after `step` questions by its schedule (resolveStep may hold it back). */
 function darknessAt(step, playerCount) {
   const sched = darknessScheduleFor(playerCount);
   let pos = FINAL.DARKNESS_START;
@@ -93,11 +93,14 @@ function beginStep(race, correctIndex) {
   return true;
 }
 
-/** Only a racing player's first answer counts. Returns { accepted }. */
+/**
+ * Only a player's first answer counts; the consumed answer too (they grab the
+ * leader, see resolveStep) but nobody waits for them. Returns { accepted }.
+ */
 function submitAnswer(race, playerId, answerIndex) {
   if (!race.open) return { accepted: false };
   const p = byId(race, playerId);
-  if (!p || p.status !== "racing" || p.disconnected) return { accepted: false };
+  if (!p || p.disconnected) return { accepted: false };
   if (race.answers.has(playerId)) return { accepted: false };
   const idx = Number(answerIndex);
   if (!Number.isInteger(idx) || idx < 0 || idx > 3) return { accepted: false };
@@ -126,33 +129,45 @@ function markReconnected(race, playerId) {
  * Close the question and apply it. Order inside a step:
  *   1. correct answers move by server arrival: FINAL.MOVES for the first three
  *      (+4/+3/+2), then MOVE_OTHER_CORRECT (+1) for every later one; capped at EXIT.
- *      «Лід» halves a mover's move (rounded up)
- *   2. trap cards (`fx`, see finalTraps.stepEffects): «Підніжка» of the first
- *      correct answer (+TRIP_SELF to them, or -TRIP_OTHER to their target), then
- *      «Пастка» (the target moved exactly the guessed distance: -TRAP_BACK)
- *   3. whoever stands on EXIT with the earliest seq wins -> race over
- *   4. otherwise the darkness advances; racers on or behind it are consumed —
- *      a racer a card pushed back into it too
- *   5. nobody left racing (and connected) -> "all consumed" ending
+ *      A racer within SECOND_WIND_GAP of the darkness moves SECOND_WIND more.
+ *      «Лід» halves the target's move (rounded up), «Підніжка» cancels it
+ *   2. the door on EXIT is locked: whoever stood there when the question opened
+ *      escapes with a correct answer, otherwise the door throws them DOOR_SLAM back
+ *   3. trap cards (`fx`, see finalTraps.stepEffects): «Підніжка» (-TRIP for a
+ *      target who didn't answer right), then «Крадіжка» (STEAL cells from the
+ *      target to the thief). They can't be thrown at a racer who already stands at the door
+ *   4. the earliest correct answer still at the door wins -> race over
+ *   5. every consumed player who answered correctly pulls the leading racer
+ *      GRAB back (GRAB_MAX in all); the door cell is lit: no grabs, no darkness there
+ *   6. the darkness advances, up to MERCY_STEPS never onto the leading racer;
+ *      racers on or behind it are consumed — one a card pushed back into it too
+ *   7. nobody left racing (and connected) -> "all consumed" ending
  */
 function resolveStep(race, fx = {}) {
   if (!race.open) return null;
   race.open = false;
   const T = FINAL.TRAPS;
   const iced = new Set(fx.ice || []);
+  const tripped = new Set((fx.trips || []).map((t) => t.targetId));
 
-  const correct = [...race.answers.entries()]
-    .filter(([id, a]) => a.answerIndex === race.correctIndex && byId(race, id)?.status === "racing")
+  const allCorrect = [...race.answers.entries()]
+    .filter(([, a]) => a.answerIndex === race.correctIndex)
     .sort((a, b) => a[1].seq - b[1].seq)
     .map(([id]) => id);
+  const correct = allCorrect.filter((id) => byId(race, id).status === "racing");
+  const grabbers = allCorrect.filter((id) => byId(race, id).status === "consumed");
+  const atDoor = race.participants.filter((p) => p.status === "racing" && p.pos >= race.exit).map((p) => p.id);
 
   const movers = correct.map((id, rank) => {
     const p = byId(race, id);
     const from = p.pos;
     let move = FINAL.MOVES[rank] ?? FINAL.MOVE_OTHER_CORRECT;
+    const wind = from - race.darkness <= FINAL.SECOND_WIND_GAP;
+    if (wind) move += FINAL.SECOND_WIND;
     if (iced.has(id)) move = Math.ceil(move / 2);
+    if (tripped.has(id)) move = 0;
     p.pos = Math.min(race.exit, p.pos + move);
-    return { id, rank: rank + 1, from, to: p.pos, ...(iced.has(id) ? { iced: true } : {}) };
+    return { id, rank: rank + 1, from, to: p.pos, ...(iced.has(id) ? { iced: true } : {}), ...(tripped.has(id) ? { tripped: true } : {}), ...(wind ? { wind: true } : {}) };
   });
 
   const result = {
@@ -161,9 +176,9 @@ function resolveStep(race, fx = {}) {
     correctIds: correct,
     answeredIds: [...race.answers.keys()],
     movers,
-    trips: [],
-    traps: [],
-    knocks: [], // { id, from, to, kind, by } — cells a card took away, after the move
+    knocks: [], // { id, from, to, kind, by } — cells a card, the door ("door") or a grab ("grab") took away
+    gains: [], // { id, cells, from } — cells a thief («Крадіжка») took from racer `from`
+    grabbers, // consumed players who answered correctly
     darkness: { from: race.darkness, to: race.darkness },
     consumed: [],
     winnerId: null,
@@ -179,34 +194,19 @@ function resolveStep(race, fx = {}) {
     return true;
   };
 
-  // how far each racer moved this question (before any card pushed them back)
-  const moved = Object.fromEntries(movers.map((m) => [m.id, m.to - m.from]));
+  for (const id of atDoor) if (!correct.includes(id)) knock(id, FINAL.DOOR_SLAM, "door", null);
 
-  const firstId = movers[0]?.id ?? null;
-  for (const trip of fx.trips || []) {
-    const fired = trip.by === firstId;
-    result.trips.push({ by: trip.by, targetId: trip.targetId || null, fired });
-    if (!fired) continue;
-    if (trip.targetId) {
-      knock(trip.targetId, T.TRIP_OTHER, "trip", trip.by);
-    } else {
-      const m = movers[0];
-      const p = byId(race, m.id);
-      p.pos = Math.min(race.exit, p.pos + T.TRIP_SELF);
-      m.tripBonus = p.pos - m.to;
-      m.to = p.pos;
-      moved[m.id] = m.to - m.from;
-    }
+  for (const trip of fx.trips || []) if (!correct.includes(trip.targetId)) knock(trip.targetId, T.TRIP, "trip", trip.by);
+  for (const steal of fx.steals || []) {
+    const thief = byId(race, steal.by);
+    if (!knock(steal.targetId, T.STEAL, "steal", steal.by) || thief?.status !== "racing") continue;
+    const { from, to } = result.knocks[result.knocks.length - 1];
+    thief.pos = Math.min(race.exit, thief.pos + from - to);
+    result.gains.push({ id: thief.id, cells: from - to, from: steal.targetId });
   }
 
-  for (const trap of fx.traps || []) {
-    const actual = moved[trap.targetId] ?? 0;
-    const fired = actual === trap.guess && byId(race, trap.targetId)?.status === "racing";
-    result.traps.push({ by: trap.by, targetId: trap.targetId, guess: trap.guess, actual, fired });
-    if (fired) knock(trap.targetId, T.TRAP_BACK, "trap", trap.by);
-  }
-
-  const finisher = movers.find((m) => byId(race, m.id).pos >= race.exit); // movers are in seq order
+  // movers are in seq order
+  const finisher = movers.find((m) => atDoor.includes(m.id) && byId(race, m.id).pos >= race.exit);
   if (finisher) {
     byId(race, finisher.id).status = "escaped";
     race.winnerId = finisher.id;
@@ -216,10 +216,22 @@ function resolveStep(race, fx = {}) {
     return result;
   }
 
-  race.darkness = darknessAt(race.step, race.playerCount);
+  const prey = race.participants
+    .filter((p) => p.status === "racing" && p.pos < race.exit)
+    .sort((a, b) => b.pos - a.pos)[0];
+  // a hand drags them to the edge of the darkness, never into it
+  const pull = prey ? Math.min(FINAL.GRAB_MAX, grabbers.length * FINAL.GRAB, prey.pos - race.darkness - 1) : 0;
+  if (prey && pull > 0) knock(prey.id, pull, "grab", grabbers[0]);
+
+  // it stops one cell behind the leading racer until MERCY_STEPS: rarely a race without a winner
+  const pace = darknessAt(race.step, race.playerCount) - darknessAt(race.step - 1, race.playerCount);
+  const lead = Math.max(...race.participants.filter((p) => p.status === "racing").map((p) => p.pos));
+  // (short of the door by a slam too: a mistake there leaves one more try); the door cell itself is always lit
+  const reach = race.step <= FINAL.MERCY_STEPS ? Math.min(race.exit - FINAL.DOOR_SLAM, lead) - 1 : race.exit - 1;
+  race.darkness = Math.max(race.darkness, Math.min(race.darkness + pace, reach));
   result.darkness.to = race.darkness;
   for (const p of race.participants) {
-    if (p.status === "racing" && p.pos <= race.darkness) {
+    if (p.status === "racing" && p.pos < race.exit && p.pos <= race.darkness) {
       p.status = "consumed";
       p.consumedAtStep = race.step;
       result.consumed.push(p.id);

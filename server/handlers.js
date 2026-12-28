@@ -20,7 +20,6 @@ const {
   createRoom,
   getRoom,
   deleteRoom,
-  clearRoomTimers,
   roomIsFull,
   addPlayer,
   rekeyPlayer,
@@ -67,6 +66,9 @@ module.exports = function registerHandlers(io) {
     // ------------------------------------------------------------------ lobby
 
     socket.on("createRoom", (data, callback) => {
+      // a double click on the TV: the room of the first one is empty, drop it
+      const old = roomOf();
+      if (old && socket.isDisplay && old.displaySocketId === socket.id && old.players.size === 0) deleteRoom(old.code);
       const categoryId = resolveCategoryId(data?.categoryId);
       const difficulty = normalizeGameDifficulty(data?.difficulty);
       const room = createRoom(socket.id, categoryId, difficulty);
@@ -106,14 +108,16 @@ module.exports = function registerHandlers(io) {
       const room = getRoom(code);
 
       if (!room) return callback?.({ error: "Кімнату не знайдено" });
-      if (roomIsFull(room))
+      // a double tap on «Грати за цього!»: the seat is already theirs (a second one would take another character)
+      const seated = room.players.get(socket.id);
+      if (!seated && roomIsFull(room))
         return callback?.({
           error: `Кімната заповнена (макс. ${MAX_PLAYERS} гравців)`,
         });
       if (room.gameState !== GAME_STATE.WAITING)
         return callback?.({ error: "Гра вже почалася" });
 
-      const player = addPlayer(room, socket.id, data?.playerName, data?.characterSlot);
+      const player = seated || addPlayer(room, socket.id, data?.playerName, data?.characterSlot);
       if (bots && data?.botKey === bots.KEY) {
         player.isBot = true;
         player.isAdmin = false;
@@ -358,7 +362,7 @@ module.exports = function registerHandlers(io) {
       const player = playerOf(room);
       if (typeof callback !== "function") return;
       if (!room || !player || socket.isDisplay || !FINAL?.TRAPS?.ENABLED) return callback({ ok: false, cards: [] });
-      callback({ ok: true, cards: [...(player.trapCards || [])], max: FINAL.TRAPS.HAND_MAX });
+      callback({ ok: true, cards: [...(player.trapCards || [])] });
     });
 
     // a minigame was (re)mounted on a phone or the TV: send it the state as it is now
@@ -514,6 +518,7 @@ module.exports = function registerHandlers(io) {
         token: player.token,
         players,
         isAdmin: player.isAdmin,
+        paused: clock.isPaused(room),
         categoryName: category ? category.name : null,
         // still WAITING while the TV plays the intro / the rules: the phone goes back to
         // «Зачекайте…» with the admin's skip button, not to the lobby
@@ -537,10 +542,13 @@ module.exports = function registerHandlers(io) {
       if (socket.isDisplay) {
         if (viaLeave) {
           // the TV left on purpose ("Вийти"): the game is over for everybody
-          clearRoomTimers(room);
           socket.leave(room.code);
           socket.roomCode = null;
+          // the phones must not sit in a room that is gone (after the final they stay on the results)
+          if (room.gameState !== GAME_STATE.FINISHED) io.to(room.code).emit("gameAborted", { by: null, reason: "display" });
+          bots?.removeAll(room.code);
           deleteRoom(room.code);
+          io.in(room.code).socketsLeave(room.code);
           return;
         }
         // A dropped connection (Wi-Fi, the tunnel reconnecting, a sleeping tab): this
@@ -582,6 +590,7 @@ module.exports = function registerHandlers(io) {
             console.warn(`[game] room ${room.code}: ${player.name} is still away — the seat is kept`);
             phases.handleFinalDeparture(room, player.id);
             phases.handleMinigameDeparture(room, player.id);
+            phases.checkAllAnswered(room);
             return;
           }
           removePlayer(room, sid, player, false);
@@ -632,6 +641,7 @@ module.exports = function registerHandlers(io) {
       // only bots left: they leave too (the room then closes)
       if (bots && room.players.size > 0 && [...room.players.values()].every((p) => p.isBot)) bots.removeAll(room.code);
       if (room.players.size === 0) deleteRoom(room.code);
+      else phases.checkAllAnswered(room);
     }
 
     socket.on("leaveRoom", () => handleDeparture({ viaLeave: true }));

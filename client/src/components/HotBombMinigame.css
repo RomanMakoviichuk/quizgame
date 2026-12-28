@@ -490,3 +490,20 @@
   box-shadow: 0 0 3vh rgba(255, 80, 0, 0.7); box-shadow: 0 0 3svh rgba(255, 80, 0, 0.7); animation: hb-overtime-pulse 0.9s ease-in-out infinite alternate;
 }
 @keyframes hb-overtime-pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.06); } }
+/* the hint in the empty input is long («місто / селище на «Н»…»): smaller than the typed word */
+.hb-input::placeholder { font-size: 0.68em; }
+/* a small phone: the bomb, the input and everybody to pass it to on one screen */
+@media (max-height: 700px) and (max-width: 640px) {
+  .hb-mobile { padding: 0.6rem 0.6rem 0.5rem; gap: 0.4rem; }
+  .hb-mobile .hb-phone-bomb .hb-bomb { width: 5.6rem; }
+  .hb-mobile .hb-alert { font-size: 1.2rem; }
+  .hb-mobile .hb-input { padding: 0.6rem 0.8rem; }
+  .hb-mobile .hb-targets { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.3rem; }
+  .hb-mobile .hb-target { padding: 0.25rem 0.15rem; border-radius: 10px; font-size: 0.7rem; }
+  .hb-mobile .hb-target img { height: 2.1rem; }
+}
+@media (max-height: 600px) and (max-width: 640px) {
+  .hb-mobile.hb-prep .hb-sub, .hb-mobile.hb-prep .hb-category small, .hb-mobile.hb-prep .mgf-howto-facts { display: none; } /* said again below */
+  .hb-mobile.hb-prep .hb-category { margin: 0; }
+  .hb-mobile.hb-prep .hb-example .hb-chip { font-size: 0.8rem; padding: 0.1rem 0.45rem; }
+}

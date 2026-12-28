@@ -375,8 +375,7 @@ function wire(bot) {
       if (!attacks.length || Math.random() < 0.25) return s.emit("finalTrapPass", {}, () => {});
       const kind = pick(attacks);
       const target = rivals.length ? pick(rivals).id : null;
-      const data = { kind, targetId: kind === "trip" && (!target || Math.random() < 0.4) ? null : target };
-      if (kind === "trap") data.guess = pick([0, 1, 2, 3, 4]);
+      const data = { kind, targetId: target };
       s.emit("finalTrapPlay", data, (r) => r?.ok || s.emit("finalTrapPass", {}, () => {}));
     });
   });

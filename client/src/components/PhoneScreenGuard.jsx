@@ -72,6 +72,26 @@ export default function PhoneScreenGuard({ inGame = false, showButton = false })
     };
   }, [ios]);
 
+  // the controller is made for an upright phone: held sideways, it asks to be turned back
+  const [sideways, setSideways] = useState(false);
+  useEffect(() => {
+    if (!inGame) return setSideways(false);
+    const check = () => {
+      // the device's own orientation, not the viewport's: an open keyboard also makes it wide
+      const landscape = window.screen?.orientation?.type
+        ? window.screen.orientation.type.startsWith("landscape")
+        : Math.abs(window.orientation || 0) === 90;
+      setSideways(landscape && window.innerWidth > window.innerHeight && window.innerHeight < 500);
+    };
+    check();
+    window.addEventListener("resize", check);
+    window.addEventListener("orientationchange", check);
+    return () => {
+      window.removeEventListener("resize", check);
+      window.removeEventListener("orientationchange", check);
+    };
+  }, [inGame]);
+
   // the screen stays on
   useEffect(() => (inGame ? keepAwake() : undefined), [inGame]);
 
@@ -130,6 +150,12 @@ export default function PhoneScreenGuard({ inGame = false, showButton = false })
           <span className="psg-icon" aria-hidden="true" />
           <span className="psg-label">На весь екран</span>
         </button>
+      )}
+      {sideways && (
+        <div className="psg-rotate" role="alert">
+          <span aria-hidden="true">📱</span>
+          <b>Поверни телефон вертикально</b>
+        </div>
       )}
       {help && (
         <div className="psg-sheet" role="dialog" aria-modal="true" onClick={() => setHelp(false)}>

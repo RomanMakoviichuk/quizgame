@@ -79,7 +79,7 @@ function shuffle(list) {
 
 /** "Artist - Title.mp3" -> { artist, title } (also "—" / "–"); no separator -> title only. */
 function parseFileName(file) {
-  const base = file.replace(AUDIO_EXT, "").trim();
+  const base = file.replace(AUDIO_EXT, "").replace(/\s*[([](official|lyric|audio|video)[^)\]]*[)\]]/gi, "").trim();
   const m = base.match(/^(.+?)\s+[-—–]\s+(.+)$/);
   return m ? { artist: m[1].trim(), title: m[2].trim() } : { artist: "", title: base };
 }

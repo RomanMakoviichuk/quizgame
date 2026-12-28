@@ -5,36 +5,49 @@ import gameClock from "../game/gameClock";
 /**
  * Trap cards of the final race (rules: server/finalTraps.js).
  *
- *   Phone:  PhoneHand · PhoneTrapPicker (card -> target -> guess) · PhoneTrapReveal
+ *   Phone:  PhoneHand · PhoneTrapPicker (card -> target) · PhoneTrapReveal
  *           (Оберіг) · CursedOptions (ink blot, upside down, missing letters)
  *   TV:     TvTrapOverlay (choosing / who aimed at whom) · TvCurses (icons over a racer)
- *   App:    TrapCardNotice (a minigame winner drew a card)
+ *   App:    TrapCardNotice (the top places of a minigame drew cards)
  */
 
 export const CARD_INFO = {
-  trip: { emoji: "🦶", name: "Підніжка", text: "Відповіси першим: +4 собі або −3 суперникові" },
-  trap: { emoji: "🕳️", name: "Пастка", text: "Вгадай, на скільки він піде. Вгадав: −2" },
-  ice: { emoji: "🧊", name: "Лід", text: "Його хід цього питання вдвічі менший" },
+  // the numbers are server/config.js FINAL.TRAPS (TRIP, STEAL)
+  trip: { emoji: "🦶", name: "Підніжка", text: "Відповість правильно: стоїть на місці. Помилиться: −2", hit: "стоїть або −2" },
+  steal: { emoji: "🦝", name: "Крадіжка", text: "Забери в суперника 1 смугу собі", hit: "краде 1 смугу" },
+  ice: { emoji: "🧊", name: "Лід", text: "За правильну відповідь удвічі менше: +4 стане +2", hit: "хід удвічі менший" },
   ink: { emoji: "🖋️", name: "Клякса", text: "Чорнило на його відповідях. Стирати пальцем" },
   flip: { emoji: "🙃", name: "Догори ногами", text: "Його відповіді перевернуті" },
   letters: { emoji: "🔤", name: "Без літер", text: "У його відповідях бракує літер" },
   ward: { emoji: "🛡️", name: "Оберіг", text: "Знімає одну пастку, кинуту на тебе" },
 };
-export const cardOf = (kind) => CARD_INFO[kind] || { emoji: "🎴", name: "Картка", text: "" };
+// what else can throw a racer back (result.knocks), shown like a card
+const FORCES = {
+  door: { emoji: "🚪", name: "Двері не піддались", text: "" },
+  grab: { emoji: "🖐️", name: "Рука з темряви", text: "" },
+};
+export const cardOf = (kind) => CARD_INFO[kind] || FORCES[kind] || { emoji: "🎴", name: "Картка", text: "" };
 
-const GUESS_LABEL = { 0: "Стоятиме", 1: "+1", 2: "+2", 3: "+3", 4: "+4" };
+/** They move racers, so they don't work on whoever stands at the door (finalTraps.js MOVERS). */
+const MOVERS = ["trip", "steal", "ice"];
+
+/** A hand has no limit, so the same kind shows once with its count: [{ kind, n }]. */
+export function groupCards(cards) {
+  const n = new Map();
+  for (const k of cards || []) n.set(k, (n.get(k) || 0) + 1);
+  return [...n].map(([kind, count]) => ({ kind, n: count }));
+}
 
 const ERRORS = {
   self: "На себе не можна",
   shielded: "Його захищає щит цього питання",
-  full: "На нього вже кинули 3 картки",
+  "at-door": "Біля дверей ця картка не діє",
   "same-kind": "Таку картку на нього вже кинули",
   "not-racing": "Він уже не в гонці",
   closed: "Час вийшов",
   late: "Не встиг",
   already: "Ти вже зробив хід",
   "no-card": "Цієї картки вже нема",
-  "bad-guess": "Обери, на скільки він піде",
   "not-eligible": "Цього разу без карток",
 };
 const errorText = (reason) => ERRORS[reason] || "Не вийшло";
@@ -62,9 +75,10 @@ export function PhoneHand({ cards }) {
   return (
     <div className="ft-hand" aria-label="Твої картки">
       <span className="ft-hand-label">Картки:</span>
-      {cards.map((k, i) => (
-        <span key={`${k}-${i}`} className="ft-hand-card" title={cardOf(k).text}>
+      {groupCards(cards).map(({ kind: k, n }) => (
+        <span key={k} className="ft-hand-card" title={cardOf(k).text}>
           {cardOf(k).emoji} {cardOf(k).name}
+          {n > 1 && <b> ×{n}</b>}
         </span>
       ))}
     </div>
@@ -72,20 +86,17 @@ export function PhoneHand({ cards }) {
 }
 
 /**
- * Choose a card, then a target (and for «Пастка» how far the target moves).
- * Sends as soon as everything is picked: there are only a few seconds.
+ * Choose a card, then a target. Sends as soon as everything is picked: there are only a few seconds.
  */
 export function PhoneTrapPicker({ phase, race, me, cards, shields, clock, socket, eligible }) {
   const left = useSecondsLeft(phase?.endsAt, clock);
   const [kind, setKind] = useState(null);
-  const [targetId, setTargetId] = useState(undefined); // undefined: not chosen; null: «+4 собі»
-  const [sent, setSent] = useState(null); // { kind, targetId, guess } | "pass"
+  const [sent, setSent] = useState(null); // { kind, targetId } | "pass"
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     setKind(null);
-    setTargetId(undefined);
     setSent(null);
     setError(null);
   }, [phase?.step]);
@@ -101,7 +112,6 @@ export function PhoneTrapPicker({ phase, race, me, cards, shields, clock, socket
       setBusy(false);
       if (r?.ok) return setSent(data);
       setError(errorText(r?.error));
-      setTargetId(undefined);
       if (r?.error === "no-card" || r?.error === "closed") setKind(null);
     });
   };
@@ -140,8 +150,7 @@ export function PhoneTrapPicker({ phase, race, me, cards, shields, clock, socket
         ) : (
           <p className="ft-sent">
             {cardOf(sent.kind).emoji} <b>{cardOf(sent.kind).name}</b>
-            {sent.targetId ? ` → ${nameOf(race, sent.targetId)}` : " собі"}
-            {sent.kind === "trap" ? ` (${GUESS_LABEL[sent.guess]})` : ""}
+            {` → ${nameOf(race, sent.targetId)}`}
           </p>
         )}
         <p className="ft-note">Дивись на екран: зараз буде видно, хто на кого кинув.</p>
@@ -149,24 +158,26 @@ export function PhoneTrapPicker({ phase, race, me, cards, shields, clock, socket
     );
   }
 
-  // 1. the card
+  // 1. the card (every kind once, with its count; «Оберіг» last: it can't be thrown)
   if (!kind) {
+    const kinds = groupCards(cards).sort((a, b) => (a.kind === "ward") - (b.kind === "ward"));
     return (
       <div className="fb-m-panel ft-pick">
         {header}
-        <div className="ft-cards">
-          {cards.map((k, i) => {
+        <div className={`ft-cards ${kinds.length > 4 ? "many" : kinds.length > 2 ? "some" : ""}`}>
+          {kinds.map(({ kind: k, n }) => {
             const c = cardOf(k);
             const passive = k === "ward";
             return (
               <button
-                key={`${k}-${i}`}
+                key={k}
                 type="button"
                 className={`ft-card ft-card-${k}`}
                 disabled={passive || busy}
                 onClick={() => setKind(k)}
               >
                 <span className="ft-card-emoji">{c.emoji}</span>
+                {n > 1 && <b className="ft-card-n">×{n}</b>}
                 <span className="ft-card-name">{c.name}</span>
                 <small>{passive ? "Спрацює, коли на тебе кинуть пастку" : c.text}</small>
               </button>
@@ -182,28 +193,6 @@ export function PhoneTrapPicker({ phase, race, me, cards, shields, clock, socket
   }
 
   const c = cardOf(kind);
-  // 3. «Пастка»: how far will the target move?
-  if (kind === "trap" && targetId) {
-    return (
-      <div className="fb-m-panel ft-pick">
-        {header}
-        <p className="ft-step">
-          {c.emoji} На скільки смуг піде <b>{nameOf(race, targetId)}</b> цього питання?
-        </p>
-        <div className="ft-guesses">
-          {[0, 1, 2, 3, 4].map((g) => (
-            <button key={g} type="button" className="ft-guess" disabled={busy} onClick={() => send({ kind, targetId, guess: g })}>
-              {GUESS_LABEL[g]}
-            </button>
-          ))}
-        </div>
-        <button type="button" className="ft-back" onClick={() => setTargetId(undefined)}>
-          ← Інший гравець
-        </button>
-      </div>
-    );
-  }
-
   // 2. the target
   return (
     <div className="fb-m-panel ft-pick">
@@ -211,28 +200,23 @@ export function PhoneTrapPicker({ phase, race, me, cards, shields, clock, socket
       <p className="ft-step">
         {c.emoji} <b>{c.name}</b>: на кого?
       </p>
-      <div className="ft-targets">
-        {kind === "trip" && (
-          <button type="button" className="ft-target ft-target-self" disabled={busy} onClick={() => send({ kind, targetId: null })}>
-            <span>+4 собі</span>
-            <small>якщо відповіси першим</small>
-          </button>
-        )}
+      <div className={`ft-targets ${rivals.length > 3 ? "many" : ""}`}>
         {rivals.map((p) => {
-          const blocked = shielded.has(p.id);
+          const atDoor = MOVERS.includes(kind) && p.pos >= race.exit;
+          const blocked = shielded.has(p.id) || atDoor;
           return (
             <button
               key={p.id}
               type="button"
               className="ft-target"
               disabled={blocked || busy}
-              onClick={() => (kind === "trap" ? setTargetId(p.id) : send({ kind, targetId: p.id }))}
+              onClick={() => send({ kind, targetId: p.id })}
             >
               <span>
                 {p.wasGhost ? "👻 " : ""}
                 {p.name}
               </span>
-              <small>{blocked ? "🛡 під щитом" : kind === "trip" ? `−3, смуга ${p.pos}` : `смуга ${p.pos}`}</small>
+              <small>{atDoor ? "🚪 біля дверей" : blocked ? "🛡 під щитом" : `смуга ${p.pos}`}</small>
             </button>
           );
         })}
@@ -278,7 +262,7 @@ export function PhoneTrapReveal({ reveal, race, me, cards, clock, socket }) {
           <h3>Пастки кинуто</h3>
           <p className="ft-note">
             {mine
-              ? `Твоя ${cardOf(mine.kind).name.toLowerCase()} ${mine.warded ? "знята оберегом" : "летить"}${mine.targetId ? ` → ${nameOf(race, mine.targetId)}` : ""}.`
+              ? `Твоя ${cardOf(mine.kind).name.toLowerCase()} ${mine.warded ? "знята оберегом" : "летить"} → ${nameOf(race, mine.targetId)}.`
               : "На тебе цього разу ніхто не напав."}
           </p>
         </>
@@ -543,7 +527,7 @@ export function TvTrapOverlay({ stage, phase, reveal, race, clock }) {
           Обрали: <b>{done}</b> з {phase.eligible?.length || 0} · <b>{pickLeft}</b> с
         </p>
         <div className="ft-tv-bar">
-          <span key={phase.step} style={{ animationDuration: `${phase.pickMs || 6000}ms` }} />
+          <span key={phase.step} style={{ animationDuration: `${phase.pickMs || 7000}ms` }} />
         </div>
       </div>
     );
@@ -559,16 +543,10 @@ export function TvTrapOverlay({ stage, phase, reveal, race, clock }) {
               <li key={p.id} className={p.warded ? "warded" : ""} style={{ animationDelay: `${0.15 + i * 0.35}s` }}>
                 <span className="ft-tv-emoji">{c.emoji}</span>
                 <span className="ft-tv-who">{nameOf(race, p.by)}</span>
-                {p.targetId ? (
-                  <>
-                    <span className="ft-tv-arrow">→</span>
-                    <span className="ft-tv-who">{nameOf(race, p.targetId)}</span>
-                  </>
-                ) : (
-                  <span className="ft-tv-self">собі</span>
-                )}
+                <span className="ft-tv-arrow">→</span>
+                <span className="ft-tv-who">{nameOf(race, p.targetId)}</span>
                 <span className="ft-tv-card">{c.name}</span>
-                {p.kind === "trap" && !p.warded && <span className="ft-tv-secret">місце в секреті</span>}
+                {c.hit && !p.warded && <span className="ft-tv-hit">{c.hit}</span>}
                 {p.warded && <span className="ft-tv-ward">🛡 Оберіг!</span>}
               </li>
             );
@@ -614,8 +592,8 @@ export function TvKnockBadge({ knock }) {
 // ====================================================================== App
 
 /**
- * A minigame winner drew a trap card: the TV says who (not which card), the
- * winner's phone shows the card. Mounted once in App.
+ * The top places of a minigame drew trap cards: the TV says who (not which card),
+ * each one's phone shows the card. Also the card dealt to an empty hand at the final. Mounted once in App.
  */
 export function TrapCardNotice({ socket, isDisplay, myPlayerId }) {
   const [note, setNote] = useState(null);
@@ -628,11 +606,10 @@ export function TrapCardNotice({ socket, isDisplay, myPlayerId }) {
       t = setTimeout(() => setNote(null), 4200);
     };
     const onAwarded = (d) => {
-      if (isDisplay && d?.name) show({ kind: "tv", name: d.name });
+      if (isDisplay && d?.winners?.length) show({ kind: "tv", names: d.winners.map((w) => w.name) });
     };
     const onGained = (d) => {
-      if (isDisplay) return;
-      show(d?.card ? { kind: "card", card: d.card } : { kind: "full", n: d?.cards?.length || 3 });
+      if (!isDisplay && d?.card) show({ kind: "card", card: d.card, gift: !!d.gift });
     };
     socket.on("trapCardAwarded", onAwarded);
     socket.on("trapCardGained", onGained);
@@ -649,16 +626,8 @@ export function TrapCardNotice({ socket, isDisplay, myPlayerId }) {
       <div className="ft-notice ft-notice-tv" key={note.key}>
         <span className="ft-notice-emoji">🎴</span>
         <span>
-          <b>{note.name}</b> отримує картку пастки для фінальної битви!
+          <b>{note.names.join(", ")}</b> {note.names.length > 1 ? "отримують по картці" : "отримує картку"} для фінальної битви!
         </span>
-      </div>
-    );
-  }
-  if (note.kind === "full") {
-    return (
-      <div className="ft-notice ft-notice-phone" key={note.key}>
-        <span className="ft-notice-emoji">🎴</span>
-        <span>У тебе вже {note.n} картки, це максимум. Нова не влізла.</span>
       </div>
     );
   }
@@ -667,8 +636,8 @@ export function TrapCardNotice({ socket, isDisplay, myPlayerId }) {
     <div className="ft-notice ft-notice-phone" key={note.key}>
       <span className="ft-notice-emoji">{c.emoji}</span>
       <span>
-        Ти виграв картку <b>«{c.name}»</b>!
-        <small>{c.text}. Знадобиться у фінальній битві.</small>
+        {note.gift ? "Картка на фінал:" : "Твоя нова картка:"} <b>«{c.name}»</b>!
+        <small>{c.text}{note.gift ? "" : ". Знадобиться у фінальній битві"}.</small>
       </span>
     </div>
   );

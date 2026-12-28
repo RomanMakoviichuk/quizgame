@@ -681,3 +681,6 @@ p.tw-lives.dead { margin: 0; font-weight: 800; font-size: 1.1rem; color: #ffd0d4
 @media (prefers-reduced-motion: reduce) {
   .tw-root * { animation: none !important; transition: none !important; }
 }
+/* the 3-2-1 before the next round: the text of the last one steps back behind the digit */
+.tw-mobile > * { transition: opacity 0.2s; }
+.tw-mobile:has(> .tw-countdown) > *:not(.tw-countdown) { opacity: 0.12; }

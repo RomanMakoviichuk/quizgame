@@ -1,9 +1,13 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { MINIGAMES, selectForRound } = require("./index");
+const { MINIGAMES, DISABLED, selectForRound } = require("./index");
 
 const ids = (list) => list.map((d) => d.ID);
-const ALL = ids(MINIGAMES);
+const ALL = ids(MINIGAMES).filter((id) => !DISABLED.has(id));
+
+test("«Повтори ритм» is switched off: never offered, in any round", () => {
+  for (let round = 1; round <= 9; round++) assert.ok(!ids(selectForRound(round, [])).includes("rhythm"));
+});
 
 test("a fresh game: every minigame is a candidate, in random order", () => {
   const firsts = new Set();

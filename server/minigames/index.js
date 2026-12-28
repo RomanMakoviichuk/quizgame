@@ -24,7 +24,7 @@
  *   colorTrap — 1+ player wrong, every living player plays (Stroop race, 3 rounds, traps and paint bombs)
  *   draw      — 1+ player wrong, every living player plays (draw a shape from memory, 3 rounds, scored in %)
  *   translate — 1+ player wrong, every living player plays («Translate or Die»: 30 s of English -> Ukrainian, level by difficulty)
- *   rhythm    — 1+ player wrong, every living player plays (repeat the snare rhythm from the TV, 3 rounds, scored in %)
+ *   rhythm    — 1+ player wrong, every living player plays (repeat the snare rhythm from the TV, 3 rounds, scored in %)   OFF (see DISABLED)
  *
  * Candidates — a minigame NEVER repeats within a game: only the ones not played
  * yet, in random order. From RARE_FROM_ROUND on, a RARE minigame still unplayed
@@ -56,6 +56,9 @@ const rhythm = require("./rhythm");
 
 const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine, globe, colorTrap, drawShape, translate, rhythm];
 
+// Switched off for now: never picked in a real game (MINIGAME_DEMO still runs them). Remove the id to switch it back on.
+const DISABLED = new Set(["rhythm"]);
+
 const REGISTRY = Object.fromEntries(MINIGAMES.map((def) => [def.ID, def]));
 
 function shuffle(list, rng) {
@@ -81,7 +84,7 @@ function selectForRound(roundIndex, history = [], rng = Math.random, { categoryN
 
   const played = new Set(history);
   const fits = (def) => !def.FOR_CATEGORY || categoryName == null || def.FOR_CATEGORY(categoryName);
-  const fresh = shuffle(MINIGAMES.filter((def) => !played.has(def.ID) && fits(def)), rng);
+  const fresh = shuffle(MINIGAMES.filter((def) => !DISABLED.has(def.ID) && !played.has(def.ID) && fits(def)), rng);
   if ((Number(roundIndex) || 1) < RARE_FROM_ROUND) return fresh;
   return [...fresh.filter((def) => def.RARE), ...fresh.filter((def) => !def.RARE)];
 }
@@ -90,4 +93,4 @@ function get(id) {
   return REGISTRY[id] || null;
 }
 
-module.exports = { REGISTRY, MINIGAMES, selectForRound, get };
+module.exports = { REGISTRY, MINIGAMES, DISABLED, selectForRound, get };

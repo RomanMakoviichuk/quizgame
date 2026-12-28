@@ -77,6 +77,11 @@ module.exports = {
     START_MAX: 15, // the rating leader: the middle of the track (EXIT / 2), never further
     MOVES: [4, 3, 2], // first three correct answers; tuned so a final lasts ~7-10 questions
     MOVE_OTHER_CORRECT: 1, // every later correct answer still moves: 4-3-2-1-1-1-1
+    DOOR_SLAM: 3, // the exit is locked: at the door one more correct answer opens it, a wrong one costs 3 cells
+    SECOND_WIND_GAP: 3, // this close to the darkness (or closer)...
+    SECOND_WIND: 2, // ...a correct answer moves 2 cells more
+    GRAB: 1, // each consumed player who answers correctly pulls the leading racer 1 cell back...
+    GRAB_MAX: 2, // ...2 at most per question
     ANSWER_MS: 10000,
     REVEAL_MS: 4500, // racers move (~1.5s), then the shadow advances and swallows (~3.4s)
     INTRO_MAX_MS: 30000, // fallback if the display never sends finalBattleIntroDone
@@ -84,11 +89,13 @@ module.exports = {
     DECK_SIZE: 40, // more than the darkness ever allows (it passes EXIT on step 13)
     SHORT_QUESTION_CHARS: 70, // shorter questions are dealt first
     DARKNESS_START: 2,
+    MERCY_STEPS: 20, // up to this question the darkness never takes the leading racer (with hard questions 1 final in 7 ended in a draw)
     /**
-     * Darkness pace, by participant count (one schedule fits 1-8 players with
-     * MOVES 4/3/2; simulated: avg 7-9 questions, 90% of games end by 9-11).
-     * After `grace` questions it advances `delta` per question, phase by phase:
-     * 2, 2, 4, 6, 8, 10, 13, 16, ..., 28, 31 -> past the exit on question 13.
+     * Darkness pace, by participant count (simulated: avg 8-9 questions, 90% of
+     * games end by 10-11). After `grace` questions it advances `delta` per
+     * question, phase by phase. Up to 3 players: 2, 2, 4, 6, 8, 10, 13, 16, ..., 31.
+     * With 4+ it bites early, there are enough players to lose: 2, 5, 8, 11, 13, 15,
+     * 17, 20, 23, ... In a small race the same pace would end in a draw too often.
      */
     /**
      * Trap cards (server/finalTraps.js). Minigame winners draw a random card; the
@@ -98,23 +105,24 @@ module.exports = {
      */
     TRAPS: {
       ENABLED: true,
-      HAND_MAX: 3, // a winner with a full hand (3) keeps the 3 they have and gets no new card
-      CATCH_UP: true, // the lowest rating at the start of the final draws one card
-      PICK_MS: 6000, // the holders choose a card and a target (all at once)
+      CATCH_UP: true, // whoever reaches the final without a single card draws one
+      PICK_MS: 7000, // the holders choose a card and a target (all at once)
       REVEAL_MS: 4500, // the TV shows who aimed at whom...
       WARD_MS: 3000, // ...and the targets have this long to use «Оберіг»
-      MAX_PER_TARGET: 3, // cards aimed at one player per question, all of different kinds
       SHIELD_AFTER: 2, // hit by this many: nobody may aim at them on the next question
-      TRIP_SELF: 4, // «Підніжка», first correct answer: +4 to yourself...
-      TRIP_OTHER: 3, // ...or -3 to the player you chose
-      TRAP_BACK: 2, // «Пастка»: guessed the target's move right -> 2 cells back
-      GUESSES: [0, 1, 2, 3, 4], // «Пастка»: how far the target moves this question
+      TRIP: 2, // «Підніжка»: a right answer doesn't move the target, a wrong one costs 2 cells
+      STEAL: 1, // «Крадіжка»: 1 cell from the target to you (simulated: 2 is twice as strong as any other card)
     },
     DARKNESS: [
       {
-        maxPlayers: Infinity,
+        maxPlayers: 3,
         grace: 2,
         phases: [{ untilStep: 6, delta: 2 }, { untilStep: Infinity, delta: 3 }],
+      },
+      {
+        maxPlayers: Infinity,
+        grace: 1,
+        phases: [{ untilStep: 4, delta: 3 }, { untilStep: 7, delta: 2 }, { untilStep: Infinity, delta: 3 }],
       },
     ],
   },

@@ -263,3 +263,10 @@
 @media (prefers-reduced-motion: reduce) {
   .bp-fog, .bp-title em, .bp-intro-demo, .bp-ring.hot b { animation: none; }
 }
+
+/* phone: six answers one under another on a narrow screen (a two-column button broke words
+   in the middle: «Намист-о»), and buttons big enough to hit on every phone */
+@media (max-width: 400px) {
+  .bp-mobile .bp-answers { grid-template-columns: 1fr; gap: 1svh; }
+}
+.bp-mobile .bp-answers > * { min-height: clamp(40px, 7svh, 64px); overflow-wrap: break-word; }

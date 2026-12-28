@@ -39,6 +39,8 @@ export default function TrueFalseMinigame({
   slotsById = {},
   contestantIds = [],
   statements = null,
+  results = null, // the phone's result screen after the time is up
+  myPlayerId = null,
 }) {
   const isDisplay = uiMode === "display";
   const videoRef = useRef(null);
@@ -413,7 +415,18 @@ export default function TrueFalseMinigame({
       {/* ------------------------------------------------ phone */}
       {!isDisplay && (
         <div className="tf-phone">
-          {!isActive && <p className="tf-wait">Очікуйте старту…</p>}
+          {!isActive && !results && <p className="tf-wait">Очікуйте старту…</p>}
+          {!isActive && results && (
+            <div className="tf-done">
+              <p className="tf-done-title">{contestantIds.includes(myPlayerId) ? "Твій результат" : "Раунд завершено"}</p>
+              {contestantIds.includes(myPlayerId) && (
+                <p className="tf-done-score">{results.minigameScores?.[myPlayerId] ?? 0}</p>
+              )}
+              <p className="tf-wait">
+                {(results.loserIds || []).includes(myPlayerId) ? "💔 мінус життя" : "Дивись підсумок на екрані"}
+              </p>
+            </div>
+          )}
           {instructing && (
             <div className="tf-phone-intro">
               {Brand({})}

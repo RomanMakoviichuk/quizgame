@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { cardOf } from "./FinalTraps";
+import { cardOf, groupCards } from "./FinalTraps";
 import "./MyCards.css";
 
 /**
@@ -13,16 +13,12 @@ import "./MyCards.css";
  */
 export default function MyCards({ socket, refreshKey }) {
   const [cards, setCards] = useState([]);
-  const [max, setMax] = useState(0);
   const [open, setOpen] = useState(false);
   const [fresh, setFresh] = useState(false); // a card just came: the pill glows once
 
   const ask = () =>
     socket?.emit("myTrapCards", {}, (r) => {
-      if (r?.ok && Array.isArray(r.cards)) {
-        setCards(r.cards);
-        if (r.max) setMax(r.max);
-      }
+      if (r?.ok && Array.isArray(r.cards)) setCards(r.cards);
     });
 
   // on mount, on each phase change (a new game starts with an empty hand; the final's
@@ -53,12 +49,7 @@ export default function MyCards({ socket, refreshKey }) {
   }, [socket]);
 
   // the same kind twice shows once, «×2»
-  const groups = [];
-  for (const k of cards) {
-    const g = groups.find((x) => x.kind === k);
-    if (g) g.n += 1;
-    else groups.push({ kind: k, n: 1 });
-  }
+  const groups = groupCards(cards);
 
   return (
     <div className={`mc ${open ? "open" : ""}`}>
@@ -102,10 +93,10 @@ export default function MyCards({ socket, refreshKey }) {
                 })}
               </ul>
             ) : (
-              <p className="mc-empty">Ще немає карток. Переможець міні-гри отримує картку.</p>
+              <p className="mc-empty">Ще немає карток. Їх дають за перші місця в міні-іграх, а хто не виграє жодної, отримає одну перед фіналом.</p>
             )}
             <p className="mc-foot">
-              Картки грають у фінальній гонці{max ? ` · тримати можна до ${max}` : ""}
+              Картки грають у фінальній гонці · збирай скільки завгодно, кинута картка згорає
             </p>
           </div>
         </>

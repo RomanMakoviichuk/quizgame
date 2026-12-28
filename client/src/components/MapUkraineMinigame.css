@@ -374,3 +374,11 @@
 .mu-map .rg { transition: fill 0.25s ease; }
 .mu-map .rg.hi { fill: #2a6fd6; stroke: #ffd500; stroke-width: 2.2; }
 .mu-map .rg.hi[style] { stroke: #2a6fd6 !important; } /* Kyiv city: no outline of its own */
+/* a sideways phone: the game takes the whole screen, not the upright column in the middle */
+.mu-root.mu-mobile.mu-land { position: fixed; inset: 0; width: auto; max-width: none; height: auto; }
+@media (max-height: 420px) {
+  .mu-land .mgf-howto { gap: 0.35rem; }
+  .mu-land .mgf-howto-facts { display: none; }
+  .mu-land .mgf-howto-goal { padding: 0.35rem 0.7rem; }
+  .mu-land .mgf-step { padding: 0.3rem 0.5rem; }
+}

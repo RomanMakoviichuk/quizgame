@@ -540,6 +540,7 @@ function App() {
 
   /** Freeze this device: game timers, CSS animations, and every playing video/audio. */
   function applyPause(by) {
+    if (gameClock.isPaused()) return;
     gameClock.pause();
     document.documentElement.classList.add("game-paused");
     const playing = [...document.querySelectorAll("video, audio")].filter((m) => !m.paused && !m.ended);
@@ -547,6 +548,12 @@ function App() {
     pausedMediaRef.current = playing;
     setPausedBy(by);
     setPaused(true);
+  }
+
+  /** Back after a dropped connection or a reload: the pause may have started or ended meanwhile. */
+  function syncPause(isPausedNow) {
+    if (isPausedNow) applyPause(null);
+    else if (gameClock.isPaused()) applyResume();
   }
 
   function applyResume() {
@@ -637,6 +644,7 @@ function App() {
             return;
           }
           saveDisplaySession({ roomCode: r.roomCode, token: tv.token });
+          syncPause(!!r.paused);
           setIsDisplay(true);
           setIsAdmin(false);
           setRoomCode(r.roomCode);
@@ -702,6 +710,7 @@ function App() {
           return;
         }
         saveSession({ roomCode: r.roomCode, playerId: r.playerId, token: r.token });
+        syncPause(!!r.paused);
         setRoomCode(r.roomCode);
         setPlayers(r.players || []);
         setPlayerId(r.playerId);
@@ -1642,6 +1651,14 @@ function App() {
     clearDisplaySession();
     if (gameClock.isPaused()) applyResume();
     setIntroStarted(false);
+    // the next game on this page starts from round 1 with its rules video and its own announcement
+    setRoundIndex(1);
+    setHasPlayedRulesVideo(false);
+    setPreRoundStage(null);
+    setIntroActiveMobile(false);
+    setSelectedAnswer(null);
+    announceDoneRef.current = false;
+    roundGapDoneRef.current = false;
     setGameState(GAME_PHASE.WAITING);
     setTrueFalseStart(false);
     setTrueFalseResultsPayload(null);
