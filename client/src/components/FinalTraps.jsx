@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./FinalTraps.css";
 import gameClock from "../game/gameClock";
 
@@ -332,115 +332,144 @@ export function cursedText(text, curses) {
 }
 
 // ink blot: a grid of ink cells over the answers (1 = full ink); a finger wipes
-// it off cell by cell, and the ink slowly flows back
+// it off cell by cell, and what is wiped stays clean
 const INK = {
   COLS: 14,
   ROWS: 12,
-  BRUSH: 0.13, // brush radius, share of the wider side
-  WIPE_PER_PX: 0.011, // ink taken off per pixel the finger travels (centre of the brush)
-  REFILL_PER_S: 0.1, // ink that flows back per second (to a cell not fully clean)
+  PAD: 12, // the splash reaches this far (px) outside the answers; same as the inset in the CSS
+  BRUSH: 0.13, // brush radius, share of the wider side (at most 0.3 of the other one)
+  RUB_PX: 3000, // the finger travels about this far to clean a blot of any size
+  MAX_PX_PER_MS: 1.4, // rubbing faster than this doesn't clean faster
+  CLEAN: 0.12, // less ink than this is gone for good
   BLOCK_TAP: 0.45, // a tap through more ink than this doesn't reach the answer
 };
 
+/** Paints the whole blot (w x h is the area with the answers) into its own canvas. */
+function paintBlot(w, h, dpr, seed) {
+  const P = INK.PAD;
+  const cv = document.createElement("canvas");
+  cv.width = Math.round((w + 2 * P) * dpr);
+  cv.height = Math.round((h + 2 * P) * dpr);
+  const ctx = cv.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, P * dpr, P * dpr);
+  const rnd = seeded(String(seed));
+  const edge = [];
+  const n = Math.round((w + h) / 16);
+  for (let k = 0; k < n; k++) {
+    const t = (k / n) * 2 * (w + h);
+    const [x, y] = t < w ? [t, 0] : t < w + h ? [w, t - w] : t < 2 * w + h ? [2 * w + h - t, h] : [0, 2 * (w + h) - t];
+    edge.push([Math.max(8, Math.min(w - 8, x)), Math.max(8, Math.min(h - 8, y)), 8 + rnd() * 10]);
+  }
+  const fill = (grow) => {
+    ctx.beginPath();
+    ctx.rect(4 - grow, 4 - grow, w - 8 + 2 * grow, h - 8 + 2 * grow);
+    for (const [x, y, r] of edge) {
+      ctx.moveTo(x + r + grow, y);
+      ctx.arc(x, y, r + grow, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  };
+  ctx.fillStyle = "#a58bff"; // the light rim that lifts the ink off the dark screen
+  fill(2);
+  const g = ctx.createLinearGradient(0, 0, w, h);
+  g.addColorStop(0, "#5a34d6");
+  g.addColorStop(0.5, "#3a1ba3");
+  g.addColorStop(1, "#260f78");
+  ctx.fillStyle = g;
+  fill(0);
+  for (let k = 0; k < 16; k++) {
+    // wet lumps with a glint
+    const x = 20 + rnd() * (w - 40);
+    const y = 16 + rnd() * (h - 32);
+    const r = 8 + rnd() * 20;
+    ctx.fillStyle = "rgba(20, 6, 70, 0.35)";
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.35, y - r * 0.45, r * 0.3, r * 0.13, -0.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  return cv;
+}
+
 /**
  * «Клякса»: covers its children with ink. Rubbing with a finger (or the mouse)
- * clears it in ~3-5 s of scrubbing; it seeps back while you wait. A tap goes
- * through to the answer only where the ink is thin.
+ * clears it in ~4-5 s; the cleaned part stays clean. A tap goes through to the
+ * answer only where the ink is thin.
  */
 export function InkBlot({ children, active, seed = "ink" }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const inkRef = useRef(null);
-  const drag = useRef({ down: false, x: 0, y: 0, moved: 0 });
+  const drag = useRef({ down: false, x: 0, y: 0, t: 0, moved: 0 });
+  const [hint, setHint] = useState(true);
 
   if (!inkRef.current) inkRef.current = new Float32Array(INK.COLS * INK.ROWS).fill(1);
-
-  // the shape of the blot: fixed splash offsets per cell, from the seed
-  const blobs = useMemo(() => {
-    const rnd = seeded(String(seed));
-    return Array.from({ length: INK.COLS * INK.ROWS }, () => ({
-      dx: (rnd() - 0.5) * 0.9,
-      dy: (rnd() - 0.5) * 0.9,
-      r: 0.75 + rnd() * 0.7,
-    }));
-  }, [seed]);
 
   useEffect(() => {
     if (!active) return undefined;
     inkRef.current.fill(1);
+    setHint(true);
+    const mask = document.createElement("canvas");
+    mask.width = INK.COLS;
+    mask.height = INK.ROWS;
+    const maskCtx = mask.getContext("2d");
+    const alpha = maskCtx.createImageData(INK.COLS, INK.ROWS);
+    let blot = null;
     let raf = 0;
-    let last = performance.now();
-    const draw = (now) => {
+    const draw = () => {
       const cv = canvasRef.current;
       const wrap = wrapRef.current;
-      if (cv && wrap) {
-        const w = wrap.clientWidth;
-        const h = wrap.clientHeight;
+      const w = wrap?.clientWidth;
+      const h = wrap?.clientHeight;
+      if (cv && w && h) {
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
-          cv.width = Math.round(w * dpr);
-          cv.height = Math.round(h * dpr);
+        if (!blot || blot.w !== w || blot.h !== h) {
+          blot = { w, h, cv: paintBlot(w, h, dpr, seed) };
+          cv.width = blot.cv.width;
+          cv.height = blot.cv.height;
         }
-        const ink = inkRef.current;
-        const dt = Math.min(0.2, (now - last) / 1000);
-        last = now;
-        if (!gameClock.isPaused()) {
-          for (let i = 0; i < ink.length; i++) if (ink[i] < 1) ink[i] = Math.min(1, ink[i] + INK.REFILL_PER_S * dt);
-        }
+        inkRef.current.forEach((a, i) => (alpha.data[i * 4 + 3] = Math.min(1, a * 1.25) * 255));
+        maskCtx.putImageData(alpha, 0, 0);
         const ctx = cv.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-        const cw = w / INK.COLS;
-        const ch = h / INK.ROWS;
-        for (let r = 0; r < INK.ROWS; r++) {
-          for (let c = 0; c < INK.COLS; c++) {
-            const i = r * INK.COLS + c;
-            const a = ink[i];
-            if (a <= 0.02) continue;
-            const b = blobs[i];
-            const x = (c + 0.5 + b.dx * 0.5) * cw;
-            const y = (r + 0.5 + b.dy * 0.5) * ch;
-            const rad = Math.max(cw, ch) * b.r;
-            const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
-            g.addColorStop(0, `rgba(8, 6, 22, ${Math.min(1, a * 1.15)})`);
-            g.addColorStop(0.6, `rgba(12, 8, 30, ${a * 0.95})`);
-            g.addColorStop(1, "rgba(12, 8, 30, 0)");
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(x, y, rad, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
+        ctx.globalCompositeOperation = "copy";
+        ctx.drawImage(blot.cv, 0, 0);
+        ctx.globalCompositeOperation = "destination-in";
+        ctx.drawImage(mask, 0, 0, cv.width, cv.height);
       }
       raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
-  }, [active, blobs]);
+  }, [active, seed]);
 
   const local = (e) => {
     const rect = wrapRef.current.getBoundingClientRect();
     return { x: e.clientX - rect.left, y: e.clientY - rect.top, w: rect.width, h: rect.height };
   };
 
-  const wipe = (x0, y0, x1, y1, w, h) => {
+  const wipe = (x0, y0, x1, y1, w, h, ms) => {
     const ink = inkRef.current;
     const dist = Math.hypot(x1 - x0, y1 - y0);
     if (dist <= 0) return;
-    const R = Math.max(w, h) * INK.BRUSH;
+    const R = Math.min(Math.max(w, h) * INK.BRUSH, Math.min(w, h) * 0.3);
+    const perPx = (3 * w * h) / (Math.PI * R * R * INK.RUB_PX); // the brush fades to its edge, like a cone
     const cw = w / INK.COLS;
     const ch = h / INK.ROWS;
     const steps = Math.max(1, Math.ceil(dist / 6));
     for (let s = 1; s <= steps; s++) {
       const px = x0 + ((x1 - x0) * s) / steps;
       const py = y0 + ((y1 - y0) * s) / steps;
-      const seg = dist / steps;
+      const seg = Math.min(dist, ms * INK.MAX_PX_PER_MS) / steps;
       for (let r = 0; r < INK.ROWS; r++) {
         for (let c = 0; c < INK.COLS; c++) {
           const d = Math.hypot((c + 0.5) * cw - px, (r + 0.5) * ch - py);
           if (d >= R) continue;
           const i = r * INK.COLS + c;
-          ink[i] = Math.max(0, ink[i] - INK.WIPE_PER_PX * seg * (1 - d / R));
+          const left = ink[i] - perPx * seg * (1 - d / R);
+          ink[i] = left < INK.CLEAN ? 0 : left;
         }
       }
     }
@@ -460,16 +489,18 @@ export function InkBlot({ children, active, seed = "ink" }) {
       className="ft-ink"
       onPointerDown={(e) => {
         const p = local(e);
-        drag.current = { down: true, x: p.x, y: p.y, moved: 0 };
+        drag.current = { down: true, x: p.x, y: p.y, t: e.timeStamp, moved: 0 };
       }}
       onPointerMove={(e) => {
         const d = drag.current;
         if (!d.down) return;
         const p = local(e);
-        wipe(d.x, d.y, p.x, p.y, p.w, p.h);
+        wipe(d.x, d.y, p.x, p.y, p.w, p.h, e.timeStamp - d.t);
+        d.t = e.timeStamp;
         d.moved += Math.hypot(p.x - d.x, p.y - d.y);
         d.x = p.x;
         d.y = p.y;
+        if (d.moved > 40) setHint(false);
       }}
       onPointerUp={() => (drag.current.down = false)}
       onPointerCancel={() => (drag.current.down = false)}
@@ -482,14 +513,18 @@ export function InkBlot({ children, active, seed = "ink" }) {
         if (wiped || inkAt(p.x, p.y, p.w, p.h) > INK.BLOCK_TAP) {
           e.preventDefault();
           e.stopPropagation();
+          if (!wiped) setHint(true); // tapped the ink instead of rubbing it
         }
       }}
     >
       {children}
       <canvas ref={canvasRef} className="ft-ink-canvas" aria-hidden />
-      <span className="ft-ink-hint" aria-hidden>
-        Стирай пальцем
-      </span>
+      {hint && (
+        <div className="ft-ink-hint" aria-hidden>
+          <span>👆</span>
+          <b>Зітри кляксу пальцем!</b>
+        </div>
+      )}
     </div>
   );
 }
