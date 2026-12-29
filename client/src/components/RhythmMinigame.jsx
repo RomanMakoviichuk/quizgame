@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./RhythmMinigame.css";
 import gameClock from "../game/gameClock";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 import { audioCtx, clickAt, fallbackUrls, playUrl, snareAt, unlockAudio } from "./rhythmAudio";
 
@@ -29,7 +29,6 @@ import { audioCtx, clickAt, fallbackUrls, playUrl, snareAt, unlockAudio } from "
  */
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
 const TIER = ["Простий ритм", "Складніший ритм", "Найскладніший ритм"];
@@ -482,13 +481,13 @@ export default function RhythmMinigame({
     else if (sKey.startsWith("r")) sfx("/assets/sounds/notification.mp3", 0.5);
     else if (sKey === "final") {
       playVictory(0.5);
-      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
+      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1600);
     }
   }, [sKey, results]);
   useEffect(() => {
     if (isDisplay || !isFinal || soundRef.current.myFinal) return;
     soundRef.current.myFinal = true;
-    if ((results.loserIds || []).includes(myPlayerId)) sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8);
+    if ((results.loserIds || []).includes(myPlayerId)) sfx(randomLose(), 0.8);
   }, [isDisplay, isFinal, results, myPlayerId]);
 
   useEffect(() => {

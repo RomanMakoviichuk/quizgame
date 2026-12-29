@@ -2,7 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./MathRushMinigame.css";
 import gameClock from "../game/gameClock";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
@@ -24,7 +24,6 @@ const SPRITE = (slot) =>
   `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const DEAD_SPRITE = (slot) =>
   `/assets/characters/dead/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const MUSIC = "/assets/minigames/math-rush/background.mp3"; // TV, the whole minigame
 const MUSIC_VOLUME = MINIGAME_MUSIC;
 const RIGHT_SOUND = "/assets/minigames/math-rush/click.mp3"; // phone, a right answer
@@ -46,7 +45,6 @@ function sfx(src, volume = 0.6) {
     /* audio unavailable */
   }
 }
-const randomLoseSound = () => LOSE_SOUNDS[Math.floor(Math.random() * LOSE_SOUNDS.length)];
 
 function Backdrop() {
   return (
@@ -281,11 +279,11 @@ export default function MathRushMinigame({
     if (isDisplay) {
       playVictory(0.5);
       if (loserId) {
-        const t = gameClock.setTimeout(() => sfx(randomLoseSound(), 0.8), 1600);
+        const t = gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1600);
         return () => gameClock.clearTimeout(t);
       }
     } else if (loserId && loserId === myPlayerId) {
-      sfx(randomLoseSound(), 0.8);
+      sfx(randomLose(), 0.8);
     }
   }, [isResults, isDisplay, results, myPlayerId]);
   useEffect(() => {

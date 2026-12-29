@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./BlurPictureMinigame.css";
 import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { FancyTitle, FilmFrame, HowTo, LensHero, Particles } from "./mgFancy";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -46,7 +46,6 @@ const SOUNDS = {
 const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, roundStart: 0.6, blurStep: 0.35, answer: 0.4, hurry: 0.5, reveal: 0.5, final: 0.6 };
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 /** Letters in the longest word of an answer: the button's font shrinks so that word fits on one line. */
 const longestWord = (text) => String(text || "").split(/[\s-]+/).reduce((n, w) => Math.max(n, w.length), 0);
@@ -362,7 +361,7 @@ export default function BlurPictureMinigame({
     else {
       if (pickSound(`${SOUND_DIR}/final.mp3`, SOUNDS.final)) sound("final");
       else playVictory(0.5);
-      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
+      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1600);
     }
   }, [sKey, results]);
   // TV: a click for every locked answer
@@ -380,7 +379,7 @@ export default function BlurPictureMinigame({
   useEffect(() => {
     if (isDisplay || !isFinal || soundRef.current.myFinal) return;
     soundRef.current.myFinal = true;
-    if ((results.loserIds || []).includes(myPlayerId)) sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8);
+    if ((results.loserIds || []).includes(myPlayerId)) sfx(randomLose(), 0.8);
   }, [isDisplay, isFinal, results, myPlayerId]);
 
   useEffect(() => {

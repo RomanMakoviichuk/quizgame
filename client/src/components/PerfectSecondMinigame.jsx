@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./PerfectSecondMinigame.css";
 import gameClock from "../game/gameClock";
-import { playVictory, randomVictory } from "../game/victory";
+import { playVictory, randomVictory, randomLose, randomResult } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
@@ -36,7 +36,9 @@ const SOUND = {
   land: "/assets/sounds/click.mp3",
   sweep: `${DIR}/sweep.mp3`, // the needle runs along the result's scale
   perfect: `${DIR}/perfect.mp3`, // somebody within 0.1 s
-  result: "/assets/sounds/result.mp3",
+  get result() {
+    return randomResult();
+  },
 };
 const FALLBACK = {
   [SOUND.start]: "/assets/sounds/bell.mp3",
@@ -46,7 +48,6 @@ const FALLBACK = {
   },
 };
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 13000; // the final board on the TV, then the game goes on
 const SCALE = { from: 7500, to: 12500 }; // the round result's time line (ms)
@@ -339,8 +340,8 @@ export default function PerfectSecondMinigame({
     soundRef.current.final = true;
     if (isDisplay) {
       sfx(SOUND.result, 0.45);
-      if ((results.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 2600);
-    } else if (amLoser) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1200);
+      if ((results.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 2600);
+    } else if (amLoser) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1200);
   }, [isFinal, isDisplay, amLoser, results]);
   useEffect(() => {
     if (!isFinal || !isDisplay || sceneDoneRef.current) return undefined;

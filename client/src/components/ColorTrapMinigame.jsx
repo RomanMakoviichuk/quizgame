@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import "./ColorTrapMinigame.css";
 import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { Drips, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -44,7 +44,6 @@ const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, roundStart: 
 void SOUND_DIR;
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
 
@@ -410,14 +409,14 @@ export default function ColorTrapMinigame({
     else {
       if (pickSound(`${SOUND_DIR}/final.mp3`, SOUNDS.final)) sound("final");
       else playVictory(0.5);
-      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
+      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1600);
     }
   }, [sKey, results]);
 
   useEffect(() => {
     if (isDisplay || !isFinal || soundRef.current.myFinal) return;
     soundRef.current.myFinal = true;
-    if ((results.loserIds || []).includes(myPlayerId)) sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8);
+    if ((results.loserIds || []).includes(myPlayerId)) sfx(randomLose(), 0.8);
   }, [isDisplay, isFinal, results, myPlayerId]);
 
   useEffect(() => {

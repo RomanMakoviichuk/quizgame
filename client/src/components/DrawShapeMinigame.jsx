@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import "./DrawShapeMinigame.css";
 import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { ChalkHero, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -44,7 +44,6 @@ const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, show: 0.6, d
 void SOUND_DIR;
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
 const GALLERY_MS = 12000; // the TV first shows every drawing of every round, then the final board
@@ -404,7 +403,7 @@ export default function DrawShapeMinigame({
     else {
       if (pickSound(`${SOUND_DIR}/final.mp3`, SOUNDS.final)) sound("final");
       else playVictory(0.5);
-      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
+      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1600);
     }
   }, [sKey, results]);
   const doneRef = useRef(0);
@@ -420,7 +419,7 @@ export default function DrawShapeMinigame({
   useEffect(() => {
     if (isDisplay || !isFinal || soundRef.current.myFinal) return;
     soundRef.current.myFinal = true;
-    if ((results.loserIds || []).includes(myPlayerId)) sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8);
+    if ((results.loserIds || []).includes(myPlayerId)) sfx(randomLose(), 0.8);
   }, [isDisplay, isFinal, results, myPlayerId]);
 
   useEffect(() => {

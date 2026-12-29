@@ -104,8 +104,8 @@ function createUsage(file = FILE, { log = IN_TESTS ? () => {} : console.log } = 
   }
 
   /**
-   * For things that take turns but can't always run (the minigames need a certain
-   * number of players): id -> the lap it was last played in. Whatever has the
+   * For things that take turns but can't always run (question topics; the minigames,
+   * which need a certain number of players): id -> the lap it was last played in. Whatever has the
    * lowest lap goes first; an id that couldn't run just keeps its place in front.
    */
   function laps(kind) {

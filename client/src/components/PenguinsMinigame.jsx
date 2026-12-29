@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "./PenguinsMinigame.css";
 import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 import { createMotion, moveMotion } from "../game/penguin3d";
 import { createPenguinScene, drawPenguin, PENGUIN_COLORS } from "../game/penguinScene";
@@ -32,7 +32,6 @@ const SOUNDS = {
   final: null, // null -> the game's victory sound
 };
 const VOLUME = { bump: 0.5, splash: 0.7, wave: 0.6, countdown: 0.4, go: 0.4, final: 0.6 };
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const FINAL_SCENE_MS = 10000;
 
 function sfx(src, volume = 0.6) {
@@ -290,7 +289,7 @@ export default function PenguinsMinigame({
 
   const iLost = !isDisplay && !!final && loserIds.includes(myPlayerId);
   useEffect(() => {
-    if (iLost) sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8);
+    if (iLost) sfx(randomLose(), 0.8);
   }, [iLost]);
 
   useEffect(() => {

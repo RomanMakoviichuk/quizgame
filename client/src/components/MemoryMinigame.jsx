@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./MemoryMinigame.css";
 import gameClock from "../game/gameClock";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose, randomResult } from "../game/victory";
 import { COLOR_IDS, MEMORY_COLORS, TintedItem, preloadTints, tintedUrl } from "../game/tintItem";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -22,7 +22,6 @@ import { MINIGAME_MUSIC } from "../game/loudness";
 const MUSIC = "/assets/minigames/memory/background.mp3";
 const MUSIC_VOLUME = MINIGAME_MUSIC;
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;
 // results scene: the right row flips in, then the scoreboard
 const REVEAL = { BOARD: 3200, HOLD: 9000 };
@@ -444,12 +443,12 @@ export default function MemoryMinigame({
   useEffect(() => {
     if (revealStage == null || soundRef.current[`r${revealStage}`]) return;
     soundRef.current[`r${revealStage}`] = true;
-    if (isDisplay && revealStage === 0) sfx("/assets/sounds/result.mp3", 0.45);
+    if (isDisplay && revealStage === 0) sfx(randomResult(), 0.45);
     if (revealStage === 1) {
       if (isDisplay) {
         playVictory(0.5);
-        if ((results.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1500);
-      } else if (amLoser) sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8);
+        if ((results.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1500);
+      } else if (amLoser) sfx(randomLose(), 0.8);
     }
   }, [revealStage, isDisplay, amLoser, results]);
   useEffect(() => {

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { HowTo } from "./mgFancy";
 import "./TapeMeasureMinigame.css";
 import gameClock from "../game/gameClock";
-import { randomVictory } from "../game/victory";
+import { randomVictory, randomLose, randomResult } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
@@ -43,13 +43,14 @@ const FALLBACK = {
   get [SOUND.perfect]() {
     return randomVictory();
   },
-  [SOUND.fail]: "/assets/sounds/lose/2.mp3",
+  get [SOUND.fail]() {
+    return randomLose();
+  },
   get [SOUND.fanfare]() {
     return randomVictory();
   },
 };
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 13000;
 // the round result on the TV: the tapes run out one by one, then the view zooms in on the target
@@ -690,7 +691,7 @@ export default function TapeMeasureMinigame({
       if (done.length) {
         const worst = done[done.length - 1];
         const big = done.length > 1 && worst.err >= 30;
-        gameClock.setTimeout(() => sfx(big ? SOUND.fail : done[0].err <= 1 ? SOUND.perfect : "/assets/sounds/result.mp3", 0.6), REVEAL.JOKE_AT);
+        gameClock.setTimeout(() => sfx(big ? SOUND.fail : done[0].err <= 1 ? SOUND.perfect : randomResult(), 0.6), REVEAL.JOKE_AT);
       }
     }
   }, [soundKey, result]);
@@ -700,8 +701,8 @@ export default function TapeMeasureMinigame({
     soundRef.current.final = true;
     if (isDisplay) {
       sfx(SOUND.fanfare, 0.55);
-      if ((results.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 2800);
-    } else if (amLoser) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1200);
+      if ((results.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 2800);
+    } else if (amLoser) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1200);
   }, [isFinal, isDisplay, amLoser, results]);
   useEffect(() => {
     if (!isFinal || !isDisplay || sceneDoneRef.current) return undefined;

@@ -1,4 +1,5 @@
-import { isPhoneDevice, setDeviceMode, isLiteVideo } from "./game/deviceMode";
+import { isPhoneDevice, isLiteVideo } from "./game/deviceMode";
+import { randomResult } from "./game/victory";
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { io } from "socket.io-client";
 import HorrorTimer from "./components/HorrorTimer";
@@ -57,7 +58,7 @@ const SOCKET_URL =
 // the game's public address: shown on the main menu and in the lobby (players open it on their phones)
 const PUBLIC_SITE = process.env.REACT_APP_PUBLIC_HOST || "whoiswho.top";
 
-// main screen (TV) or a player's gamepad — see game/deviceMode.js (/tv and /phone force it)
+// main screen (TV) or a player's gamepad — see game/deviceMode.js (/tv forces the TV)
 const isMobile = isPhoneDevice;
 
 // The phone remembers its seat (room, player, token) to come back after a reload
@@ -1204,7 +1205,7 @@ function App() {
       if (!isMobile()) {
         const a = resultAudioRef.current;
         if (a) {
-          a.currentTime = 0;
+          a.src = randomResult();
           a.play().catch(() => {});
         }
       }
@@ -1782,7 +1783,7 @@ function App() {
           <audio ref={bellRef} src="/assets/sounds/bell.mp3" preload="auto" />
           <audio ref={notificationRef} src="/assets/sounds/notification.mp3" preload="auto" />
           <audio ref={answerBeepRef} src="/assets/sounds/beep.mp3" preload="auto" />
-          <audio ref={resultAudioRef} src="/assets/sounds/result.mp3" preload="auto" />
+          <audio ref={resultAudioRef} preload="auto" />
           <audio ref={questionAudioRef} preload="auto" />
         </>
       )}
@@ -1867,9 +1868,6 @@ function App() {
             <a className="join-exam-link" href="/test">
               Тест від учителя? Введіть його код вище →
             </a>
-            <button type="button" className="join-device-switch" onClick={() => setDeviceMode("tv")}>
-              📺 Це телевізор? Відкрити як головний екран
-            </button>
           </form>
         </div>
       </div>

@@ -226,3 +226,20 @@ test("pickRoundsByDifficulty takes questions played before only when nothing els
   const { rounds } = pickRoundsByDifficulty(qs, "easy", 9, played);
   assert.ok(rounds.every((r) => !played.has(r.question.id)));
 });
+
+test("topics take turns: never two of one topic in a game, a big topic doesn't crowd out the rest", () => {
+  const usage = require("./usage").createUsage(null);
+  const size = (t) => (t < 3 ? 60 : 12); // 12 topics, three of them huge
+  const qs = Array.from({ length: 12 }, (_, t) => Array.from({ length: size(t) }, (_, i) => ({ ...mkQ(1, ["easy", "medium", "hard"][i % 3])[0], id: `t${t}-${i}`, text: `t${t}-${i}`, tags: [`t${t}`] }))).flat();
+  const asked = {};
+  for (let game = 0; game < 8; game++) {
+    const { rounds } = pickRoundsByDifficulty(qs, "mixed", 9, new Set(), usage.laps("x"));
+    const topics = rounds.map((r) => r.question.id.split("-")[0]);
+    assert.equal(new Set(topics).size, 9);
+    for (const t of topics) {
+      usage.markLap("x", t);
+      asked[t] = (asked[t] || 0) + 1;
+    }
+  }
+  assert.deepEqual(Object.values(asked), Array(12).fill(6), "72 questions, 6 of every topic");
+});

@@ -98,59 +98,96 @@ function uniqueByText(questions) {
   return out;
 }
 
-// no repeats between games (content/usage.js): one log per category — every
-// question of it (main rounds and the final) is played once before any comes back
-const usageKind = (categoryId) => `quiz:${categoryId}`;
+// no repeats between games (content/usage.js): every question of a topic (main rounds
+// and the final) is played once before any of them comes back
+// A question's topic is its first tag (фізика, музика…): topics take turns, and every
+// topic has its own log, so a big one can't fill the games once a small one is played out.
+const topicOf = (q) => (Array.isArray(q.tags) && q.tags[0]) || "";
+const usageKind = (categoryId, topic = "") => `quiz:${categoryId}${topic && `:topic:${topic}`}`;
+const topicsKind = (categoryId) => `topics:${categoryId}`;
+
+/** Map topic -> its questions, in the given order. */
+function byTopic(questions) {
+  const map = new Map();
+  for (const q of questions) {
+    if (!map.has(topicOf(q))) map.set(topicOf(q), []);
+    map.get(topicOf(q)).push(q);
+  }
+  return map;
+}
+
+/** The same questions, topics in turn (the order inside a topic is kept). */
+function mixTopics(questions) {
+  const lists = [...byTopic(questions).values()];
+  const out = [];
+  for (let i = 0; out.length < questions.length; i++) for (const l of lists) if (l[i]) out.push(l[i]);
+  return out;
+}
 const LEVELS = ["easy", "medium", "hard"];
 
-/** Ids of the category's questions already played in the current cycle. */
+/** Ids of the category's questions already played in the current cycle of their topic. */
 function playedSet(categoryId, questions = uniqueByText(store.getPlayableQuestions(categoryId))) {
-  const kind = usageKind(categoryId);
-  if (!usage.has(kind)) {
-    // the older logs were kept per difficulty: they open the category's cycle once
-    const before = LEVELS.flatMap((l) => [...usage.usedSet(`quiz:${categoryId}:${l}`)]);
-    const all = questions.map((q) => q.id);
-    const known = new Set(all);
-    const ids = [...new Set(before)].filter((id) => known.has(id));
-    if (ids.length && ids.length < all.length) usage.mark(kind, ids, all);
+  // the older logs (one per category, before that one per difficulty) open a topic's cycle once
+  const older = usage.has(usageKind(categoryId))
+    ? usage.usedSet(usageKind(categoryId))
+    : new Set(LEVELS.flatMap((l) => [...usage.usedSet(`quiz:${categoryId}:${l}`)]));
+  const played = new Set();
+  for (const [topic, list] of byTopic(questions)) {
+    const kind = usageKind(categoryId, topic);
+    if (!usage.has(kind)) {
+      const all = list.map((q) => q.id);
+      const ids = all.filter((id) => older.has(id));
+      if (ids.length && ids.length < all.length) usage.mark(kind, ids, all);
+    }
+    for (const id of usage.usedSet(kind)) played.add(id);
   }
-  return usage.usedSet(kind);
+  return played;
 }
 
 /** Log these questions as played (main rounds and every final-battle question). */
 function markPlayed(categoryId, ids, questions = uniqueByText(store.getPlayableQuestions(categoryId))) {
-  const kind = usageKind(categoryId);
-  const all = questions.map((q) => q.id);
-  const known = new Set(all);
-  const used = usage.usedSet(kind);
-  const mine = ids.filter((id) => known.has(id));
-  const fresh = mine.filter((id) => !used.has(id));
-  const again = mine.filter((id) => used.has(id));
-  // the last new ones close the cycle; a repeat then counts for the next one
-  if (fresh.length) usage.mark(kind, fresh, all);
-  if (again.length) usage.mark(kind, again, all);
+  for (const [topic, list] of byTopic(questions)) {
+    const kind = usageKind(categoryId, topic);
+    const all = list.map((q) => q.id);
+    const mine = ids.filter((id) => all.includes(id));
+    const used = usage.usedSet(kind);
+    const fresh = mine.filter((id) => !used.has(id));
+    const again = mine.filter((id) => used.has(id));
+    // the last new ones close the cycle; a repeat then counts for the next one
+    if (fresh.length) usage.mark(kind, fresh, all);
+    if (again.length) usage.mark(kind, again, all);
+  }
 }
 
 /**
  * Pure helper (unit-tested): like pickRounds, but every round takes a random
  * unused question of its wanted difficulty, falling back to the nearest one.
  * `playedIds`: questions played in earlier games — taken only when a pool has
- * nothing else left.
+ * nothing else left. Topics take turns: the ones not asked in this game first,
+ * then the ones that waited longest over the games (`laps`: topic -> lap).
  */
-function pickRoundsByDifficulty(questions, difficulty, count, playedIds = new Set()) {
+function pickRoundsByDifficulty(questions, difficulty, count, playedIds = new Set(), laps = {}) {
   if (!Array.isArray(questions) || questions.length < count) {
     return { error: NOT_ENOUGH_MESSAGE, available: questions ? questions.length : 0 };
   }
-  // per difficulty: the questions not played yet in this cycle, and the played ones
-  const fresh = { easy: [], medium: [], hard: [] };
-  const old = { easy: [], medium: [], hard: [] };
-  for (const q of cryptoShuffle(questions)) (playedIds.has(q.id) ? old : fresh)[levelOf(q)].push(q);
+  const pools = [...byTopic(cryptoShuffle(questions))].map(([topic, list]) => ({
+    topic,
+    asked: 0, // in this game
+    fresh: list.filter((q) => !playedIds.has(q.id)),
+    old: list.filter((q) => playedIds.has(q.id)),
+  }));
   // a new question of the nearest difficulty beats a repeat of the wanted one:
-  // nothing comes back before the whole category has been played
+  // nothing comes back before the whole topic has been played
   const chosen = roundPlan(normalizeGameDifficulty(difficulty), count).map((want) => {
-    const pref = PREFERENCE[want];
-    const from = pref.find((d) => fresh[d].length > 0);
-    return from ? fresh[from].pop() : old[pref.find((d) => old[d].length > 0)].pop();
+    const lap = (p) => laps[p.topic] || 0;
+    const hasWanted = (p) => p.fresh.some((q) => levelOf(q) === want);
+    const pool = pools
+      .filter((p) => p.fresh.length + p.old.length > 0)
+      .sort((a, b) => a.asked - b.asked || lap(a) - lap(b) || hasWanted(b) - hasWanted(a))[0];
+    const from = pool.fresh.length ? pool.fresh : pool.old;
+    const level = PREFERENCE[want].find((d) => from.some((q) => levelOf(q) === d));
+    pool.asked += 1;
+    return from.splice(from.findIndex((q) => levelOf(q) === level), 1)[0];
   });
   const rounds = chosen.map((q, i) => ({
     roundIndex: i + 1,
@@ -180,8 +217,13 @@ function getRounds(categoryId, difficulty = DEFAULT_GAME_DIFFICULTY) {
     return { error: "Категорія недоступна для гри." };
   }
   const questions = uniqueByText(store.getPlayableQuestions(categoryId));
-  const result = pickRoundsByDifficulty(questions, difficulty, TOTAL_ROUNDS, playedSet(categoryId, questions));
-  if (result.rounds) markPlayed(categoryId, result.rounds.map((r) => r.question.id), questions);
+  const result = pickRoundsByDifficulty(questions, difficulty, TOTAL_ROUNDS, playedSet(categoryId, questions), usage.laps(topicsKind(categoryId)));
+  if (result.rounds) {
+    const ids = result.rounds.map((r) => r.question.id);
+    markPlayed(categoryId, ids, questions);
+    const topics = new Set(questions.filter((q) => ids.includes(q.id)).map(topicOf));
+    for (const topic of topics) usage.markLap(topicsKind(categoryId), topic);
+  }
   return result;
 }
 
@@ -198,10 +240,9 @@ function pickFinalDeck(questions, usedIds = [], size = FINAL.DECK_SIZE, playedBe
   const short = (q) => (q.text || "").length <= FINAL.SHORT_QUESTION_CHARS;
   const fresh = cryptoShuffle(questions.filter((q) => !used.has(q.id) && !playedBefore.has(q.id)));
   const ordered = [
-    ...fresh.filter(short),
-    ...fresh.filter((q) => !short(q)),
-    ...cryptoShuffle(questions.filter((q) => !used.has(q.id) && playedBefore.has(q.id))),
-    ...cryptoShuffle(questions.filter((q) => used.has(q.id))),
+    ...mixTopics([...fresh.filter(short), ...fresh.filter((q) => !short(q))]),
+    ...mixTopics(cryptoShuffle(questions.filter((q) => !used.has(q.id) && playedBefore.has(q.id)))),
+    ...mixTopics(cryptoShuffle(questions.filter((q) => used.has(q.id)))),
   ];
   const deck = [];
   for (let i = 0; deck.length < size; i++) {

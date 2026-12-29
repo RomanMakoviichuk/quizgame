@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "./SiegeMinigame.css";
 import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 import { createSiegeScene } from "../game/siegeScene";
 import { HowTo } from "./mgFancy";
@@ -32,7 +32,6 @@ const SOUNDS = {
   final: null, // null -> the game's victory sound
 };
 const VOLUME = { shot: 0.6, boom: 0.5, split: 0.4, turn: 0.35, countdown: 0.4, final: 0.6 };
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 
 const TEAMS = ["blue", "red"];
 const OTHER = { blue: "red", red: "blue" };
@@ -441,7 +440,7 @@ export default function SiegeMinigame({
 
   const iLost = !isDisplay && !!final && (results.loserIds || []).includes(myPlayerId);
   useEffect(() => {
-    if (iLost) sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8);
+    if (iLost) sfx(randomLose(), 0.8);
   }, [iLost]);
 
   useEffect(() => {

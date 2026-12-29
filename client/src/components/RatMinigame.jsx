@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./RatMinigame.css";
 import gameClock from "../game/gameClock";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose, randomResult } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
@@ -35,7 +35,6 @@ const MUSIC_VOLUME = MINIGAME_MUSIC;
 // the k-th decision plays k.mp3 — the same sound whatever was chosen, so nothing leaks
 const DECISION_SOUND = (k) => `${DIR}/${((k - 1) % 8) + 1}.mp3`;
 const DECISION_VOLUME = 0.32; // decisions are a background cue, quieter than the music
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 200;
 
@@ -74,7 +73,6 @@ function sfx(src, volume = 0.6) {
     /* audio unavailable */
   }
 }
-const randomLoseSound = () => LOSE_SOUNDS[Math.floor(Math.random() * LOSE_SOUNDS.length)];
 
 // ---------------------------------------------------------------- drawn props
 
@@ -466,12 +464,12 @@ export default function RatMinigame({
       if (stage === 3) {
         if (outcome.scenario === "trust") playVictory(0.55);
         else {
-          sfx("/assets/sounds/result.mp3", 0.5);
-          gameClock.setTimeout(() => sfx(randomLoseSound(), 0.8), 1400);
+          sfx(randomResult(), 0.5);
+          gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1400);
         }
       }
     } else if (stage === 3 && amLoser) {
-      sfx(randomLoseSound(), 0.8);
+      sfx(randomLose(), 0.8);
     }
   }, [stage, isDisplay, outcome, amLoser]);
   useEffect(() => {

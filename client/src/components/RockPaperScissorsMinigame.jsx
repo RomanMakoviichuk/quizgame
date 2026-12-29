@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./RockPaperScissorsMinigame.css";
 import gameClock from "../game/gameClock";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
@@ -60,20 +60,9 @@ const RULE_SPOTLIGHT_MS = 2000; // 10 rules x 2s fit the 20s rules screen
 const TICK_MS = 250; // countdown / timer ring refresh — no need for more
 
 const MUSIC = "/assets/minigames/rps/background.mp3";
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const MUSIC_VOLUME = MINIGAME_MUSIC;
 
-// Lose sounds come from a shuffled bag: all four play before any repeats.
-let loseBag = [];
-let lastLose = null;
-function playLoseSound() {
-  if (!loseBag.length) {
-    loseBag = [...LOSE_SOUNDS].sort(() => Math.random() - 0.5);
-    if (loseBag.length > 1 && loseBag[0] === lastLose) loseBag.push(loseBag.shift());
-  }
-  lastLose = loseBag.shift();
-  sfx(lastLose, 0.85);
-}
+const playLoseSound = () => sfx(randomLose(), 0.85);
 
 function sfx(src, volume = 0.6) {
   try {

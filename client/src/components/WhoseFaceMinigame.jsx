@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./WhoseFaceMinigame.css";
 import gameClock from "../game/gameClock";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { FancyTitle, FilmFrame, HowTo, Particles } from "./mgFancy";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -50,7 +50,6 @@ const SOUNDS = {
 const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, roundStart: 0.6, tile: 0.25, answer: 0.4, hurry: 0.5, reveal: 0.5, final: 0.6 };
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
@@ -401,7 +400,7 @@ export default function WhoseFaceMinigame({
     else {
       if (pickSound(`${SOUND_DIR}/final.mp3`, SOUNDS.final)) sound("final");
       else playVictory(0.5);
-      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1600);
+      if ((results?.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1600);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sKey, results]);
@@ -418,7 +417,7 @@ export default function WhoseFaceMinigame({
   useEffect(() => {
     if (isDisplay || !isFinal || soundRef.current.myFinal) return;
     soundRef.current.myFinal = true;
-    if ((results.loserIds || []).includes(myPlayerId)) sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8);
+    if ((results.loserIds || []).includes(myPlayerId)) sfx(randomLose(), 0.8);
   }, [isDisplay, isFinal, results, myPlayerId]);
 
   useEffect(() => {

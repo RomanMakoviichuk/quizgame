@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { randomLose } from "../game/victory";
 import "./TrueFalseAftermath.css";
 import gameClock from "../game/gameClock";
 import FadeVideo from "./FadeVideo";
@@ -14,7 +15,6 @@ const SPRITE = (slot) =>
   `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const DEAD_SPRITE = (slot) =>
   `/assets/characters/dead/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 
 export default function TrueFalseAftermath({ data, onComplete, stylingDebug = false, slotsById = {} }) {
   const { minigameScores, namesById, livesById, contestantIds, loserIds } = data;
@@ -91,7 +91,7 @@ export default function TrueFalseAftermath({ data, onComplete, stylingDebug = fa
   useEffect(() => {
     if (!heartPhase || !loseSet.size) return;
     try {
-      const a = new Audio(LOSE_SOUNDS[Math.floor(Math.random() * LOSE_SOUNDS.length)]);
+      const a = new Audio(randomLose());
       a.volume = 0.8;
       a.play().catch(() => {});
     } catch {

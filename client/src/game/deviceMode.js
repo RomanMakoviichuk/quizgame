@@ -1,57 +1,30 @@
 /**
  * Is this device the main screen (TV) or a player's gamepad (phone)?
  *
- * Android Smart TVs say "Android" in their user agent and often report a narrow
- * viewport, so the old rule took them for phones. Now, in order:
- *   1. a choice made on this device: whoiswho.top/tv  or  /phone (also ?screen=tv|phone),
- *      or the switch link on the join screen / main menu — remembered in localStorage;
- *   2. a known TV user agent (Android TV, Google TV, Fire TV, Tizen, webOS, BRAVIA…);
- *   3. the old rule: narrow screen or a phone/tablet user agent → gamepad.
+ * Only the address can force it: whoiswho.top/tv or /phone (also ?screen=tv|phone).
+ * The address stays as typed, so a reload keeps it, and nothing is remembered:
+ * a phone that once opened as the TV must not stay one.
+ * Otherwise a phone always gets the gamepad: a narrow page, a mobile user agent,
+ * or a small touch screen (a phone in "desktop site" mode). An Android TV looks
+ * the same, so it needs /tv.
  */
-const KEY = "quizgame_device"; // "tv" | "phone"
 const TV_UA = /Android ?TV|Google ?TV|GoogleTV|SmartTV|SMART-TV|Smart TV|BRAVIA|\bAFT[A-Z0-9]|Tizen|Web0S|webOS.*TV|HbbTV|NetCast|CrKey|MiTV|MIBOX|VIDAA|\bTV\b|; TV|Large Screen/i;
-
-function readChoice() {
-  if (typeof window === "undefined") return null;
-  try {
-    const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
-    const q = new URLSearchParams(window.location.search).get("screen");
-    let pick = null;
-    if (path === "/tv" || q === "tv") pick = "tv";
-    else if (path === "/phone" || q === "phone") pick = "phone";
-    if (pick) {
-      window.localStorage.setItem(KEY, pick);
-      // a clean address afterwards (the game lives on "/")
-      window.history.replaceState(null, "", "/" + window.location.search.replace(/([?&])screen=(tv|phone)&?/, "$1").replace(/[?&]$/, ""));
-      return pick;
-    }
-    const saved = window.localStorage.getItem(KEY);
-    return saved === "tv" || saved === "phone" ? saved : null;
-  } catch {
-    return null;
-  }
-}
 
 function detect() {
   if (typeof window === "undefined") return "tv";
-  const choice = readChoice();
-  if (choice) return choice;
+  const path = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+  const forced = path === "/tv" || path === "/phone" ? path.slice(1) : new URLSearchParams(window.location.search).get("screen");
+  if (forced === "tv" || forced === "phone") return forced;
   const ua = navigator.userAgent || "";
-  if (TV_UA.test(ua)) return "tv";
-  return window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|webOS/i.test(ua) ? "phone" : "tv";
+  const touch = navigator.maxTouchPoints > 1;
+  const smallTouch = touch && Math.min(window.screen.width, window.screen.height) <= 600;
+  const iPad = touch && /Macintosh/.test(ua);
+  return window.innerWidth <= 768 || /Android|iPhone|iPad|iPod|webOS/i.test(ua) || smallTouch || iPad ? "phone" : "tv";
 }
 
 // decided once per page load: the whole app renders one way
 export const DEVICE = detect();
 export const isPhoneDevice = () => DEVICE === "phone";
-
-/** Switch this device for good (until switched back) and reload. */
-export function setDeviceMode(mode) {
-  try {
-    window.localStorage.setItem(KEY, mode);
-  } catch {}
-  window.location.replace("/");
-}
 
 /**
  * Video quality on the main screen. "lite" = 720p copies (media-lite/, made by

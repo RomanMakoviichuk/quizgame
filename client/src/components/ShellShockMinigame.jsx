@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./ShellShockMinigame.css";
 import gameClock from "../game/gameClock";
-import { playVictory } from "../game/victory";
+import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
@@ -24,7 +24,6 @@ import { MINIGAME_MUSIC } from "../game/loudness";
 const DIR = "/assets/minigames/shell-shock"; // optional sounds (README there); synthesized / shared ones otherwise
 const MUSIC = `${DIR}/background.mp3`;
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
-const LOSE_SOUNDS = [1, 2, 3, 4].map((n) => `/assets/sounds/lose/${n}.mp3`);
 const CUPS = ["c1", "c2", "c3"];
 const POS_NAME = ["ЛІВИЙ", "СЕРЕДНІЙ", "ПРАВИЙ"];
 const TICK_MS = 100;
@@ -617,7 +616,7 @@ export default function ShellShockMinigame({
     else if (phase === "answer") sfx("/assets/sounds/notification.mp3", 0.45);
     else if (phase === "result" && result) {
       const right = result.rows.filter((r) => r.correct).length;
-      gameClock.setTimeout(() => (right ? playVictory(0.42, 5000) : sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.6)), REVEAL.RIGHT + 300);
+      gameClock.setTimeout(() => (right ? playVictory(0.42, 5000) : sfx(randomLose(), 0.6)), REVEAL.RIGHT + 300);
     }
   }, [soundKey, phase, result]);
   const amLoser = isFinal && (results.loserIds || []).includes(myPlayerId);
@@ -626,8 +625,8 @@ export default function ShellShockMinigame({
     soundRef.current.final = true;
     if (isDisplay) {
       playVictory(0.5);
-      if ((results.loserIds || []).length) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 2800);
-    } else if (amLoser) gameClock.setTimeout(() => sfx(LOSE_SOUNDS[Math.floor(Math.random() * 4)], 0.8), 1200);
+      if ((results.loserIds || []).length) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 2800);
+    } else if (amLoser) gameClock.setTimeout(() => sfx(randomLose(), 0.8), 1200);
   }, [isFinal, isDisplay, amLoser, results]);
   useEffect(() => {
     if (!isFinal || !isDisplay || sceneDoneRef.current) return undefined;
