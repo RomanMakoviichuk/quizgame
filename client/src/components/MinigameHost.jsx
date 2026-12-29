@@ -17,6 +17,7 @@ import DrawShapeMinigame from "./DrawShapeMinigame";
 import TranslateMinigame from "./TranslateMinigame";
 import RhythmMinigame from "./RhythmMinigame";
 import WhoseFaceMinigame from "./WhoseFaceMinigame";
+import SiegeMinigame from "./SiegeMinigame";
 import PenguinsMinigame from "./PenguinsMinigame";
 
 /**
@@ -48,6 +49,7 @@ const MINIGAME_COMPONENTS = {
   translate: TranslateMinigame,
   rhythm: RhythmMinigame,
   faces: WhoseFaceMinigame,
+  siege: SiegeMinigame,
   penguins: PenguinsMinigame,
 };
 

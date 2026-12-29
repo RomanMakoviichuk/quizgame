@@ -57,9 +57,9 @@
     "semantic_hash": ""
   },
   "client/src/App.js": {
-    "mtime": 1798529635.9939268,
-    "seen": 1798529727.806645,
-    "ast_hash": "ddb6cdb145f896f77b8a62bd09cbc663",
+    "mtime": 1798532423.1031153,
+    "seen": 1798532508.9639697,
+    "ast_hash": "c4ad794f48a24952ff4e3d19ee039d39",
     "semantic_hash": ""
   },
   "client/src/components/BlurPictureMinigame.css": {
@@ -284,9 +284,9 @@
     "semantic_hash": ""
   },
   "client/src/components/MinigameHost.jsx": {
-    "mtime": 1798529635.995668,
-    "seen": 1798529727.806645,
-    "ast_hash": "d8f3f4a99caa44f4f139d3eba44b8825",
+    "mtime": 1798532423.1679335,
+    "seen": 1798532508.9639697,
+    "ast_hash": "25e144749da5ae5af3445a26a0d7433e",
     "semantic_hash": ""
   },
   "client/src/components/MyCards.css": {
@@ -737,9 +737,9 @@
     "semantic_hash": "f2cfb9a6c6be7ec5cc3689a0d1c48989"
   },
   "server/bots.js": {
-    "mtime": 1798529635.996675,
-    "seen": 1798529727.806645,
-    "ast_hash": "23672e26f932dd732c132017dbdae492",
+    "mtime": 1798532423.3141694,
+    "seen": 1798532508.9639697,
+    "ast_hash": "2e715d4ea7d19f4fab091420455b7184",
     "semantic_hash": ""
   },
   "server/clock.js": {
@@ -1004,9 +1004,9 @@
     "semantic_hash": ""
   },
   "server/media.js": {
-    "mtime": 1798489686.6665227,
-    "seen": 1798489721.276895,
-    "ast_hash": "2c77fdf7fe98399e0acba354babf0c0b",
+    "mtime": 1798532423.337239,
+    "seen": 1798532508.9645183,
+    "ast_hash": "b1016a3b9089473eaea46265bf50bd0e",
     "semantic_hash": ""
   },
   "server/media.test.js": {
@@ -1088,9 +1088,9 @@
     "semantic_hash": "3dc48578349ef3ba20c1193454d4f934"
   },
   "server/minigames/index.js": {
-    "mtime": 1798529635.996675,
-    "seen": 1798529727.806645,
-    "ast_hash": "166938514f59fca3e2ae7a2a0fa56313",
+    "mtime": 1798532423.360676,
+    "seen": 1798532508.9645183,
+    "ast_hash": "50c76efba26fb98aabce2ff3fd882712",
     "semantic_hash": ""
   },
   "server/minigames/index.test.js": {
@@ -2468,9 +2468,9 @@
     "semantic_hash": "e980454c52bc8b83764a9eea74ad1240"
   },
   "server/minigames/cardWinners.js": {
-    "mtime": 1798369544.193614,
-    "seen": 1798373199.9566727,
-    "ast_hash": "b51f10f68257c347cec5c4f4b47a154c",
+    "mtime": 1798532423.395996,
+    "seen": 1798532508.9645183,
+    "ast_hash": "8e3216e6227056af10b93147d8124501",
     "semantic_hash": ""
   },
   "server/minigames/cardWinners.test.js": {
@@ -5293,12 +5293,6 @@
     "ast_hash": "7fe3ddf5fef9322fe17c38fa5f19f959",
     "semantic_hash": ""
   },
-  "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {
-    "mtime": 1795712606.2854962,
-    "seen": 1798369152.3963625,
-    "ast_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc",
-    "semantic_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc"
-  },
   "client/public/assets/minigames/penguins/background.mp3": {
     "mtime": 1798529634.45872,
     "seen": 1798529727.8076434,
@@ -5321,6 +5315,180 @@
     "mtime": 1798529634.524728,
     "seen": 1798529727.8076434,
     "ast_hash": "2f2eec16f0a28d640754c0c79acf0e96",
+    "semantic_hash": ""
+  },
+  "client/src/components/SiegeMinigame.css": {
+    "mtime": 1798532423.2330554,
+    "seen": 1798532508.9639697,
+    "ast_hash": "93e3ca050e6a8f10f657bea9a5edc59c",
+    "semantic_hash": ""
+  },
+  "client/src/components/SiegeMinigame.jsx": {
+    "mtime": 1798532423.2033198,
+    "seen": 1798532508.9639697,
+    "ast_hash": "8f4031c5edde39d55f15432a714907b8",
+    "semantic_hash": ""
+  },
+  "client/src/game/siegeScene.js": {
+    "mtime": 1798532423.2740512,
+    "seen": 1798532508.9639697,
+    "ast_hash": "6413f244355f831704b5fc851ff8b9c9",
+    "semantic_hash": ""
+  },
+  "server/minigames/siege.js": {
+    "mtime": 1798532423.4344616,
+    "seen": 1798532508.9645183,
+    "ast_hash": "8c149d7e5392eb240555c86c3d30a8e2",
+    "semantic_hash": ""
+  },
+  "server/minigames/siege.test.js": {
+    "mtime": 1798532423.4720042,
+    "seen": 1798532508.9645183,
+    "ast_hash": "6f999e2e5bd248b2ed41524c7ad11818",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/README.md": {
+    "mtime": 1798532423.0102112,
+    "seen": 1798532508.9645183,
+    "ast_hash": "57364ff34ef683febcd0dd0d6d4d06fd",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/1.png": {
+    "mtime": 1798530171.0935285,
+    "seen": 1798532508.9645183,
+    "ast_hash": "d7f9afa68ec6740a947dfcba125bead6",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/2.png": {
+    "mtime": 1798530176.9234767,
+    "seen": 1798532508.9645183,
+    "ast_hash": "b92c14139c5d4adc1a7f81679d046bf4",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/3.png": {
+    "mtime": 1798530240.8231425,
+    "seen": 1798532508.9645183,
+    "ast_hash": "4e43f2a9699a2954a1e509d8b3fbef52",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/4.png": {
+    "mtime": 1798530302.533346,
+    "seen": 1798532508.9645183,
+    "ast_hash": "7e057a4d071fb3591fe01bb113731b70",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/5.png": {
+    "mtime": 1798530373.3294826,
+    "seen": 1798532508.9645183,
+    "ast_hash": "b98e7f11704e000488ad69526c7e79c9",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/6.png": {
+    "mtime": 1798530540.2198393,
+    "seen": 1798532508.9645183,
+    "ast_hash": "8dfb69f489cf6eed1d78ef098bbed156",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/7.png": {
+    "mtime": 1798530440.4196372,
+    "seen": 1798532508.9645183,
+    "ast_hash": "187ba6fd298bfba4dd433aba3c595ac0",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/8.png": {
+    "mtime": 1798530599.46548,
+    "seen": 1798532508.9645183,
+    "ast_hash": "f34453c3365b27f365258234c8b8f698",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/crew/1.webp": {
+    "mtime": 1798532423.0157652,
+    "seen": 1798532508.9645183,
+    "ast_hash": "a52f6eeba68c2194cf3684b6baad58d6",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/crew/2.webp": {
+    "mtime": 1798532423.0217736,
+    "seen": 1798532508.9645183,
+    "ast_hash": "91c28516c4746f8e46fa2158ea04a7c9",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/crew/3.webp": {
+    "mtime": 1798532423.0282862,
+    "seen": 1798532508.9645183,
+    "ast_hash": "ef9fb40e373c27b26d45e20ac9965068",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/crew/4.webp": {
+    "mtime": 1798532423.034323,
+    "seen": 1798532508.9645183,
+    "ast_hash": "ffe7aa7e169f666545e38b1e08ddc265",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/crew/5.webp": {
+    "mtime": 1798532423.0403287,
+    "seen": 1798532508.9645183,
+    "ast_hash": "53fbcf0bc2c65bb19f3d0cdc15998c20",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/crew/6.webp": {
+    "mtime": 1798532423.0458422,
+    "seen": 1798532508.9645183,
+    "ast_hash": "b1f8cd8ceda4c623e867e280ad7f563a",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/crew/7.webp": {
+    "mtime": 1798532423.0513635,
+    "seen": 1798532508.9645183,
+    "ast_hash": "ae95f16e3b1ff41401d4c0ab6f9ea215",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/crew/8.webp": {
+    "mtime": 1798532423.056883,
+    "seen": 1798532508.9645183,
+    "ast_hash": "9c490b140c500d8b4842fa72eff7966f",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/background.mp3": {
+    "mtime": 1798532100.2332127,
+    "seen": 1798532508.9650269,
+    "ast_hash": "e8482376065be813a5b1ab312e001619",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/shot.mp3": {
+    "mtime": 1798531702.372813,
+    "seen": 1798532508.9650269,
+    "ast_hash": "4df61703afe74c8c29780ddcf857b4e9",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/start.mp3": {
+    "mtime": 1798531814.2635112,
+    "seen": 1798532508.9650269,
+    "ast_hash": "dff46316eb17d99eab5abe00f1de2115",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {
+    "mtime": 1795712606.2854962,
+    "seen": 1798369152.3963625,
+    "ast_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc",
+    "semantic_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc"
+  },
+  "client/public/assets/minigames/siege/background.mp3": {
+    "mtime": 1798532423.0092044,
+    "seen": 1798532508.9650269,
+    "ast_hash": "d1c606936e8c500438642200a769fa6d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/shot.mp3": {
+    "mtime": 1798532423.0578818,
+    "seen": 1798532508.9650269,
+    "ast_hash": "290ce7fb488b64625f2dbdb0b1fcb46b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/start.mp3": {
+    "mtime": 1798532423.0578818,
+    "seen": 1798532508.9650269,
+    "ast_hash": "82008b0ccc627a3db6c65f80a4e1785d",
     "semantic_hash": ""
   },
   "client/package-lock.json": {

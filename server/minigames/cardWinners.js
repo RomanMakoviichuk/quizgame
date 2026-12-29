@@ -10,6 +10,7 @@
  *   rps       the last one standing, then whoever was knocked out latest
  *   hotBomb   the survivors, by accepted words
  *   tugOfWar  the winning team, by pulls
+ *   siege     the winning team, by damage done
  *   rat       only the lone rat (a team result has no places)
  */
 const paidPlaces = (players) => (players >= 8 ? 3 : players >= 4 ? 2 : 1);

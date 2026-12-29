@@ -28,6 +28,7 @@ const mapUkraine = require("./minigames/mapUkraine");
 let MAP_CITIES = null;
 const mapCities = () => (MAP_CITIES = MAP_CITIES || mapUkraine.loadCatalog());
 const globe = require("./minigames/globe");
+const siege = require("./minigames/siege");
 const penguins = require("./minigames/penguins");
 let GLOBE_COUNTRIES = null;
 const globeCountries = () => (GLOBE_COUNTRIES = GLOBE_COUNTRIES || globe.loadCatalog());
@@ -362,6 +363,17 @@ function wire(bot) {
     const choice = knows && Number.isInteger(right) ? right : Math.floor(Math.random() * n);
     const wait = Number(d.startAt) - Number(d.serverNow) + (knows ? rnd(1500, 7000) : rnd(5000, 12500));
     later(wait, () => mg("faces:answer", { index: d.index, choice }));
+  });
+  // Передряга: turns the barrel for a while, then shoots roughly at the enemy crown
+  s.on("siege:turn", (d) => {
+    if (!bot.inMg || bot.mgId !== "siege" || (d.locked || []).includes(bot.id) || Math.random() < 0.05) return;
+    const live = getRoom(bot.roomCode)?.minigame;
+    const shot = live?.siege && siege.botShot(live, bot.id, 0.1);
+    if (!shot) return;
+    const wait = Number(d.aimStart) - Number(d.serverNow) + rnd(2000, 8000);
+    later(wait * 0.5, () => mg("siege:aim", { angle: shot.angle * 0.8 }));
+    later(wait * 0.8, () => mg("siege:aim", { angle: shot.angle }));
+    later(wait, () => mg("siege:fire", { turn: d.turn, ...shot }));
   });
   // Пінгвіни на крижині: looks at the ice several times a second and decides whether to hold the button
   s.on("peng:go", () => {
