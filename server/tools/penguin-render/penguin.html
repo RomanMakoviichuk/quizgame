@@ -1,0 +1,147 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#cfe6f2"><script>
+/* An emperor penguin as a signed distance field, rendered to sprite sheets. */
+const FS=`#version 300 es
+precision highp float; out vec4 o;
+uniform vec2 res; uniform float yaw,phase,run; uniform int layer; uniform vec2 org;
+const float EL=0.5944; // asin(0.56): the camera of the game
+float h1(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float ell(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
+float cap(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 pa=p-a,ba=b-a;float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*h)-mix(r1,r2,h);}
+mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+vec3 body(vec3 p){ // world -> body: waddle and lean
+ float w=sin(phase);
+ p.x-=w*.03*run; p.y-=.02+abs(cos(phase))*.018*run;
+ p.xy=R(-w*.13*run)*p.xy; p.yz=R(.03+.24*run)*p.yz; return p;}
+vec3 headp(vec3 q){ q-=vec3(0,.945,.0); q.yz=R(-.02-.17*run)*q.yz; return q;}
+vec3 flip(vec3 q,out float s){ s=sign(q.x);q.x=abs(q.x);
+ q-=vec3(.205,.80,-.01); float fl=.17+run*(.72+.16*sin(phase*2.+s)); q.xy=R(fl)*q.xy; q.yz=R(run*.45)*q.yz; return q;}
+vec2 U(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 map(vec3 p){
+ vec3 q=body(p);
+ float d=ell(q-vec3(0,.42,-.01),vec3(.262,.40,.245));
+ d=smin(d,ell(q-vec3(0,.62,.012),vec3(.222,.33,.205)),.14);
+ d=smin(d,ell(q-vec3(0,.86,.0),vec3(.118,.17,.118)),.12);
+ vec3 h=headp(q);
+ d=smin(d,ell(h-vec3(0,.10,.022),vec3(.098,.098,.125)),.07);
+ d=smin(d,cap(q,vec3(0,.13,-.2),vec3(0,.02,-.33),.07,.018),.09);
+ // the thighs over the feet
+ d=smin(d,ell(vec3(abs(q.x)-.12,q.y-.12,q.z-.03),vec3(.105,.11,.13)),.08);
+ d+=(ns(q*vec3(70,22,70))-.5)*.0035;
+ vec2 m=vec2(d,1.);
+ // beak: long, thin, bent down at the tip
+ float b=cap(h,vec3(0,.095,.12),vec3(0,.082,.225),.029,.018);
+ b=smin(b,cap(h,vec3(0,.082,.225),vec3(0,.058,.285),.017,.006),.02);
+ m=U(m,vec2(b,2.));
+ vec3 e=vec3(abs(h.x)-.084,h.y-.122,h.z-.078); m=U(m,vec2(length(e)-.0175,3.));
+ float s; vec3 f=flip(q,s);
+ f.z+=.03*smoothstep(0.,-.45,f.y);
+ float fd=ell(f-vec3(.012,-.21,0),vec3(.034,.255,.078+.02*smoothstep(-.35,0.,f.y)));
+ fd=smin(fd,ell(f-vec3(-.01,-.02,0),vec3(.05,.08,.08)),.05);
+ m=U(m,vec2(fd*.8,4.));
+ // feet: three toes with claws
+ for(int i=0;i<2;i++){ float k=i==0?-1.:1.; float st=sin(phase)*k*run;
+  vec3 g=p-vec3(k*.115,.028+max(0.,-st)*.06,.06+cos(phase)*k*.075*run);
+  g.yz=R(max(0.,-st)*.5)*g.yz; g.xz=R(k*.18)*g.xz;
+  float t=ell(g-vec3(0,.012,-.02),vec3(.058,.034,.08));
+  for(int j=-1;j<=1;j++){ vec3 tip=vec3(float(j)*.055,-.006,.125-abs(float(j))*.02);
+   t=smin(t,cap(g,vec3(float(j)*.022,.006,.01),tip,.026,.017),.025);
+   m=U(m,vec2(cap(g,tip+vec3(0,.004,.008),tip+vec3(0,-.012,.04),.010,.003),6.)); }
+  t+=(ns(g*90.)-.5)*.004;
+  m=U(m,vec2(t,5.)); }
+ // the wool scarf: two turns and one end on the chest
+ vec3 c=q-vec3(0,.842,.004); c.yz=R(-.16)*c.yz; float an=atan(c.x,c.z);
+ float rr=length(c.xz); float kn=.0055*sin(an*46.)*1.;
+ float t1=length(vec2(rr-.146,(c.y+.026)*.85))-.048-kn*sin(c.y*150.+an*46.)*.7;
+ float t2=length(vec2(rr-.132,(c.y-.030)*.85))-.041-kn*sin(c.y*150.+an*46.)*.7;
+ float sc=min(t1,t2);
+ vec3 e1=q-vec3(0,.81,.195);
+ float zz=e1.z-.045*smoothstep(0.,-.2,e1.y);
+ vec3 bx=abs(vec3(e1.x,e1.y+.115,zz))-vec3(.040,.115,.008);
+ float en=length(max(bx,0.))+min(max(bx.x,max(bx.y,bx.z)),0.)-.013-.003*sin(e1.x*150.)*sin(e1.y*150.);
+ // fringe
+ if(e1.y<-.225){en+=.007*(1.+sin(e1.x*330.));}
+ sc=smin(sc,en*.8,.02);
+ m=U(m,vec2(sc*.8,7.));
+ return m;}
+vec3 nor(vec3 p){vec2 e=vec2(.0012,0);float d=map(p).x;return normalize(vec3(map(p+e.xyy).x-d,map(p+e.yxy).x-d,map(p+e.yyx).x-d));}
+float ao(vec3 p,vec3 n){float a=0.,s=1.;for(int i=1;i<6;i++){float h=.022*float(i);a+=(h-map(p+n*h).x)*s;s*=.75;}return clamp(1.-3.2*a,0.,1.);}
+float sh(vec3 p,vec3 l){float r=1.,t=.025;for(int i=0;i<28;i++){float d=map(p+l*t).x;r=min(r,9.*d/t);t+=clamp(d,.012,.08);if(r<.01||t>1.4)break;}return clamp(r,0.,1.);}
+vec4 shade(vec2 fc){
+ vec2 uv=vec2((fc.x-res.x*.5)/150.,(fc.y-res.y*.115)/150.); // the point (0,0,0) stands at 11.5% of the height
+ vec3 vd=vec3(0,-sin(EL),-cos(EL)), up=vec3(0,cos(EL),-sin(EL));
+ vec3 ro=vec3(uv.x,0,0)+up*uv.y-vd*3.; 
+ float cy=cos(yaw),sy=sin(yaw); mat3 M=mat3(cy,0,sy, 0,1,0, -sy,0,cy); // turn the camera, not the penguin
+ vec3 r0=M*ro,rd=M*vd;
+ float t=1.6; vec2 m; bool hit=false;
+ for(int i=0;i<170;i++){m=map(r0+rd*t);if(m.x<.0007){hit=true;break;}t+=m.x*.72;if(t>4.6)break;}
+ if(!hit)return vec4(0);
+ vec3 p=r0+rd*t,n=nor(p); int id=int(m.y+.5);
+ vec3 q=body(p),h=headp(q);
+ vec3 col; float gl=.12,sp=18.;
+ if(id==1){
+  float an=atan(abs(q.x),q.z);              // 0 in front, PI behind
+  float fe=ns(q*vec3(95,26,95)), fb=ns(q*vec3(38,60,38));
+  vec3 back=mix(vec3(.035,.045,.062),vec3(.15,.175,.215),fe*.65+.2*smoothstep(.2,.8,fb)); // slate feathers with pale tips
+  vec3 belly=vec3(.93,.92,.885)-.07*fe;
+  float edge=1.42+.10*sin(q.y*7.)-.25*smoothstep(.62,.8,q.y)+(fe-.5)*.16;
+  float w=smoothstep(edge+.06,edge-.06,an);
+  belly=mix(belly,vec3(.97,.83,.42),smoothstep(.55,.80,q.y)*.62);       // the lemon chest
+  col=mix(back,belly,w);
+  col=mix(col,vec3(.018,.022,.032),smoothstep(.09,.02,abs(an-edge-.05))*.8*smoothstep(.15,.3,q.y)); // the black line between
+  // the head is black, with a golden patch behind the ear
+  float hd=smoothstep(.855,.90,q.y+.05*smoothstep(1.2,.3,an));
+  col=mix(col,vec3(.022,.026,.036)+.035*fe,hd);
+  vec3 ep=vec3(abs(h.x)-.088,h.y-.045,h.z+.012); ep.yz=R(-.35)*ep.yz;
+  float ear=smoothstep(1.15,.7,length(ep/vec3(.075,.082,.042))+(fe-.5)*.25);
+  col=mix(col,mix(vec3(1.,.50,.06),vec3(1.,.80,.30),smoothstep(.03,-.07,ep.y)),ear);
+  gl=mix(.30,.06,w); sp=14.;
+ }else if(id==2){ col=vec3(.03,.03,.04); float st=smoothstep(.010,.0,abs(h.y-.074+(h.z-.12)*.12)); col=mix(col,vec3(.93,.42,.30),st*smoothstep(.10,.13,h.z)*smoothstep(.27,.22,h.z)); gl=.6;sp=50.; }
+ else if(id==3){ col=vec3(.05,.022,.012);gl=2.6;sp=70.; }
+ else if(id==4){ float s; vec3 f=flip(q,s); float fe=ns(f*vec3(80,40,120)); float in_=smoothstep(.004,-.012,f.x-.012);
+  col=mix(vec3(.04,.05,.068)+.11*fe,vec3(.86,.86,.84)-.08*fe,in_*smoothstep(.074,.055,abs(f.z)));gl=.25;sp=16.; }
+ else if(id==5){ col=vec3(.075,.07,.075)+.07*ns(p*110.);gl=.35;sp=22.; }
+ else if(id==6){ col=vec3(.03);gl=.7;sp=40.; }
+ else { col=vec3(.80)+.16*ns(q*140.); gl=.03; }
+ vec3 V=-rd;
+ vec3 L=normalize(M*vec3(0,.80,.62)), S1=normalize(M*vec3(.85,.45,-.45)), S2=normalize(M*vec3(-.85,.45,-.45));
+ float a=ao(p,n), k=max(dot(n,L),0.)*mix(.35,1.,sh(p+n*.004,L));
+ float wrap=max(0.,(dot(n,L)+.4)/1.4);
+ vec3 amb=mix(vec3(.62,.76,.90),vec3(.66,.80,1.0),n.y*.5+.5); // the ice lights it from below as well
+ vec3 c=col*(amb*.62*a+vec3(1.02,.98,.92)*(k*.80+wrap*.10*a));
+ float rim=pow(1.-max(dot(n,V),0.),3.);
+ c+=vec3(.55,.78,1.)*rim*(max(dot(n,S1),0.)+max(dot(n,S2),0.))*.55*a;
+ c+=vec3(1.)*gl*pow(max(dot(reflect(-L,n),V),0.),sp)*mix(.4,1.,a);
+ if(id==7) c=vec3(dot(c,vec3(.333)));
+ c=c/(1.+c*.12); c=pow(clamp(c,0.,1.),vec3(1./1.9));
+ bool scarf=id==7;
+ if(layer==1&&!scarf)return vec4(0);
+ if(layer==0&&scarf)return vec4(c*0.0+vec3(.1),1.); // a dark hole under the scarf layer
+ return vec4(c,1.);}
+void main(){ vec4 s=vec4(0);vec2 fc=gl_FragCoord.xy-org;
+ for(int i=0;i<4;i++)for(int j=0;j<4;j++){vec4 c=shade(fc+(vec2(i,j)+.5)/4.-.5);s+=vec4(c.rgb*c.a,c.a);}
+ o=s/16.; }`;
+const W=176,H=200;
+const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+const gl=cv.getContext('webgl2',{premultipliedAlpha:true,preserveDrawingBuffer:true,alpha:true});
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const u=n=>gl.getUniformLocation(pr,n);
+function frame(yaw,run,phase,layer){gl.viewport(0,0,W,H);gl.uniform2f(u('res'),W,H);gl.uniform2f(u('org'),0,0);gl.uniform1f(u('yaw'),yaw);gl.uniform1f(u('run'),run);gl.uniform1f(u('phase'),phase);gl.uniform1i(u('layer'),layer);gl.drawArrays(gl.TRIANGLES,0,3);return cv}
+const COL=["#ff4d4d","#3d9bff","#ffd23a","#4fd068","#c56bff","#ff8f2b","#35e0d0","#ff7ac0"];
+const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const tc=tmp.getContext('2d');
+function tinted(x,X,Y,yaw,run,ph,c,z=1){x.drawImage(frame(yaw,run,ph,0),X,Y,W*z,H*z);tc.globalCompositeOperation='copy';tc.drawImage(frame(yaw,run,ph,1),0,0);tc.globalCompositeOperation='multiply';tc.fillStyle=c;tc.fillRect(0,0,W,H);tc.globalCompositeOperation='destination-in';tc.drawImage(cv,0,0);x.drawImage(tmp,X,Y,W*z,H*z)}
+// yaw 0 = towards the viewer, + = to the viewer's right
+function demo(){const d=document.createElement('canvas');d.width=1500;d.height=690;document.body.replaceChildren(d);const x=d.getContext('2d');
+ [0,.5,1.1,1.57,2.2,2.8,3.14].forEach((a,i)=>{tinted(x,i*180,0,a,0,0,COL[i]);tinted(x,i*180,200,a,1,i*1.0,COL[(i+3)%8])});
+ tinted(x,1230,0,.45,0,0,COL[1],1.6);tinted(x,1230,330,.9,1,1.2,COL[0],1.6);}
+const DIRS=25,ROW=16,RUN=6;
+async function sheets(){const n=DIRS*(RUN+1);for(const layer of [0,1]){const d=document.createElement('canvas');d.width=ROW*W;d.height=Math.ceil(n/ROW)*H;const x=d.getContext('2d');
+ for(let i=0;i<n;i++){const st=Math.floor(i/DIRS),a=(i%DIRS)/(DIRS-1)*Math.PI;x.drawImage(frame(a,st?1:0,st?(st-1)/RUN*Math.PI*2:0,layer),(i%ROW)*W,Math.floor(i/ROW)*H)}
+ const b=await new Promise(r=>d.toBlob(r,'image/webp',.88));await fetch(layer?'/scarf.webp':'/penguin.webp',{method:'POST',body:b})}
+ return 'saved'}
+try{demo()}catch(e){document.body.innerText=e.message}
+</script>

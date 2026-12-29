@@ -28,6 +28,7 @@ const mapUkraine = require("./minigames/mapUkraine");
 let MAP_CITIES = null;
 const mapCities = () => (MAP_CITIES = MAP_CITIES || mapUkraine.loadCatalog());
 const globe = require("./minigames/globe");
+const penguins = require("./minigames/penguins");
 let GLOBE_COUNTRIES = null;
 const globeCountries = () => (GLOBE_COUNTRIES = GLOBE_COUNTRIES || globe.loadCatalog());
 const BOMB_WORDS = {};
@@ -361,6 +362,19 @@ function wire(bot) {
     const choice = knows && Number.isInteger(right) ? right : Math.floor(Math.random() * n);
     const wait = Number(d.startAt) - Number(d.serverNow) + (knows ? rnd(1500, 7000) : rnd(5000, 12500));
     later(wait, () => mg("faces:answer", { index: d.index, choice }));
+  });
+  // Пінгвіни на крижині: looks at the ice several times a second and decides whether to hold the button
+  s.on("peng:go", () => {
+    if (!bot.inMg || bot.mgId !== "penguins") return;
+    clearInterval(bot.pengTimer);
+    const mood = { until: 0 };
+    let down = false;
+    bot.pengTimer = setInterval(() => {
+      const live = getRoom(bot.roomCode)?.minigame;
+      if (!s.connected || !live?.peng || live.resolved) return clearInterval(bot.pengTimer);
+      const want = penguins.botHold(live, bot.id, mood);
+      if (want !== down) mg("peng:hold", { down: (down = want) });
+    }, 130);
   });
   // Вгадай мелодію: the bot can't hear — it guesses at a random moment
   s.on("tune:round", (d) => {

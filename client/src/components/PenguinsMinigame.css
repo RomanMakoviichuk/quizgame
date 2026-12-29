@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playpen+Sans:wght@400;500;600;700;800&display=swap");
+
+/* «Пінгвіни на крижині» — the fonts and panels of the other minigames on a polar night; the ice is a canvas (game/penguinScene.js) */
+.pg-root {
+  --pg-title: "Bebas Neue", "Oswald", Georgia, serif;
+  --pg-text: "Playpen Sans", cursive;
+  --pg-ice: #a8e4ff;
+  --pg-gold: #ffd98a;
+  --pg-panel: rgba(5, 16, 36, 0.8);
+  --pg-me: #3d9bff;
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: linear-gradient(180deg, #060a1c 0%, #12385a 55%, #051a33 100%);
+  color: #eaf6ff;
+  font-family: var(--pg-text);
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.pg-root p { margin: 0; }
+.pg-title {
+  margin: 0;
+  font-family: var(--pg-title);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 11vh, 8rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #fff;
+  text-shadow: 0 0.05em 0.25em rgba(0, 20, 50, 0.9);
+}
+.pg-title .acc { color: var(--pg-ice); }
+.pg-head.small .pg-title { font-size: clamp(1.6rem, 5vh, 3.4rem); }
+.pg-muted { font-weight: 600; font-size: clamp(1rem, 2.4vh, 1.3rem); opacity: 0.92; }
+.pg-bird { display: block; }
+
+/* ================================================================== TV */
+.pg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pg-intro {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2vh;
+  background: radial-gradient(ellipse at center, rgba(3, 10, 26, 0.76), rgba(2, 6, 18, 0.9));
+}
+.pg-tagline { font-weight: 700; font-size: 2.9vh; color: var(--pg-gold); }
+.pg-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2vh; text-align: left; font-weight: 500; font-size: 2.7vh; }
+.pg-rules li { display: flex; gap: 1vw; }
+.pg-crew { display: flex; gap: 1.4vw; }
+.pg-crew span { display: flex; flex-direction: column; align-items: center; max-width: 10vw; font-weight: 800; font-size: 2.2vh; }
+.pg-crew .pg-bird { height: 13vh; }
+.pg-loading { font-weight: 700; font-size: 2.6vh; }
+
+.pg-top { position: absolute; top: 2vh; left: 2vw; right: 7vw; display: flex; justify-content: space-between; align-items: center; } /* the pause button sits in the corner */
+.pg-alive { padding: 0.6vh 1.4vw; border-radius: 99px; background: var(--pg-panel); font-weight: 700; font-size: 2.8vh; }
+.pg-alive b { display: inline-block; font-family: var(--pg-title); font-size: 4.4vh; color: var(--pg-gold); animation: pg-pop 0.4s ease-out; }
+@keyframes pg-pop { from { transform: scale(1.8); } }
+.pg-count { position: absolute; top: 20vh; font-family: var(--pg-title); font-size: 30vh; line-height: 1; color: #fff; text-shadow: 0 0 5vh #1b6fae, 0 0.8vh 0 #0b3354; animation: pg-count 0.9s ease-out both; }
+.pg-count.go { font-size: 17vh; color: var(--pg-gold); }
+@keyframes pg-count { from { transform: scale(1.7); opacity: 0; } 30% { opacity: 1; } to { transform: none; } }
+.pg-wave, .pg-news { position: absolute; top: 11vh; padding: 1vh 2vw; border-radius: 1.6vh; background: var(--pg-panel); font-weight: 700; font-size: 3vh; }
+.pg-wave { display: flex; align-items: center; gap: 1.6vw; border: 0.4vh solid var(--pg-ice); animation: pg-shake 0.35s linear 4; }
+.pg-wave b { font-family: var(--pg-title); font-size: 5.4vh; color: var(--pg-ice); }
+.pg-wave i { display: inline-block; font-style: normal; font-size: 5.4vh; line-height: 1; vertical-align: middle; color: var(--pg-gold); }
+@keyframes pg-shake { 25% { transform: translateX(-0.6vw); } 75% { transform: translateX(0.6vw); } }
+.pg-news { animation: pg-news 3.2s ease both; }
+@keyframes pg-news { 0% { opacity: 0; transform: translateY(-2vh); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.pg-winner { position: absolute; bottom: 5vh; padding: 1.2vh 3vw; border-radius: 2vh; background: var(--pg-panel); font-weight: 800; font-size: 5vh; animation: pg-pop 0.5s ease-out; }
+
+.pg-final { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; background: rgba(3, 10, 26, 0.66); }
+.pg-table { display: grid; gap: 0.8vh; width: min(74vw, 130vh); }
+.pg-row { display: grid; grid-template-columns: 5vh 8vh 1fr 11vh 11vh 34vh; align-items: center; gap: 1vw; padding: 0.2vh 1.4vw; border-radius: 1.2vh; background: var(--pg-panel); font-weight: 700; font-size: 2.8vh; animation: pg-row 0.4s ease-out both; animation-delay: calc(var(--k) * 0.09s); }
+@keyframes pg-row { from { opacity: 0; transform: translateX(-4vw); } }
+.pg-row .pg-bird { height: 8vh; }
+.pg-row b { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-row em { font-style: normal; text-align: right; color: #a5ecb4; }
+.pg-row.won { outline: 0.4vh solid var(--pg-gold); }
+.pg-row.won em { color: var(--pg-gold); }
+.pg-row.lost { background: rgba(110, 22, 34, 0.75); }
+.pg-row.lost em { color: #ff9a9a; }
+
+/* ================================================================== phone */
+.pg-mobile { gap: 1.6vh; padding: 2vh 5vw; touch-action: none; }
+.pg-phone-intro { justify-content: flex-start; padding-top: max(7vh, 4.4rem); overflow-y: auto; touch-action: pan-y; }
+.pg-mine { display: flex; align-items: center; gap: 0.6rem; text-align: left; font-weight: 700; }
+.pg-mine .pg-bird { width: 6rem; }
+.pg-mine b { color: var(--pg-me); }
+.pg-bird.big { width: min(60vw, 34vh); }
+.pg-bird.wet { filter: saturate(0.5) brightness(0.8); transform: rotate(-14deg); }
+.pg-big { font-family: var(--pg-title); font-size: clamp(2.2rem, 11vw, 3.4rem); line-height: 1.08; }
+.pg-big.good { color: var(--pg-gold); }
+.pg-play { justify-content: flex-start; }
+.pg-phone-top { padding-right: 3.4rem; min-height: 3rem; display: flex; align-items: center; gap: 0.4rem; font-weight: 700; font-size: 1.1rem; }
+.pg-phone-top b { color: var(--pg-gold); font-size: 1.5rem; }
+.pg-hold {
+  flex: 1;
+  width: 100%;
+  margin-bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 0.35rem solid var(--pg-me);
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0.6rem 0 rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-family: var(--pg-text);
+  touch-action: none;
+}
+.pg-hold > * { pointer-events: none; }
+.pg-hold .pg-bird { width: min(58vw, 34vh); }
+.pg-hold b { font-size: 1.6rem; }
+.pg-hold small { font-size: 0.95rem; opacity: 0.9; }
+.pg-hold.down { transform: translateY(0.45rem); box-shadow: 0 0.15rem 0 rgba(0, 0, 0, 0.45); background: var(--pg-me); color: #06101f; }
+.pg-hold:disabled { opacity: 0.6; }
+.pg-life { font-weight: 800; font-size: 2.2rem; color: #ff8080; }
+.pg-lives { font-weight: 600; }
+.pg-lives b { color: #ff6a6a; letter-spacing: 0.15em; }
+.pg-safe { font-weight: 700; color: #a5ecb4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-wave, .pg-news, .pg-count, .pg-row, .pg-winner, .pg-alive b { animation: none; }
+}

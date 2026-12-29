@@ -26,6 +26,7 @@
  *   translate — 1+ player wrong, every living player plays («Translate or Die»: 30 s of English -> Ukrainian, level by difficulty)
  *   rhythm    — 1+ player wrong, every living player plays (repeat the snare rhythm from the TV, 3 rounds, scored in %)   OFF (see DISABLED)
  *   faces     — 1+ player wrong, every living player plays («Чия це пика?»: 5 famous faces under falling tiles, 4 names, speed)
+ *   penguins  — 1+ player wrong, every living player plays («Пінгвіни на крижині»: one-button sumo on a rocking floe, the last one stands)
  *
  * Candidates — a minigame NEVER repeats within a game: only the ones not played
  * yet, in random order. From RARE_FROM_ROUND on, a RARE minigame still unplayed
@@ -55,8 +56,9 @@ const drawShape = require("./drawShape");
 const translate = require("./translate");
 const rhythm = require("./rhythm");
 const whoseFace = require("./whoseFace");
+const penguins = require("./penguins");
 
-const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine, globe, colorTrap, drawShape, translate, rhythm, whoseFace];
+const MINIGAMES = [trueFalse, mathRush, rps, hotBomb, tugOfWar, rat, memory, tune, perfectSecond, tapeMeasure, shellShock, blurPicture, mapUkraine, globe, colorTrap, drawShape, translate, rhythm, whoseFace, penguins];
 
 // Switched off for now: never picked in a real game (MINIGAME_DEMO still runs them). Remove the id to switch it back on.
 const DISABLED = new Set(["rhythm"]);
