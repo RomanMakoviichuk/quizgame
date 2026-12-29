@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./WhoseFaceMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory, randomLose } from "../game/victory";
 import { FancyTitle, FilmFrame, HowTo, Particles } from "./mgFancy";
@@ -52,7 +53,6 @@ const VOLUME = { music: MINIGAME_MUSIC, intro: 0.6, countdown: 0.4, roundStart: 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 11000;
 const DEFAULT_REVEAL = { mode: "tiles", cols: 5, rows: 6, openAtStart: 3, sharpLeftMs: 4000, seed: 1 };
 
 // a funny line under the name, by how many guessed it
@@ -298,7 +298,7 @@ export default function WhoseFaceMinigame({
 
   const tv = useTvPictures({ enabled: isDisplay, socket });
   const { preload: tvPreload } = tv;
-  useMusic(isDisplay && isActive);
+  useMusic(isDisplay && (isActive || !!results)); // on through the final board, until the announcement
 
   useEffect(() => {
     if (!isDisplay || !isActive || !onVideoStartedAt) return undefined;
@@ -425,7 +425,7 @@ export default function WhoseFaceMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

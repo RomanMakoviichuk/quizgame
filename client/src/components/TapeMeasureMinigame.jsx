@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { HowTo } from "./mgFancy";
 import "./TapeMeasureMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { randomVictory, randomLose, randomResult } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -52,7 +53,6 @@ const FALLBACK = {
 };
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 13000;
 // the round result on the TV: the tapes run out one by one, then the view zooms in on the target
 const REVEAL = { START: 500, STAGGER: 260, RUN: 1100, ZOOM_AT: 3800, ZOOM_MS: 1300, JOKE_AT: 5400, TABLE_AT: 5600 };
 /**
@@ -709,7 +709,7 @@ export default function TapeMeasureMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

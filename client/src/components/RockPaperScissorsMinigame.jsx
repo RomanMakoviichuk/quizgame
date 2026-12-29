@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./RockPaperScissorsMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -492,7 +493,7 @@ export default function RockPaperScissorsMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, 9000);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [results, isDisplay, onSceneDone]);
 

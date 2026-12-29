@@ -14,3 +14,6 @@ export const GAME_PHASE = {
 
 /** Number of quiz rounds before the final battle (server: config.js TOTAL_ROUNDS). */
 export const TOTAL_ROUNDS = 9;
+
+/** How long the TV shows a minigame's final board, the same in every minigame; the next round's announcement follows. */
+export const MINIGAME_RESULTS_MS = 9000;

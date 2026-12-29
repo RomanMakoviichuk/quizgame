@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./RatMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory, randomLose, randomResult } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -39,7 +40,7 @@ const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? sl
 const TICK_MS = 200;
 
 // reveal timeline (ms after the results arrive)
-const REVEAL = { COUNTS: 2800, CARDS: 4800, CARD_STEP: 450, VERDICT_PAUSE: 700, HOLD: 8000 };
+const REVEAL = { COUNTS: 2800, CARDS: 4800, CARD_STEP: 450, VERDICT_PAUSE: 700 };
 const verdictAt = (total) => REVEAL.CARDS + total * REVEAL.CARD_STEP + REVEAL.VERDICT_PAUSE;
 
 const HOST_LINES = [
@@ -477,7 +478,7 @@ export default function RatMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, verdictAt(results.rat.total) + REVEAL.HOLD);
+    }, verdictAt(results.rat.total) + MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isResults, isDisplay, onSceneDone, results]);
 

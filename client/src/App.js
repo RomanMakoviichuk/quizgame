@@ -1206,6 +1206,7 @@ function App() {
         const a = resultAudioRef.current;
         if (a) {
           a.src = roundResultSound(players);
+          a.volume = 0.4; // about 8 dB under the reaction clip (both files are at -18 LUFS)
           a.play().catch(() => {});
         }
       }

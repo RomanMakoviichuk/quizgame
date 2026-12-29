@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./MapUkraineMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory, randomLose } from "../game/victory";
 import { FancyTitle, HowTo, Particles, StartPill, Vyshyvanka } from "./mgFancy";
@@ -43,7 +44,6 @@ void SOUND_DIR;
 const MAP_URL = "/assets/minigames/ukraine-map/ukraine-map.json";
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 11000;
 const HIDDEN_BORDERS = new Set(["kyiv-city"]); // drawn as part of Kyiv oblast: its outline would give Kyiv away
 const hiGroup = (id) => (id === "kyiv-city" ? "kyiv" : id); // Kyiv city lights up with its oblast, for the same reason
 
@@ -391,7 +391,7 @@ export default function MapUkraineMinigame({
   const [, setTick] = useState(0);
   const sceneDoneRef = useRef(false);
   const soundRef = useRef({});
-  useMusic(isDisplay && isActive);
+  useMusic(isDisplay && (isActive || !!results)); // on through the final board, until the announcement
 
   useEffect(() => {
     if (!isDisplay || !isActive || !onVideoStartedAt) return undefined;
@@ -505,7 +505,7 @@ export default function MapUkraineMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

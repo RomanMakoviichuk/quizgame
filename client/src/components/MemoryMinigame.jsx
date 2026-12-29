@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./MemoryMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory, randomLose, randomResult } from "../game/victory";
 import { COLOR_IDS, MEMORY_COLORS, TintedItem, preloadTints, tintedUrl } from "../game/tintItem";
 import { MINIGAME_MUSIC } from "../game/loudness";
@@ -24,7 +25,7 @@ const MUSIC_VOLUME = MINIGAME_MUSIC;
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 100;
 // results scene: the right row flips in, then the scoreboard
-const REVEAL = { BOARD: 3200, HOLD: 9000 };
+const REVEAL = { BOARD: 3200 };
 const MODE_TEXT = {
   order: { tv: "РОЗСТАВ ПРЕДМЕТИ В ПРАВИЛЬНОМУ ПОРЯДКУ!", phone: "Розстав по порядку", icon: "🔀" },
   color: { tv: "ПРИГАДАЙ КОЛІР КОЖНОГО ПРЕДМЕТА!", phone: "Пригадай кольори", icon: "🎨" },
@@ -456,7 +457,7 @@ export default function MemoryMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, REVEAL.BOARD + REVEAL.HOLD);
+    }, REVEAL.BOARD + MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isResults, isDisplay, onSceneDone]);
 

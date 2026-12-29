@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./TranslateMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory, randomLose } from "../game/victory";
 import { FancyTitle, HowTo, Particles, Scanlines, StartPill } from "./mgFancy";
@@ -41,7 +42,6 @@ void SOUND_DIR;
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 11000;
 const LEVEL = {
   easy: { name: "Легкий", icon: "🟢", text: "Прості слова: кіт, вода, школа." },
   medium: { name: "Середній", icon: "🟡", text: "Підступні слова й «фальшиві друзі»: magazine — це не магазин!" },
@@ -224,7 +224,7 @@ export default function TranslateMinigame({
   const offsetRef = useRef(0);
   const sceneDoneRef = useRef(false);
   const soundRef = useRef({});
-  useMusic(isDisplay && isActive);
+  useMusic(isDisplay && (isActive || !!results)); // on through the final board, until the announcement
 
   useEffect(() => {
     if (!isDisplay || !isActive || !onVideoStartedAt) return undefined;
@@ -349,7 +349,7 @@ export default function TranslateMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

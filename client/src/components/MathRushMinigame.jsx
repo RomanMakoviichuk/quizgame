@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./MathRushMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -291,7 +292,7 @@ export default function MathRushMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, 9000);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isResults, isDisplay, onSceneDone]);
 

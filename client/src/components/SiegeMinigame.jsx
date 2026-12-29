@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./SiegeMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
@@ -43,7 +44,6 @@ const SPECIAL = {
 };
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const CREW = (slot) => `/assets/minigames/siege/crew/${slot >= 1 && slot <= 8 ? slot : 1}.webp`;
-const FINAL_SCENE_MS = 11000;
 const ART = { "--art": `url("${SOUND_DIR}/intro.webp")` }; // the picture of the title screen, for the css
 const AIM_SEND_MS = 110;
 
@@ -412,7 +412,7 @@ export default function SiegeMinigame({
   const final = results && results.minigameId === "siege" ? results.siege : null;
   const now = gameClock.now() + offset;
   const phase = final ? "final" : !turn ? "intro" : res ? "result" : fly ? "fly" : now < turn.aimStart ? "ready" : "aim";
-  useMusic(isDisplay && isActive);
+  useMusic(isDisplay && (isActive || !!results)); // on through the final board, until the announcement
   const teams = final?.teams || go?.teams || { blue: [], red: [] };
   const myTeam = TEAMS.find((t) => teams[t].includes(myPlayerId)) || null;
   const nm = (id) => namesById[id] || "Гравець";
@@ -448,7 +448,7 @@ export default function SiegeMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [final, isDisplay, onSceneDone]);
 

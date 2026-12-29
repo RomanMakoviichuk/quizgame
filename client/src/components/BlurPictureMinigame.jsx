@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./BlurPictureMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory, randomLose } from "../game/victory";
 import { FancyTitle, FilmFrame, HowTo, LensHero, Particles } from "./mgFancy";
@@ -50,7 +51,6 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"];
 /** Letters in the longest word of an answer: the button's font shrinks so that word fits on one line. */
 const longestWord = (text) => String(text || "").split(/[\s-]+/).reduce((n, w) => Math.max(n, w.length), 0);
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 11000;
 const DEFAULT_STEPS = [48, 36, 26, 18, 12, 7];
 
 function sfx(src, volume = 0.6) {
@@ -259,7 +259,7 @@ export default function BlurPictureMinigame({
 
   const tv = useTvPictures({ enabled: isDisplay, socket });
   const { preload: tvPreload } = tv;
-  useMusic(isDisplay && isActive);
+  useMusic(isDisplay && (isActive || !!results)); // on through the final board, until the announcement
 
   useEffect(() => {
     if (!isDisplay || !isActive || !onVideoStartedAt) return undefined;
@@ -387,7 +387,7 @@ export default function BlurPictureMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

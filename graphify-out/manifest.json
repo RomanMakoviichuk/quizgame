@@ -57,9 +57,9 @@
     "semantic_hash": ""
   },
   "client/src/App.js": {
-    "mtime": 1798562377.6001208,
-    "seen": 1798562434.7156117,
-    "ast_hash": "7ab8089a7625f142071a340a26f071fb",
+    "mtime": 1798575150.5156336,
+    "seen": 1798575317.4772003,
+    "ast_hash": "f78dc88c4674610ad4d7459c76b357a8",
     "semantic_hash": ""
   },
   "client/src/components/BlurPictureMinigame.css": {
@@ -69,9 +69,9 @@
     "semantic_hash": ""
   },
   "client/src/components/BlurPictureMinigame.jsx": {
-    "mtime": 1798537789.1506975,
-    "seen": 1798537932.16412,
-    "ast_hash": "7e210019a9ce33b53c763999978bee30",
+    "mtime": 1798575150.4589028,
+    "seen": 1798575317.4772003,
+    "ast_hash": "39e3933edb0b773afb38088ea6c066b0",
     "semantic_hash": ""
   },
   "client/src/components/CinemaClip.css": {
@@ -94,9 +94,9 @@
     "semantic_hash": ""
   },
   "client/src/components/ColorTrapMinigame.jsx": {
-    "mtime": 1798537789.1517043,
-    "seen": 1798537932.16412,
-    "ast_hash": "088a5d69613323f6948ae1f5198a563b",
+    "mtime": 1798575150.4784446,
+    "seen": 1798575317.4772003,
+    "ast_hash": "53ea32d2879e4535952bbc663537d0d7",
     "semantic_hash": ""
   },
   "client/src/components/DarkPause.css": {
@@ -113,16 +113,15 @@
     "semantic_hash": "1d9a43f9c87fe75536b2f0c54d2dffb4"
   },
   "client/src/components/DrawShapeMinigame.css": {
-    "mtime": 1797253640.3712592,
-    "seen": 1798369152.3701985,
-    "ast_hash": "ea5925b12c2a8a2ee6bf63af1ac81c3a",
-    "semantic_hash": "ea5925b12c2a8a2ee6bf63af1ac81c3a",
-    "ast_empty": true
+    "mtime": 1798575164.4345016,
+    "seen": 1798575317.4772003,
+    "ast_hash": "79c039a141e91289682523d4769894b1",
+    "semantic_hash": ""
   },
   "client/src/components/DrawShapeMinigame.jsx": {
-    "mtime": 1798537789.152703,
-    "seen": 1798537932.16412,
-    "ast_hash": "1bea9b73b80e950ac9f4b34743e87ac5",
+    "mtime": 1798575150.4815245,
+    "seen": 1798575317.4772003,
+    "ast_hash": "1ba890c7aa16fb9f5d9ae76eac3df354",
     "semantic_hash": ""
   },
   "client/src/components/FadeVideo.css": {
@@ -196,9 +195,9 @@
     "ast_empty": true
   },
   "client/src/components/GlobeMinigame.jsx": {
-    "mtime": 1798537789.1552124,
-    "seen": 1798537932.16412,
-    "ast_hash": "2ab974e911bdbe90cf14a4479657dae7",
+    "mtime": 1798575150.484035,
+    "seen": 1798575317.4772003,
+    "ast_hash": "55a4a5fd0a98f46089441944f5004de6",
     "semantic_hash": ""
   },
   "client/src/components/HorrorTimer.css": {
@@ -221,9 +220,9 @@
     "semantic_hash": ""
   },
   "client/src/components/HotBombMinigame.jsx": {
-    "mtime": 1798470115.7628112,
-    "seen": 1798470123.6682863,
-    "ast_hash": "ac9fc6e701d80484ff06d55400d92ca4",
+    "mtime": 1798575150.484035,
+    "seen": 1798575317.4772003,
+    "ast_hash": "3980c11d0b605817ba27c0f00adaa9da",
     "semantic_hash": ""
   },
   "client/src/components/IntroScene.jsx": {
@@ -239,9 +238,9 @@
     "semantic_hash": ""
   },
   "client/src/components/MapUkraineMinigame.jsx": {
-    "mtime": 1798537789.1638145,
-    "seen": 1798537932.16412,
-    "ast_hash": "d79d3d2274732cd3a70d687c16613127",
+    "mtime": 1798575150.4876218,
+    "seen": 1798575317.4772003,
+    "ast_hash": "8c8f1ad533fee3d6b9e0151f05ad45c8",
     "semantic_hash": ""
   },
   "client/src/components/MathRushMinigame.css": {
@@ -252,9 +251,9 @@
     "ast_empty": true
   },
   "client/src/components/MathRushMinigame.jsx": {
-    "mtime": 1798537789.1648183,
-    "seen": 1798537932.16412,
-    "ast_hash": "61da331bb92497d4e5fe4cfcf321dd3b",
+    "mtime": 1798575150.489183,
+    "seen": 1798575317.4772003,
+    "ast_hash": "a51e2b322651492f31d98d9cda997aa0",
     "semantic_hash": ""
   },
   "client/src/components/MediaPreloader.css": {
@@ -278,9 +277,9 @@
     "ast_empty": true
   },
   "client/src/components/MemoryMinigame.jsx": {
-    "mtime": 1798537789.1658168,
-    "seen": 1798537932.16412,
-    "ast_hash": "8bdaa61df6dd9f4610c1cc55fb6b98b5",
+    "mtime": 1798575150.489183,
+    "seen": 1798575317.4772003,
+    "ast_hash": "215e2963283277fb8db69f533ed97de0",
     "semantic_hash": ""
   },
   "client/src/components/MinigameHost.jsx": {
@@ -309,9 +308,9 @@
     "semantic_hash": ""
   },
   "client/src/components/NameThatTuneMinigame.jsx": {
-    "mtime": 1798568934.2595506,
-    "seen": 1798568952.5823214,
-    "ast_hash": "0f0acf675c93cac7793eaec45f1af6f8",
+    "mtime": 1798575150.4918075,
+    "seen": 1798575317.4772003,
+    "ast_hash": "7b376768a87291de7cda181fb9688895",
     "semantic_hash": ""
   },
   "client/src/components/PauseOverlay.css": {
@@ -333,9 +332,9 @@
     "semantic_hash": ""
   },
   "client/src/components/PerfectSecondMinigame.jsx": {
-    "mtime": 1798537789.1834414,
-    "seen": 1798537932.16412,
-    "ast_hash": "fb6071d3c8395aabf6e0001ccadd70af",
+    "mtime": 1798575150.4943752,
+    "seen": 1798575317.4772003,
+    "ast_hash": "4cffa20dcb78a9c61a816f855cd8731b",
     "semantic_hash": ""
   },
   "client/src/components/PhoneScreenGuard.css": {
@@ -358,9 +357,9 @@
     "ast_empty": true
   },
   "client/src/components/RatMinigame.jsx": {
-    "mtime": 1798537789.1844413,
-    "seen": 1798537932.16412,
-    "ast_hash": "280cb96534583dc43609d22c3abf89d6",
+    "mtime": 1798575150.4943752,
+    "seen": 1798575317.4772003,
+    "ast_hash": "ebc5322eaec3ae7a4c66afe2bb7cb09b",
     "semantic_hash": ""
   },
   "client/src/components/Reactions.css": {
@@ -384,9 +383,9 @@
     "ast_empty": true
   },
   "client/src/components/RhythmMinigame.jsx": {
-    "mtime": 1798537789.1854415,
-    "seen": 1798537932.16412,
-    "ast_hash": "3f462d75b1a636be1237856e89e37269",
+    "mtime": 1798575150.4953806,
+    "seen": 1798575317.4772003,
+    "ast_hash": "3147dacaa99241c1b7518ae09fd958ab",
     "semantic_hash": ""
   },
   "client/src/components/RockPaperScissorsMinigame.css": {
@@ -396,9 +395,9 @@
     "semantic_hash": ""
   },
   "client/src/components/RockPaperScissorsMinigame.jsx": {
-    "mtime": 1798537789.1979485,
-    "seen": 1798537932.16412,
-    "ast_hash": "2a6553e96593a8bde994dd6d1ab83f7a",
+    "mtime": 1798575150.503211,
+    "seen": 1798575317.4772003,
+    "ast_hash": "362474f2c707bdb289d53606ddde3ce7",
     "semantic_hash": ""
   },
   "client/src/components/RoundIntro.css": {
@@ -441,9 +440,9 @@
     "ast_empty": true
   },
   "client/src/components/ShellShockMinigame.jsx": {
-    "mtime": 1798537789.1999474,
-    "seen": 1798537932.16412,
-    "ast_hash": "55fbb93ac9df35bdff106580696f09c3",
+    "mtime": 1798575150.505214,
+    "seen": 1798575317.4772003,
+    "ast_hash": "eb4b26850cd736ba15879b17cb45b859",
     "semantic_hash": ""
   },
   "client/src/components/SoundUnlock.jsx": {
@@ -459,9 +458,9 @@
     "semantic_hash": ""
   },
   "client/src/components/TapeMeasureMinigame.jsx": {
-    "mtime": 1798537789.2169538,
-    "seen": 1798537932.16412,
-    "ast_hash": "bdc12a2928a949b8dd47b605a1c38b69",
+    "mtime": 1798575150.5090249,
+    "seen": 1798575317.4772003,
+    "ast_hash": "3e70dd42753ef3f3af93c19649989337",
     "semantic_hash": ""
   },
   "client/src/components/TranslateMinigame.css": {
@@ -472,9 +471,9 @@
     "ast_empty": true
   },
   "client/src/components/TranslateMinigame.jsx": {
-    "mtime": 1798537789.2179523,
-    "seen": 1798537932.16412,
-    "ast_hash": "912e992da03e8e6b4d67e9e36c9c344b",
+    "mtime": 1798575150.510531,
+    "seen": 1798575317.4772003,
+    "ast_hash": "c7080ced8502f9b1d5d40f6527364078",
     "semantic_hash": ""
   },
   "client/src/components/TrueFalseAftermath.css": {
@@ -509,9 +508,9 @@
     "semantic_hash": ""
   },
   "client/src/components/TugOfWarMinigame.jsx": {
-    "mtime": 1798470115.769322,
-    "seen": 1798470123.6682863,
-    "ast_hash": "bf717dccb6e21400b3fe0b7726e5810a",
+    "mtime": 1798575150.5130534,
+    "seen": 1798575317.4772003,
+    "ast_hash": "c8c48fb423e0165ca92be739b17ecf73",
     "semantic_hash": ""
   },
   "client/src/components/TypewriterSubtitles.css": {
@@ -596,10 +595,10 @@
     "semantic_hash": "dcd3dd151db8ac63647b57d10430e704"
   },
   "client/src/game/constants.js": {
-    "mtime": 1788442238.1234336,
-    "seen": 1798369152.3762207,
-    "ast_hash": "ecbc7fb2b436c3ba7fbf35e67ce2cdea",
-    "semantic_hash": "ecbc7fb2b436c3ba7fbf35e67ce2cdea"
+    "mtime": 1798575150.4467502,
+    "seen": 1798575317.4772003,
+    "ast_hash": "9625f3519be1978e55dbabdc3ecebb40",
+    "semantic_hash": ""
   },
   "client/src/game/deathSounds.js": {
     "mtime": 1792518648.0715394,
@@ -4225,9 +4224,9 @@
     "semantic_hash": ""
   },
   "client/src/components/WhoseFaceMinigame.jsx": {
-    "mtime": 1798537789.2340975,
-    "seen": 1798537932.16412,
-    "ast_hash": "66a2e33a7755ecfc94a0d81bc51cff72",
+    "mtime": 1798575150.5141294,
+    "seen": 1798575317.4772003,
+    "ast_hash": "fbb173d8050113976578fd4096611d40",
     "semantic_hash": ""
   },
   "server/data/whoseFace.json": {
@@ -5185,9 +5184,9 @@
     "semantic_hash": ""
   },
   "client/src/components/PenguinsMinigame.jsx": {
-    "mtime": 1798537789.1678166,
-    "seen": 1798537932.16412,
-    "ast_hash": "401b7ca2b74e88f1f5dc8aa916b7493c",
+    "mtime": 1798575150.4928703,
+    "seen": 1798575317.4772003,
+    "ast_hash": "db0620f4f071abb3b6e3af8fc6d950c5",
     "semantic_hash": ""
   },
   "client/src/game/penguin3d.js": {
@@ -5281,9 +5280,9 @@
     "semantic_hash": ""
   },
   "client/src/components/SiegeMinigame.jsx": {
-    "mtime": 1798537789.2009487,
-    "seen": 1798537932.16412,
-    "ast_hash": "00b915f10cbab9bb90c89416b97f032a",
+    "mtime": 1798575150.5065114,
+    "seen": 1798575317.4772003,
+    "ast_hash": "5ad846af149bcd374fe4ec8616efcdec",
     "semantic_hash": ""
   },
   "client/src/game/siegeScene.js": {
@@ -5818,6 +5817,12 @@
     "mtime": 1798569109.1208673,
     "seen": 1798569414.6776462,
     "ast_hash": "f48f895b251df978c28e532a9e51aaed",
+    "semantic_hash": ""
+  },
+  "client/src/components/minigameResults.test.js": {
+    "mtime": 1798575164.4615812,
+    "seen": 1798575317.4772003,
+    "ast_hash": "09566e8cf32ca2c4adc92d4fb37e0662",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {

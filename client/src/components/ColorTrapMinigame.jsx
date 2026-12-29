@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./ColorTrapMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory, randomLose } from "../game/victory";
 import { Drips, FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
@@ -45,7 +46,6 @@ void SOUND_DIR;
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 11000;
 
 const COLORS = ["red", "blue", "green", "yellow", "purple"];
 const HEX = { red: "#e53935", blue: "#1e6fe5", green: "#2e9d3f", yellow: "#fdd835", purple: "#9c27b0" };
@@ -301,7 +301,7 @@ export default function ColorTrapMinigame({
   const offsetRef = useRef(0);
   const sceneDoneRef = useRef(false);
   const soundRef = useRef({});
-  useMusic(isDisplay && isActive);
+  useMusic(isDisplay && (isActive || !!results)); // on through the final board, until the announcement
 
   useEffect(() => {
     if (!isDisplay || !isActive || !onVideoStartedAt) return undefined;
@@ -424,7 +424,7 @@ export default function ColorTrapMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

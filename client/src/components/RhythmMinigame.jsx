@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./RhythmMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory, randomLose } from "../game/victory";
 import { FancyTitle, HowTo, Particles, StartPill } from "./mgFancy";
 import { audioCtx, clickAt, fallbackUrls, playUrl, snareAt, unlockAudio } from "./rhythmAudio";
@@ -30,7 +31,6 @@ import { audioCtx, clickAt, fallbackUrls, playUrl, snareAt, unlockAudio } from "
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 11000;
 const TIER = ["Простий ритм", "Складніший ритм", "Найскладніший ритм"];
 const ROUND_WORD = ["Перший", "Другий", "Третій"];
 
@@ -495,7 +495,7 @@ export default function RhythmMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

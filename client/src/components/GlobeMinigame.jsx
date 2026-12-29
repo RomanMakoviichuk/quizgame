@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import "./GlobeMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory, randomLose } from "../game/victory";
 import { HowTo } from "./mgFancy";
@@ -49,7 +50,6 @@ void SOUND_DIR;
 const WORLD_URL = "/assets/minigames/globe/world.json";
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 11000;
 const START_VIEW = { lon: 15, lat: 30, k: 1 }; // Europe and Africa in front
 const ZOOMS = [1, 1.6, 2.6, 4, 6];
 const ZOOM_MS = 380; // how long + / − takes to glide to the next step
@@ -677,7 +677,7 @@ export default function GlobeMinigame({
   const [, setTick] = useState(0);
   const sceneDoneRef = useRef(false);
   const soundRef = useRef({});
-  useMusic(isDisplay && isActive);
+  useMusic(isDisplay && (isActive || !!results)); // on through the final board, until the announcement
 
   useEffect(() => {
     if (!isDisplay || !isActive || !onVideoStartedAt) return undefined;
@@ -796,7 +796,7 @@ export default function GlobeMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

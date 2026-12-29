@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./HotBombMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playKillAndDeath } from "../game/deathSounds";
 import { playVictory } from "../game/victory";
 import { createHotBombFx } from "../game/hotBombFx";
@@ -561,7 +562,7 @@ export default function HotBombMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, 9000);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isResults, isDisplay, onSceneDone]);
 

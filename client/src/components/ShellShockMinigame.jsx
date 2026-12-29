@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./ShellShockMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -30,7 +31,6 @@ const TICK_MS = 100;
 const LIFT_MS = 420; // a cup goes up / comes down
 // the round's reveal on the TV (ms after the result came): the empty cups, then the right one
 const REVEAL = { OTHERS: 900, RIGHT: 2100, TABLE: 3000 };
-const FINAL_SCENE_MS = 12500;
 
 function sfx(src, volume = 0.6) {
   try {
@@ -633,7 +633,7 @@ export default function ShellShockMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

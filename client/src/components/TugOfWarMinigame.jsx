@@ -2,6 +2,7 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./TugOfWarMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory } from "../game/victory";
 import { createTugFx } from "../game/tugFx";
 import { MINIGAME_MUSIC } from "../game/loudness";
@@ -539,7 +540,7 @@ export default function TugOfWarMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, results.cancelled ? 4500 : 9000);
+    }, results.cancelled ? 4500 : MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isResults, isDisplay, onSceneDone, results]);
 

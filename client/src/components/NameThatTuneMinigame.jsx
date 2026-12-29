@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./NameThatTuneMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -36,7 +37,6 @@ const COUNTDOWN_MS = 3500; // before it: the level's card
 const ORIGINAL_DELAY_MS = 900; // the reveal sting first, then the original
 const LETTERS = ["A", "B", "C", "D"];
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 11000;
 const CLIP_VOLUME = 0.95;
 // lounge music under the whole minigame (TV); it ducks out while a clip plays
 const BED_MUSIC = "/assets/minigames/name-that-tune/background.mp3";
@@ -606,7 +606,7 @@ export default function NameThatTuneMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 

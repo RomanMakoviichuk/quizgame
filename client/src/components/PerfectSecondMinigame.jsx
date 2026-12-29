@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HowTo } from "./mgFancy";
 import "./PerfectSecondMinigame.css";
 import gameClock from "../game/gameClock";
+import { MINIGAME_RESULTS_MS } from "../game/constants";
 import { playVictory, randomVictory, randomLose, randomResult } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
@@ -49,7 +50,6 @@ const FALLBACK = {
 };
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
 const TICK_MS = 100;
-const FINAL_SCENE_MS = 13000; // the final board on the TV, then the game goes on
 const SCALE = { from: 7500, to: 12500 }; // the round result's time line (ms)
 const SWEEP = { DELAY: 700, MS: 3000 }; // the needle runs along it; a pin drops as it passes that time
 const TICKS = Array.from({ length: (SCALE.to - SCALE.from) / 100 + 1 }, (_, i) => SCALE.from + i * 100);
@@ -348,7 +348,7 @@ export default function PerfectSecondMinigame({
     const t = gameClock.setTimeout(() => {
       sceneDoneRef.current = true;
       onSceneDone?.();
-    }, FINAL_SCENE_MS);
+    }, MINIGAME_RESULTS_MS);
     return () => gameClock.clearTimeout(t);
   }, [isFinal, isDisplay, onSceneDone]);
 
