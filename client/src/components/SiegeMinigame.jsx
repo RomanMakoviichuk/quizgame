@@ -5,7 +5,7 @@ import { ownSoundUrls, pickSound, probeSounds } from "../game/mgSounds";
 import { playVictory } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 import { createSiegeScene } from "../game/siegeScene";
-import { FancyTitle, HowTo, Particles } from "./mgFancy";
+import { HowTo } from "./mgFancy";
 
 /**
  * «Передряга» (id: siege) — two teams of cannons shell each other's castles.
@@ -19,12 +19,10 @@ import { FancyTitle, HowTo, Particles } from "./mgFancy";
  *   TV only:  siege:world, siege:wind { wind }, siege:aim { id, angle, power, dots }, siege:volley
  * Out:        minigameEvent siege:aim { angle, power? } | siege:fire { turn, angle, power }
  */
-const TITLE = [{ t: "Передряга", cls: "acc" }]; // (a word split into parts gets a gap)
 
 // Sounds play on the TV only. Drop `<key>.mp3` into the folder and it plays instead of the default.
 const SOUND_DIR = "/assets/minigames/siege";
 const SOUNDS = {
-  start: `${SOUND_DIR}/start.mp3`, // once, when the game opens; then the music
   music: `${SOUND_DIR}/background.mp3`,
   shot: `${SOUND_DIR}/shot.mp3`, // the whole volley
   boom: "/assets/minigames/hot-bomb/bomb boom.mp3",
@@ -45,7 +43,9 @@ const SPECIAL = {
   delay: { icon: "💣", name: "Бомба із затримкою", text: "Відскакує, а тоді сильно вибухає" },
 };
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
+const CREW = (slot) => `/assets/minigames/siege/crew/${slot >= 1 && slot <= 8 ? slot : 1}.webp`;
 const FINAL_SCENE_MS = 11000;
+const ART = { "--art": `url("${SOUND_DIR}/intro.webp")` }; // the picture of the title screen, for the css
 const AIM_SEND_MS = 110;
 
 function sfx(src, volume = 0.6) {
@@ -67,44 +67,39 @@ const buzz = (ms) => {
   }
 };
 
-/** The opening jingle, then the music in a loop. A TV that comes back in the middle gets the music at once. */
-function useMusic(enabled, opening) {
-  const openingRef = useRef(opening);
-  openingRef.current = opening;
+function useMusic(enabled) {
   useEffect(() => {
     if (!enabled) return undefined;
-    const music = new Audio(SOUNDS.music);
-    music.loop = true;
-    music.volume = MINIGAME_MUSIC;
-    const start = openingRef.current ? new Audio(SOUNDS.start) : null;
-    let a = start || music;
-    const play = () => a.play().catch(() => {});
-    const next = () => {
-      if (a === music) return;
-      a = music;
-      if (!gameClock.isPaused()) play();
-    };
-    if (start) {
-      start.volume = MINIGAME_MUSIC;
-      start.onended = next;
-      start.onerror = next;
-    }
-    play();
-    const off = gameClock.subscribe((paused) => (paused ? a.pause() : play()));
+    const a = new Audio(SOUNDS.music);
+    a.loop = true;
+    a.volume = MINIGAME_MUSIC;
+    a.play().catch(() => {});
+    const off = gameClock.subscribe((paused) => (paused ? a.pause() : a.play().catch(() => {})));
     return () => {
       off();
-      [start, music].forEach((s) => {
-        if (!s) return;
-        s.onended = null;
-        s.onerror = null;
-        s.pause();
-        s.removeAttribute("src");
-      });
+      a.pause();
+      a.removeAttribute("src");
     };
   }, [enabled]);
 }
 
-const Title = ({ small }) => <FancyTitle prefix="sg" small={small} fx="drop" parts={TITLE} />;
+/** The name as nine burlap letters (server/tools/siege-logo draws them): two rows, or one when small. */
+const LOGO = [
+  [1, 2, 3, 4],
+  [5, 6, 7, 8, 9],
+];
+const TILT = [-5, 3, -2, 5, -3, 3, -4, 2, 6];
+const Title = ({ small }) => (
+  <h2 className={`sg-logo ${small ? "line" : ""}`} aria-label="Передряга">
+    {LOGO.map((row, k) => (
+      <span key={k}>
+        {row.map((n) => (
+          <img key={n} src={`${SOUND_DIR}/logo/${n}.webp`} alt="" style={{ "--i": n, "--r": `${TILT[n - 1]}deg` }} />
+        ))}
+      </span>
+    ))}
+  </h2>
+);
 
 function Ring({ msLeft, totalMs }) {
   const c = 2 * Math.PI * 17;
@@ -418,7 +413,7 @@ export default function SiegeMinigame({
   const final = results && results.minigameId === "siege" ? results.siege : null;
   const now = gameClock.now() + offset;
   const phase = final ? "final" : !turn ? "intro" : res ? "result" : fly ? "fly" : now < turn.aimStart ? "ready" : "aim";
-  useMusic(isDisplay && isActive && !!(go || final), !!go && go.startAt - now > 5000);
+  useMusic(isDisplay && isActive);
   const teams = final?.teams || go?.teams || { blue: [], red: [] };
   const myTeam = TEAMS.find((t) => teams[t].includes(myPlayerId)) || null;
   const nm = (id) => namesById[id] || "Гравець";
@@ -508,8 +503,8 @@ export default function SiegeMinigame({
     }
     if (phase === "intro") {
       return (
-        <section className={`${cls} sg-phone-intro`}>
-          <Title small />
+        <section className={`${cls} sg-phone-intro`} style={ART}>
+          <Title />
           <p className={`sg-team ${myTeam}`}>
             Ти за <b>{NAME[myTeam] === "СИНІ" ? "СИНІХ" : "ЧЕРВОНИХ"}</b>
           </p>
@@ -629,44 +624,65 @@ export default function SiegeMinigame({
     <section className={cls}>
       <canvas className="sg-canvas" ref={canvasRef} />
       {phase === "intro" && (
-        <div className="sg-intro mgf-intro">
-          <Particles kind="bokeh" count={10} />
-          <Title />
-          <p className="sg-tagline">Два замки. Дві корони. Одна лишиться.</p>
-          <div className="sg-squads">
-            {TEAMS.map((team) => (
-              <div key={team} className={`sg-squad ${team}`}>
-                <h3>{NAME[team]}</h3>
-                <div>
-                  {teams[team].map((id) => (
-                    <span key={id}>
-                      <img src={SPRITE(slotsById[id])} alt="" />
-                      {nm(id)}
-                    </span>
-                  ))}
-                </div>
-              </div>
+        <div className="sg-intro" style={ART}>
+          {/* the two armies fly in and crash together, the name drops letter by letter; after
+              about 4 s it moves up and the teams and the rules come in */}
+          <div className="sg-army blue" />
+          <div className="sg-army red" />
+          <div className="sg-scene" />
+          <div className="sg-embers" aria-hidden="true">
+            {Array.from({ length: 16 }, (_, k) => (
+              <i key={k} style={{ left: `${(k * 37 + 5) % 100}%`, "--k": k, "--s": `${0.5 + ((k * 7) % 5) * 0.22}vh` }} />
             ))}
           </div>
+          <div className="sg-flash" />
+          <Title />
           <ul className="sg-rules">
             <li>
-              <b>👑</b> <strong>Збийте корону</strong> з вежі суперника — або завдайте більше шкоди за {go?.turns || 10} ходів
+              <b>👑</b>
+              <span>
+                <strong>Збийте корону суперника</strong>
+                або більше шкоди за {go?.turns || 10} ходів
+              </span>
             </li>
             <li>
-              <b>📱</b> <strong>Кут — пальцем, сила — кнопкою.</strong> {Math.round(aimMs / 1000)} секунд, і всі стріляють одним залпом
+              <b>📱</b>
+              <span>
+                <strong>Кут пальцем, сила кнопкою</strong>
+                {Math.round(aimMs / 1000)} секунд, і всі стріляють залпом
+              </span>
             </li>
             <li>
-              <b>💨</b> <strong>Вітер щоходу новий</strong> і видно його лише тут. Своїх теж можна зачепити
+              <b>💨</b>
+              <span>
+                <strong>Вітер щоходу новий</strong>і видно його лише тут
+              </span>
             </li>
             <li>
-              <b>💀</b> <strong>Програла команда — мінус життя</strong>
+              <b>💀</b>
+              <span>
+                <strong>Програли — мінус життя</strong>
+              </span>
             </li>
           </ul>
           {startIn > 0 && (
-            <p className="sg-loading mgf-start">
-              Старт за <b key={startIn}>{startIn}</b>
+            <p className="sg-start">
+              Бій за <b key={startIn}>{startIn}</b>
             </p>
           )}
+          {TEAMS.map((team) => (
+            <div key={team} className={`sg-squad ${team}`}>
+              <h3>{NAME[team]}</h3>
+              <div>
+                {teams[team].map((id) => (
+                  <span key={id}>
+                    <img src={CREW(slotsById[id])} alt="" />
+                    <em>{nm(id).replace("🤖 ", "")}</em>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       )}
       {phase !== "intro" && phase !== "final" && (

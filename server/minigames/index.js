@@ -29,9 +29,10 @@
  *   siege     — 1+ player wrong, every living player plays («Передряга»: two teams of cannons, simultaneous volleys, wind; an odd count is fine)
  *   penguins  — 1+ player wrong, every living player plays («Пінгвіни на крижині»: one-button sumo on a rocking floe, the last one stands)
  *
- * Candidates — a minigame NEVER repeats within a game: only the ones not played
- * yet, in random order. From RARE_FROM_ROUND on, a RARE minigame still unplayed
- * goes first, so a narrow trigger (e.g. «Перетягни канат» on an even count) gets
+ * Candidates — a minigame NEVER repeats within a game, and between games they take
+ * turns (content/usage.js, "minigames"): the ones not played in this lap first, in
+ * random order; when all have been played, a new lap starts. From RARE_FROM_ROUND on, a RARE minigame still unplayed
+ * goes first in its lap, so a narrow trigger (e.g. «Перетягни канат» on an even count) gets
  * its chance before the game ends. If none of the unplayed ones can run this
  * round — or every one has been played — there is no minigame this round.
  *
@@ -82,8 +83,9 @@ const RARE_FROM_ROUND = 5;
  * categoryName: the quiz's category (the host's choice). A minigame with
  * FOR_CATEGORY(name) plays only where it says yes («Карта України» only in
  * «Захист України», «Глобус» everywhere else). Unknown category: no filter.
+ * laps: id -> the lap it was last played in (usage.laps), over all games.
  */
-function selectForRound(roundIndex, history = [], rng = Math.random, { categoryName } = {}) {
+function selectForRound(roundIndex, history = [], rng = Math.random, { categoryName, laps = {} } = {}) {
   // Dev/demo only: MINIGAME_DEMO=rps runs that minigame after every round.
   const forced = REGISTRY[process.env.MINIGAME_DEMO];
   if (forced) return forced === mathRush ? [mathRush] : [forced, mathRush];
@@ -91,8 +93,9 @@ function selectForRound(roundIndex, history = [], rng = Math.random, { categoryN
   const played = new Set(history);
   const fits = (def) => !def.FOR_CATEGORY || categoryName == null || def.FOR_CATEGORY(categoryName);
   const fresh = shuffle(MINIGAMES.filter((def) => !DISABLED.has(def.ID) && !played.has(def.ID) && fits(def)), rng);
-  if ((Number(roundIndex) || 1) < RARE_FROM_ROUND) return fresh;
-  return [...fresh.filter((def) => def.RARE), ...fresh.filter((def) => !def.RARE)];
+  const lap = (def) => laps[def.ID] || 0;
+  const rareFirst = (Number(roundIndex) || 1) >= RARE_FROM_ROUND;
+  return fresh.sort((a, b) => lap(a) - lap(b) || (rareFirst ? !!b.RARE - !!a.RARE : 0));
 }
 
 function get(id) {

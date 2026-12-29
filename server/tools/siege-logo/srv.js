@@ -1,0 +1,2 @@
+const h=require('http'),fs=require('fs'),p=require('path');h.createServer((q,r)=>{const u=new URL(q.url,'http://x');if(q.method==='POST'){const n=p.basename(u.searchParams.get('n'));const c=[];q.on('data',d=>c.push(d)).on('end',()=>{fs.writeFileSync(p.join(__dirname,n),Buffer.concat(c));r.end('ok')});return}
+const f=p.join(__dirname,p.basename(u.pathname)||'fonts.html');fs.readFile(f,(e,b)=>{if(e){r.statusCode=404;return r.end()}r.setHeader('content-type',/html$/.test(f)?'text/html; charset=utf-8':'image/png');r.end(b)})}).listen(3199,'127.0.0.1')

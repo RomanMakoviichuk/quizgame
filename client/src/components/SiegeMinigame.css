@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playpen+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Seymour+One&family=Playpen+Sans:wght@400;500;600;700;800&display=swap");
 
 /* «Передряга» — the same dark red room and fonts as the other minigames; the battlefield itself is a canvas (game/siegeScene.js) */
 .sg-root {
@@ -32,20 +32,16 @@
 .sg-root.red { --sg-team: var(--sg-red); }
 .sg-root p, .sg-root h3, .sg-root h4 { margin: 0; }
 
-.sg-title {
-  margin: 0;
-  font-family: var(--sg-title);
-  font-weight: 700;
-  font-size: clamp(3rem, 13vh, 9rem);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  color: #f5e6d3;
-  text-shadow: 0 0.05em 0.25em rgba(0, 0, 0, 0.8);
-}
-/* the letters are painted through their own box (mgf-ch): without the extra room the tails of р, д, щ are cut off */
-.sg-title .mgf-ch { padding: 0.2em 0.04em 0.35em; margin: -0.2em -0.04em -0.35em; }
-.sg-title .acc { color: var(--sg-gold); }
-.sg-head.small .sg-title { font-size: clamp(1.7rem, 5.5vh, 3.6rem); }
+/* the name: letters cut out of burlap. A picture has air around its letter (12% at the sides, 24% on top, 25% below):
+   the negative margins take it back. --h = the height of a picture */
+.sg-root .sg-logo { --h: 20vh; margin: 0; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.sg-logo span { display: flex; margin: calc(var(--h) * -0.19) 0 calc(var(--h) * -0.23); }
+.sg-logo span:first-child { --h2: calc(var(--h) * 1.2); margin: calc(var(--h) * -0.26) 0 calc(var(--h) * -0.28); }
+.sg-logo img { height: var(--h2, var(--h)); margin: 0 calc(var(--h2, var(--h)) * -0.126); transform: rotate(var(--r)); }
+.sg-root .sg-logo.line { --h: clamp(5rem, 15vh, 11rem); flex-direction: row; }
+.sg-logo.line span, .sg-logo.line span:first-child { --h2: var(--h); margin: calc(var(--h) * -0.19) 0 calc(var(--h) * -0.12); }
+.sg-mobile .sg-logo { --h: 24vw; }
+.sg-root.sg-mobile .sg-logo.line { --h: 17vw; }
 .sg-muted { font-weight: 600; font-size: clamp(1rem, 2.4vh, 1.3rem); opacity: 0.9; }
 
 .sg-ring { position: relative; width: 4.2rem; height: 4.2rem; flex: none; }
@@ -138,28 +134,92 @@
 .sg-man i { position: absolute; top: -2.4vh; right: -0.4vw; font-style: normal; font-size: 3.2vh; filter: drop-shadow(0 0.3vh 0.4vh #000); }
 .sg-man i + i { right: 2vw; }
 
-.sg-intro {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2vh;
-  background: radial-gradient(ellipse at center, rgba(10, 3, 3, 0.72), rgba(5, 1, 1, 0.9));
+/* ---- the title screen: --in = when the teams and the rules come */
+.sg-intro { --in: 4.1s; position: absolute; inset: 0; overflow: hidden; background: #0c0a18; }
+.sg-scene, .sg-army { position: absolute; inset: 0; background: var(--art) center / cover; }
+.sg-army.blue { clip-path: polygon(0 0, 53% 0, 48% 22%, 52% 45%, 47% 70%, 51% 100%, 0 100%); animation: sg-army 0.62s cubic-bezier(0.7, 0, 0.9, 0.5) both; --from: -56vw; }
+.sg-army.red { clip-path: polygon(100% 0, 53% 0, 48% 22%, 52% 45%, 47% 70%, 51% 100%, 100% 100%); animation: sg-army 0.62s cubic-bezier(0.7, 0, 0.9, 0.5) both; --from: 56vw; }
+@keyframes sg-army { from { transform: translateX(var(--from)); } }
+.sg-scene { animation: sg-show 0.01s 0.62s both, sg-quake 0.5s 0.62s linear, sg-zoom 16s 1.2s ease-out both; }
+@keyframes sg-show { from { opacity: 0; } }
+@keyframes sg-quake { 0%, 100% { translate: 0 0; } 15% { translate: -1.2vh 0.9vh; } 30% { translate: 1vh -0.8vh; } 50% { translate: -0.7vh -0.5vh; } 70% { translate: 0.4vh 0.4vh; } }
+@keyframes sg-zoom { from { transform: scale(1); } to { transform: scale(1.05); } }
+.sg-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 45%, #fff 0, #ffe2a0 18%, rgba(255, 140, 50, 0.7) 38%, transparent 70%); animation: sg-flash 0.7s 0.6s ease-out; }
+@keyframes sg-flash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+.sg-embers i { position: absolute; bottom: -2vh; width: var(--s); height: var(--s); border-radius: 50%; background: #ffb14a; box-shadow: 0 0 1vh 0.2vh rgba(255, 110, 30, 0.8); animation: sg-ember calc(5s + var(--k) * 0.23s) calc(var(--k) * -0.9s) linear infinite; }
+@keyframes sg-ember { 0% { transform: none; opacity: 0; } 10% { opacity: 1; } 60% { opacity: 0.8; } 100% { transform: translate(7vw, -104vh); opacity: 0; } }
+
+.sg-intro .sg-logo { position: absolute; left: 0; right: 0; top: 4vh; --h: min(20.5vh, 11.6vw); animation: sg-settle 0.7s var(--in) cubic-bezier(0.5, 0, 0.2, 1.15) both; }
+@keyframes sg-settle { from { transform: translateY(25vh) scale(1.75); } }
+.sg-intro .sg-logo img { animation: sg-letter 0.5s calc(0.75s + var(--i) * 0.13s) cubic-bezier(0.3, 0, 0.3, 1) both, sg-sway 3.2s calc(5s + var(--i) * 0.17s) ease-in-out infinite; }
+@keyframes sg-letter {
+  0% { opacity: 0; transform: translateY(-46vh) rotate(calc(var(--r) * 7)) scale(1.5); }
+  30% { opacity: 1; }
+  62% { transform: translateY(0.6vh) rotate(var(--r)) scale(1.12, 0.84); }
+  82% { transform: translateY(-0.6vh) rotate(var(--r)) scale(0.97, 1.05); }
+  100% { transform: rotate(var(--r)); }
 }
-.sg-tagline { font-weight: 700; font-size: 2.8vh; color: var(--sg-gold); }
-.sg-squads { display: flex; gap: 3vw; }
-.sg-squad { min-width: 30vw; padding: 1.4vh 1.6vw; border-radius: 1.6vh; background: var(--sg-panel); border-top: 0.6vh solid var(--sg-blue); }
-.sg-squad.red { border-color: var(--sg-red); }
-.sg-squad h3 { font-family: var(--sg-title); font-size: 4.6vh; letter-spacing: 0.06em; color: #a9d0ff; }
-.sg-squad.red h3 { color: #ffb3a8; }
-.sg-squad > div { display: flex; justify-content: center; gap: 1.2vw; }
-.sg-squad span { display: flex; flex-direction: column; align-items: center; max-width: 9vw; font-weight: 700; font-size: 2.1vh; }
-.sg-squad img { height: 10vh; }
-.sg-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 1vh; text-align: left; font-weight: 500; font-size: 2.5vh; }
-.sg-rules b { display: inline-block; width: 4vh; }
-.sg-loading { font-weight: 700; font-size: 2.6vh; }
+@keyframes sg-sway { 0%, 100% { transform: rotate(var(--r)); } 50% { transform: translateY(-0.5vh) rotate(calc(var(--r) * -0.4)); } }
+
+.sg-rules {
+  position: absolute;
+  top: 34vh;
+  left: 50%;
+  width: min(48vh, 27.5vw);
+  margin: 0 0 0 calc(min(48vh, 27.5vw) / -2);
+  padding: 1.6vh 1.2vw;
+  box-sizing: border-box;
+  list-style: none;
+  display: grid;
+  gap: 1.3vh;
+  text-align: left;
+  border-radius: 2vh;
+  background: rgba(24, 12, 26, 0.78);
+  box-shadow: 0 1vh 3vh rgba(0, 0, 0, 0.45);
+  outline: 0.25vh dashed rgba(255, 226, 170, 0.6);
+  outline-offset: -0.9vh;
+  animation: sg-tag 0.6s calc(var(--in) + 0.35s) cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes sg-tag { from { opacity: 0; transform: translateY(6vh) rotate(-3deg) scale(0.9); } }
+.sg-rules li { display: grid; grid-template-columns: 4.6vh 1fr; align-items: center; gap: 0.6vw; animation: sg-show 0.4s calc(var(--in) + 0.6s) both; }
+.sg-rules li:nth-child(2) { animation-delay: calc(var(--in) + 1s); }
+.sg-rules li:nth-child(3) { animation-delay: calc(var(--in) + 1.4s); }
+.sg-rules li:nth-child(4) { animation-delay: calc(var(--in) + 1.8s); }
+.sg-rules b { font-size: 3.6vh; line-height: 1; text-align: center; }
+.sg-rules span { font-weight: 600; font-size: 2vh; line-height: 1.25; color: #f3dfcf; }
+.sg-rules strong { display: block; font-weight: 800; font-size: 2.3vh; line-height: 1.2; color: #ffd98a; }
+
+.sg-root .sg-start { position: absolute; left: 0; right: 0; bottom: 4vh; font: 400 3vh "Seymour One", var(--sg-text); color: #fff3dc; text-shadow: 0 0.4vh 0 #3a1408, 0 0 2vh #000; animation: sg-show 0.4s calc(var(--in) + 0.5s) both; }
+.sg-start b { display: inline-block; min-width: 1.6em; font-weight: 400; font-size: 6.4vh; line-height: 1; vertical-align: -0.12em; color: #ffc94a; animation: sg-pop 0.4s ease-out; }
+
+/* the squads: two cloth banners in the corners, the characters reach for each other */
+.sg-squad {
+  --c1: #3f86ff;
+  --c2: #16357f;
+  position: absolute;
+  bottom: 2.4vh;
+  left: 1.4vw;
+  width: 34vw;
+  padding: 1vh 1.2vw 1.3vh;
+  box-sizing: border-box;
+  border-radius: 1.4vh;
+  background: linear-gradient(180deg, var(--c1), var(--c2));
+  box-shadow: 0 1vh 3vh rgba(0, 0, 0, 0.55), inset 0 0.3vh 0 rgba(255, 255, 255, 0.35);
+  outline: 0.25vh dashed rgba(255, 255, 255, 0.65);
+  outline-offset: -0.8vh;
+  animation: sg-side 0.7s calc(var(--in) + 0.1s) cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  --from: -40vw;
+}
+.sg-squad.red { --c1: #f4483c; --c2: #7c1220; --from: 40vw; left: auto; right: 1.4vw; }
+@keyframes sg-side { from { transform: translateX(var(--from)); } }
+.sg-squad h3 { position: absolute; top: -4.7vh; left: 1vw; font: 400 4.4vh/1 "Seymour One", var(--sg-text); color: #fff; text-shadow: 0 0.45vh 0 var(--c2), 0 0 1.6vh rgba(0, 0, 0, 0.8); }
+.sg-squad.red h3 { left: auto; right: 1vw; }
+.sg-squad > div { display: flex; justify-content: space-evenly; }
+.sg-squad.red > div { flex-direction: row-reverse; }
+.sg-squad span { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.sg-squad img { height: 12.5vh; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0.6vh 0.5vh rgba(0, 0, 0, 0.4)); }
+.sg-squad.red img { transform: scaleX(-1); }
+.sg-squad em { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-weight: 800; font-size: 2.2vh; line-height: 1.3; text-shadow: 0 0.2vh 0.4vh rgba(0, 0, 0, 0.6); }
 
 .sg-final {
   position: absolute;
@@ -193,7 +253,7 @@
 
 /* ================================================================== phone */
 .sg-mobile { gap: 1.6vh; padding: 2vh 5vw; overflow-y: auto; touch-action: none; }
-.sg-phone-intro { justify-content: flex-start; padding-top: 7vh; touch-action: pan-y; }
+.sg-phone-intro { justify-content: flex-start; padding-top: 5vh; touch-action: pan-y; background: linear-gradient(180deg, rgba(12, 8, 24, 0.45), rgba(12, 6, 14, 0.88) 45%), var(--art) center / cover; }
 .sg-team { font-weight: 700; font-size: 1.15rem; }
 .sg-team b { color: var(--sg-team); }
 .sg-phone-play { justify-content: flex-start; gap: 1.2vh; }
@@ -261,7 +321,10 @@
 .sg-lives b { color: #ff5a5a; letter-spacing: 0.15em; }
 .sg-safe { font-weight: 700; color: #8fdf8f; }
 
+html.lite .sg-embers { display: none; }
+html.lite .sg-scene { animation: sg-show 0.01s 0.62s both; }
 html.lite .sg-root *, html.lite .sg-root { text-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
-  .sg-call, .sg-final, .sg-wind, .sg-score strong { animation: none; }
+  .sg-call, .sg-final, .sg-wind, .sg-score strong, .sg-intro, .sg-intro * { animation: none !important; }
+  .sg-embers { display: none; }
 }

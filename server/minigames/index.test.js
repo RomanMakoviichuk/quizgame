@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert");
 const { MINIGAMES, DISABLED, selectForRound } = require("./index");
+const { createUsage } = require("../content/usage");
 
 const ids = (list) => list.map((d) => d.ID);
 const ALL = ids(MINIGAMES).filter((id) => !DISABLED.has(id));
@@ -52,6 +53,36 @@ test("from round 5 an unplayed RARE minigame (tug of war) goes first", () => {
 test("only one minigame left unplayed: it is the only candidate (no repeat as a fallback)", () => {
   const history = ALL.filter((id) => id !== "memory");
   assert.deepStrictEqual(ids(selectForRound(8, history)), ["memory"]);
+});
+
+test("between games: nothing comes back until every minigame has been played, then a new lap", () => {
+  const usage = createUsage(null);
+  const played = [];
+  for (let game = 0; game < 12; game++) {
+    const history = [];
+    for (let round = 1; round <= 9; round++) {
+      const id = selectForRound(round, history, Math.random, { laps: usage.laps("minigames") })[0].ID;
+      history.push(id);
+      usage.markLap("minigames", id);
+    }
+    played.push(...history);
+  }
+  for (let lap = 0; (lap + 1) * ALL.length <= played.length; lap++) {
+    assert.strictEqual(new Set(played.slice(lap * ALL.length, (lap + 1) * ALL.length)).size, ALL.length, `lap ${lap + 1}`);
+  }
+});
+
+test("a minigame that couldn't run (odd count, wrong category) doesn't stop the turns and goes first when it can", () => {
+  const usage = createUsage(null);
+  const can = ALL.filter((id) => id !== "tugOfWar");
+  const next = (ok) => {
+    const id = ids(selectForRound(1, [], Math.random, { laps: usage.laps("minigames") })).find((x) => ok.includes(x));
+    usage.markLap("minigames", id);
+    return id;
+  };
+  for (let lap = 0; lap < 3; lap++) assert.strictEqual(new Set(can.map(() => next(can))).size, can.length);
+  assert.strictEqual(next(ALL), "tugOfWar");
+  assert.notStrictEqual(next(ALL), "tugOfWar");
 });
 
 test("MINIGAME_DEMO forces one minigame (+ mathRush fallback)", () => {

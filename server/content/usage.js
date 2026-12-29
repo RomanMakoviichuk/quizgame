@@ -103,12 +103,27 @@ function createUsage(file = FILE, { log = IN_TESTS ? () => {} : console.log } = 
     return picked;
   }
 
+  /**
+   * For things that take turns but can't always run (the minigames need a certain
+   * number of players): id -> the lap it was last played in. Whatever has the
+   * lowest lap goes first; an id that couldn't run just keeps its place in front.
+   */
+  function laps(kind) {
+    return { ...entry(kind).laps };
+  }
+  function markLap(kind, id) {
+    const l = (entry(kind).laps ||= {});
+    const now = Math.max(1, ...Object.values(l));
+    l[id] = (l[id] || 0) < now ? now : now + 1;
+    save();
+  }
+
   /** Has this kind any log yet? (a new kind can then be seeded from older logs) */
   function has(kind) {
     return !!load()[kind];
   }
 
-  return { draw, mark, usedSet, has, shuffle, file };
+  return { draw, mark, usedSet, laps, markLap, has, shuffle, file };
 }
 
 const defaultUsage = createUsage();

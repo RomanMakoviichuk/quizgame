@@ -190,6 +190,7 @@ test("ghosts sit minigames out; one survivor -> no minigame", (t) => {
   }
   phases.emitScores(room);
   assert.ok(room.minigame);
+  assert.ok(require("./content/usage").laps("minigames")[room.minigame.def.ID] > 0, "it is logged for the next games");
   assert.deepEqual(room.minigame.contestantIds.sort(), [players[1].id, players[2].id].sort());
 
   players[1].isGhost = true;

@@ -53,6 +53,7 @@ const {
 } = require("./rooms");
 const minigames = require("./minigames");
 const store = require("./content/store");
+const usage = require("./content/usage");
 
 module.exports = function createPhases(io) {
   const to = (room) => io.to(room.code);
@@ -740,7 +741,7 @@ module.exports = function createPhases(io) {
     } catch {
       categoryName = undefined; // no category: every minigame may play
     }
-    const candidates = minigames.selectForRound(roundIndex, room.minigameHistory, Math.random, { categoryName });
+    const candidates = minigames.selectForRound(roundIndex, room.minigameHistory, Math.random, { categoryName, laps: usage.laps("minigames") });
     for (const def of candidates) {
       const contest = def.buildContest({
         players: pool,
@@ -764,7 +765,8 @@ module.exports = function createPhases(io) {
         timeoutHandle: null,
         playTimer: null,
       };
-      room.minigameHistory.push(def.ID); // no repeats until every minigame has run
+      room.minigameHistory.push(def.ID); // no repeats within the game
+      if (!process.env.MINIGAME_DEMO) usage.markLap("minigames", def.ID); // nor in the next games, until all have been played
       def.onStart?.(room.minigame, minigameCtx(room));
       logMinigame(room, roundIndex, `${def.ID} (${contest.contestantIds.length} play${everyonePlays ? ", everyone" : ""})`);
       return;

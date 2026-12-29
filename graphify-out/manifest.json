@@ -791,10 +791,10 @@
     "semantic_hash": "6b4716680f970c9d7127c0c5de828168"
   },
   "server/content/usage.js": {
-    "mtime": 1795712876.767321,
-    "seen": 1798369152.380237,
-    "ast_hash": "f56d5f023e8c6a665d30dc1a2fc84051",
-    "semantic_hash": "f56d5f023e8c6a665d30dc1a2fc84051"
+    "mtime": 1798534764.3360558,
+    "seen": 1798534805.6160192,
+    "ast_hash": "3321111123c32e6e168a7d7383212457",
+    "semantic_hash": ""
   },
   "server/content/usage.test.js": {
     "mtime": 1792575243.0930526,
@@ -1088,16 +1088,16 @@
     "semantic_hash": "3dc48578349ef3ba20c1193454d4f934"
   },
   "server/minigames/index.js": {
-    "mtime": 1798532423.360676,
-    "seen": 1798532508.9645183,
-    "ast_hash": "50c76efba26fb98aabce2ff3fd882712",
+    "mtime": 1798534764.3720715,
+    "seen": 1798534805.6160192,
+    "ast_hash": "2b7081f0303eecc1d39cb67e59041e84",
     "semantic_hash": ""
   },
   "server/minigames/index.test.js": {
-    "mtime": 1797931295.3286002,
-    "seen": 1798369152.3837545,
-    "ast_hash": "bfd911261ee96abc77e673c25398322d",
-    "semantic_hash": "bfd911261ee96abc77e673c25398322d"
+    "mtime": 1798534764.4060721,
+    "seen": 1798534805.6160192,
+    "ast_hash": "99814549537823e53dd6d3c3fbb297c3",
+    "semantic_hash": ""
   },
   "server/minigames/mapUkraine.js": {
     "mtime": 1797074871.287198,
@@ -1268,15 +1268,15 @@
     "semantic_hash": "16b66a7d43ff0f09c6a8a76e5663e87a"
   },
   "server/phases.js": {
-    "mtime": 1798467883.983143,
-    "seen": 1798468090.0660505,
-    "ast_hash": "233221093304f6d5c0ddad1b8fcdfb29",
+    "mtime": 1798534764.4390714,
+    "seen": 1798534805.6160192,
+    "ast_hash": "68fdf5c2dd1213a80a3c9666fa805952",
     "semantic_hash": ""
   },
   "server/phases.test.js": {
-    "mtime": 1798467967.475607,
-    "seen": 1798468090.0660505,
-    "ast_hash": "34445b9f498b90482fefc219b6e26bc1",
+    "mtime": 1798534764.478763,
+    "seen": 1798534805.6160192,
+    "ast_hash": "5a11f464210103fb33fb44e8672156e8",
     "semantic_hash": ""
   },
   "server/questions.js": {
@@ -5318,15 +5318,15 @@
     "semantic_hash": ""
   },
   "client/src/components/SiegeMinigame.css": {
-    "mtime": 1798532423.2330554,
-    "seen": 1798532508.9639697,
-    "ast_hash": "93e3ca050e6a8f10f657bea9a5edc59c",
+    "mtime": 1798534764.267441,
+    "seen": 1798534805.61502,
+    "ast_hash": "d25ed3e8fc0e15d242ce74177cd8b1a9",
     "semantic_hash": ""
   },
   "client/src/components/SiegeMinigame.jsx": {
-    "mtime": 1798532423.2033198,
-    "seen": 1798532508.9639697,
-    "ast_hash": "8f4031c5edde39d55f15432a714907b8",
+    "mtime": 1798534764.2319472,
+    "seen": 1798534805.61502,
+    "ast_hash": "f32ab4b235998e47886ab5ee7c8b9e57",
     "semantic_hash": ""
   },
   "client/src/game/siegeScene.js": {
@@ -5348,9 +5348,9 @@
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/README.md": {
-    "mtime": 1798532423.0102112,
-    "seen": 1798532508.9645183,
-    "ast_hash": "57364ff34ef683febcd0dd0d6d4d06fd",
+    "mtime": 1798534763.9529788,
+    "seen": 1798534805.6160192,
+    "ast_hash": "b01460413396ad87a9462f455c64183a",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/TowerAttack/1.png": {
@@ -5402,57 +5402,57 @@
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/crew/1.webp": {
-    "mtime": 1798532423.0157652,
-    "seen": 1798532508.9645183,
+    "mtime": 1798534763.9584916,
+    "seen": 1798534805.6160192,
     "ast_hash": "a52f6eeba68c2194cf3684b6baad58d6",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/crew/2.webp": {
-    "mtime": 1798532423.0217736,
-    "seen": 1798532508.9645183,
+    "mtime": 1798534763.9651554,
+    "seen": 1798534805.6160192,
     "ast_hash": "91c28516c4746f8e46fa2158ea04a7c9",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/crew/3.webp": {
-    "mtime": 1798532423.0282862,
-    "seen": 1798532508.9645183,
+    "mtime": 1798534763.970711,
+    "seen": 1798534805.6160192,
     "ast_hash": "ef9fb40e373c27b26d45e20ac9965068",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/crew/4.webp": {
-    "mtime": 1798532423.034323,
-    "seen": 1798532508.9645183,
+    "mtime": 1798534763.9810746,
+    "seen": 1798534805.6160192,
     "ast_hash": "ffe7aa7e169f666545e38b1e08ddc265",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/crew/5.webp": {
-    "mtime": 1798532423.0403287,
-    "seen": 1798532508.9645183,
+    "mtime": 1798534763.9925873,
+    "seen": 1798534805.6160192,
     "ast_hash": "53fbcf0bc2c65bb19f3d0cdc15998c20",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/crew/6.webp": {
-    "mtime": 1798532423.0458422,
-    "seen": 1798532508.9645183,
+    "mtime": 1798534764.002604,
+    "seen": 1798534805.6160192,
     "ast_hash": "b1f8cd8ceda4c623e867e280ad7f563a",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/crew/7.webp": {
-    "mtime": 1798532423.0513635,
-    "seen": 1798532508.9645183,
+    "mtime": 1798534764.012422,
+    "seen": 1798534805.6160192,
     "ast_hash": "ae95f16e3b1ff41401d4c0ab6f9ea215",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/siege/crew/8.webp": {
-    "mtime": 1798532423.056883,
-    "seen": 1798532508.9645183,
+    "mtime": 1798534764.0159333,
+    "seen": 1798534805.6160192,
     "ast_hash": "9c490b140c500d8b4842fa72eff7966f",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/TowerAttack/background.mp3": {
-    "mtime": 1798532100.2332127,
-    "seen": 1798532508.9650269,
-    "ast_hash": "e8482376065be813a5b1ab312e001619",
+    "mtime": 1798534453.9393456,
+    "seen": 1798534805.6160192,
+    "ast_hash": "469b16de3b7ab7037e21888e350ba9b1",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/TowerAttack/shot.mp3": {
@@ -5461,10 +5461,100 @@
     "ast_hash": "4df61703afe74c8c29780ddcf857b4e9",
     "semantic_hash": ""
   },
-  "client/public/assets/minigames/TowerAttack/start.mp3": {
-    "mtime": 1798531814.2635112,
-    "seen": 1798532508.9650269,
-    "ast_hash": "dff46316eb17d99eab5abe00f1de2115",
+  "client/public/assets/minigames/siege/background.mp3": {
+    "mtime": 1798534763.947467,
+    "seen": 1798534805.6175272,
+    "ast_hash": "3d4728ffe7da71fbf1290f938127f200",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/shot.mp3": {
+    "mtime": 1798534764.0219402,
+    "seen": 1798534805.6175272,
+    "ast_hash": "290ce7fb488b64625f2dbdb0b1fcb46b",
+    "semantic_hash": ""
+  },
+  "server/tools/siege-logo/render.py": {
+    "mtime": 1798534764.176103,
+    "seen": 1798534805.6160192,
+    "ast_hash": "d357cc668830a305cfc0749007284abb",
+    "semantic_hash": ""
+  },
+  "server/tools/siege-logo/srv.js": {
+    "mtime": 1798534764.174105,
+    "seen": 1798534805.6160192,
+    "ast_hash": "a2d47c85eebc069083fb664e34289890",
+    "semantic_hash": ""
+  },
+  "server/tools/siege-logo/mask.html": {
+    "mtime": 1798534764.1957772,
+    "seen": 1798534805.6160192,
+    "ast_hash": "1793b6b0661b64dbe137dd76b12ea296",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/TowerAttack/background.png": {
+    "mtime": 1798532611.1977508,
+    "seen": 1798534805.6160192,
+    "ast_hash": "2e874bdcd888fa58d110c370fe0d702a",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/intro.webp": {
+    "mtime": 1798534764.0329478,
+    "seen": 1798534805.6160192,
+    "ast_hash": "740e6547d7a5e1fc39103df00833bfc3",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/1.webp": {
+    "mtime": 1798534764.0520153,
+    "seen": 1798534805.6160192,
+    "ast_hash": "27fa3bb6ae61d423a64af5a2efdaf03d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/2.webp": {
+    "mtime": 1798534764.0620134,
+    "seen": 1798534805.6160192,
+    "ast_hash": "e3730b27abe8404ea85a4a10a7de0057",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/3.webp": {
+    "mtime": 1798534764.0718043,
+    "seen": 1798534805.6160192,
+    "ast_hash": "8bdcea878825bb3849e794848ad765c9",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/4.webp": {
+    "mtime": 1798534764.082316,
+    "seen": 1798534805.6160192,
+    "ast_hash": "74fcd4b913dbe3f0600d974053a9d69d",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/5.webp": {
+    "mtime": 1798534764.082316,
+    "seen": 1798534805.6160192,
+    "ast_hash": "f70de92be5504f12b36fce89d071d185",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/6.webp": {
+    "mtime": 1798534764.0973306,
+    "seen": 1798534805.6160192,
+    "ast_hash": "abfc762840d448a515f91f827e213582",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/7.webp": {
+    "mtime": 1798534764.1134453,
+    "seen": 1798534805.6160192,
+    "ast_hash": "0e253d7a3b663c7c608553f51922a649",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/8.webp": {
+    "mtime": 1798534764.114495,
+    "seen": 1798534805.6160192,
+    "ast_hash": "99f069b13582afc59a471ae9c9ecb9c7",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/siege/logo/9.webp": {
+    "mtime": 1798534764.1250672,
+    "seen": 1798534805.6160192,
+    "ast_hash": "c42858e09044ca593b3f55c66d854281",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {
@@ -5472,24 +5562,6 @@
     "seen": 1798369152.3963625,
     "ast_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc",
     "semantic_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc"
-  },
-  "client/public/assets/minigames/siege/background.mp3": {
-    "mtime": 1798532423.0092044,
-    "seen": 1798532508.9650269,
-    "ast_hash": "d1c606936e8c500438642200a769fa6d",
-    "semantic_hash": ""
-  },
-  "client/public/assets/minigames/siege/shot.mp3": {
-    "mtime": 1798532423.0578818,
-    "seen": 1798532508.9650269,
-    "ast_hash": "290ce7fb488b64625f2dbdb0b1fcb46b",
-    "semantic_hash": ""
-  },
-  "client/public/assets/minigames/siege/start.mp3": {
-    "mtime": 1798532423.0578818,
-    "seen": 1798532508.9650269,
-    "ast_hash": "82008b0ccc627a3db6c65f80a4e1785d",
-    "semantic_hash": ""
   },
   "client/package-lock.json": {
     "mtime": 1775150895.2612963,
