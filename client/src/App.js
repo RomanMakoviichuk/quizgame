@@ -1,5 +1,5 @@
 import { isPhoneDevice, isLiteVideo } from "./game/deviceMode";
-import { randomResult } from "./game/victory";
+import { roundResultSound } from "./game/victory";
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { io } from "socket.io-client";
 import HorrorTimer from "./components/HorrorTimer";
@@ -1205,7 +1205,7 @@ function App() {
       if (!isMobile()) {
         const a = resultAudioRef.current;
         if (a) {
-          a.src = randomResult();
+          a.src = roundResultSound(players);
           a.play().catch(() => {});
         }
       }

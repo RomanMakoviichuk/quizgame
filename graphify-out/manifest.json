@@ -57,9 +57,9 @@
     "semantic_hash": ""
   },
   "client/src/App.js": {
-    "mtime": 1798537789.2361026,
-    "seen": 1798537932.16412,
-    "ast_hash": "4ed754556be488dc965c31a6fea904cc",
+    "mtime": 1798562377.6001208,
+    "seen": 1798562434.7156117,
+    "ast_hash": "7ab8089a7625f142071a340a26f071fb",
     "semantic_hash": ""
   },
   "client/src/components/BlurPictureMinigame.css": {
@@ -309,9 +309,9 @@
     "semantic_hash": ""
   },
   "client/src/components/NameThatTuneMinigame.jsx": {
-    "mtime": 1798543947.8966823,
-    "seen": 1798544027.8002176,
-    "ast_hash": "02a6e9de0d20dfa994952aa682b4ed07",
+    "mtime": 1798561855.5895815,
+    "seen": 1798562031.4608626,
+    "ast_hash": "85e988d1a9b86aab2dff63b45b27150c",
     "semantic_hash": ""
   },
   "client/src/components/PauseOverlay.css": {
@@ -632,9 +632,9 @@
     "semantic_hash": "29f7b46afa7280eea57dcce42af6cbe1"
   },
   "client/src/game/loudness.js": {
-    "mtime": 1798470115.772825,
-    "seen": 1798470123.6682863,
-    "ast_hash": "869a856cf0a17005cdd7c47c4fc396f9",
+    "mtime": 1798562377.6011238,
+    "seen": 1798562434.7156117,
+    "ast_hash": "db1fde2091de12b6ccc769915a1d09c1",
     "semantic_hash": ""
   },
   "client/src/game/mediaGuard.js": {
@@ -668,9 +668,9 @@
     "semantic_hash": "24463977f27bb1af332e4190f2ef3bc1"
   },
   "client/src/game/victory.js": {
-    "mtime": 1798558245.8217256,
-    "seen": 1798558349.459592,
-    "ast_hash": "df5cc9b0c24aa0616647858f5f06b3b4",
+    "mtime": 1798562377.59802,
+    "seen": 1798562434.7156117,
+    "ast_hash": "e99156d1322d531499dce967d184ce2f",
     "semantic_hash": ""
   },
   "client/src/index.css": {
@@ -2297,12 +2297,6 @@
     "seen": 1798369152.411779,
     "ast_hash": "b10ff918b0f4570a98c31ede5c058a70",
     "semantic_hash": "b10ff918b0f4570a98c31ede5c058a70"
-  },
-  "client/public/assets/sounds/result.mp3": {
-    "mtime": 1795712614.002089,
-    "seen": 1798369152.4127843,
-    "ast_hash": "7790b6b0d094801cac0fb91fbc7da318",
-    "semantic_hash": "7790b6b0d094801cac0fb91fbc7da318"
   },
   "client/public/assets/sounds/typewriter.mp3": {
     "mtime": 1795712614.4411762,
@@ -5754,11 +5748,71 @@
     "ast_hash": "8fe4a626c3e40e6a1f9a85998b9fbc9b",
     "semantic_hash": ""
   },
+  "client/public/assets/sounds/results/result.mp3": {
+    "mtime": 1795712614.002089,
+    "seen": 1798562031.4618628,
+    "ast_hash": "7790b6b0d094801cac0fb91fbc7da318",
+    "semantic_hash": ""
+  },
+  "client/public/assets/sounds/results/result2.mp3": {
+    "mtime": 1798562008.8187382,
+    "seen": 1798562031.4618628,
+    "ast_hash": "af2f157647f7a91e46d7a71f5692c21b",
+    "semantic_hash": ""
+  },
   "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {
     "mtime": 1795712606.2854962,
     "seen": 1798369152.3963625,
     "ast_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc",
     "semantic_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc"
+  },
+  "client/public/assets/sounds/results/AllCorrect.mp3": {
+    "mtime": 1798562375.1432548,
+    "seen": 1798562434.7166116,
+    "ast_hash": "1393e6ca82ca62f8c8190d5c8d457a16",
+    "semantic_hash": ""
+  },
+  "client/public/assets/sounds/results/AllWrong.mp3": {
+    "mtime": 1798562375.4517596,
+    "seen": 1798562434.7166116,
+    "ast_hash": "2bde677d79d77ddc78d9245e3f10f43e",
+    "semantic_hash": ""
+  },
+  "client/public/assets/sounds/results/OneCorrect.mp3": {
+    "mtime": 1798562376.1032405,
+    "seen": 1798562434.7166116,
+    "ast_hash": "9296c2b4cb87f2b82909b9aa9bd58735",
+    "semantic_hash": ""
+  },
+  "client/public/assets/sounds/results/OneWrong.mp3": {
+    "mtime": 1798562376.4380472,
+    "seen": 1798562434.7166116,
+    "ast_hash": "5811daaf6d74033bef269bc9f326715b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/sounds/results/Result.mp3": {
+    "mtime": 1798562376.8456643,
+    "seen": 1798562434.7166116,
+    "ast_hash": "75c8464cdf3e0b49bd50e7a4e6ff2e72",
+    "semantic_hash": ""
+  },
+  "client/public/assets/sounds/results/Result2.mp3": {
+    "mtime": 1798562377.1394827,
+    "seen": 1798562434.7166116,
+    "ast_hash": "aecc5749e9aca5a5569208315d99c614",
+    "semantic_hash": ""
+  },
+  "client/public/assets/sounds/results/Result3.mp3": {
+    "mtime": 1798562377.44863,
+    "seen": 1798562434.7166116,
+    "ast_hash": "cf76f29f4df9b64b12c4b00faa927252",
+    "semantic_hash": ""
+  },
+  "client/public/assets/sounds/results/mainResult.mp3": {
+    "mtime": 1798562375.7903037,
+    "seen": 1798562434.7166116,
+    "ast_hash": "8d118825b95e10d6988200979ed0f03d",
+    "semantic_hash": ""
   },
   "client/package-lock.json": {
     "mtime": 1775150895.2612963,

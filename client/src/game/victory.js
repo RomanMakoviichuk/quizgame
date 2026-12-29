@@ -1,7 +1,7 @@
 /**
  * Victory and loss sounds: client/public/assets/sounds/{victory,lose}/N.mp3,
  * taken from a shuffled bag — all of them play before any comes back. Add a
- * file there and raise the number below. A round's result is always result.mp3.
+ * file there and raise the number below. The result sounds are in results/.
  *
  * Long tracks fade out after `maxMs`, so a fanfare never runs into the next scene.
  */
@@ -19,7 +19,23 @@ function bag(name, count) {
 
 export const randomVictory = bag("victory", 7);
 export const randomLose = bag("lose", 4);
-export const randomResult = () => "/assets/sounds/result.mp3";
+
+const RESULTS = "/assets/sounds/results";
+const RESULT_SOUNDS = ["mainResult", "Result", "Result2", "Result3"];
+let lastResult = null;
+export function randomResult() {
+  const choice = RESULT_SOUNDS.filter((n) => n !== lastResult);
+  lastResult = choice[Math.floor(Math.random() * choice.length)];
+  return `${RESULTS}/${lastResult}.mp3`;
+}
+
+/** The sound of a question's results: by how many of the players answered right. */
+export function roundResultSound(players) {
+  const right = players.filter((p) => p.lastCorrect).length;
+  const wrong = players.length - right;
+  const name = !right ? "AllWrong" : !wrong ? "AllCorrect" : right === 1 ? "OneCorrect" : wrong === 1 ? "OneWrong" : null;
+  return name ? `${RESULTS}/${name}.mp3` : randomResult();
+}
 
 /** Play a random victory track now; returns the element (or null). */
 export function playVictory(volume = 0.5, maxMs = 8000) {

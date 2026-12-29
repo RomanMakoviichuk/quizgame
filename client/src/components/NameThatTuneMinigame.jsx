@@ -41,7 +41,7 @@ const CLIP_VOLUME = 0.95;
 // lounge music under the whole minigame (TV); it ducks out while a clip plays
 const BED_MUSIC = "/assets/minigames/name-that-tune/background.mp3";
 const BED_VOLUME = MINIGAME_MUSIC;
-const BED_DUCK_MS = 900; // fade out when a clip starts
+const BED_DUCK_MS = 900; // fade out, over before the clip starts
 const BED_RISE_MS = 1800; // fade back in when the clip is over
 
 function sfx(src, volume = 0.6) {
@@ -239,6 +239,7 @@ function Lives({ n }) {
 function useTvAudio({ enabled, socket }) {
   const bed = useRef(null); // background music (never goes through the analyser)
   const bedFade = useRef(null);
+  const hushed = useRef(false); // a song is coming: the bed must not rise
   const audios = useRef(new Map()); // url -> HTMLAudioElement
   const actx = useRef(null);
   const analyser = useRef(null);
@@ -347,10 +348,16 @@ function useTvAudio({ enabled, socket }) {
     };
   }, [enabled, fadeBed]);
 
+  // a song is about to start: the bed is silent before its first note
+  const hush = useCallback(() => {
+    hushed.current = true;
+    fadeBed(0, BED_DUCK_MS);
+  }, [fadeBed]);
+
   const stop = useCallback(() => {
     const a = current.current;
     if (!a) return;
-    fadeBed(BED_VOLUME, BED_RISE_MS); // the pause after the clip is filled with the music again
+    if (!hushed.current) fadeBed(BED_VOLUME, BED_RISE_MS); // the pause after the clip is filled with the music again
     const step = a.volume / 8;
     const fade = window.setInterval(() => {
       a.volume = Math.max(0, a.volume - step);
@@ -365,14 +372,17 @@ function useTvAudio({ enabled, socket }) {
 
   const play = useCallback(
     (url, index, start = 0) => {
+      hushed.current = true; // stop() must not bring the bed back
       stop();
+      hushed.current = false;
       const a = getAudio(url);
       ensureGraph(a);
       current.current = a;
       const fail = () => socket?.emit("minigameDisplayEvent", { name: "tune:audioFail", data: { index } });
       a.onerror = fail;
       a.onended = () => current.current === a && fadeBed(BED_VOLUME, BED_RISE_MS); // a clip shorter than the window
-      fadeBed(0, BED_DUCK_MS);
+      window.clearInterval(bedFade.current);
+      if (bed.current) bed.current.volume = 0;
       try {
         a.currentTime = start || 0;
       } catch {
@@ -391,7 +401,7 @@ function useTvAudio({ enabled, socket }) {
       const a = current.current;
       if (!a) return;
       if (paused) a.pause();
-      else a.play().catch(() => {});
+      else if (!a.ended) a.play().catch(() => {});
     });
   }, [enabled]);
 
@@ -420,7 +430,7 @@ function useTvAudio({ enabled, socket }) {
     return a && a.duration ? Math.min(1, a.currentTime / a.duration) : 0;
   };
 
-  return { preload, play, stop, getData, progress, loaded };
+  return { preload, play, stop, hush, getData, progress, loaded };
 }
 
 // ---------------------------------------------------------------- component
@@ -451,8 +461,9 @@ export default function NameThatTuneMinigame({
   const finalT0 = useRef(null);
   const soundRef = useRef({});
   const tv = useTvAudio({ enabled: isDisplay, socket });
-  const { preload: tvPreload, play: tvPlay, stop: tvStop } = tv; // stable callbacks
+  const { preload: tvPreload, play: tvPlay, stop: tvStop, hush: tvHush } = tv; // stable callbacks
   const playTimer = useRef(null);
+  const hushTimer = useRef(null);
 
   useEffect(() => {
     if (!isDisplay || !isActive || !onVideoStartedAt) return;
@@ -500,12 +511,15 @@ export default function NameThatTuneMinigame({
       const offset = Number(d.serverNow ?? gameClock.now()) - gameClock.now();
       const wait = Math.max(0, Number(d.startAt) - (gameClock.now() + offset));
       if (playTimer.current) gameClock.clearTimeout(playTimer.current);
+      if (hushTimer.current) gameClock.clearTimeout(hushTimer.current);
+      hushTimer.current = gameClock.setTimeout(tvHush, Math.max(0, wait - BED_DUCK_MS));
       playTimer.current = gameClock.setTimeout(() => tvPlay(d.url, d.index, d.start), wait);
     };
     socket.on("tune:preload", onPreload);
     const onOriginal = (d) => {
       if (!d?.url) return;
       if (playTimer.current) gameClock.clearTimeout(playTimer.current);
+      tvHush();
       playTimer.current = gameClock.setTimeout(() => tvPlay(d.url, -1, d.start), ORIGINAL_DELAY_MS);
     };
     socket.on("tune:play", onPlay);
@@ -515,8 +529,9 @@ export default function NameThatTuneMinigame({
       socket.off("tune:play", onPlay);
       socket.off("tune:original", onOriginal);
       if (playTimer.current) gameClock.clearTimeout(playTimer.current);
+      if (hushTimer.current) gameClock.clearTimeout(hushTimer.current);
     };
-  }, [socket, isDisplay, tvPreload, tvPlay]);
+  }, [socket, isDisplay, tvPreload, tvPlay, tvHush]);
 
   const amContestant = contestantIds.includes(myPlayerId);
   // a TV that reloaded mid-minigame asks the server for the minigame as it is now

@@ -99,7 +99,6 @@ export const MEASURED_DB = {
   "/assets/sounds/kill/1.mp3": -26.9,
   "/assets/sounds/knife-slice.mp3": -19.8,
   "/assets/sounds/notification.mp3": -25,
-  "/assets/sounds/result.mp3": -32.4,
   "/assets/sounds/win.mp3": -19.1,
   "/assets/minigames/rat/2.mp3": -24.1,
   "/assets/minigames/rat/3.mp3": -19.1,
