@@ -4,6 +4,7 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { installAudioLeveler } from './game/audioLeveler';
+import { installFanfareDuck } from './game/fanfareDuck';
 import { installLiteMode } from './game/liteMode';
 import MediaPreloader from './components/MediaPreloader';
 import SoundUnlock from './components/SoundUnlock';
@@ -15,6 +16,8 @@ import { installMediaGuard } from './game/mediaGuard';
 // sounds and videos play at their own recorded volume (the leveler is off)
 const isPhone = isPhoneDevice(); // TV or gamepad: game/deviceMode.js
 // if (!isPhone) installAudioLeveler();
+// the background music steps back while a victory fanfare plays
+if (!isPhone) installFanfareDuck();
 // weak TV computers drop the heaviest effects (blur over videos and the like)
 if (!isPhone) installLiteMode();
 // TV browsers that refuse autoplay or show a grey ▶ over videos (game/mediaGuard.js)

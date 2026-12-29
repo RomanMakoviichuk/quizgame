@@ -309,9 +309,9 @@
     "semantic_hash": ""
   },
   "client/src/components/NameThatTuneMinigame.jsx": {
-    "mtime": 1798561855.5895815,
-    "seen": 1798562031.4608626,
-    "ast_hash": "85e988d1a9b86aab2dff63b45b27150c",
+    "mtime": 1798568934.2595506,
+    "seen": 1798568952.5823214,
+    "ast_hash": "0f0acf675c93cac7793eaec45f1af6f8",
     "semantic_hash": ""
   },
   "client/src/components/PauseOverlay.css": {
@@ -668,9 +668,9 @@
     "semantic_hash": "24463977f27bb1af332e4190f2ef3bc1"
   },
   "client/src/game/victory.js": {
-    "mtime": 1798562377.59802,
-    "seen": 1798562434.7156117,
-    "ast_hash": "e99156d1322d531499dce967d184ce2f",
+    "mtime": 1798562617.7995732,
+    "seen": 1798562658.1588242,
+    "ast_hash": "39f229d2a0aeebc64794370573da4f1c",
     "semantic_hash": ""
   },
   "client/src/index.css": {
@@ -681,10 +681,10 @@
     "ast_empty": true
   },
   "client/src/index.js": {
-    "mtime": 1796406578.0273395,
-    "seen": 1798369152.3777263,
-    "ast_hash": "08831356f4d65bd31292b45a0caf3e54",
-    "semantic_hash": "08831356f4d65bd31292b45a0caf3e54"
+    "mtime": 1798562552.8788614,
+    "seen": 1798562608.3366253,
+    "ast_hash": "6782c201ca445d67fd73355a7ce75bcf",
+    "semantic_hash": ""
   },
   "client/src/reportWebVitals.js": {
     "mtime": 1773397862.7261963,
@@ -1135,15 +1135,15 @@
     "semantic_hash": "8299b9a40b202fdc2073c98bfee39178"
   },
   "server/minigames/nameThatTune.js": {
-    "mtime": 1798543947.8946836,
-    "seen": 1798544027.8002176,
-    "ast_hash": "8861f87b9be8b8bdb6285e1ee6397c7b",
+    "mtime": 1798568925.246106,
+    "seen": 1798568952.5823214,
+    "ast_hash": "26805e697e48c21b85636c3adc6e4725",
     "semantic_hash": ""
   },
   "server/minigames/nameThatTune.test.js": {
-    "mtime": 1798543947.8956857,
-    "seen": 1798544027.8002176,
-    "ast_hash": "c341a4b26247879670434ccbc4619e5c",
+    "mtime": 1798568925.2602885,
+    "seen": 1798568952.5823214,
+    "ast_hash": "6412c98043553d03dc5cf97afe90e0af",
     "semantic_hash": ""
   },
   "server/minigames/perfectSecond.js": {
@@ -2035,9 +2035,9 @@
     "semantic_hash": "9ce63158aa2c764bcf3d39f5bc94deed"
   },
   "client/public/assets/rounds/announce/round-6/2.mp4": {
-    "mtime": 1798469596.8330796,
-    "seen": 1798470123.6692853,
-    "ast_hash": "35f2f25e57f8d7e697d22fa63f1824ce",
+    "mtime": 1798562783.2441778,
+    "seen": 1798568952.5838246,
+    "ast_hash": "dc842353ac455ee4db98c33c89895fab",
     "semantic_hash": ""
   },
   "client/public/assets/rounds/announce/round-7/1.mp4": {
@@ -2316,18 +2316,6 @@
     "ast_hash": "dd9dff61877630bcad8cfde3c24e02e6",
     "semantic_hash": "dd9dff61877630bcad8cfde3c24e02e6"
   },
-  "client/public/assets/sounds/victory/3.mp3": {
-    "mtime": 1795712614.5269191,
-    "seen": 1798369152.4127843,
-    "ast_hash": "ba2df7966a01ae4a0a3577252741c46a",
-    "semantic_hash": "ba2df7966a01ae4a0a3577252741c46a"
-  },
-  "client/public/assets/sounds/victory/4.mp3": {
-    "mtime": 1792610391.606625,
-    "seen": 1798369152.4127843,
-    "ast_hash": "7c97438e68b5872ce7f2ce790716419b",
-    "semantic_hash": "7c97438e68b5872ce7f2ce790716419b"
-  },
   "client/public/assets/sounds/victory/5.mp3": {
     "mtime": 1795712614.503932,
     "seen": 1798369152.4127843,
@@ -2339,12 +2327,6 @@
     "seen": 1798369152.4127843,
     "ast_hash": "b483b6c59fb781da6235dc36ad635377",
     "semantic_hash": "b483b6c59fb781da6235dc36ad635377"
-  },
-  "client/public/assets/sounds/victory/7.mp3": {
-    "mtime": 1792610464.1797304,
-    "seen": 1798369152.4127843,
-    "ast_hash": "de5dce2bf535a5175c8af60784e18b78",
-    "semantic_hash": "de5dce2bf535a5175c8af60784e18b78"
   },
   "client/public/assets/sounds/win.mp3": {
     "mtime": 1795712614.1027167,
@@ -2551,9 +2533,9 @@
     "semantic_hash": ""
   },
   "client/public/assets/minigames/name-that-tune/README.md": {
-    "mtime": 1798543947.8966823,
-    "seen": 1798544027.8002176,
-    "ast_hash": "d1aa5d4eb983a48821eab8efdf85b374",
+    "mtime": 1798568925.2537816,
+    "seen": 1798568952.5823214,
+    "ast_hash": "47509fcff194062253e5694ca8f85514",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/perfect-second/README.md": {
@@ -5556,12 +5538,6 @@
     "ast_hash": "478dcc59636ac0a96b5c16af02bbe575",
     "semantic_hash": ""
   },
-  "client/public/assets/rounds/announce/round-5/3.mp4": {
-    "mtime": 1798469596.3770654,
-    "seen": 1798543577.0239394,
-    "ast_hash": "0b7ec15c187847737ecc8e8c6ec6e26d",
-    "semantic_hash": ""
-  },
   "client/public/assets/rounds/question/1.mp4": {
     "mtime": 1798469597.5509634,
     "seen": 1798543577.0239394,
@@ -5760,12 +5736,6 @@
     "ast_hash": "af2f157647f7a91e46d7a71f5692c21b",
     "semantic_hash": ""
   },
-  "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {
-    "mtime": 1795712606.2854962,
-    "seen": 1798369152.3963625,
-    "ast_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc",
-    "semantic_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc"
-  },
   "client/public/assets/sounds/results/AllCorrect.mp3": {
     "mtime": 1798562375.1432548,
     "seen": 1798562434.7166116,
@@ -5813,6 +5783,48 @@
     "seen": 1798562434.7166116,
     "ast_hash": "8d118825b95e10d6988200979ed0f03d",
     "semantic_hash": ""
+  },
+  "client/src/game/fanfareDuck.js": {
+    "mtime": 1798562552.828715,
+    "seen": 1798562608.3366253,
+    "ast_hash": "0f19ebdf9dd3e815a60a1b97b8d13c8b",
+    "semantic_hash": ""
+  },
+  "client/src/game/fanfareDuck.test.js": {
+    "mtime": 1798562565.885705,
+    "seen": 1798562608.3366253,
+    "ast_hash": "b593da37ee2aebe96799e6e79abc8fc0",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/hard/Gloria Gaynor \u2014 I Will Survive.mp3": {
+    "mtime": 1798567768.664879,
+    "seen": 1798568952.5838246,
+    "ast_hash": "f8f99eb884c090acf2e0d0ba5d314cbf",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/hard/Kiss - I Was Made For Lovin' You.mp3": {
+    "mtime": 1798569108.2704554,
+    "seen": 1798569414.6776462,
+    "ast_hash": "3f9b9f9b07ecc07f41776fe6b36a49da",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/originals/Gloria Gaynor \u2014 I Will Survive.mp3": {
+    "mtime": 1798569108.7198262,
+    "seen": 1798569414.6776462,
+    "ast_hash": "46da91ffd558e89b0843ac439e5ac83b",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/originals/Kiss - I Was Made For Lovin' You.mp3": {
+    "mtime": 1798569109.1208673,
+    "seen": 1798569414.6776462,
+    "ast_hash": "f48f895b251df978c28e532a9e51aaed",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {
+    "mtime": 1795712606.2854962,
+    "seen": 1798369152.3963625,
+    "ast_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc",
+    "semantic_hash": "ff79eba2a7ac54117bbfc1a90e3ce8cc"
   },
   "client/package-lock.json": {
     "mtime": 1775150895.2612963,

@@ -1,7 +1,8 @@
 /**
  * «Вгадай мелодію» (id: tune) — 6 rounds of "name the song", speed scoring.
  * Three levels, two songs each: easy (songs/, the real chorus), medium (medium/,
- * the tune without words: guess the ARTIST, points x1.5), hard (hard/, sung by hand, points x2).
+ * the tune without words: guess the ARTIST, points x1.5), hard (hard/, sung by hand:
+ * guess the ARTIST too, with 25% of the letters hidden in every option, points x2).
  * After a medium or hard song the original plays under the answer: the file of the
  * same name in originals/, or in songs/. A level with fewer than 2 songs is left
  * out and easy songs fill its rounds.
@@ -62,6 +63,7 @@ const CONFIG = {
   ROOT: AUDIO_ROOT,
   ROUNDS: LEVELS.length * PER_LEVEL,
   OPTIONS: 4,
+  HIDDEN_LETTERS: 0.25, // of every artist's name on the hard level
   SPARE_SONGS: 2, // replacements for a clip the TV can't play
   INTRO_MS: Number(process.env.TUNE_INTRO_MS) || 12000, // title + rules (+ the TV loads the songs)
   READY_TIMEOUT_MS: 8000, // max extra wait for the TV to load the songs
@@ -179,9 +181,23 @@ function catalogProblem(catalog) {
   return null;
 }
 
-/** 4 options: the song + 3 other songs with different titles, shuffled. On the medium level: 4 artists. */
+/** "Scorpions" -> "Sc_rpio_s": hides HIDDEN_LETTERS of the name (at least one letter), never two in a row. */
+function hideLetters(name) {
+  const chars = Array.from(name.normalize("NFC"));
+  const letters = chars.flatMap((c, i) => (/[\p{L}\p{N}]/u.test(c) ? [i] : []));
+  let left = Math.max(1, Math.round(letters.length * CONFIG.HIDDEN_LETTERS));
+  for (const i of shuffle(letters)) {
+    if (!left) break;
+    if (chars[i - 1] === "_" || chars[i + 1] === "_") continue;
+    chars[i] = "_";
+    left--;
+  }
+  return chars.join("");
+}
+
+/** 4 options: the song + 3 other songs with different titles, shuffled. Medium and hard levels: 4 artists (hard: with gaps). */
 function makeOptions(song, catalog) {
-  const byArtist = song.level === "medium";
+  const byArtist = song.level === "medium" || (song.level === "hard" && !!song.artist); // a hard file without an artist: its title
   const key = byArtist ? artistKey : (s) => keyOf(s.title);
   const used = new Set(["", key(song)]); // "": a file that doesn't name it can't be an option
   const wrong = [];
@@ -191,7 +207,7 @@ function makeOptions(song, catalog) {
     used.add(key(s));
     wrong.push(s);
   }
-  const options = shuffle([song, ...wrong]).map((s) => ({ title: byArtist ? s.artist : s.title, artist: byArtist ? "" : s.artist, songId: s.id }));
+  const options = shuffle([song, ...wrong]).map((s) => ({ title: !byArtist ? s.title : song.level === "hard" ? hideLetters(s.artist) : s.artist, artist: byArtist ? "" : s.artist, songId: s.id }));
   return { options, correctIndex: options.findIndex((o) => o.songId === song.id) };
 }
 

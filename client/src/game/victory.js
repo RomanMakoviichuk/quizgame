@@ -1,15 +1,15 @@
 /**
  * Victory and loss sounds: client/public/assets/sounds/{victory,lose}/N.mp3,
  * taken from a shuffled bag — all of them play before any comes back. Add a
- * file there and raise the number below. The result sounds are in results/.
+ * file there and its number below. The result sounds are in results/.
  *
  * Long tracks fade out after `maxMs`, so a fanfare never runs into the next scene.
  */
-function bag(name, count) {
+function bag(name, numbers) {
   let left = [];
   let last = 0;
   return () => {
-    if (!left.length) for (let n = 1; n <= count; n++) left.push(n);
+    if (!left.length) left = [...numbers];
     const choice = left.filter((n) => n !== last);
     last = choice[Math.floor(Math.random() * choice.length)];
     left = left.filter((n) => n !== last);
@@ -17,8 +17,8 @@ function bag(name, count) {
   };
 }
 
-export const randomVictory = bag("victory", 7);
-export const randomLose = bag("lose", 4);
+export const randomVictory = bag("victory", [1, 2, 5, 6]);
+export const randomLose = bag("lose", [1, 2, 3, 4]);
 
 const RESULTS = "/assets/sounds/results";
 const RESULT_SOUNDS = ["mainResult", "Result", "Result2", "Result3"];

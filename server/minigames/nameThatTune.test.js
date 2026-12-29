@@ -283,6 +283,30 @@ test("medium: the artist is guessed; a file named after the artist alone is enou
     for (let k = 0; k < 50; k++) assert.ok(tune.makeOptions(catalog[0], catalog).options.every((o) => o.title), "no blank titles on the other levels");
   }));
 
+test("hard: the artist is guessed, 25% of the letters are hidden in every option", () =>
+  withLevels(() => {
+    put("hard", ["Scorpions - Wind.mp3", "KOLA - X.mp3", "System Of A Down - Y.mp3", "Мотор'Ролла - Z.mp3", "Without artist.mp3"]);
+    const hard = tune.loadCatalog(path.join(ROOT, "hard"), undefined, "hard");
+    const catalog = [...tune.loadCatalog(), ...hard];
+    const count = (text, re) => (text.match(re) || []).length;
+    const fits = (masked, name) => masked.length === name.length && [...masked].every((c, i) => c === "_" || c === name[i]);
+    for (let k = 0; k < 50; k++)
+      for (const song of hard.filter((s) => s.artist)) {
+        const { options, correctIndex } = tune.makeOptions(song, catalog);
+        assert.ok(fits(options[correctIndex].title, song.artist), options[correctIndex].title);
+        assert.equal(options.length, 4);
+        for (const o of options) {
+          const name = catalog.find((s) => s.id === o.songId).artist;
+          assert.ok(fits(o.title, name) && !o.artist);
+          assert.equal(count(o.title, /_/g), Math.max(1, Math.round(count(name, /[\p{L}\p{N}]/gu) * 0.25)), o.title);
+          assert.ok(!o.title.includes("__"));
+        }
+      }
+    const nameless = hard.find((s) => !s.artist);
+    const o = tune.makeOptions(nameless, catalog);
+    assert.equal(o.options[o.correctIndex].title, "Without artist");
+  }));
+
 test("a level with one song only is left out", () =>
   withLevels(() => {
     fs.rmSync(path.join(ROOT, "hard", "H - Voice B.mp3"));

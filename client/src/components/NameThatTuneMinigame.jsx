@@ -30,7 +30,7 @@ const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? sl
 const LEVELS = {
   easy: { n: 1, icon: "🎵", name: "Оригінал", text: "Справжній приспів, як на радіо", ask: "Що це за пісня?" },
   medium: { n: 2, icon: "🎹", name: "Без слів", text: "Лише мелодія — вгадай виконавця!", ask: "Хто виконує цю пісню?" },
-  hard: { n: 3, icon: "🎤", name: "Наспів", text: "Пісню наспівали голосом. Удачі!", ask: "Що тут наспівали?" },
+  hard: { n: 3, icon: "🎤", name: "Наспів", text: "Пісню наспівали голосом — вгадай виконавця! Частина літер схована", ask: "Хто виконує цю пісню?" },
 };
 const COUNTDOWN_MS = 3500; // before it: the level's card
 const ORIGINAL_DELAY_MS = 900; // the reveal sting first, then the original
@@ -923,7 +923,7 @@ export default function NameThatTuneMinigame({
         <Title small />
         <span className="nt-round-pill">
           Раунд {round.index + 1}/{round.total}
-          {!res && round.level === "medium" && " · Хто виконавець?"}
+          {!res && round.level !== "easy" && " · Хто виконавець?"}
           {round.factor > 1 && ` · ${LEVELS[round.level]?.name} ×${String(round.factor).replace(".", ",")}`}
           {res?.original && " · 🎧 звучить оригінал"}
         </span>
