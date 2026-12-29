@@ -214,7 +214,7 @@ const PRELOAD_EXT = /\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a|png|jpe?g|webp|gif|svg)
 // answer), served only through one-time /tune/<token> and /blur/<token> urls, so not preloadable
 // minigames/backgrounds/ is a shelf of spare music beds the game doesn't use as is,
 // minigames/TowerAttack/ holds the originals of minigames/siege/
-const PRELOAD_SKIP = /^minigames\/(name-that-tune\/songs|blur-picture\/images|whose-face\/images|backgrounds|TowerAttack)(\/|$)/i;
+const PRELOAD_SKIP = /^minigames\/(name-that-tune\/(songs|medium|hard|originals)|blur-picture\/images|whose-face\/images|backgrounds|TowerAttack)(\/|$)/i;
 
 // light copies of the videos for weak TVs (server/tools/make-lite-videos.py): VP8/Opus
 // WebM files media-lite/assets/<path>.mp4.webm, served at /lite/assets/<path>.mp4

@@ -1,13 +1,18 @@
 /**
- * «Вгадай мелодію» (id: tune) — 5 rounds of "name the song", speed scoring.
+ * «Вгадай мелодію» (id: tune) — 6 rounds of "name the song", speed scoring.
+ * Three levels, two songs each: easy (songs/, the real chorus), medium (medium/,
+ * the tune without words: guess the ARTIST, points x1.5), hard (hard/, sung by hand, points x2).
+ * After a medium or hard song the original plays under the answer: the file of the
+ * same name in originals/, or in songs/. A level with fewer than 2 songs is left
+ * out and easy songs fill its rounds.
  *
  * Trigger: at least one player got the quiz question wrong; every living
  * player plays (it's a speed contest, the bottom of the table loses lives).
  *
  * Catalogue: every .mp3/.ogg/.wav/.m4a in client/public/assets/minigames/
- * Name That Tune/songs, read when a game starts (drop a file in — no restart).
+ * name-that-tune/{songs,medium,hard}, read when a game starts (drop a file in — no restart).
  * Titles come from server/data/tunes.json when the file is listed there,
- * otherwise from the file name "Artist - Title.ext". Fewer than 5 songs or
+ * otherwise from the file name "Artist - Title.ext". Fewer than 6 easy songs or
  * fewer than 4 different titles -> the game doesn't start (logged).
  *
  * Fairness / anti-cheat:
@@ -27,8 +32,8 @@
  * (nobody is punished for it); no spare left -> the round is void (0 for all).
  *
  * Points per right answer by its rank: POINTS (100, 80, 60, 50, 40, 30, 20,
- * then 10). Wrong / no answer = 0.
- * Lives after 5 rounds: 4+ players -> the 3 lowest totals; 3 -> the lowest; 2
+ * then 10), times the level's factor. Wrong / no answer = 0.
+ * Lives after the last round: 4+ players -> the 3 lowest totals; 3 -> the lowest; 2
  * -> the lowest. Everybody equal -> nobody. Ties on the border all go down
  * together (TIE_SHARE_LAST) — the results say so. The single best total gets
  * the usual minigame bonus.
@@ -40,27 +45,36 @@ const path = require("path");
 const usage = require("../content/usage");
 
 const ID = "tune";
-const AUDIO_DIR = path.join(__dirname, "..", "..", "client", "public", "assets", "minigames", "name-that-tune", "songs");
-const AUDIO_URL_PREFIX = "/assets/minigames/Name%20That%20Tune"; // blocked in server.js
+const AUDIO_ROOT = path.join(__dirname, "..", "..", "client", "public", "assets", "minigames", "name-that-tune");
+const SECRET_PATH = /^\/assets\/minigames\/name-that-tune\/(songs|medium|hard|originals)(\/|$)/i; // blocked in server.js
+const PER_LEVEL = 2;
+const LEVELS = [
+  { id: "easy", dir: "songs", factor: 1 },
+  { id: "medium", dir: "medium", factor: 1.5 },
+  { id: "hard", dir: "hard", factor: 2 },
+];
+const levelOf = (song) => LEVELS.find((l) => l.id === song.level) || LEVELS[0];
 const CATALOG_FILE = path.join(__dirname, "..", "data", "tunes.json");
 const AUDIO_EXT = /\.(mp3|ogg|wav|m4a)$/i;
 const MIME = { mp3: "audio/mpeg", ogg: "audio/ogg", wav: "audio/wav", m4a: "audio/mp4" };
 
 const CONFIG = {
-  ROUNDS: 5,
+  ROOT: AUDIO_ROOT,
+  ROUNDS: LEVELS.length * PER_LEVEL,
   OPTIONS: 4,
   SPARE_SONGS: 2, // replacements for a clip the TV can't play
   INTRO_MS: Number(process.env.TUNE_INTRO_MS) || 12000, // title + rules (+ the TV loads the songs)
   READY_TIMEOUT_MS: 8000, // max extra wait for the TV to load the songs
   ANNOUNCE_MS: Number(process.env.TUNE_ANNOUNCE_MS) || 3000,
+  LEVEL_MS: Number(process.env.TUNE_LEVEL_MS) || 4000, // the level's card, before the 3-2-1 of its first round
   PLAY_MS: Number(process.env.TUNE_PLAY_MS) || 15000,
   RESULT_MS: Number(process.env.TUNE_RESULT_MS) || 4500,
+  ORIGINAL_MS: Number(process.env.TUNE_ORIGINAL_MS) || 12500, // the answer while the original plays
   POINTS: [100, 80, 60, 50, 40, 30, 20, 10], // by rank among the right answers; the last value repeats
   TIE_SHARE_LAST: true, // ties on the losing border all lose a life (may be more than 3)
 };
-const ROUND_MS = () => CONFIG.ANNOUNCE_MS + CONFIG.PLAY_MS + CONFIG.RESULT_MS;
 const TOTAL_DURATION_MS =
-  CONFIG.INTRO_MS + CONFIG.READY_TIMEOUT_MS + (CONFIG.ROUNDS + CONFIG.SPARE_SONGS) * (CONFIG.ANNOUNCE_MS + CONFIG.PLAY_MS + CONFIG.RESULT_MS) + 15000;
+  CONFIG.INTRO_MS + CONFIG.READY_TIMEOUT_MS + (CONFIG.ROUNDS + CONFIG.SPARE_SONGS) * (CONFIG.ANNOUNCE_MS + CONFIG.PLAY_MS + CONFIG.ORIGINAL_MS) + LEVELS.length * CONFIG.LEVEL_MS + 15000;
 
 const pointsFor = (rank) => CONFIG.POINTS[Math.min(rank, CONFIG.POINTS.length) - 1] ?? 0;
 /** How many players lose a life for `n` players. */
@@ -77,15 +91,15 @@ function shuffle(list) {
 
 // ---------------------------------------------------------------- catalogue
 
-/** "Artist - Title.mp3" -> { artist, title } (also "—" / "–"); no separator -> title only. */
+/** "Artist - Title.mp3" -> { artist, title } (also "—" / "–"); no separator -> title only ("My-Song" -> "My Song"). */
 function parseFileName(file) {
   const base = file.replace(AUDIO_EXT, "").replace(/\s*[([](official|lyric|audio|video)[^)\]]*[)\]]/gi, "").trim();
   const m = base.match(/^(.+?)\s+[-—–]\s+(.+)$/);
-  return m ? { artist: m[1].trim(), title: m[2].trim() } : { artist: "", title: base };
+  return m ? { artist: m[1].trim(), title: m[2].trim() } : { artist: "", title: /\s/.test(base) ? base : base.replace(/[-_]+/g, " ") };
 }
 
-/** Every playable song: [{ id, file, path, title, artist, start }]. */
-function loadCatalog(dir = AUDIO_DIR, catalogFile = CATALOG_FILE) {
+/** Every playable song of one folder: [{ id, file, path, title, artist, start, level }]. */
+function loadCatalog(dir = path.join(CONFIG.ROOT, "songs"), catalogFile = CATALOG_FILE, level = "easy") {
   let overrides = {};
   try {
     overrides = JSON.parse(fs.readFileSync(catalogFile, "utf8")).files || {};
@@ -96,28 +110,67 @@ function loadCatalog(dir = AUDIO_DIR, catalogFile = CATALOG_FILE) {
   try {
     files = fs.readdirSync(dir).filter((f) => AUDIO_EXT.test(f));
   } catch (e) {
-    console.error(`[tune] cannot read ${dir}: ${e.message}`);
+    if (level === "easy") console.error(`[tune] cannot read ${dir}: ${e.message}`);
   }
   return files
     .map((file) => {
       const o = overrides[file] || {};
       if (o.skip) return null;
       const parsed = parseFileName(file);
-      const title = String(o.title || parsed.title).trim();
+      let title = String(o.title || parsed.title).trim();
+      let artist = String(o.artist ?? parsed.artist).trim();
       if (!title) return null;
+      if (level === "medium" && !artist) [artist, title] = [title, ""]; // "DREVO.mp3": the artist is the answer there
       return {
-        id: crypto.createHash("sha1").update(file).digest("hex").slice(0, 12),
+        id: crypto.createHash("sha1").update(`${level}/${file}`).digest("hex").slice(0, 12),
         file,
         path: path.join(dir, file),
         title,
-        artist: String(o.artist ?? parsed.artist).trim(),
-        start: Number(o.start) > 0 ? Number(o.start) : 0,
+        artist,
+        start: level === "easy" && Number(o.start) > 0 ? Number(o.start) : 0, // tunes.json measures the files of songs/
+        level,
       };
     })
     .filter(Boolean);
 }
 
-const titleKey = (s) => s.title.toLocaleLowerCase("uk").replace(/[^\p{L}\p{N}]+/gu, "");
+const keyOf = (text) => text.toLocaleLowerCase("uk").replace(/[^\p{L}\p{N}]+/gu, "");
+const titleKey = (s) => keyOf(s.title || s.artist);
+const fileKey = (s) => keyOf(s.file.replace(AUDIO_EXT, ""));
+
+/** The songs of every level, plus the originals played after the medium and hard ones. */
+function loadLevels() {
+  const load = (dir, level) => loadCatalog(path.join(CONFIG.ROOT, dir), CATALOG_FILE, level);
+  const levels = Object.fromEntries(LEVELS.map((l) => [l.id, load(l.dir, l.id)]));
+  return { levels, originals: [...load("originals", "originals"), ...levels.easy] };
+}
+
+const artistKey = (s) => keyOf(s.artist);
+/** The original of a medium / hard song: the same file name, or the same title, and the same artist when both files name one. */
+function originalOf(song, originals) {
+  if (song.level === "easy") return null;
+  const named = originals.find((o) => fileKey(o) === fileKey(song));
+  return named || originals.find((o) => titleKey(o) === titleKey(song) && (!o.artist || !song.artist || artistKey(o) === artistKey(song))) || null;
+}
+
+/** The game's songs, easy first; new ones before the already played; never one title twice. */
+function pickSongs(levels) {
+  const taken = new Set();
+  const draw = (level, count, record) => {
+    const all = levels[level];
+    const left = all.filter((s) => !taken.has(titleKey(s)));
+    const songs = usage.draw(tuneKind(level), left, count, { idOf: (s) => s.file, record: false });
+    if (record && songs.length) usage.mark(tuneKind(level), songs.map((s) => s.file), all.map((s) => s.file));
+    songs.forEach((s) => taken.add(titleKey(s)));
+    return songs;
+  };
+  const special = {};
+  for (const level of ["hard", "medium"]) special[level] = levels[level].length >= PER_LEVEL ? draw(level, PER_LEVEL, true) : [];
+  const harder = [...special.medium, ...special.hard];
+  const easy = draw("easy", CONFIG.ROUNDS - harder.length, true);
+  return { songs: [...easy, ...harder], spares: draw("easy", CONFIG.SPARE_SONGS, false) };
+}
+const tuneKind = (level) => (level === "easy" ? "tune" : `tune:${level}`);
 
 /** Is there enough to play? -> null or a message for the organiser. */
 function catalogProblem(catalog) {
@@ -126,17 +179,19 @@ function catalogProblem(catalog) {
   return null;
 }
 
-/** 4 options: the song + 3 other songs with different titles, shuffled. */
+/** 4 options: the song + 3 other songs with different titles, shuffled. On the medium level: 4 artists. */
 function makeOptions(song, catalog) {
-  const used = new Set([titleKey(song)]);
+  const byArtist = song.level === "medium";
+  const key = byArtist ? artistKey : (s) => keyOf(s.title);
+  const used = new Set(["", key(song)]); // "": a file that doesn't name it can't be an option
   const wrong = [];
   for (const s of shuffle(catalog)) {
     if (wrong.length >= CONFIG.OPTIONS - 1) break;
-    if (used.has(titleKey(s))) continue;
-    used.add(titleKey(s));
+    if (used.has(key(s))) continue;
+    used.add(key(s));
     wrong.push(s);
   }
-  const options = shuffle([song, ...wrong]).map((s) => ({ title: s.title, artist: s.artist, songId: s.id }));
+  const options = shuffle([song, ...wrong]).map((s) => ({ title: byArtist ? s.artist : s.title, artist: byArtist ? "" : s.artist, songId: s.id }));
   return { options, correctIndex: options.findIndex((o) => o.songId === song.id) };
 }
 
@@ -171,7 +226,7 @@ function buildContest({ players, correctIndex, roundIndex }) {
   if (!anyWrong) return null;
   const problem = catalogProblem(loadCatalog());
   if (problem) {
-    console.error(`[tune] «Вгадай мелодію» не запускається: ${problem} (${AUDIO_DIR})`);
+    console.error(`[tune] «Вгадай мелодію» не запускається: ${problem} (${path.join(CONFIG.ROOT, "songs")})`);
     return null;
   }
   return {
@@ -182,21 +237,21 @@ function buildContest({ players, correctIndex, roundIndex }) {
   };
 }
 
-function roundFor(song, catalog) {
-  return { song, ...makeOptions(song, catalog), url: audioUrlFor(song), status: "pending", answers: {}, announceAt: 0, startAt: 0, endAt: 0, ranking: [] };
+function roundFor(song, catalog, originals) {
+  const original = originalOf(song, originals);
+  return { song, original: original && { url: audioUrlFor(original), start: original.start }, ...makeOptions(song, catalog), url: audioUrlFor(song), status: "pending", answers: {}, announceAt: 0, startAt: 0, endAt: 0, ranking: [] };
 }
 
 function onStart(mg) {
-  const catalog = loadCatalog();
+  const { levels, originals } = loadLevels();
+  const catalog = Object.values(levels).flat(); // the wrong options come from every level
   // songs not played before first (content/usage.js); spares are recorded only if they play
-  const rounds = usage.draw("tune", catalog, CONFIG.ROUNDS, { idOf: (s) => s.file });
-  const spares = usage
-    .draw("tune", catalog.filter((s) => !rounds.includes(s)), CONFIG.SPARE_SONGS, { idOf: (s) => s.file, record: false });
-  const picked = [...rounds, ...spares];
+  const { songs, spares } = pickSongs(levels);
   mg.tune = {
     catalog,
-    rounds: picked.slice(0, CONFIG.ROUNDS).map((s) => roundFor(s, catalog)),
-    spares: picked.slice(CONFIG.ROUNDS),
+    originals,
+    rounds: songs.map((s) => roundFor(s, catalog, originals)),
+    spares,
     index: -1,
     phase: "intro", // intro | announce | live | result | done
     introEndsAt: 0,
@@ -211,6 +266,21 @@ function onStart(mg) {
 
 // what the clients may see -------------------------------------------------
 
+/** The first round of a level (when the game has more than one). */
+const startsLevel = (mg, i) => {
+  const at = (k) => mg.tune.rounds[k]?.song.level;
+  return new Set(mg.tune.rounds.map((r) => r.song.level)).size > 1 && at(i) !== at(i - 1);
+};
+const goPayload = (mg, now) => ({
+  rounds: mg.tune.rounds.length,
+  introEndsAt: mg.tune.introEndsAt,
+  serverNow: now,
+  points: CONFIG.POINTS,
+  losers: losersFor(mg.contestantIds.length),
+  levels: LEVELS.filter((l) => mg.tune.rounds.some((r) => r.song.level === l.id)).map(({ id, factor }) => ({ id, factor })),
+});
+const preloadUrls = (mg) => mg.tune.rounds.flatMap((r) => (r.original ? [r.url, r.original.url] : [r.url]));
+
 const publicRound = (mg, i) => {
   const r = mg.tune.rounds[i];
   return {
@@ -219,6 +289,9 @@ const publicRound = (mg, i) => {
     announceAt: r.announceAt,
     startAt: r.startAt,
     endAt: r.endAt,
+    level: r.song.level,
+    factor: levelOf(r.song).factor,
+    levelStart: startsLevel(mg, i),
     options: r.options.map((o) => ({ title: o.title, artist: o.artist })), // no song ids, no answer
     status: r.status,
   };
@@ -232,7 +305,8 @@ function roundResult(mg, i) {
     total: mg.tune.rounds.length,
     void: r.status === "void",
     correctIndex: r.status === "void" ? null : r.correctIndex,
-    song: { title: r.song.title, artist: r.song.artist },
+    song: r.song.title ? { title: r.song.title, artist: r.song.artist } : { title: r.song.artist, artist: "" },
+    original: !!r.original && r.status !== "void",
     players: mg.contestantIds.map((id) => {
       const a = r.answers[id];
       const rank = r.ranking.indexOf(id);
@@ -241,7 +315,7 @@ function roundResult(mg, i) {
         choice: a ? a.choice : null,
         correct: !!a && a.choice === r.correctIndex,
         rank: rank >= 0 ? rank + 1 : null,
-        points: rank >= 0 ? pointsFor(rank + 1) : 0,
+        points: rank >= 0 ? pointsFor(rank + 1) * levelOf(r.song).factor : 0,
         ms: a ? a.at - r.startAt : null,
       };
     }),
@@ -254,9 +328,9 @@ function roundResult(mg, i) {
 function onSync(mg, nowTs, ctx) {
   const t = mg.tune;
   t.introEndsAt = nowTs + CONFIG.INTRO_MS;
-  ctx.emitAll("tune:go", { rounds: t.rounds.length, introEndsAt: t.introEndsAt, serverNow: nowTs, points: CONFIG.POINTS, losers: losersFor(mg.contestantIds.length) });
+  ctx.emitAll("tune:go", goPayload(mg, nowTs));
   // the TV loads every clip now (the spares only if needed later)
-  ctx.emitDisplay?.("tune:preload", { urls: t.rounds.map((r) => r.url) });
+  ctx.emitDisplay?.("tune:preload", { urls: preloadUrls(mg) });
   ctx.setTimer(() => afterIntro(mg, ctx), CONFIG.INTRO_MS);
 }
 
@@ -276,7 +350,8 @@ function startRound(mg, i, ctx) {
   t.phase = "announce";
   r.status = "announce";
   r.announceAt = now;
-  r.startAt = now + CONFIG.ANNOUNCE_MS;
+  const announceMs = CONFIG.ANNOUNCE_MS + (startsLevel(mg, i) ? CONFIG.LEVEL_MS : 0);
+  r.startAt = now + announceMs;
   r.endAt = r.startAt + CONFIG.PLAY_MS;
   ctx.emitAll("tune:round", { ...publicRound(mg, i), serverNow: now });
   ctx.emitDisplay?.("tune:play", { index: i, url: r.url, startAt: r.startAt, serverNow: now, start: r.song.start });
@@ -286,7 +361,7 @@ function startRound(mg, i, ctx) {
     t.phase = "live";
     r.status = "live";
     ctx.setTimer(() => closeRound(mg, i, ctx), Math.max(0, r.endAt - ctx.now()));
-  }, CONFIG.ANNOUNCE_MS);
+  }, announceMs);
 }
 
 /** Close the round: rank the right answers, add the points (once). */
@@ -301,12 +376,14 @@ function closeRound(mg, i, ctx) {
     .sort(([, a], [, b]) => a.at - b.at || a.seq - b.seq)
     .map(([id]) => id);
   r.ranking.forEach((id, k) => {
-    t.totals[id] += pointsFor(k + 1);
+    t.totals[id] += pointsFor(k + 1) * levelOf(r.song).factor;
     t.correct[id] += 1;
     t.fastMs[id] += r.answers[id].at - r.startAt;
   });
-  ctx.emitAll("tune:result", { ...roundResult(mg, i), serverNow: ctx.now(), nextAt: ctx.now() + CONFIG.RESULT_MS });
-  ctx.setTimer(() => startRound(mg, i + 1, ctx), CONFIG.RESULT_MS);
+  const resultMs = r.original ? CONFIG.ORIGINAL_MS : CONFIG.RESULT_MS;
+  ctx.emitAll("tune:result", { ...roundResult(mg, i), serverNow: ctx.now(), nextAt: ctx.now() + resultMs });
+  if (r.original) ctx.emitDisplay?.("tune:original", r.original);
+  ctx.setTimer(() => startRound(mg, i + 1, ctx), resultMs);
 }
 
 function finishGame(mg, ctx) {
@@ -322,7 +399,7 @@ function onClientEvent(mg, playerId, name, data, ctx) {
   const now = ctx.now();
   if (name === "tune:hello") {
     // a phone (re)opened the page: the game clock, the current round, its own answer
-    ctx.emitPlayer(playerId, "tune:go", { rounds: t.rounds.length, introEndsAt: t.introEndsAt, serverNow: now, points: CONFIG.POINTS, losers: losersFor(mg.contestantIds.length) });
+    ctx.emitPlayer(playerId, "tune:go", goPayload(mg, now));
     const i = t.index;
     if (i >= 0) {
       ctx.emitPlayer(playerId, "tune:round", { ...publicRound(mg, i), serverNow: now });
@@ -354,8 +431,8 @@ function onDisplayHello(mg, send, ctx) {
   const t = mg.tune;
   if (!t || !t.introEndsAt) return;
   const now = ctx.now();
-  send("tune:go", { rounds: t.rounds.length, introEndsAt: t.introEndsAt, serverNow: now, points: CONFIG.POINTS, losers: losersFor(mg.contestantIds.length) });
-  send("tune:preload", { urls: t.rounds.map((r) => r.url) });
+  send("tune:go", goPayload(mg, now));
+  send("tune:preload", { urls: preloadUrls(mg) });
   const i = t.index;
   if (i < 0) return;
   const r = t.rounds[i];
@@ -380,8 +457,8 @@ function onDisplayEvent(mg, name, data, ctx) {
   // nobody is punished for a broken clip: replay the round with a spare song, or void it
   const spare = t.spares.shift();
   if (spare) {
-    usage.mark("tune", [spare.file], t.catalog.map((s) => s.file));
-    t.rounds[i] = roundFor(spare, t.catalog);
+    usage.mark("tune", [spare.file], t.catalog.filter((s) => s.level === "easy").map((s) => s.file));
+    t.rounds[i] = roundFor(spare, t.catalog, t.originals);
     ctx.emitAll("tune:retry", { index: i, message: "Пісня не завантажилась — грає інша!", serverNow: ctx.now() });
     ctx.setTimer(() => startRound(mg, i, ctx), 1500);
     return;
@@ -461,11 +538,12 @@ module.exports = {
   ID,
   CONFIG,
   TOTAL_DURATION_MS,
-  AUDIO_URL_PREFIX,
+  SECRET_PATH,
   pointsFor,
   losersFor,
   parseFileName,
   loadCatalog,
+  originalOf,
   catalogProblem,
   makeOptions,
   serveAudio,
@@ -480,5 +558,4 @@ module.exports = {
   resolveLosers,
   resolveWinner,
   buildResults,
-  ROUND_MS,
 };

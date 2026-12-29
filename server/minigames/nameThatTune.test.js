@@ -11,6 +11,28 @@ const tune = require("./nameThatTune");
 const players = (n, wrong = 1) =>
   Array.from({ length: n }, (_, i) => ({ id: `P${i + 1}`, hasAnswered: true, lastAnswerIndex: i < wrong ? 0 : 2 })); // correctIndex 2
 
+// a fixed folder: what Roman puts into the real one must not change these tests
+const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), "tune-root-"));
+const REAL_ROOT = tune.CONFIG.ROOT;
+const put = (dir, names) => {
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+  for (const n of names) fs.writeFileSync(path.join(ROOT, dir, n), "x");
+};
+put("songs", Array.from({ length: 12 }, (_, i) => `Artist ${i} - Song ${i}.mp3`));
+tune.CONFIG.ROOT = ROOT;
+test.after(() => fs.rmSync(ROOT, { recursive: true, force: true }));
+/** Run `fn` with medium/, hard/ and originals/ filled. */
+function withLevels(fn) {
+  put("medium", ["M - Tune A.mp3", "M - Tune B.mp3"]);
+  put("hard", ["Artist 3 - Song 3.m4a", "H - Voice B.mp3"]);
+  put("originals", ["M - Tune A.mp3", "H - Voice B.mp3", "Other - Tune B.mp3"]);
+  try {
+    fn();
+  } finally {
+    for (const d of ["medium", "hard", "originals"]) fs.rmSync(path.join(ROOT, d), { recursive: true });
+  }
+}
+
 // ---------------------------------------------------------------- catalogue
 
 test("file names: 'Artist - Title', em dash too; the real folder has enough songs", () => {
@@ -19,8 +41,9 @@ test("file names: 'Artist - Title', em dash too; the real folder has enough song
   assert.deepEqual(tune.parseFileName("Gorillaz - Feel Good Inc..mp3"), { artist: "Gorillaz", title: "Feel Good Inc." });
   assert.deepEqual(tune.parseFileName("Ronson - Funk (Official Video) ft. Mars.mp3"), { artist: "Ronson", title: "Funk ft. Mars" });
   assert.deepEqual(tune.parseFileName("JustATitle.ogg"), { artist: "", title: "JustATitle" });
-  const catalog = tune.loadCatalog();
-  assert.ok(catalog.length >= 5, `songs found: ${catalog.length}`);
+  assert.equal(tune.parseFileName("My-New_Song.mp3").title, "My New Song");
+  const catalog = tune.loadCatalog(path.join(REAL_ROOT, "songs"));
+  assert.ok(catalog.length >= 6, `songs found: ${catalog.length}`);
   assert.equal(tune.catalogProblem(catalog), null);
   // tunes.json fixes the names that the files get wrong
   assert.ok(catalog.some((s) => s.title === "Bohemian Rhapsody"));
@@ -35,7 +58,7 @@ test("a new file in the folder is picked up without code changes; tunes.json ove
   const songs = tune.loadCatalog(dir, cat);
   assert.deepEqual(songs.map((s) => s.title).sort(), ["Three", "Two", "Uno"]);
   assert.equal(songs.find((s) => s.title === "Uno").artist, "Ay");
-  assert.match(tune.catalogProblem(songs), /5 пісень/, "too few songs -> a clear message, no game");
+  assert.match(tune.catalogProblem(songs), /6 пісень/, "too few songs -> a clear message, no game");
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -110,10 +133,10 @@ function startFirstRound(h) {
 
 // ---------------------------------------------------------------- the game
 
-test("5 rounds, 5 different songs; the same options for everybody; the answer stays on the server", () => {
+test("6 rounds, 6 different songs; the same options for everybody; the answer stays on the server", () => {
   const h = harness(3);
-  assert.equal(h.t().rounds.length, 5);
-  assert.equal(new Set(h.t().rounds.map((r) => r.song.id)).size, 5);
+  assert.equal(h.t().rounds.length, 6);
+  assert.equal(new Set(h.t().rounds.map((r) => r.song.id)).size, 6);
   startFirstRound(h);
   const roundMsg = h.all.find(([ev]) => ev === "tune:round")[1];
   assert.equal(roundMsg.options.length, 4);
@@ -183,10 +206,10 @@ test("everybody answered -> the round closes early; a player who left isn't wait
   assert.equal(r.status, "done", "closed without waiting for the timer");
 });
 
-test("five rounds are summed; the game ends once", () => {
+test("the rounds are summed; the game ends once", () => {
   const h = harness(4);
   startFirstRound(h);
-  for (let k = 0; k < 5; k++) {
+  for (let k = 0; k < 6; k++) {
     const r = h.r();
     h.runTo(r.startAt + 100);
     h.answer("P1", r.correctIndex);
@@ -194,14 +217,82 @@ test("five rounds are summed; the game ends once", () => {
     if (k < 2) h.answer("P2", r.correctIndex);
     h.runTo(r.endAt);
     h.runTo(h.clock + tune.CONFIG.RESULT_MS);
-    if (k < 4) h.runTo(h.r().startAt);
+    if (k < 5) h.runTo(h.r().startAt);
   }
   assert.equal(h.resolved, 1);
-  assert.deepEqual(h.t().totals, { P1: 500, P2: 160, P3: 0, P4: 0 });
-  assert.deepEqual(h.t().correct, { P1: 5, P2: 2, P3: 0, P4: 0 });
+  assert.deepEqual(h.t().totals, { P1: 600, P2: 160, P3: 0, P4: 0 });
+  assert.deepEqual(h.t().correct, { P1: 6, P2: 2, P3: 0, P4: 0 });
   const res = tune.buildResults(h.mg).tune;
   assert.deepEqual(res.ranked.slice(0, 2), ["P1", "P2"]);
   assert.equal(tune.resolveWinner(h.mg), "P1");
+});
+
+test("levels: 2 easy, 2 medium, 2 hard; no title twice; points x1 / x1.5 / x2; the original after the answer", () =>
+  withLevels(() => {
+    const h = harness(2);
+    const rounds = h.t().rounds;
+    assert.deepEqual(rounds.map((r) => r.song.level), ["easy", "easy", "medium", "medium", "hard", "hard"]);
+    assert.equal(new Set(rounds.map((r) => r.song.title)).size, 6, "Song 3 is hard here, so not easy as well");
+    const has = Object.fromEntries(rounds.map((r) => [r.song.title, !!r.original]));
+    assert.equal(has["Tune A"], true);
+    assert.equal(has["Tune B"], false, "another artist's song of that name is not its original");
+    assert.equal(has["Voice B"], true);
+    assert.equal(has["Song 3"], true, "found in songs/");
+    tune.onDisplayEvent(h.mg, "tune:ready", {}, h.ctx);
+    h.runTo(tune.CONFIG.INTRO_MS);
+    let sum = 0;
+    for (let k = 0; k < 6; k++) {
+      const r = h.r();
+      assert.equal(h.t().index, k);
+      assert.equal(r.startAt - r.announceAt, tune.CONFIG.ANNOUNCE_MS + (k % 2 ? 0 : tune.CONFIG.LEVEL_MS), "a level opens with its card");
+      h.toLive();
+      const before = h.display.length;
+      h.answer("P1", r.correctIndex);
+      h.answer("P2", h.wrongOf(r));
+      const res = h.all.filter(([ev]) => ev === "tune:result").at(-1)[1];
+      sum += [100, 150, 200][k >> 1];
+      assert.equal(res.players.find((p) => p.id === "P1").points, [100, 150, 200][k >> 1]);
+      assert.equal(res.totals.P1, sum);
+      assert.equal(res.original, !!r.original);
+      const sent = h.display.slice(before).filter(([ev]) => ev === "tune:original");
+      assert.equal(sent.length, r.original ? 1 : 0);
+      const ms = r.original ? tune.CONFIG.ORIGINAL_MS : tune.CONFIG.RESULT_MS;
+      h.runTo(h.clock + ms - 1);
+      assert.equal(h.t().index, k, "the answer stays while the original plays");
+      h.runTo(h.clock + 1);
+    }
+    assert.equal(h.resolved, 1);
+    assert.ok(!JSON.stringify(h.all).includes("/tune/"), "phones never get the audio");
+  }));
+
+test("medium: the artist is guessed; a file named after the artist alone is enough", () =>
+  withLevels(() => {
+    put("medium", ["DREVO.mp3"]);
+    put("originals", ["DREVO.mp3"]);
+    const medium = tune.loadCatalog(path.join(ROOT, "medium"), undefined, "medium");
+    const catalog = [...tune.loadCatalog(), ...medium];
+    const drevo = medium.find((s) => s.artist === "DREVO");
+    assert.equal(drevo.title, "");
+    assert.equal(tune.originalOf(drevo, tune.loadCatalog(path.join(ROOT, "originals"), undefined, "originals")).file, "DREVO.mp3");
+    for (const song of medium) {
+      const { options, correctIndex } = tune.makeOptions(song, catalog);
+      assert.equal(options[correctIndex].title, song.artist);
+      assert.equal(new Set(options.map((o) => o.title)).size, 4, "4 different artists");
+      assert.ok(options.every((o) => o.title && !o.artist && !/^(Song|Tune)/.test(o.title)), "artists only, no song names");
+    }
+    for (let k = 0; k < 50; k++) assert.ok(tune.makeOptions(catalog[0], catalog).options.every((o) => o.title), "no blank titles on the other levels");
+  }));
+
+test("a level with one song only is left out", () =>
+  withLevels(() => {
+    fs.rmSync(path.join(ROOT, "hard", "H - Voice B.mp3"));
+    const levels = harness(2).t().rounds.map((r) => r.song.level);
+    assert.deepEqual(levels, ["easy", "easy", "easy", "easy", "medium", "medium"]);
+  }));
+
+test("the song folders are not served by their real address", () => {
+  for (const d of ["songs", "medium", "hard", "originals"]) assert.ok(tune.SECRET_PATH.test(`/assets/minigames/Name-That-Tune/${d}/x.mp3`));
+  assert.ok(!tune.SECRET_PATH.test("/assets/minigames/name-that-tune/background.mp3"));
 });
 
 // ---------------------------------------------------------------- lives

@@ -157,7 +157,7 @@ app.use((req, res, next) => {
     /* keep the raw path */
   }
   // the songs are only served through /tune/<token> (background.mp3 next to them is public)
-  if (p.toLowerCase().startsWith("/assets/minigames/name-that-tune/songs")) return res.sendStatus(404);
+  if (tune.SECRET_PATH.test(p)) return res.sendStatus(404);
   // the blur pictures are only served through /blur/<token> (sounds next to them are public)
   if (p.toLowerCase().startsWith(blurPicture.IMAGE_URL_PREFIX)) return res.sendStatus(404);
   if (p.toLowerCase().startsWith(whoseFace.IMAGE_URL_PREFIX)) return res.sendStatus(404);

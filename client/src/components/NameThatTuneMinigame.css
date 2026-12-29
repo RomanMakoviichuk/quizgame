@@ -460,3 +460,17 @@ p.nt-lives.dead { margin: 0; font-weight: 800; color: #ffd0d4; }
 @media (prefers-reduced-motion: reduce) {
   .nt-root * { animation: none !important; transition: none !important; }
 }
+
+/* a level opens with its card */
+.nt-level { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1.2rem 1.8rem; border-radius: 1.6rem; background: var(--nt-wood); border: 3px solid #3a2314; box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, 0.55); text-align: center; animation: nt-rise 0.5s ease-out both; }
+.nt-level small { font-family: var(--nt-script); font-size: 1.5rem; color: var(--nt-cream); }
+.nt-level i { font-style: normal; font-size: 3.4rem; line-height: 1.1; }
+.nt-level b { font-family: var(--nt-display); font-weight: 800; font-size: 2.6rem; line-height: 1.05; color: var(--nt-amber); text-shadow: 0 0 14px rgba(255, 190, 90, 0.7); }
+.nt-level span { font-size: 1.1rem; color: var(--nt-cream); }
+.nt-level em { font-style: normal; font-weight: 800; font-size: 1.3rem; padding: 0.2rem 1rem; border-radius: 99px; background: var(--nt-orange); color: #2a170b; }
+.nt-display .nt-level { gap: 1.6vh; padding: 4vh 7vh; font-size: 3vh; }
+.nt-display .nt-level small { font-size: 5vh; }
+.nt-display .nt-level i { font-size: 13vh; }
+.nt-display .nt-level b { font-size: 11vh; }
+.nt-display .nt-level span { font-size: 3.6vh; }
+.nt-display .nt-level em { font-size: 4vh; }

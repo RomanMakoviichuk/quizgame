@@ -6,7 +6,7 @@ import { playVictory, randomLose } from "../game/victory";
 import { MINIGAME_MUSIC } from "../game/loudness";
 
 /**
- * «Вгадай мелодію» (id: tune) — 5 rounds, speed scoring. Server-authoritative
+ * «Вгадай мелодію» (id: tune) — 6 rounds on three levels, speed scoring. Server-authoritative
  * (server/minigames/nameThatTune.js): songs, options, the right answer, the
  * answer order and the points are decided on the server.
  *
@@ -17,7 +17,8 @@ import { MINIGAME_MUSIC } from "../game/loudness";
  *
  * Events in:  tune:go { rounds, introEndsAt, serverNow, points, losers }
  *             tune:preload { urls }  tune:play { index, url, startAt, start }  (TV only)
- *             tune:round { index, total, announceAt, startAt, endAt, options }
+ *             tune:original { url, start }  (TV only: the real song under the answer)
+ *             tune:round { index, total, announceAt, startAt, endAt, level, factor, levelStart, options }
  *             tune:progress { index, answered, total }   tune:ack { index, choice }
  *             tune:result { index, correctIndex, song, players, totals, void, nextAt }
  *             tune:retry { index, message }
@@ -26,6 +27,13 @@ import { MINIGAME_MUSIC } from "../game/loudness";
  */
 
 const SPRITE = (slot) => `/assets/characters/alive/${slot >= 1 && slot <= 8 ? slot : 1}.png`;
+const LEVELS = {
+  easy: { n: 1, icon: "🎵", name: "Оригінал", text: "Справжній приспів, як на радіо", ask: "Що це за пісня?" },
+  medium: { n: 2, icon: "🎹", name: "Без слів", text: "Лише мелодія — вгадай виконавця!", ask: "Хто виконує цю пісню?" },
+  hard: { n: 3, icon: "🎤", name: "Наспів", text: "Пісню наспівали голосом. Удачі!", ask: "Що тут наспівали?" },
+};
+const COUNTDOWN_MS = 3500; // before it: the level's card
+const ORIGINAL_DELAY_MS = 900; // the reveal sting first, then the original
 const LETTERS = ["A", "B", "C", "D"];
 const TICK_MS = 100;
 const FINAL_SCENE_MS = 11000;
@@ -53,6 +61,20 @@ function Title({ small }) {
         Вгадай <em>мелодію</em>
       </h2>
     </header>
+  );
+}
+
+/** What the next two songs are: shown before a level's first round. */
+function LevelCard({ level, factor }) {
+  const l = LEVELS[level] || LEVELS.easy;
+  return (
+    <div className="nt-level">
+      <small>Рівень {l.n}</small>
+      <i>{l.icon}</i>
+      <b>{l.name}</b>
+      <span>{l.text}</span>
+      {factor > 1 && <em>Бали ×{String(factor).replace(".", ",")}</em>}
+    </div>
   );
 }
 
@@ -441,7 +463,7 @@ export default function NameThatTuneMinigame({
   useEffect(() => {
     if (!socket) return undefined;
     const off = (d) => Number(d?.serverNow ?? gameClock.now()) - gameClock.now();
-    const onGo = (d) => setGo({ introEndsAt: +d.introEndsAt, rounds: +d.rounds || 5, points: d.points || [], losers: +d.losers || 0, offset: off(d) });
+    const onGo = (d) => setGo({ introEndsAt: +d.introEndsAt, rounds: +d.rounds || 5, points: d.points || [], losers: +d.losers || 0, levels: d.levels || [], offset: off(d) });
     const onRound = (d) => {
       setRound({ ...d, offset: off(d) });
       setPending(null);
@@ -481,10 +503,17 @@ export default function NameThatTuneMinigame({
       playTimer.current = gameClock.setTimeout(() => tvPlay(d.url, d.index, d.start), wait);
     };
     socket.on("tune:preload", onPreload);
+    const onOriginal = (d) => {
+      if (!d?.url) return;
+      if (playTimer.current) gameClock.clearTimeout(playTimer.current);
+      playTimer.current = gameClock.setTimeout(() => tvPlay(d.url, -1, d.start), ORIGINAL_DELAY_MS);
+    };
     socket.on("tune:play", onPlay);
+    socket.on("tune:original", onOriginal);
     return () => {
       socket.off("tune:preload", onPreload);
       socket.off("tune:play", onPlay);
+      socket.off("tune:original", onOriginal);
       if (playTimer.current) gameClock.clearTimeout(playTimer.current);
     };
   }, [socket, isDisplay, tvPreload, tvPlay]);
@@ -521,12 +550,13 @@ export default function NameThatTuneMinigame({
           ? "announce"
           : "live";
   const countdown = phase === "announce" ? Math.max(1, Math.ceil((round.startAt - now) / 1000)) : null;
+  const levelCard = phase === "announce" && round.levelStart && round.startAt - now > COUNTDOWN_MS;
   const msLeft = round ? Math.max(0, round.endAt - now) : 0;
   const playMs = round ? round.endAt - round.startAt : 15000;
 
-  // TV: stop the clip when the round is over
+  // TV: stop the clip when the round is over, and the original when the next one begins
   useEffect(() => {
-    if (isDisplay && (phase === "result" || phase === "final")) tvStop();
+    if (isDisplay && (phase === "result" || phase === "announce" || phase === "final")) tvStop();
   }, [isDisplay, phase, tvStop]);
 
   // sounds (TV): 3-2-1, the reveal, the final
@@ -684,12 +714,12 @@ export default function NameThatTuneMinigame({
             accent="#ff6fb1"
             goal={{ icon: "🎧", text: "Вгадай пісню якнайшвидше" }}
             facts={[
-              { icon: "🔁", text: `${go?.rounds || 5} раундів` },
+              { icon: "🔁", text: `${go?.rounds || 6} раундів${go?.levels?.length > 1 ? `, ${go.levels.length} рівні` : ""}` },
               { icon: "⏱", text: `${Math.round(playMs / 1000)} с на раунд` },
             ]}
             steps={[
               { icon: "📺", title: "Музика грає на головному екрані", text: "Слухай уважно" },
-              { icon: "👆", title: "Тисни правильну назву тут", text: "Одна спроба на раунд" },
+              { icon: "👆", title: "Тисни правильну відповідь тут", text: "Одна спроба на раунд" },
               { icon: "⚡", title: "Перший правильний — 100 балів", text: "Далі 80, 60…", tone: "good" },
               { icon: "✗", title: "Помилка або мовчання — 0", tone: "bad" },
             ]}
@@ -705,9 +735,13 @@ export default function NameThatTuneMinigame({
             Раунд {round.index + 1}/{round.total}
           </p>
           {retry && <p className="nt-retry">{retry}</p>}
-          <div className="nt-countdown phone" key={countdown}>
-            {countdown}
-          </div>
+          {levelCard ? (
+            <LevelCard level={round.level} factor={round.factor} />
+          ) : (
+            <div className="nt-countdown phone" key={countdown}>
+              {countdown}
+            </div>
+          )}
         </section>
       );
     }
@@ -733,7 +767,7 @@ export default function NameThatTuneMinigame({
             <em>Усього: {res.totals?.[myPlayerId] || 0} балів</em>
           </div>
         ) : (
-          <p className="nt-phone-hint">{myChoice != null ? "✓ Відповідь прийнята — чекаємо інших" : "Що це за пісня?"}</p>
+          <p className="nt-phone-hint">{myChoice != null ? "✓ Відповідь прийнята — чекаємо інших" : (LEVELS[round.level] || LEVELS.easy).ask}</p>
         )}
         <div className="nt-answers">
           {round.options.map((o, i) => {
@@ -770,7 +804,11 @@ export default function NameThatTuneMinigame({
             <div className="nt-rule">
               <b>🎵</b>
               <span>
-                <strong>{go?.rounds || 5} раундів.</strong> Звучить уривок пісні, на екрані — 4 варіанти назви. На відповідь 15 секунд.
+                <strong>{go?.rounds || 6} раундів.</strong>{" "}
+                {go?.levels?.length > 1
+                  ? `Що далі, то важче: ${go.levels.map((l) => (LEVELS[l.id] || LEVELS.easy).name.toLowerCase() + (l.factor > 1 ? ` (×${String(l.factor).replace(".", ",")})` : "")).join(" → ")}. `
+                  : "Звучить уривок пісні. "}
+                На екрані — 4 варіанти, на відповідь 15 секунд.
               </span>
             </div>
             <div className="nt-rule">
@@ -793,7 +831,7 @@ export default function NameThatTuneMinigame({
             <div className="nt-rule bad">
               <b>💔</b>
               <span>
-                <strong>Фінал.</strong> {losers === 1 ? "Гравець" : `${losers} гравці`} з найменшою сумою після {go?.rounds || 5} раундів втрачають життя.
+                <strong>Фінал.</strong> {losers === 1 ? "Гравець" : `${losers} гравці`} з найменшою сумою після {go?.rounds || 6} раундів втрачають життя.
               </span>
             </div>
           </div>
@@ -825,16 +863,22 @@ export default function NameThatTuneMinigame({
       <section className={`${cls} nt-announce ${round.index > 0 ? "with-board" : ""}`}>
         <Stage />
         <Title small />
-        <div className="nt-sign" key={`r${round.index}`}>
-          <small>Раунд</small>
-          <b>
-            {round.index + 1}/{round.total}
-          </b>
-        </div>
-        <p className="nt-tagline">{retry || "Слухай уважно — відповідай першим!"}</p>
-        <div className="nt-countdown" key={countdown}>
-          {countdown}
-        </div>
+        {levelCard ? (
+          <LevelCard level={round.level} factor={round.factor} />
+        ) : (
+          <>
+            <div className="nt-sign" key={`r${round.index}`}>
+              <small>Раунд</small>
+              <b>
+                {round.index + 1}/{round.total}
+              </b>
+            </div>
+            <p className="nt-tagline">{retry || "Слухай уважно — відповідай першим!"}</p>
+            <div className="nt-countdown" key={countdown}>
+              {countdown}
+            </div>
+          </>
+        )}
         {round.index > 0 && leaderboard}
       </section>
     );
@@ -864,11 +908,14 @@ export default function NameThatTuneMinigame({
         <Title small />
         <span className="nt-round-pill">
           Раунд {round.index + 1}/{round.total}
+          {!res && round.level === "medium" && " · Хто виконавець?"}
+          {round.factor > 1 && ` · ${LEVELS[round.level]?.name} ×${String(round.factor).replace(".", ",")}`}
+          {res?.original && " · 🎧 звучить оригінал"}
         </span>
         <Ring msLeft={res ? 0 : msLeft} totalMs={playMs} big />
       </div>
       <div className="nt-center">
-        <Turntable getData={tv.getData} active={!res} label={label} revealed={!!res && !res.void} />
+        <Turntable getData={tv.getData} active={!res || res.original} label={label} revealed={!!res && !res.void} />
         <div className="nt-clip-bar">
           <i style={{ transform: `scaleX(${res ? 1 : tv.progress()})` }} />
         </div>
