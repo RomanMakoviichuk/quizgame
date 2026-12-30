@@ -552,6 +552,7 @@ function buildResults(mg) {
 
 module.exports = {
   ID,
+  EVERY_GAME: true, // once in every game (see index.js)
   CONFIG,
   TOTAL_DURATION_MS,
   SECRET_PATH,

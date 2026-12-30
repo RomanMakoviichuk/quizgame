@@ -1086,15 +1086,15 @@
     "semantic_hash": "3dc48578349ef3ba20c1193454d4f934"
   },
   "server/minigames/index.js": {
-    "mtime": 1798534764.3720715,
-    "seen": 1798534805.6160192,
-    "ast_hash": "2b7081f0303eecc1d39cb67e59041e84",
+    "mtime": 1798643778.3747659,
+    "seen": 1798643794.8092535,
+    "ast_hash": "844ff35346e0a6ea16168927b2e00477",
     "semantic_hash": ""
   },
   "server/minigames/index.test.js": {
-    "mtime": 1798534764.4060721,
-    "seen": 1798534805.6160192,
-    "ast_hash": "99814549537823e53dd6d3c3fbb297c3",
+    "mtime": 1798643778.3916466,
+    "seen": 1798643794.8092535,
+    "ast_hash": "c51a4d1994a2427f3e81cc69205a05ba",
     "semantic_hash": ""
   },
   "server/minigames/mapUkraine.js": {
@@ -1134,9 +1134,9 @@
     "semantic_hash": "8299b9a40b202fdc2073c98bfee39178"
   },
   "server/minigames/nameThatTune.js": {
-    "mtime": 1798568925.246106,
-    "seen": 1798568952.5823214,
-    "ast_hash": "26805e697e48c21b85636c3adc6e4725",
+    "mtime": 1798643753.2796638,
+    "seen": 1798643794.8092535,
+    "ast_hash": "3c6369ca73819e7f0a8887430b2ed636",
     "semantic_hash": ""
   },
   "server/minigames/nameThatTune.test.js": {
@@ -1266,9 +1266,9 @@
     "semantic_hash": "16b66a7d43ff0f09c6a8a76e5663e87a"
   },
   "server/phases.js": {
-    "mtime": 1798534764.4390714,
-    "seen": 1798534805.6160192,
-    "ast_hash": "68fdf5c2dd1213a80a3c9666fa805952",
+    "mtime": 1798643778.3881269,
+    "seen": 1798643794.8092535,
+    "ast_hash": "5204b35a7c08057ad653194c7c28d6cb",
     "semantic_hash": ""
   },
   "server/phases.test.js": {
@@ -2454,9 +2454,9 @@
     "semantic_hash": ""
   },
   "ARCHITECTURE.md": {
-    "mtime": 1798467883.9912386,
-    "seen": 1798468090.0660505,
-    "ast_hash": "a0bef7ed704e48f160434b9dddbf215c",
+    "mtime": 1798643778.393645,
+    "seen": 1798643794.8092535,
+    "ast_hash": "09493f1868a06f4910072450e31a947e",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -5823,6 +5823,36 @@
     "mtime": 1798575164.4615812,
     "seen": 1798575317.4772003,
     "ast_hash": "09566e8cf32ca2c4adc92d4fb37e0662",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/medium/Dua Lipa.mp3": {
+    "mtime": 1798633365.460113,
+    "seen": 1798643794.8102574,
+    "ast_hash": "ca2c8f3969def4d0e6bf972f69c207d6",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/medium/Modern Talking.mp3": {
+    "mtime": 1798633604.6122746,
+    "seen": 1798643794.8102574,
+    "ast_hash": "08bbb3f3557ecd6286628f7bcdb69c36",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/medium/M\u00e5neskin.mp3": {
+    "mtime": 1798633257.8218343,
+    "seen": 1798643794.8102574,
+    "ast_hash": "2c90914920288ec512767da2ba010de1",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/medium/NIKITIN.mp3": {
+    "mtime": 1798633471.7349994,
+    "seen": 1798643794.8102574,
+    "ast_hash": "0d8e95b442d60fb381ae2d7a71aee5cf",
+    "semantic_hash": ""
+  },
+  "client/public/assets/minigames/name-that-tune/medium/Red Hot Chili Peppers.mp3": {
+    "mtime": 1798633743.1973655,
+    "seen": 1798643794.8102574,
+    "ast_hash": "9a4655ec1730621f6f46ca70d39d46fe",
     "semantic_hash": ""
   },
   "client/public/assets/minigames/name-that-tune/songs/Jerry Heil - \u0414\u043e\u0434\u0430\u0439 \u0433\u0443\u0447\u043d\u043e\u0441\u0442\u0456.mp3": {

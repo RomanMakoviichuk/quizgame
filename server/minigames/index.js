@@ -33,8 +33,10 @@
  * turns (content/usage.js, "minigames"): the ones not played in this lap first, in
  * random order; when all have been played, a new lap starts. From RARE_FROM_ROUND on, a RARE minigame still unplayed
  * goes first in its lap, so a narrow trigger (e.g. «Перетягни канат» on an even count) gets
- * its chance before the game ends. If none of the unplayed ones can run this
- * round — or every one has been played — there is no minigame this round.
+ * its chance before the game ends.
+ * An EVERY_GAME minigame («Вгадай мелодію») does not wait for its turn: it jumps the queue in a
+ * random round up to EVERY_GAME_BY_ROUND, or in the first later round that has a minigame.
+ * It is not counted in the laps (phases.js). If none of the unplayed ones can run this round — or every one has been played — there is no minigame this round.
  *
  * Adding a minigame: require it and put it in MINIGAMES. Export `RARE = true`
  * when its trigger is narrow and it should jump the queue while unplayed.
@@ -78,6 +80,7 @@ function shuffle(list, rng) {
 }
 
 const RARE_FROM_ROUND = 5;
+const EVERY_GAME_BY_ROUND = 6; // leaves rounds 7-9 as spares: a round everybody got right has no minigame
 
 /**
  * categoryName: the quiz's category (the host's choice). A minigame with
@@ -95,7 +98,10 @@ function selectForRound(roundIndex, history = [], rng = Math.random, { categoryN
   const fresh = shuffle(MINIGAMES.filter((def) => !DISABLED.has(def.ID) && !played.has(def.ID) && fits(def)), rng);
   const lap = (def) => laps[def.ID] || 0;
   const rareFirst = (Number(roundIndex) || 1) >= RARE_FROM_ROUND;
-  return fresh.sort((a, b) => lap(a) - lap(b) || (rareFirst ? !!b.RARE - !!a.RARE : 0));
+  // 1/6 in round 1, 1/5 in round 2 ... certain from round 6: every round is equally likely
+  const everyGameNow = rng() * (EVERY_GAME_BY_ROUND + 1 - (Number(roundIndex) || 1)) < 1;
+  const outOfTurn = (def) => (def.EVERY_GAME ? (everyGameNow ? -1 : 1) : 0); // before or after all the others
+  return fresh.sort((a, b) => outOfTurn(a) - outOfTurn(b) || lap(a) - lap(b) || (rareFirst ? !!b.RARE - !!a.RARE : 0));
 }
 
 function get(id) {

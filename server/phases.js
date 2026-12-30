@@ -766,7 +766,7 @@ module.exports = function createPhases(io) {
         playTimer: null,
       };
       room.minigameHistory.push(def.ID); // no repeats within the game
-      if (!process.env.MINIGAME_DEMO) usage.markLap("minigames", def.ID); // nor in the next games, until all have been played
+      if (!process.env.MINIGAME_DEMO && !def.EVERY_GAME) usage.markLap("minigames", def.ID); // nor in the next games, until all have been played
       def.onStart?.(room.minigame, minigameCtx(room));
       logMinigame(room, roundIndex, `${def.ID} (${contest.contestantIds.length} play${everyonePlays ? ", everyone" : ""})`);
       return;

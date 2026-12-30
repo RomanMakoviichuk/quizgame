@@ -45,7 +45,7 @@ test("a whole game: every minigame at most once; once all are played, no more mi
 });
 
 test("from round 5 an unplayed RARE minigame (tug of war) goes first", () => {
-  const list = ids(selectForRound(5, ["rps"]));
+  const list = ids(selectForRound(5, ["rps", "tune"]));
   assert.strictEqual(list[0], "tugOfWar");
   assert.ok(!list.includes("rps"));
 });
@@ -55,6 +55,27 @@ test("only one minigame left unplayed: it is the only candidate (no repeat as a 
   assert.deepStrictEqual(ids(selectForRound(8, history)), ["memory"]);
 });
 
+test("«Вгадай мелодію» comes once in every game, in a random round, also when the first rounds have no minigame", () => {
+  const usage = createUsage(null);
+  for (const firstRound of [1, 7, 9]) {
+    const rounds = new Set();
+    for (let game = 0; game < 200; game++) {
+      const history = [];
+      for (let round = firstRound; round <= 9; round++) {
+        const id = selectForRound(round, history, Math.random, { laps: usage.laps("minigames") })[0].ID;
+        history.push(id);
+        if (id !== "tune") usage.markLap("minigames", id);
+        if (id === "tune") rounds.add(round);
+      }
+      assert.strictEqual(history.filter((id) => id === "tune").length, 1);
+    }
+    if (firstRound === 1) assert.ok(rounds.size >= 4, `rounds: ${[...rounds]}`);
+  }
+});
+
+// «Вгадай мелодію» is in every game, so it does not take turns with the others
+const TURNS = ALL.filter((id) => id !== "tune");
+
 test("between games: nothing comes back until every minigame has been played, then a new lap", () => {
   const usage = createUsage(null);
   const played = [];
@@ -63,26 +84,26 @@ test("between games: nothing comes back until every minigame has been played, th
     for (let round = 1; round <= 9; round++) {
       const id = selectForRound(round, history, Math.random, { laps: usage.laps("minigames") })[0].ID;
       history.push(id);
-      usage.markLap("minigames", id);
+      if (id !== "tune") usage.markLap("minigames", id);
     }
-    played.push(...history);
+    played.push(...history.filter((id) => id !== "tune"));
   }
-  for (let lap = 0; (lap + 1) * ALL.length <= played.length; lap++) {
-    assert.strictEqual(new Set(played.slice(lap * ALL.length, (lap + 1) * ALL.length)).size, ALL.length, `lap ${lap + 1}`);
+  for (let lap = 0; (lap + 1) * TURNS.length <= played.length; lap++) {
+    assert.strictEqual(new Set(played.slice(lap * TURNS.length, (lap + 1) * TURNS.length)).size, TURNS.length, `lap ${lap + 1}`);
   }
 });
 
 test("a minigame that couldn't run (odd count, wrong category) doesn't stop the turns and goes first when it can", () => {
   const usage = createUsage(null);
-  const can = ALL.filter((id) => id !== "tugOfWar");
+  const can = TURNS.filter((id) => id !== "tugOfWar");
   const next = (ok) => {
     const id = ids(selectForRound(1, [], Math.random, { laps: usage.laps("minigames") })).find((x) => ok.includes(x));
     usage.markLap("minigames", id);
     return id;
   };
   for (let lap = 0; lap < 3; lap++) assert.strictEqual(new Set(can.map(() => next(can))).size, can.length);
-  assert.strictEqual(next(ALL), "tugOfWar");
-  assert.notStrictEqual(next(ALL), "tugOfWar");
+  assert.strictEqual(next(TURNS), "tugOfWar");
+  assert.notStrictEqual(next(TURNS), "tugOfWar");
 });
 
 test("MINIGAME_DEMO forces one minigame (+ mathRush fallback)", () => {
